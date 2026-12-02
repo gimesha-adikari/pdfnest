@@ -60,13 +60,13 @@ export default function AboutPage() {
 
     const fallbackData: AboutData = {
         HeroTag: "Next-Gen PDF Architecture",
-        HeroTitle: "Built for Performance, Security, and Local-First Reliability",
-        HeroDescription: "Platen PDF delivers high-performance client-side document processing with seamless offline capabilities and secure cloud execution.",
+        HeroTitle: "Built for Performance, Security, and Reliability",
+        HeroDescription: "Platen PDF delivers high-performance document processing. Many tools run in your browser, and some run on our servers.",
         StatsJson: JSON.stringify([]),
         SectionTitle: "Core Platform Philosophy",
         SectionSubtitle: "Designed with privacy, performance, and simplicity as first principles.",
         HighlightsJson: JSON.stringify([
-            { title: "Client-Side Processing", description: "Standard operations execute 100% locally in your browser using WASM." },
+            { title: "Client-Side Processing", description: "Many standard operations run in your browser using WASM. Cloud processing is used for conversion and OCR tools, and when you choose it or Auto falls back." },
             { title: "Privacy First", description: FILE_RETENTION_COPY.summary },
             { title: "Universal Compatibility", description: "Works on desktop, mobile, and tablets with equal speed." },
         ]),

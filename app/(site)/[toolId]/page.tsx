@@ -216,7 +216,7 @@ export default function SharedUploadPage() {
                 )}
             </div>
 
-            <PdfFeatures />
+            <PdfFeatures toolId={toolId} />
         </PdfToolLayout>
     );
 }

@@ -1,4 +1,5 @@
 import type { ToolPolicy } from "@/lib/execution/types";
+import type { ProcessingDisclosure } from "@/lib/processingCopy";
 import { OCR_V2_DEVELOPMENT_TOOLS } from "@/lib/ocrV2DevelopmentTools";
 
 export type ToolCategory =
@@ -51,12 +52,16 @@ export interface ToolItem {
     accept?: string;
     multiple?: boolean;
     iconName?: string;
+    /** Optional short chip shown on tool cards (plain text, max 24 chars; supplied by the catalog). */
+    badge?: string;
     /** Multi-dimensional runtime capability */
     capability?: ToolCapability;
     /** Legacy boolean flag — kept for backwards compatibility */
     clientCapable?: boolean;
     /** Execution policy for ExecutionManager */
     toolPolicy?: ToolPolicy;
+    /** Where processing happens, as disclosed to users. Drives all processing copy (see lib/processingCopy.ts). */
+    processingDisclosure?: ProcessingDisclosure;
     /** Protected PDF input contract for the actual route implementation. */
     protectedPdfPolicy?:
         | "execution-manager"
@@ -94,6 +99,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Merge PDF Online Free - Combine PDF Files",
         seoDescription: "Merge multiple PDF files into one document online. Arrange pages and create a single PDF quickly with Platen PDF.",
         intent: "Users want to combine multiple PDF documents into one file.",
@@ -117,7 +123,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             },
             {
                 question: "Is it free to merge PDFs?",
-                answer: "Yes, our PDF merging tool is completely free to use online."
+                answer: "Yes, our PDF merging tool is free to use online."
             }
         ]
     },
@@ -129,6 +135,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Split PDF Online Free - Extract Pages",
         seoDescription: "Extract specific pages or separate a large PDF into multiple smaller files instantly online.",
         intent: "Users want to separate a PDF into multiple files or extract specific pages.",
@@ -162,6 +169,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Rotate PDF Pages Online Free",
         seoDescription: "Permanently rotate individual PDF pages or entire documents online quickly and easily.",
         intent: "Users want to fix the orientation of PDF pages.",
@@ -195,6 +203,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Delete Pages from PDF Online Free",
         seoDescription: "Remove unwanted pages from your PDF documents instantly. Fast, secure, and free online tool.",
         intent: "Users want to remove unwanted pages from a PDF document.",
@@ -228,6 +237,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Reorder PDF Pages Online Free",
         seoDescription: "Drag and drop to rearrange PDF pages easily. Organize your document exactly how you need it.",
         intent: "Users want to change the sequence of pages within a PDF.",
@@ -261,6 +271,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "HYBRID",
+        processingDisclosure: "browser-default",
         seoTitle: "Add Watermark to PDF Online Free",
         seoDescription: "Stamp your documents by adding customizable text or image watermarks to your PDF files securely.",
         intent: "Users want to brand or protect their PDFs with a visual watermark.",
@@ -301,6 +312,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "partial-server",
         seoTitle: "Compress PDF Files Online Free",
         seoDescription: "Reduce the size of your PDF files without losing quality. Fast and secure online PDF optimizer.",
         intent: "Users want to make a PDF file smaller for emailing or uploading.",
@@ -322,7 +334,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             },
             {
                 question: "Can I compress very large PDF files?",
-                answer: "Yes, you can upload and significantly reduce the size of large PDF documents securely right in your browser."
+                answer: "Yes, you can upload and significantly reduce the size of large PDF documents. Compression runs in your browser by default; large or aggressive compression may use cloud processing."
             }
         ]
     },
@@ -334,6 +346,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "HYBRID",
+        processingDisclosure: "browser-default",
         seoTitle: "Add Page Numbers to PDF Online Free",
         seoDescription: "Insert page numbers into your PDF documents. Customize position, font, and starting number easily.",
         intent: "Users want to number the pages of a PDF document.",
@@ -368,6 +381,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: true },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Edit PDF Metadata Online Free",
         seoDescription: "View and change hidden PDF properties, including author, title, keywords, and subject data.",
         intent: "Users want to change the hidden property fields of a PDF.",
@@ -401,6 +415,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Password Protect PDF Online Free",
         seoDescription: "Encrypt and lock your PDF files with a secure password to prevent unauthorized access or printing.",
         intent: "Users want to add a password to restrict access to their PDF.",
@@ -418,7 +433,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         faq: [
             {
                 question: "What type of encryption is used to protect my PDF?",
-                answer: "We utilize robust, industry-standard AES encryption to ensure your document remains completely secure."
+                answer: "Cloud processing encrypts your PDF with AES-128. Browser processing uses the same pdfcpu library with a 128-bit key."
             },
             {
                 question: "Can I prevent printing or copying of my PDF?",
@@ -434,6 +449,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         protectedPdfPolicy: "explicit-unlock",
         seoTitle: "Unlock PDF Online Free - Remove Password",
         seoDescription: "Remove passwords and security restrictions from PDF files quickly. Decrypt PDFs instantly.",
@@ -456,7 +472,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             },
             {
                 question: "Will unlocking the PDF change its contents?",
-                answer: "No, unlocking only strips the security restrictions, leaving your document's text, images, and formatting completely intact."
+                answer: "No, unlocking only strips the security restrictions, leaving your document's text, images, and formatting intact."
             }
         ]
     },
@@ -468,6 +484,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "HYBRID",
+        processingDisclosure: "browser-default",
         seoTitle: "Convert Images to PDF Online Free",
         seoDescription: "Combine JPG, PNG, and WebP images into a single PDF document easily. High-quality image conversion.",
         intent: "Users want to turn picture files into a single PDF document.",
@@ -501,6 +518,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Convert PDF to JPG/PNG Images Free",
         seoDescription: "Extract pages from your PDF and save them as high-quality JPG or PNG images instantly.",
         intent: "Users want to turn PDF pages into standalone image files.",
@@ -541,6 +559,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "partial-server",
         seoTitle: "Convert PDF to Text Online Free",
         seoDescription: "Extract text from PDF documents quickly. Convert PDF to raw TXT files instantly online.",
         intent: "Users want to extract readable text from a PDF file.",
@@ -587,6 +606,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         isNew: true,
         seoTitle: "Extract Text from PDF Online - OCR Scanned PDFs",
         seoDescription: "Extract copyable text from scanned or digital PDF documents with durable processing and page progress.",
@@ -628,6 +648,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side OCR engine" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
 
         seoTitle: "Image to Searchable PDF Online Free | OCR Image to PDF",
         seoDescription: "Convert images, screenshots, and scanned documents into searchable PDFs online for free. Preserve the original appearance while adding selectable and searchable text with OCR.",
@@ -693,6 +714,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         isNew: true,
         seoTitle: "Build a Searchable PDF Online - Create Searchable PDFs from Images",
         seoDescription: "Arrange scanned images and create a searchable PDF with durable page-by-page processing.",
@@ -739,6 +761,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side structured document processing" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         isNew: true,
         seoTitle: "Extract Data from PDF Online - Structured PDF Extraction",
         seoDescription: "Extract structured text, sections, lists, tables, and document content from native and scanned PDFs with durable processing.",
@@ -756,6 +779,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires authenticated structured document processing" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         isNew: true,
         seoTitle: "Convert PDF to Markdown - Structured Markdown Extraction",
         seoDescription: "Convert PDFs to Markdown with clean structured extraction for native and scanned pages.",
@@ -773,6 +797,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires authenticated OCR-aware markup processing" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         isNew: true,
         accept: ".pdf",
         multiple: false,
@@ -788,6 +813,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires authenticated OCR-aware markup processing" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         isNew: true,
         accept: ".pdf",
         multiple: false,
@@ -803,6 +829,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires authenticated OCR-aware markup processing" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         isNew: true,
         accept: ".pdf",
         multiple: false,
@@ -818,9 +845,10 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, isHybridWorkspace: true },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "partial-server",
         protectedPdfPolicy: "studio-session-consent",
         seoTitle: "Advanced PDF Studio - All-in-One Editor",
-        seoDescription: "A powerful all-in-one workspace to edit, merge, process, and completely manage your PDF documents online.",
+        seoDescription: "A powerful all-in-one workspace to edit, merge, process, and manage your PDF documents online.",
         intent: "Users need a comprehensive workspace to do multiple operations on a PDF.",
         keywords: [
             "all in one pdf tool",
@@ -840,7 +868,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             },
             {
                 question: "Is it free to use the PDF Studio?",
-                answer: "Yes, our advanced PDF processing canvas and all of its integrated features are completely free to use directly in your browser."
+                answer: "Yes, our advanced PDF processing canvas and its integrated features are free to use. Some features may use cloud processing."
             }
         ]
     },
@@ -852,6 +880,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires LibreOffice conversion engine" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         seoTitle: "Convert Word to PDF Online Free",
         seoDescription: "Turn Microsoft Word documents into PDF files securely while preserving all original formatting.",
         intent: "Users want to securely share a Word document by converting it to PDF format.",
@@ -886,6 +915,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires LibreOffice conversion engine" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         seoTitle: "Convert Excel to PDF Online Free",
         seoDescription: "Transform Excel spreadsheets into easily readable and printable PDF documents instantly.",
         intent: "Users want to lock spreadsheet data into a fixed PDF view.",
@@ -920,6 +950,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires LibreOffice conversion engine" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         seoTitle: "Convert PowerPoint to PDF Online Free",
         seoDescription: "Save your PPT and PPTX presentation slides as static PDF files easily and securely.",
         intent: "Users want to share presentations in a universally viewable PDF format.",
@@ -954,6 +985,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side Chromium render engine" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         seoTitle: "Convert URL Website to PDF Online Free",
         seoDescription: "Capture any live webpage and save it as a high-quality, printable PDF document instantly.",
         intent: "Users want to save a web page as a PDF for offline viewing or archiving.",
@@ -988,6 +1020,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Convert Markdown to PDF Online Free",
         seoDescription: "Render MD files into beautiful, formatted PDF documents with proper typography and layouts.",
         intent: "Users want to turn plain text markdown into a visually appealing document.",
@@ -1006,7 +1039,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         faq: [
             {
                 question: "Are markdown formatting styles like tables and code blocks supported?",
-                answer: "Yes, the tool completely and accurately renders all standard markdown syntax, including tables and blockquotes, into clean typography."
+                answer: "Yes, the tool accurately renders all standard markdown syntax, including tables and blockquotes, into clean typography."
             },
             {
                 question: "Does the output look professional?",
@@ -1022,6 +1055,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Convert Source Code to PDF Online Free",
         seoDescription: "Format programming code files into beautiful PDFs with full syntax highlighting and line numbers.",
         intent: "Users want to print or share code snippets in a readable, formatted way.",
@@ -1056,6 +1090,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side redaction engine" },
         clientCapable: false,
         toolPolicy: "SECURITY_CRITICAL_BACKEND",
+        processingDisclosure: "server",
         seoTitle: "Redact PDF Online Free - Hide Sensitive Text",
         seoDescription: "Securely black out and permanently redact sensitive information from your PDF documents.",
         intent: "Users need to permanently hide confidential information in a PDF.",
@@ -1089,8 +1124,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side text extraction and compilation" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         seoTitle: "Edit PDF Online Free - Full Document Editor",
-        seoDescription: "Edit text, add shapes, insert images, and modify your PDF directly in your browser.",
+        seoDescription: "Edit text, add shapes, insert images, and modify your PDF. Edits are compiled on our servers.",
         intent: "Users want to make direct text or layout changes to an existing PDF.",
         keywords: [
             "precision text coordinate overwrite",
@@ -1122,6 +1158,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side tabular conversion engine" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         seoTitle: "Convert PDF to Excel Online Free",
         seoDescription: "Accurately convert PDF tables and data into editable Excel spreadsheets quickly and securely.",
         intent: "Users want to pull tabular data from a PDF into a working spreadsheet.",
@@ -1155,6 +1192,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side Word conversion engine" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         seoTitle: "Convert PDF to Word Online Free",
         seoDescription: "Convert PDF documents to fully editable Microsoft Word DOCX files while keeping the formatting.",
         intent: "Users want to convert a PDF back into a Word document for extensive text editing.",
@@ -1189,6 +1227,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side PowerPoint conversion engine" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         seoTitle: "Convert PDF to PowerPoint Online Free",
         seoDescription: "Convert PDF to PowerPoint PPTX with one image-based slide per page. Text and graphics within each page image are not individually editable.",
         intent: "Users want to present PDF pages as image-based PowerPoint slides.",
@@ -1222,6 +1261,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side PDF analysis and Markdown conversion engine" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         seoTitle: "Convert PDF to Markdown Online Free",
         seoDescription: "Convert PDF documents to clean GitHub-Flavored Markdown (GFM) while preserving headings, tables, code blocks, lists, and images.",
         intent: "Users want to convert PDF documents into structured Markdown text for codebases and LLMs.",
@@ -1257,6 +1297,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side color conversion engine" },
         clientCapable: false,
         toolPolicy: "BACKEND_ONLY",
+        processingDisclosure: "server",
         seoTitle: "Convert PDF to Grayscale Online Free",
         seoDescription: "Easily convert color PDF documents to black and white or grayscale to save ink and reduce file size.",
         intent: "Users want to remove color from a PDF to save printer ink.",
@@ -1289,6 +1330,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Repair Corrupted PDF Online Free",
         seoDescription: "Repair damaged PDF files and restore documents that fail to open.",
         intent: "Users need to recover broken PDF files.",
@@ -1322,6 +1364,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
         seoTitle: "Sign PDF Online Free",
         seoDescription: "Add electronic signatures to PDF documents quickly and securely.",
         intent: "Users want to sign PDF documents digitally.",
@@ -1339,7 +1382,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         faq: [
             {
                 question: "Is it secure to sign a PDF online?",
-                answer: "Yes, your document is processed securely in the browser, allowing you to add signatures safely without permanently storing your files."
+                answer: "Signing runs in your browser by default, so your document is not uploaded unless you choose Cloud mode or a cloud fallback is used. Cloud retention details apply in that case."
             },
             {
                 question: "Can I draw my signature on a mobile device?",
@@ -1355,10 +1398,11 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
 
         seoTitle: "Crop PDF Online Free | Remove Margins & White Space from PDFs",
 
-        seoDescription: "Crop PDF pages online for free. Remove white space, adjust margins, trim page boundaries, and customize PDF page dimensions securely in your browser.",
+        seoDescription: "Crop PDF pages online for free. Remove white space, adjust margins, trim page boundaries, and customize PDF page dimensions. Runs in your browser by default.",
 
         intent: "Users want to remove unwanted page areas, trim white margins, crop scanned documents, or adjust the visible boundaries of PDF pages.",
 
@@ -1427,6 +1471,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
 
         seoTitle: "Duplicate PDF Pages Online Free | Copy PDF Pages Instantly",
 
@@ -1499,6 +1544,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
 
         seoTitle: "Insert Blank Pages into PDF Online Free | Add Empty PDF Pages",
 
@@ -1571,6 +1617,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "HYBRID",
+        processingDisclosure: "browser-default",
 
         seoTitle: "Add Text to PDF Online Free | Insert Custom Text into PDFs",
 
@@ -1643,6 +1690,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "partial-server",
         protectedPdfPolicy: "cloud-consent",
 
         seoTitle: "Highlight PDF Online Free | Add Highlight Markers to PDF",
@@ -1716,6 +1764,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "partial-server",
         protectedPdfPolicy: "cloud-consent",
 
         seoTitle: "Underline PDF Online Free | Add Underlines to PDF Documents",
@@ -1789,6 +1838,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "partial-server",
         protectedPdfPolicy: "cloud-consent",
 
         seoTitle: "Strikeout PDF Online Free | Add Strikethrough to PDF Text",
@@ -1870,6 +1920,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
 
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "partial-server",
 
         seoTitle: "Repository Analyzer - Generate Project Documentation",
         seoDescription: "Analyze a Git repository, local project, or ZIP archive and generate useful project documentation including folder structure, technology stack, dependencies, and setup guides.",
@@ -1938,6 +1989,8 @@ const PROMOTED_OCR_V2_TOOLS: ToolItem[] = OCR_V2_DEVELOPMENT_TOOLS
         },
         clientCapable: false,
         toolPolicy: surface.toolPolicy,
+        // Every promoted OCR V2 tool is processed by the server-side OCR V2 pipeline.
+        processingDisclosure: "server",
     }));
 
 /** Canonical public fallback catalog, including every promoted ready tool. */

@@ -230,7 +230,7 @@ export default function UserDashboard() {
                         </div>
                         <div className="flex items-center gap-3">
                             <CheckCircle2 className="text-emerald-500" size={20}/>
-                            <span className="text-sm">Secure local-first processing environment</span>
+                            <span className="text-sm">Many tools process files in your browser</span>
                         </div>
                     </div>
                 </div>

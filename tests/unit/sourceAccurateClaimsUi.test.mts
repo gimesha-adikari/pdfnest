@@ -6,6 +6,7 @@ import React, { act } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as registry from "../../lib/toolsData";
 import * as retention from "../../lib/fileRetentionCopy";
+import * as processingCopy from "../../lib/processingCopy";
 import * as constants from "../../lib/constants";
 import * as aboutCount from "../../lib/aboutToolCount";
 import { fallbackHomeContent } from "../../lib/contentHome";
@@ -54,6 +55,7 @@ const normalization = load<typeof import("../../lib/server/tools")>("lib/server/
 const tool = (await normalization.getToolBySlug("/pdf-to-powerpoint"))!;
 const seo = load<typeof import("../../lib/seo")>("lib/seo.ts", {
     "./server/tools": normalization, "./siteUrl": siteUrl, "./ocrV2DevelopmentTools": developmentTools,
+    "./processingCopy": processingCopy,
 });
 const metadata = await seo.getToolMetadata("/pdf-to-powerpoint");
 assert.match(String(metadata.description), /image-based/);
@@ -63,7 +65,7 @@ assert.equal(metadata.twitter!.description, tool.seoDescription);
 assert.match(String(metadata.alternates!.canonical), /\/pdf-to-powerpoint$/);
 const tools = { useTools: () => ({ tools: registry.NAV_TOOLS_FALLBACK, totalCount: registry.TOTAL_TOOL_COUNT, getToolByHref: () => tool }) };
 const common = {
-    "@/lib/fileRetentionCopy": retention, "@/lib/constants": constants, "@/lib/api": api,
+    "@/lib/fileRetentionCopy": retention, "@/lib/processingCopy": processingCopy, "@/lib/constants": constants, "@/lib/api": api,
     "@/lib/toolsData": registry, "@/lib/aboutToolCount": aboutCount, "@/context/ToolContext": tools,
     "@/lib/contentHome": { fallbackHomeContent }, "@/lib/contentSubscribe": { fallbackSubscribeContent },
     "@/lib/billingPolicyUi": { canStartPurchase: () => false }, "@/lib/paddle": { openPaddleTransactionOverlay: () => { throw new Error("No checkout permitted"); } },
@@ -72,7 +74,7 @@ const common = {
     "next/link": component(({ children, href }: React.PropsWithChildren<{ href: string }>) => React.createElement("a", { href }, children)),
     "next/navigation": { useRouter: () => ({ replace: empty }) },
     "lucide-react": new Proxy({}, { get: () => empty }),
-    "@/components/ui/Logo": component(empty), "@/components/ToolCard": component(empty),
+    "@/components/ui/Logo": component(empty),
     "@/components/subscription/PlanButtons": component(empty),
     "@/components/ui/EmailButton": { EmailButton: empty },
     "@/components/legal/ContactCard": component(empty),
@@ -108,7 +110,10 @@ const Home = load<{ default: React.ComponentType }>("app/(site)/Home.tsx", commo
 const Footer = load<{ default: React.ComponentType }>("components/Footer.tsx", common).default;
 const About = load<{ default: React.ComponentType }>("app/(site)/about/page.tsx", common).default;
 const Subscribe = load<{ default: React.ComponentType }>("app/(site)/subscribe/page.tsx", common).default;
-const Features = load<{ default: React.ComponentType }>("components/pdf/PdfFeatures.tsx", common).default;
+const FeaturesRaw = load<{ default: React.ComponentType<{ toolId: string }> }>("components/pdf/PdfFeatures.tsx", common).default;
+// A server-processed tool shows the shared retention summary. Browser-default tools show a
+// shorter statement instead (asserted in processingDisclosure.test.ts).
+const Features = () => React.createElement(FeaturesRaw, { toolId: "pdf-to-word" });
 for (const Page of [Home, Footer, About, Subscribe, Features]) {
     const html = renderToStaticMarkup(React.createElement(Page));
     assert.doesNotMatch(html, banned);

@@ -126,10 +126,9 @@ export const fallbackSubscribeContent: SubscribeContent = {
 
     trialText: "7-day free trial",
 
-    securityTitle: "Your files stay completely private",
+    securityTitle: "File handling varies by tool.",
 
-    securitySubtitle:
-        "Files are processed securely and automatically removed after processing.",
+    securitySubtitle: FILE_RETENTION_COPY.summary,
 
     securityTags:
         "Temporary processing,Session and export retention,Workflow-specific expiry,Separate physical cleanup",

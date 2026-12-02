@@ -1,25 +1,29 @@
+import Link from "next/link";
 import { FILE_RETENTION_COPY } from "@/lib/fileRetentionCopy";
-export default function PdfFeatures() {
-    const features = [
-        {
-            title: "File Privacy and Retention",
-            description: FILE_RETENTION_COPY.summary,
-        },
-        {
-            title: "Instant Execution",
-            description: "Fast in-browser engines compile and transform your documents locally.",
-        },
-        {
-            title: "No Account Required",
-            description: "Access precision document utilities instantly with zero upfront friction.",
-        },
-    ];
+import { getToolFeatureCards } from "@/lib/processingCopy";
+import { NAV_TOOLS_FALLBACK } from "@/lib/toolsData";
+
+const DISCLOSURE_BY_HREF = new Map(
+    NAV_TOOLS_FALLBACK.map((tool) => [tool.href.toLowerCase(), tool.processingDisclosure] as const),
+);
+
+interface PdfFeaturesProps {
+    /** Tool route id, e.g. "merge-pdf" (leading slash optional). */
+    toolId: string;
+}
+
+export default function PdfFeatures({ toolId }: PdfFeaturesProps) {
+    const href = (toolId.startsWith("/") ? toolId : `/${toolId}`).toLowerCase();
+    const features = getToolFeatureCards(DISCLOSURE_BY_HREF.get(href), {
+        href,
+        retentionSummary: FILE_RETENTION_COPY.summary,
+    });
 
     return (
         <div className="mt-14 grid gap-4 md:grid-cols-3">
             {features.map((feature) => (
                 <div
-                    key={feature.title}
+                    key={feature.key}
                     className="rounded-lg border border-[var(--border)] bg-[var(--surface-card)] p-5 hover:border-[var(--muted)] transition-colors shadow-sm"
                 >
                     <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)] font-mono">
@@ -29,6 +33,15 @@ export default function PdfFeatures() {
                     <p className="mt-2 text-xs text-[var(--muted)] leading-relaxed">
                         {feature.description}
                     </p>
+
+                    {feature.linkHref && (
+                        <Link
+                            href={feature.linkHref}
+                            className="mt-2 inline-block text-xs font-medium text-[var(--accent)] underline-offset-2 hover:underline"
+                        >
+                            {feature.linkLabel ?? "Retention details"}
+                        </Link>
+                    )}
                 </div>
             ))}
         </div>

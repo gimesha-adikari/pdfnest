@@ -1,6 +1,7 @@
 import { type ToolCategory } from "@/lib/toolsData";
 import { getTools } from "@/lib/server/tools";
 import { toSiteUrl } from "@/lib/siteUrl";
+import { SITE_LLMS_SUMMARY } from "@/lib/processingCopy";
 
 export const dynamic = "force-dynamic";
 
@@ -25,9 +26,7 @@ export async function GET() {
     // H1 Title & Site Summary
     lines.push("# Platen PDF");
     lines.push("");
-    lines.push(
-        "Platen PDF is a privacy-first, online platform providing free tools to edit, convert, compress, merge, split, sign, and protect PDF documents directly in the browser."
-    );
+    lines.push(SITE_LLMS_SUMMARY);
     lines.push("");
 
     // Group tools dynamically by category

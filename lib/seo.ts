@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getToolBySlug } from "./server/tools";
 import { getSiteUrl, toSiteUrl } from "./siteUrl";
 import { getOcrV2DevelopmentSurfaceByHref } from "./ocrV2DevelopmentTools";
+import { SITE_META_DESCRIPTION } from "./processingCopy";
 
 const CANONICAL_URL = getSiteUrl();
 const OG_IMAGE = new URL("/platen-og.png", CANONICAL_URL).toString();
@@ -75,8 +76,7 @@ function buildCommonMetadata(
 
 function buildBaseMetadata(): Metadata {
     const title = "Platen PDF - Free PDF Tools Online";
-    const description =
-        "Merge, split, rotate, convert, compress, edit, and secure PDF documents directly in your browser.";
+    const description = SITE_META_DESCRIPTION;
 
     return {
         ...buildCommonMetadata(title, description, CANONICAL_URL, "Platen PDF"),

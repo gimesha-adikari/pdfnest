@@ -163,7 +163,7 @@ function RegisterContent() {
                             </li>
                             <li className="flex items-center gap-3 text-[color:var(--muted-foreground)]">
                                 <CheckCircle2 className="text-indigo-500" size={20} />
-                                <span>Secure, local-first file locking</span>
+                                <span>File locking runs in your browser by default</span>
                             </li>
                         </ul>
                     </div>
