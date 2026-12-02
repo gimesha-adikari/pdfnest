@@ -61,3 +61,7 @@ node_modules/
 /tests/.auth/
 /tests/merge.spec.ts
 /.next-phase6-stale-20260830/
+
+# local noise
+__pycache__/
+/docs/screenshots/
