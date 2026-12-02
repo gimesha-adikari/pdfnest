@@ -4,6 +4,8 @@ import React, { useCallback } from "react";
 import { FileUp, Loader2 } from "lucide-react";
 import Link from "next/link";
 import PdfUploader from "@/components/pdf/PdfUploader";
+import BackendUnavailableNotice from "@/components/pdf/BackendUnavailableNotice";
+import { useBackendHealth } from "@/context/BackendHealthContext";
 import { RETENTION_DETAILS_HREF, STUDIO_SESSION_STORAGE_COPY } from "@/lib/processingCopy";
 import { validateStudioPdfSourceFile } from "@/lib/studio-v2/sourceAdmission";
 
@@ -22,6 +24,9 @@ export const StudioV2Entry: React.FC<StudioV2EntryProps> = ({
   onUpload,
   onFilesSelected,
 }) => {
+  // Studio runs entirely in backend-owned sessions, so it follows the same
+  // availability rule as other backend-only tools.
+  const { isAvailable } = useBackendHealth();
   const onFilesAccepted = useCallback(
     (files: File[]) => {
       const file = files[0];
@@ -60,6 +65,8 @@ export const StudioV2Entry: React.FC<StudioV2EntryProps> = ({
             <p className="mt-3 text-sm font-medium text-white">Preparing Studio document…</p>
             <p className="mt-1 text-xs text-[#9AA1AD]">Validating the PDF and building Version 0.</p>
           </div>
+        ) : !isAvailable ? (
+          <BackendUnavailableNotice toolName="PDF Studio" />
         ) : (
           <PdfUploader
             title="Upload or drop a PDF"
