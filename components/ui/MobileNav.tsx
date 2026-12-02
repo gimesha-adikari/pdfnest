@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
     X,
     FileText,
@@ -18,19 +19,24 @@ import {
 } from "lucide-react";
 
 import { MobileLink, ToolGroup } from "@/components/MobileComponents";
-import CommandSystem from "@/components/CommandSystem";
+import { requestOpenCommandPalette } from "@/components/CommandSystem";
 import {useAuth} from "@/context/AuthContext";
 
 export default function MobileNav() {
     const {billingPolicy} = useAuth();
     const [open, setOpen] = useState(false);
     const [mounted, setMounted] = useState(false);
-    const [commandOpen, setCommandOpen] = useState(false);
 
+    const pathname = usePathname();
     const startX = useRef(0);
     const currentX = useRef(0);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+    const closeButtonRef = useRef<HTMLButtonElement>(null);
+    const drawerRef = useRef<HTMLElement>(null);
+    const unmountTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const openSidebar = () => {
+        if (unmountTimer.current) clearTimeout(unmountTimer.current);
         setMounted(true);
         requestAnimationFrame(() => {
             setOpen(true);
@@ -39,15 +45,56 @@ export default function MobileNav() {
 
     const closeSidebar = () => {
         setOpen(false);
-        setTimeout(() => {
+        if (unmountTimer.current) clearTimeout(unmountTimer.current);
+        unmountTimer.current = setTimeout(() => {
             setMounted(false);
         }, 300);
+        // Return focus to the control that opened the drawer.
+        menuButtonRef.current?.focus();
     };
+
+    useEffect(() => {
+        return () => {
+            if (unmountTimer.current) clearTimeout(unmountTimer.current);
+        };
+    }, []);
+
+    // Move focus into the drawer when it opens.
+    useEffect(() => {
+        if (open) closeButtonRef.current?.focus();
+    }, [open]);
 
     useEffect(() => {
         const handleEscape = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
-                closeSidebar();
+                if (open) closeSidebar();
+                return;
+            }
+
+            // Keep Tab / Shift+Tab inside the open drawer.
+            if (e.key === "Tab" && open && drawerRef.current) {
+                const focusable = Array.from(
+                    drawerRef.current.querySelectorAll<HTMLElement>(
+                        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                    )
+                );
+                if (focusable.length === 0) {
+                    e.preventDefault();
+                    return;
+                }
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                const active = document.activeElement as HTMLElement | null;
+                if (!active || !drawerRef.current.contains(active)) {
+                    e.preventDefault();
+                    first.focus();
+                } else if (e.shiftKey && active === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && active === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
             }
         };
 
@@ -74,16 +121,10 @@ export default function MobileNav() {
         currentX.current = e.changedTouches[0].clientX;
     };
 
+    // Swipe right inside the open drawer to dismiss it. There is deliberately no
+    // edge-swipe to open: edge gestures belong to the OS (iOS Safari and Android back).
     const handleTouchEnd = () => {
         const distance = currentX.current - startX.current;
-        const screenWidth = window.innerWidth;
-        const startFromLeft = startX.current < 40;
-        const startFromRight = startX.current > screenWidth - 40;
-
-        if (!open && ((startFromLeft && distance > 80) || (startFromRight && distance < -80))) {
-            openSidebar();
-            return;
-        }
 
         if (open && distance > 80) {
             closeSidebar();
@@ -92,27 +133,9 @@ export default function MobileNav() {
 
     return (
         <>
-            <CommandSystem
-                externalOpen={commandOpen}
-                onClose={() => setCommandOpen(false)}
-            />
-
-            <div
-                className="md:hidden fixed inset-y-0 left-0 w-6 z-40"
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleTouchEnd}
-            />
-
-            <div
-                className="md:hidden fixed inset-y-0 right-0 w-6 z-40"
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleTouchEnd}
-            />
-
             {/* Bottom Nav Bar */}
-            <div
+            <nav
+                aria-label="Primary"
                 className="
           md:hidden fixed bottom-4 left-4 right-4 z-50
           flex items-center justify-around
@@ -126,6 +149,7 @@ export default function MobileNav() {
             >
                 <Link
                     href="/"
+                    aria-current={pathname === "/" ? "page" : undefined}
                     className="flex flex-col items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[var(--muted)] transition-colors active:scale-95 hover:text-[var(--foreground)]"
                 >
                     <Home size={18} />
@@ -133,7 +157,7 @@ export default function MobileNav() {
                 </Link>
 
                 <button
-                    onClick={() => setCommandOpen(true)}
+                    onClick={requestOpenCommandPalette}
                     className="flex flex-col items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[var(--muted)] transition-colors active:scale-95 hover:text-[var(--foreground)]"
                 >
                     <Search size={18} />
@@ -142,6 +166,7 @@ export default function MobileNav() {
 
                 <Link
                     href="/tools"
+                    aria-current={pathname === "/tools" || pathname.startsWith("/tools/") ? "page" : undefined}
                     className="flex flex-col items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[var(--muted)] transition-colors active:scale-95 hover:text-[var(--foreground)]"
                 >
                     <FileText size={18} />
@@ -149,13 +174,16 @@ export default function MobileNav() {
                 </Link>
 
                 <button
+                    ref={menuButtonRef}
                     onClick={openSidebar}
+                    aria-haspopup="dialog"
+                    aria-expanded={open}
                     className="flex flex-col items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[var(--muted)] transition-colors active:scale-95 hover:text-[var(--foreground)]"
                 >
                     <Menu size={18} />
                     <span>Menu</span>
                 </button>
-            </div>
+            </nav>
 
             {/* Sidebar Slide-Out Drawer */}
             {mounted && (
@@ -164,12 +192,16 @@ export default function MobileNav() {
             fixed inset-0 z-[300]
             bg-black/60
             backdrop-blur-sm
-            transition-opacity duration-300
+            transition-opacity duration-300 motion-reduce:transition-none
             ${open ? "opacity-100" : "opacity-0"}
           `}
                     onClick={closeSidebar}
                 >
                     <aside
+                        ref={drawerRef}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="mobile-nav-title"
                         className={`
               absolute right-0 top-0 h-full w-[85%] max-w-sm
               border-l border-[var(--border)]
@@ -177,7 +209,7 @@ export default function MobileNav() {
               p-6
               shadow-2xl
               overflow-y-auto
-              transition-transform duration-300 ease-out
+              transition-transform duration-300 ease-out motion-reduce:transition-none
               ${open ? "translate-x-0" : "translate-x-full"}
             `}
                         onClick={(e) => e.stopPropagation()}
@@ -187,7 +219,7 @@ export default function MobileNav() {
                     >
                         <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
                             <div>
-                                <h2 className="text-base font-bold tracking-tight text-[var(--foreground)]">
+                                <h2 id="mobile-nav-title" className="text-base font-bold tracking-tight text-[var(--foreground)]">
                                     PLATEN
                                 </h2>
                                 <p className="text-[10px] font-mono text-[var(--muted-foreground)] uppercase">
@@ -196,7 +228,9 @@ export default function MobileNav() {
                             </div>
 
                             <button
+                                ref={closeButtonRef}
                                 onClick={closeSidebar}
+                                aria-label="Close menu"
                                 className="rounded-lg border border-[var(--border)] bg-[var(--surface-secondary)] p-1.5 text-[var(--muted)] transition active:scale-95 hover:text-[var(--foreground)] hover:bg-[var(--surface-hover)]"
                             >
                                 <X size={18} />

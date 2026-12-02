@@ -21,7 +21,7 @@ export default function Footer() {
                 transition-colors
             "
         >
-            <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl px-4 py-14 pb-28 sm:px-6 md:pb-14 lg:px-8">
                 <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-6">
 
                     {/* =====================================================
@@ -31,6 +31,7 @@ export default function Footer() {
 
                         <Link
                             href="/"
+                            prefetch={false}
                             className="
                                 group
                                 flex
@@ -128,6 +129,7 @@ export default function Footer() {
                         <div className="flex flex-col gap-1.5 text-xs text-[var(--muted)]">
                             <Link
                                 href="/merge-pdf"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 Merge PDF
@@ -135,6 +137,7 @@ export default function Footer() {
 
                             <Link
                                 href="/edit-pdf"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 Edit PDF
@@ -142,6 +145,7 @@ export default function Footer() {
 
                             <Link
                                 href="/pdf-to-word"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 PDF to Word
@@ -149,6 +153,7 @@ export default function Footer() {
 
                             <Link
                                 href="/pdf-to-markdown"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 PDF to Markdown
@@ -156,6 +161,7 @@ export default function Footer() {
 
                             <Link
                                 href="/tools"
+                                prefetch={false}
                                 className="
                                     pt-1
                                     font-medium
@@ -188,6 +194,7 @@ export default function Footer() {
                         <div className="flex flex-col gap-1.5 text-xs text-[var(--muted)]">
                             <Link
                                 href="/studio-v2"
+                                prefetch={false}
                                 className="
                                     flex
                                     items-center
@@ -218,6 +225,7 @@ export default function Footer() {
 
                             <Link
                                 href="/repository-analyzer"
+                                prefetch={false}
                                 className="
                                     flex
                                     items-center
@@ -248,6 +256,7 @@ export default function Footer() {
                             {billingPolicy?.mode === "normal" && (
                             <Link
                                 href="/pricing"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 Pricing & Compute
@@ -256,6 +265,7 @@ export default function Footer() {
 
                             <Link
                                 href="/about"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 Architecture Details
@@ -283,6 +293,7 @@ export default function Footer() {
                         <div className="flex flex-col gap-1.5 text-xs text-[var(--muted)]">
                             <Link
                                 href="/security"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 Security Architecture
@@ -290,6 +301,7 @@ export default function Footer() {
 
                             <Link
                                 href="/privacy"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 Privacy Policy
@@ -297,6 +309,7 @@ export default function Footer() {
 
                             <Link
                                 href="/terms"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 Terms of Service
@@ -304,6 +317,7 @@ export default function Footer() {
 
                             <Link
                                 href="/acceptable-use"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 Acceptable Use
@@ -311,6 +325,7 @@ export default function Footer() {
 
                             <Link
                                 href="/cookies"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 Cookie Policy
@@ -318,6 +333,7 @@ export default function Footer() {
 
                             <Link
                                 href="/refund"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 Refund Policy
@@ -325,6 +341,7 @@ export default function Footer() {
 
                             <Link
                                 href="/contact"
+                                prefetch={false}
                                 className="transition-colors hover:text-[var(--foreground)]"
                             >
                                 Contact

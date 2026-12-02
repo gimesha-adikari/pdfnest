@@ -1,10 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getCommands, Command } from "@/lib/commands";
 
 import { useTools } from "@/context/ToolContext";
+
+/**
+ * The palette is mounted once, in the site layout. Anything else that wants to open it
+ * (for example the mobile bottom bar) dispatches this window event.
+ */
+export const OPEN_COMMAND_PALETTE_EVENT = "platen:open-command-palette";
+
+export function requestOpenCommandPalette() {
+    window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT));
+}
 
 export default function CommandSystem({
                                           externalOpen,
@@ -18,6 +28,34 @@ export default function CommandSystem({
     const [internalOpen, setInternalOpen] = useState(false);
 
     const open = externalOpen ?? internalOpen;
+
+    // Element that had focus when the palette was asked to open; focus goes back to it on
+    // close. Captured in the open handlers, because the input's autoFocus runs before effects.
+    const returnFocusRef = useRef<HTMLElement | null>(null);
+    const wasOpenRef = useRef(false);
+
+    const rememberFocus = () => {
+        const active = document.activeElement;
+        returnFocusRef.current = active instanceof HTMLElement && active !== document.body ? active : null;
+    };
+
+    useEffect(() => {
+        if (!open && wasOpenRef.current) {
+            const target = returnFocusRef.current;
+            returnFocusRef.current = null;
+            if (target && target.isConnected) target.focus();
+        }
+        wasOpenRef.current = open;
+    }, [open]);
+
+    useEffect(() => {
+        const onOpenRequest = () => {
+            rememberFocus();
+            setInternalOpen(true);
+        };
+        window.addEventListener(OPEN_COMMAND_PALETTE_EVENT, onOpenRequest);
+        return () => window.removeEventListener(OPEN_COMMAND_PALETTE_EVENT, onOpenRequest);
+    }, []);
 
     const closeCommand = () => {
         if (onClose) {
@@ -64,6 +102,7 @@ export default function CommandSystem({
         const onKey = (e: KeyboardEvent) => {
             if ((e.ctrlKey || e.metaKey) && e.key === "k") {
                 e.preventDefault();
+                if (!open) rememberFocus();
                 setInternalOpen((v) => !v);
             }
 
@@ -99,6 +138,9 @@ export default function CommandSystem({
             onClick={closeCommand}
         >
             <div
+                role="dialog"
+                aria-modal="true"
+                aria-label="Command palette"
                 className="w-full max-w-xl rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >

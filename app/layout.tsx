@@ -9,6 +9,8 @@ import { isGoogleOAuthConfigured } from "@/lib/googleOAuth";
 import { WorkflowProvider } from "@/context/WorkflowContext";
 import { BackendHealthProvider } from "@/context/BackendHealthContext";
 import { getSiteUrl } from "@/lib/siteUrl";
+import { SITE_META_DESCRIPTION } from "@/lib/processingCopy";
+import SkipToContent from "@/components/ui/SkipToContent";
 
 const SITE_URL = getSiteUrl();
 
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
         default: "Platen PDF - Free PDF Tools Online",
         template: "%s | Platen PDF",
     },
-    description: "Merge, split, rotate, convert PDFs and images directly in your browser for free.",
+    description: SITE_META_DESCRIPTION,
     verification: {
         google: "cqwXOOqo2LotVxmcp8Hgtahz0-pcYaZ4J15J_Yl7PvU",
     },
@@ -69,6 +71,7 @@ export default function RootLayout({
             className={`${geistSans.variable} ${geistMono.variable} h-full antialiased selection:bg-indigo-500/30`}
         >
         <body className="min-h-full overflow-x-hidden bg-[var(--background)] text-[var(--foreground)] font-sans transition-colors duration-200">
+        <SkipToContent />
         <ThemeProvider>
             {googleAuthEnabled && googleClientId ? (
                 <GoogleOAuthProvider clientId={googleClientId}>{appProviders}</GoogleOAuthProvider>
