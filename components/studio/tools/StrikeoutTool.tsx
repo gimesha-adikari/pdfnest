@@ -608,10 +608,6 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                 setJobId("");
                 setUploadProgress(0);
             }catch (err) {
-                console.log("ERROR TYPE:", typeof err);
-                console.log("ERROR VALUE:", err);
-                console.log("INSTANCEOF ERROR:", err instanceof Error);
-
                 if ((err as Error)?.name === "AbortError") return;
 
                 setJobError(getFriendlyErrorMessage(err));

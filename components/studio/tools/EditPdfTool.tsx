@@ -407,8 +407,6 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
     const handleCompileSubmit = () => {
         requireAuth(async () => {
 
-            console.log("Compile effect started", compileJobId);
-
             if (!baseFile || pages.length === 0) return;
 
             try {
@@ -452,8 +450,6 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
 
         void (async () => {
             try {
-                console.log("Waiting...");
-
                 const jobId = compileJobId;
                 const sourceName = compileSourceNameRef.current || "edited_document.pdf";
 
@@ -463,8 +459,6 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
 
                 if (cancelled) return;
 
-                console.log("Job:", job.status);
-
                 setCompileJob(job);
 
                 if (job.status === "failed") {
@@ -473,11 +467,7 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
 
                 if (job.status !== "succeeded") return;
 
-                console.log("Downloading...");
-
                 const blob = await downloadEditorJob(jobId);
-
-                console.log("Downloaded");
 
                 if (baseFile == null) {
                     notify("Compilation failed", "error");
@@ -493,12 +483,8 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
 
                 await onEditedFileRef.current(editedFile);
 
-                console.log("onEditedFile finished");
-
                 setSuccess(true);
                 notify("Edited PDF loaded back into Studio.", "success");
-
-                console.log("Compile cleared");
             } catch (e) {
                 console.error(e);
                 if (!cancelled) {

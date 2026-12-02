@@ -406,7 +406,7 @@ export default function ImageToTextPdfWorkspace() {
                     err.name === "AbortError" ||
                     (err instanceof Error && (err.message.includes("aborted") || err.message.includes("cancelled")))
                 ) {
-                    console.log("[R2 UPLOAD] Upload cancelled cleanly by user or unmount.");
+                    // Upload cancelled by the user or on unmount; not an error.
                 } else {
                     console.error(err);
                     handleClientError(err);

@@ -1,40 +1,26 @@
-"use client";
-
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
 import Image from "next/image";
 
+/**
+ * Both variants are always rendered; CSS picks one based on the theme that
+ * next-themes sets on <html data-theme="...">. This keeps the server-rendered
+ * HTML correct on first paint (no mounted-state swap, no flash).
+ */
 export default function Logo() {
-    const { resolvedTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
-
-    console.log("Logo rendered");
-
-    if (!mounted) {
-        return (
+    return (
+        <>
             <Image
                 src="/platen-logo.svg"
                 alt="Platen"
                 fill
-                className="object-contain p-1"
+                className="object-contain p-1 [[data-theme=dark]_&]:hidden"
             />
-        );
-    }
-
-    return (
-        <Image
-            src={
-                resolvedTheme === "dark"
-                    ? "/platen-logo-dark.svg"
-                    : "/platen-logo.svg"
-            }
-            alt="Platen"
-            fill
-            className="object-contain p-1"
-        />
+            <Image
+                src="/platen-logo-dark.svg"
+                alt=""
+                aria-hidden="true"
+                fill
+                className="hidden object-contain p-1 [[data-theme=dark]_&]:block"
+            />
+        </>
     );
 }
