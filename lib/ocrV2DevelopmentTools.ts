@@ -19,7 +19,12 @@ export type OcrV2DevelopmentSurface = {
     badge?: string;
     accept: string;
     multiple: boolean;
-    toolPolicy: "BACKEND_ONLY" | "CLIENT_PREFERRED";
+    /**
+     * Policy for promoted (public-main-catalog) surfaces, which lib/toolsData.ts
+     * composes into the catalog. Left unset for surfaces whose catalog entry is
+     * owned by lib/toolsData.ts (e.g. studio-v2) so the policy has one source.
+     */
+    toolPolicy?: "BACKEND_ONLY" | "CLIENT_PREFERRED";
     kind: "dedicated" | "shared" | "stable" | "hybrid";
     classification: string;
     discovery: "hidden-from-public-catalog" | "public-main-catalog" | "public-shared-route" | "public-stable-route" | "public-hybrid-route";
@@ -198,7 +203,6 @@ export const OCR_V2_DEVELOPMENT_TOOLS: readonly OcrV2DevelopmentSurface[] = [
         iconName: "Layers",
         accept: ".pdf",
         multiple: false,
-        toolPolicy: "CLIENT_PREFERRED",
         kind: "hybrid",
         classification: "STUDIO_ACTIVE_INTERNAL",
         discovery: "public-hybrid-route",

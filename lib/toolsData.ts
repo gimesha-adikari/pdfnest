@@ -85,10 +85,11 @@ export function isToolAvailableOffline(tool: ToolItem): boolean {
 }
 
 /**
- * Number of truly offline-capable tools (16 fully offline standalone + 1 metadata + 1 studio suite + Wave 8 sign/repair + Wave 9 code/markdown + repository-analyzer).
+ * Number of tools whose workspace works with the backend down (`workspaceOffline`).
+ * tests/unit/toolCapabilityConsistency.test.ts verifies this against the catalog.
  */
-export const OFFLINE_TOOL_COUNT = 27;
-export const CLIENT_CAPABLE_TOOL_COUNT = 27;
+export const OFFLINE_TOOL_COUNT = 25;
+export const CLIENT_CAPABLE_TOOL_COUNT = 25;
 
 const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     {
@@ -424,7 +425,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         category: "security",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
         clientCapable: true,
-        toolPolicy: "CLIENT_PREFERRED",
+        toolPolicy: "HYBRID",
         processingDisclosure: "browser-default",
         seoTitle: "Password Protect PDF Online Free",
         seoDescription: "Encrypt and lock your PDF files with a secure password to prevent unauthorized access or printing.",
@@ -459,7 +460,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         category: "security",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
         clientCapable: true,
-        toolPolicy: "CLIENT_PREFERRED",
+        toolPolicy: "HYBRID",
         processingDisclosure: "browser-default",
         protectedPdfPolicy: "explicit-unlock",
         seoTitle: "Unlock PDF Online Free - Remove Password",
@@ -530,7 +531,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         category: "convert",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
         clientCapable: true,
-        toolPolicy: "CLIENT_PREFERRED",
+        toolPolicy: "HYBRID",
         processingDisclosure: "browser-default",
         seoTitle: "Convert PDF to JPG/PNG Images Free",
         seoDescription: "Extract pages from your PDF and save them as high-quality JPG or PNG images instantly.",
@@ -572,7 +573,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             offlineReason: "Image-only pages require cloud OCR for full text extraction",
         },
         clientCapable: true,
-        toolPolicy: "CLIENT_PREFERRED",
+        toolPolicy: "HYBRID",
         processingDisclosure: "partial-server",
         seoTitle: "Convert PDF to Text Online Free",
         seoDescription: "Extract text from PDF documents quickly. Convert PDF to raw TXT files instantly online.",
@@ -858,9 +859,14 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         href: "/studio-v2",
         iconName: "Wrench",
         category: "studio",
-        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, isHybridWorkspace: true },
-        clientCapable: true,
-        toolPolicy: "CLIENT_PREFERRED",
+        capability: {
+            clientExecutable: false,
+            workspaceOffline: false,
+            requiresBackend: true,
+            offlineReason: "Requires a signed-in session and server-side Studio document sessions",
+        },
+        clientCapable: false,
+        toolPolicy: "BACKEND_ONLY",
         processingDisclosure: "partial-server",
         protectedPdfPolicy: "studio-session-consent",
         seoTitle: "Advanced PDF Studio - All-in-One Editor",
@@ -1949,14 +1955,14 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         isNew: true,
 
         capability: {
-            clientExecutable: true,
-            workspaceOffline: true,
-            requiresBackend: false,
-            isHybridWorkspace: false
+            clientExecutable: false,
+            workspaceOffline: false,
+            requiresBackend: true,
+            offlineReason: "Analysis runs in a server-side session; only folder filtering and zipping happen in the browser"
         },
 
-        clientCapable: true,
-        toolPolicy: "CLIENT_PREFERRED",
+        clientCapable: false,
+        toolPolicy: "BACKEND_ONLY",
         processingDisclosure: "partial-server",
 
         seoTitle: "Repository Analyzer - Generate Project Documentation",
@@ -2008,6 +2014,12 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
 ];
 
+// Capability flags for promoted surfaces derive from the policy so the
+// "BACKEND_ONLY implies no client path" invariant cannot drift.
+function surfaceRequiresBackend(policy: ToolPolicy | undefined): boolean {
+    return (policy ?? "BACKEND_ONLY") === "BACKEND_ONLY" || policy === "SECURITY_CRITICAL_BACKEND";
+}
+
 const PROMOTED_OCR_V2_TOOLS: ToolItem[] = OCR_V2_DEVELOPMENT_TOOLS
     .filter((surface) => surface.discovery === "public-main-catalog")
     .map((surface) => ({
@@ -2020,13 +2032,13 @@ const PROMOTED_OCR_V2_TOOLS: ToolItem[] = OCR_V2_DEVELOPMENT_TOOLS
         iconName: surface.iconName,
         badge: surface.badge,
         capability: {
-            clientExecutable: false,
-            workspaceOffline: false,
-            requiresBackend: surface.toolPolicy === "BACKEND_ONLY",
+            clientExecutable: !surfaceRequiresBackend(surface.toolPolicy),
+            workspaceOffline: !surfaceRequiresBackend(surface.toolPolicy),
+            requiresBackend: surfaceRequiresBackend(surface.toolPolicy),
             offlineReason: "Requires server-side OCR V2 processing",
         },
-        clientCapable: false,
-        toolPolicy: surface.toolPolicy,
+        clientCapable: !surfaceRequiresBackend(surface.toolPolicy),
+        toolPolicy: surface.toolPolicy ?? "BACKEND_ONLY",
         // Every promoted OCR V2 tool is processed by the server-side OCR V2 pipeline.
         processingDisclosure: "server",
     }));

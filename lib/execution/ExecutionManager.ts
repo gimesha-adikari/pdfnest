@@ -5,6 +5,7 @@ import { ClientExecutor } from "./ClientExecutor";
 import { CloudExecutor } from "./CloudExecutor";
 import { ExecutionSafetyGate } from "./ExecutionSafetyGate";
 import { isClientExecutionEnabled } from "./flags";
+import { getToolPolicy } from "./toolPolicy";
 import { extractFileMetrics, telemetry } from "./telemetry";
 import { notifyHybridFallback } from "../notify";
 import {
@@ -437,90 +438,6 @@ function getExecutionErrorCode(error: unknown): string | undefined {
         return typeof code === "string" ? code : undefined;
     }
     return undefined;
-}
-
-function getToolPolicy(tool: string): ToolPolicy {
-    switch (tool) {
-        case "rotate":
-        case "rotate_pdf":
-        case "split":
-        case "delete":
-        case "reorder":
-        case "crop":
-        case "duplicate":
-        case "insert_blank":
-        case "update_metadata":
-        case "compress":
-        case "compress_pdf":
-        case "compress-pdf":
-        case "optimize":
-        case "optimize_pdf":
-        case "optimize-pdf":
-        case "highlight":
-        case "highlight_pdf":
-        case "highlight-pdf":
-        case "underline":
-        case "underline_pdf":
-        case "underline-pdf":
-        case "strikeout":
-        case "strikeout_pdf":
-        case "strikeout-pdf":
-        case "strike_pdf":
-        case "strike-pdf":
-        case "strikethrough":
-        case "strikethrough_pdf":
-        case "strikethrough-pdf":
-        case "sign":
-        case "sign_pdf":
-        case "sign-pdf":
-        case "repair":
-        case "repair_pdf":
-        case "repair-pdf":
-        case "structure_repair":
-        case "code":
-        case "code_to_pdf":
-        case "code-to-pdf":
-        case "markdown":
-        case "markdown_to_pdf":
-        case "markdown-to-pdf":
-        case "md_to_pdf":
-        case "md-to-pdf":
-            return "CLIENT_PREFERRED";
-        case "watermark":
-        case "add_text":
-        case "add_page_numbers":
-        case "images_to_pdf":
-        case "images-to-pdf":
-        case "img_to_pdf":
-        case "jpg_to_pdf":
-        case "jpg-to-pdf":
-        case "to_pdf":
-        case "to-pdf":
-        case "lock":
-        case "unlock":
-        case "pdf_to_images":
-        case "pdf_to_text":
-            return "HYBRID";
-        case "grayscale":
-        case "word_to_pdf":
-        case "excel_to_pdf":
-        case "powerpoint_to_pdf":
-        case "pdf_to_word":
-        case "pdf_to_excel":
-        case "pdf_to_powerpoint":
-        case "html_to_pdf":
-        case "url_to_pdf":
-        case "ocr_extract":
-        case "image_to_text":
-            return "BACKEND_ONLY";
-        case "redact_text":
-        case "redact":
-        case "redact_pdf":
-        case "redact-pdf":
-            return "SECURITY_CRITICAL_BACKEND";
-        default:
-            return "CLIENT_PREFERRED";
-    }
 }
 
 function buildOutputFileName(tool: string, originalName: string): string {

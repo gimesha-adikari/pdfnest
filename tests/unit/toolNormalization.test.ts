@@ -65,7 +65,6 @@ assert.ok(offlineHrefs.has("/strikeout-pdf"), "Strikeout PDF must be offline-cap
 assert.ok(offlineHrefs.has("/code-to-pdf"), "Code to PDF must be offline-capable");
 assert.ok(offlineHrefs.has("/markdown-to-pdf"), "Markdown to PDF must be offline-capable");
 assert.ok(offlineHrefs.has("/edit-metadata"), "Edit Metadata must be offline-capable (with fallback)");
-assert.ok(offlineHrefs.has("/studio-v2"), "Studio must be offline-capable (hybrid workspace)");
 
 // Legacy CMS rows may still carry the old public page route; normalize them
 // to the current Studio product entry without altering the legacy page.
@@ -80,6 +79,8 @@ assert.deepStrictEqual(legacyRelated.related, ["/studio-v2"], "CMS Studio recomm
 assert.ok(!offlineHrefs.has("/edit-pdf"), "Edit PDF must NOT be offline-capable");
 assert.ok(!offlineHrefs.has("/word-to-pdf"), "Word to PDF must NOT be offline-capable");
 assert.ok(!offlineHrefs.has("/redact-pdf"), "Redact PDF must NOT be offline-capable");
+assert.ok(!offlineHrefs.has("/studio-v2"), "Studio uses server-side sessions and must NOT be offline-capable");
+assert.ok(!offlineHrefs.has("/repository-analyzer"), "Repository Analyzer runs server-side analysis and must NOT be offline-capable");
 
 // 4. Test Precedence: Explicit CMS Capability Overrides Static Registry
 const cmsWithExplicitOverride = {
