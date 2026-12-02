@@ -103,6 +103,11 @@ const CATEGORY_ICON: Record<string, string> = {
     studio: "Wrench",
 };
 
+/** True when `name` is an icon this resolver can render. */
+export function isKnownIconName(name: unknown): name is string {
+    return typeof name === "string" && Object.prototype.hasOwnProperty.call(ICON_MAP, name);
+}
+
 /** Tool icon: the tool's own iconName, else its category icon, else FileText. */
 export function resolveToolIcon(iconName: string | undefined | null, category?: string | null): LucideIcon {
     if (iconName && iconName !== "FileText" && ICON_MAP[iconName]) return ICON_MAP[iconName];

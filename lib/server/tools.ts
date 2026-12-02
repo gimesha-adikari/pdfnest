@@ -91,7 +91,8 @@ export function normalizeTool(rawTool: any): ToolItem | null {
         // The backend column defaults to the generic "FileText", which would hide a specific
         // bundled icon, so a generic CMS value only applies when the bundle has none.
         iconName: resolveIconName(rawTool.iconName || rawTool.IconName || rawTool.icon || rawTool.Icon, staticFallback?.iconName),
-        badge: normalizeBadge(rawTool.badge ?? rawTool.Badge),
+        // Backend value wins when present; otherwise keep the bundled badge.
+        badge: normalizeBadge(rawTool.badge ?? rawTool.Badge) ?? normalizeBadge(staticFallback?.badge),
         // Capability metadata — precedence: CMS field -> static registry fallback
         capability: rawTool.capability || rawTool.Capability || staticFallback?.capability,
         clientCapable: rawTool.clientCapable ?? rawTool.ClientCapable ?? staticFallback?.clientCapable,

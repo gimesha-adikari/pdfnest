@@ -95,6 +95,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         title: "Merge PDF",
         description: "Combine multiple PDF files into one document quickly and easily.",
         href: "/merge-pdf",
+        iconName: "Merge",
         category: "organize",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -131,6 +132,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         title: "Split PDF",
         description: "Extract specific pages from a PDF or separate files into individual sheets.",
         href: "/split-pdf",
+        iconName: "Scissors",
         category: "organize",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -163,8 +165,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Rotate PDF",
-        description: "Rotate PDF pages easily and permanently change document orientations layout grids.",
+        description: "Rotate PDF pages and save the new page orientation.",
         href: "/rotate-pdf",
+        iconName: "RotateCw",
         category: "organize",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -197,8 +200,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Delete Pages",
-        description: "Remove specific unneeded pages from a PDF document stream instantly.",
+        description: "Remove unwanted pages from a PDF.",
         href: "/delete-pages",
+        iconName: "Trash2",
         category: "organize",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -231,8 +235,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Reorder Pages",
-        description: "Change the order of PDF pages visually using an interactive sorting grid sequence layout.",
+        description: "Rearrange PDF pages visually in a sortable page grid.",
         href: "/reorder-pages",
+        iconName: "AlignJustify",
         category: "organize",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -265,8 +270,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Watermark PDF",
-        description: "Add custom text watermarks or image stamps securely to PDF layout backgrounds.",
+        description: "Add a text or image watermark to your PDF pages.",
         href: "/watermark-pdf",
+        iconName: "Stamp",
         category: "edit",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -299,8 +305,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Compress PDF",
-        description: "Reduce PDF file sizes instantly by stripping object redundancy and unneeded systems metadata.",
+        description: "Reduce PDF file size by removing redundant data and unneeded metadata.",
         href: "/compress-pdf",
+        iconName: "Minimize2",
         category: "optimize",
         capability: {
             clientExecutable: true,
@@ -342,6 +349,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         title: "Add Page Numbers",
         description: "Easily add sequential page numbers to your PDF document. Choose positions, dimensions, and styling elements.",
         href: "/add-page-numbers",
+        iconName: "Hash",
         category: "edit",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -375,8 +383,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Edit PDF Metadata",
-        description: "Modify document property values like Title, Author, Subject description and system Keywords tags.",
+        description: "Edit a PDF's Title, Author, Subject and Keywords.",
         href: "/edit-metadata",
+        iconName: "FileType",
         category: "edit",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: true },
         clientCapable: true,
@@ -409,8 +418,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Protect PDF",
-        description: "Secure your documents by applying robust, high-grade permissions access encryption configurations.",
+        description: "Protect a PDF with a password and set permissions for printing, copying and editing.",
         href: "/lock-pdf",
+        iconName: "Lock",
         category: "security",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
         clientCapable: true,
@@ -433,7 +443,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         faq: [
             {
                 question: "What type of encryption is used to protect my PDF?",
-                answer: "Cloud processing encrypts your PDF with AES-128. Browser processing uses the same pdfcpu library with a 128-bit key."
+                answer: "Cloud processing encrypts your PDF with AES-128."
             },
             {
                 question: "Can I prevent printing or copying of my PDF?",
@@ -443,8 +453,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Unlock PDF",
-        description: "Strip protection limits, passwords, and security encryption blocks instantly from your documents.",
+        description: "Remove password protection and usage restrictions from a PDF.",
         href: "/unlock-pdf",
+        iconName: "Unlock",
         category: "security",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
         clientCapable: true,
@@ -478,8 +489,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Images to PDF",
-        description: "Convert graphic image files (PNG, JPG, WebP) into organized, optimized PDF files easily.",
+        description: "Convert images (PNG, JPG, WebP) into a single PDF.",
         href: "/images-to-pdf",
+        iconName: "FileImage",
         category: "create",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -512,8 +524,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "PDF to Images",
-        description: "Convert PDF pages into high-resolution JPG or PNG graphic image files instantly.",
+        description: "Convert PDF pages into JPG or PNG images.",
         href: "/pdf-to-images",
+        iconName: "FileImage",
         category: "convert",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
         clientCapable: true,
@@ -546,8 +559,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "PDF to text",
-        description: "Extract hidden raw text layer data strings directly out of text-based PDF pages.",
+        description: "Extract the text layer from text-based PDF pages.",
         href: "/pdf-to-text",
+        iconName: "Type",
         category: "convert",
         capability: {
             clientExecutable: true,
@@ -578,7 +592,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         faq: [
             {
                 question: "Can this tool extract text from scanned documents?",
-                answer: "If the PDF contains a selectable text layer, it will be extracted perfectly. For completely flattened image scans, our OCR tool is recommended."
+                answer: "If the PDF contains a selectable text layer, it will be extracted perfectly. For fully flattened image scans, our OCR tool is recommended."
             },
             {
                 question: "What format will the extracted text be in?",
@@ -642,8 +656,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     }, */
     {
         title: "Image to Searchable PDF",
-        description: "Convert scanned images into searchable PDFs while preserving the original layout, colors, logos, formatting, and design.",
+        description: "Turn scanned images into searchable PDFs that keep the original layout and colors.",
         href: "/image-to-searchable-pdf",
+        iconName: "FileSearch",
         category: "create",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side OCR engine" },
         clientCapable: false,
@@ -839,8 +854,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     }, */
     {
         title: "PDF Studio",
-        description: "Edit, chain operations, process, reorganize layout topologies, and configure your PDF in one tool.",
+        description: "Edit, organize, merge and process your PDF in one workspace.",
         href: "/studio-v2",
+        iconName: "Wrench",
         category: "studio",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, isHybridWorkspace: true },
         clientCapable: true,
@@ -874,8 +890,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Word to PDF",
-        description: "Convert Word (.docx, .doc) documents into standard printable vector PDFs instantly.",
+        description: "Convert Word (.docx, .doc) documents to PDF.",
         href: "/word-to-pdf",
+        iconName: "FileType",
         category: "create",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires LibreOffice conversion engine" },
         clientCapable: false,
@@ -909,8 +926,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Excel to PDF",
-        description: "Convert Excel (.xlsx, .xls) sheets and grid data directly into standard printable vector PDFs.",
+        description: "Convert Excel (.xlsx, .xls) spreadsheets to PDF.",
         href: "/excel-to-pdf",
+        iconName: "FileSpreadsheet",
         category: "create",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires LibreOffice conversion engine" },
         clientCapable: false,
@@ -944,8 +962,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "PowerPoint to PDF",
-        description: "Convert PowerPoint (.pptx, .ppt) pitch slide decks into standard vector PDF presentation frames.",
+        description: "Convert PowerPoint (.pptx, .ppt) presentations to PDF.",
         href: "/powerpoint-to-pdf",
+        iconName: "Presentation",
         category: "create",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires LibreOffice conversion engine" },
         clientCapable: false,
@@ -979,8 +998,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "URL to PDF Website Capture",
-        description: "Input a live webpage link to render, scrape, and capture the DOM viewport directly into a printable vector PDF template document.",
+        description: "Enter a web page address and save the page as a PDF.",
         href: "/url-to-pdf",
+        iconName: "Globe",
         category: "create",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side Chromium render engine" },
         clientCapable: false,
@@ -1014,8 +1034,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Markdown to PDF",
-        description: "Convert documentation markdown files (.md) into clean, typography-focused stylized portrait vector PDFs.",
+        description: "Convert Markdown (.md) files into formatted PDFs.",
         href: "/markdown-to-pdf",
+        iconName: "FileCode",
         category: "create",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -1049,8 +1070,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Source Code to PDF",
-        description: "Convert development script source files into clean syntax-highlighted printable vector layout sheets.",
+        description: "Convert source code files into syntax-highlighted PDFs.",
         href: "/code-to-pdf",
+        iconName: "FileCode",
         category: "create",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -1084,8 +1106,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Secure Redaction",
-        description: "Permanently scrub and strip explicit textual reference target vectors entirely out of underlying objects properties.",
+        description: "Permanently black out and remove selected text from a PDF.",
         href: "/redact-pdf",
+        iconName: "Strikethrough",
         category: "security",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side redaction engine" },
         clientCapable: false,
@@ -1118,8 +1141,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "PDF Editor",
-        description: "Modify explicit text components inline coordinates matrices while preserving format matrix loops seamlessly.",
+        description: "Edit the text on your PDF pages.",
         href: "/edit-pdf",
+        iconName: "Pen",
         category: "edit",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side text extraction and compilation" },
         clientCapable: false,
@@ -1152,8 +1176,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "PDF to Excel",
-        description: "Extract data metrics and convert embedded calculation tabular columns out of document sections into structured Excel sheets.",
+        description: "Extract tables and data from a PDF into an Excel spreadsheet.",
         href: "/pdf-to-excel",
+        iconName: "FileSpreadsheet",
         category: "convert",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side tabular conversion engine" },
         clientCapable: false,
@@ -1186,8 +1211,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "PDF to Word",
-        description: "Transform uneditable flat layout parameters back into fluid selectable Microsoft Word document properties.",
+        description: "Convert a PDF into an editable Word document.",
         href: "/pdf-to-word",
+        iconName: "FileType",
         category: "convert",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side Word conversion engine" },
         clientCapable: false,
@@ -1221,8 +1247,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     {
         features: ["One slide per PDF page", "Image-based slide content", "Rearrange slides and add new content in PowerPoint"],
         title: "PDF to PowerPoint",
-        description: "Create a PowerPoint PPTX with one slide per PDF page, using a slide-sized image of each page. Text and graphics within the images are not individually editable.",
+        description: "Create a PowerPoint with one image-based slide per PDF page.",
         href: "/pdf-to-powerpoint",
+        iconName: "Presentation",
         category: "convert",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side PowerPoint conversion engine" },
         clientCapable: false,
@@ -1255,7 +1282,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "PDF to Markdown",
-        description: "Convert PDF documents into clean, formatted GitHub-Flavored Markdown (GFM) text with preserved headers, tables, and images.",
+        description: "Convert PDFs to GitHub-Flavored Markdown with headings, tables and images.",
         href: "/pdf-to-markdown",
         category: "convert",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side PDF analysis and Markdown conversion engine" },
@@ -1291,8 +1318,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Grayscale PDF",
-        description: "Remove color tracks from your files to optimize printing consumption parameters and drop server weights paths.",
+        description: "Convert a PDF to grayscale, for example to save ink when printing.",
         href: "/grayscale-pdf",
+        iconName: "FileImage",
         category: "optimize",
         capability: { clientExecutable: false, workspaceOffline: false, requiresBackend: true, offlineReason: "Requires server-side color conversion engine" },
         clientCapable: false,
@@ -1324,8 +1352,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Repair PDF",
-        description: "Rebuild cross reference tables and fix damaged dictionary tree layouts components so they open without corruption warnings.",
+        description: "Repair damaged PDFs so they open without errors.",
         href: "/repair-pdf",
+        iconName: "Wrench",
         category: "optimize",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -1352,7 +1381,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             },
             {
                 question: "What will happen if my file data bytes are corrupted?",
-                answer: "While it actively recovers broken document structures, severely truncated or fully overwritten file data bytes might not be completely salvageable."
+                answer: "While it actively recovers broken document structures, severely truncated or fully overwritten file data bytes might not be fully recoverable."
             }
         ]
     },
@@ -1360,6 +1389,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         title: "Sign On PDF",
         description: "Add signatures to PDF documents with a simple online signing tool.",
         href: "/sign-pdf",
+        iconName: "Pen",
         category: "edit",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -1392,8 +1422,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Crop PDF",
-        description: "Crop PDF pages online by removing unwanted margins, whitespace, or page areas. Adjust page boundaries precisely while preserving document quality.",
+        description: "Crop PDF pages by trimming margins, whitespace or other unwanted page areas.",
         href: "/crop-pdf",
+        iconName: "Crop",
         category: "organize",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
         clientCapable: true,
@@ -1465,8 +1496,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Duplicate PDF Pages",
-        description: "Duplicate PDF pages online by copying selected pages multiple times. Clone individual pages or page ranges while preserving the original document quality and layout.",
+        description: "Copy selected PDF pages or page ranges, one or more times.",
         href: "/duplicate-pages",
+        iconName: "Copy",
         category: "organize",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -1538,8 +1570,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Insert Blank PDF Pages",
-        description: "Insert blank pages into a PDF online at the beginning, end, or after any page. Add empty pages for notes, separators, printing, signatures, or document organization.",
+        description: "Insert blank pages at the start, at the end or after any page of a PDF.",
         href: "/insert-blank-pages",
+        iconName: "PlusSquare",
         category: "organize",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -1611,8 +1644,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Add Text to PDF",
-        description: "Add custom text to PDF pages online. Insert labels, annotations, dates, names, document references, or custom messages anywhere in your PDF while preserving the original layout.",
+        description: "Add text such as labels, dates and names anywhere on your PDF pages.",
         href: "/add-text",
+        iconName: "Type",
         category: "edit",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -1684,8 +1718,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Highlight PDF",
-        description: "Highlight text and important sections in PDF files online. Add colored highlight markers to emphasize key content while preserving the original document layout and quality.",
+        description: "Highlight text and key passages in a PDF with colored markers.",
         href: "/highlight-pdf",
+        iconName: "Highlighter",
         category: "edit",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -1758,8 +1793,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Underline PDF",
-        description: "Underline text and important content in PDF files online. Add colored underline annotations to emphasize words, sentences, or document sections while preserving the original layout and formatting.",
+        description: "Underline words, sentences or sections of a PDF with colored lines.",
         href: "/underline-pdf",
+        iconName: "Underline",
         category: "edit",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -1832,8 +1868,9 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Strikeout PDF",
-        description: "Strike through text and content in PDF files online. Add colored strikeout annotations to words, sentences, or document sections while preserving the original document layout and formatting.",
+        description: "Strike through words, sentences or sections of a PDF.",
         href: "/strikeout-pdf",
+        iconName: "Strikethrough",
         category: "edit",
         capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
@@ -1906,7 +1943,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     },
     {
         title: "Repository Analyzer",
-        description: "Analyze a software repository and generate useful project documentation such as folder trees, technology stacks, dependencies, and setup guides.",
+        description: "Analyze a repository and generate documentation: folder tree, tech stack, dependencies and setup guide.",
         href: "/repository-analyzer",
         category: "studio",
         isNew: true,
@@ -1981,6 +2018,7 @@ const PROMOTED_OCR_V2_TOOLS: ToolItem[] = OCR_V2_DEVELOPMENT_TOOLS
         accept: surface.accept,
         multiple: surface.multiple,
         iconName: surface.iconName,
+        badge: surface.badge,
         capability: {
             clientExecutable: false,
             workspaceOffline: false,

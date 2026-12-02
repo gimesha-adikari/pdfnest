@@ -15,6 +15,8 @@ export type OcrV2DevelopmentSurface = {
     publicHref: string;
     category: "convert" | "create" | "edit" | "studio";
     iconName: string;
+    /** Optional short chip shown on the tool card (max 24 characters). */
+    badge?: string;
     accept: string;
     multiple: boolean;
     toolPolicy: "BACKEND_ONLY" | "CLIENT_PREFERRED";
@@ -37,10 +39,11 @@ export const OCR_V2_DEDICATED_TOOL_IDS = [
 export const OCR_V2_DEVELOPMENT_TOOLS: readonly OcrV2DevelopmentSurface[] = [
     {
         id: "ocr-text-v2",
-        title: "OCR Text V2",
-        description: "Extract copyable text from native or scanned PDFs with the durable OCR Text V2 workflow.",
+        title: "Extract text from scanned PDFs",
+        description: "Extract copyable text from native or scanned PDFs.",
         href: "/ocr-text-v2",
         publicHref: "/ocr-text-v2",
+        badge: "OCR",
         category: "convert",
         iconName: "ScanText",
         accept: ".pdf",
@@ -53,10 +56,11 @@ export const OCR_V2_DEVELOPMENT_TOOLS: readonly OcrV2DevelopmentSurface[] = [
     },
     {
         id: "searchable-pdf-v2",
-        title: "Searchable PDF V2",
-        description: "Create a searchable PDF from ordered image pages while preserving the visual page layer.",
+        title: "Build a searchable PDF",
+        description: "Turn ordered page images into a searchable PDF that keeps the page's look.",
         href: "/searchable-pdf-v2",
         publicHref: "/searchable-pdf-v2",
+        badge: "Scanned PDFs",
         category: "create",
         iconName: "ScanSearch",
         accept: "image/jpeg, image/png, image/webp",
@@ -69,10 +73,11 @@ export const OCR_V2_DEVELOPMENT_TOOLS: readonly OcrV2DevelopmentSurface[] = [
     },
     {
         id: "document-extraction-v2",
-        title: "Document Extraction V2",
+        title: "Extract structured content from PDF",
         description: "Extract structured sections, lists, tables, and document content from native or scanned PDFs.",
         href: "/document-extraction-v2",
         publicHref: "/document-extraction-v2",
+        badge: "Scanned PDFs",
         category: "convert",
         iconName: "FileSearch",
         accept: ".pdf",
@@ -85,10 +90,11 @@ export const OCR_V2_DEVELOPMENT_TOOLS: readonly OcrV2DevelopmentSurface[] = [
     },
     {
         id: "pdf-to-markdown-v2",
-        title: "PDF to Markdown V2",
-        description: "Convert native, scanned, and mixed PDFs to structured Markdown with durable processing.",
+        title: "Convert scanned PDF to Markdown",
+        description: "Convert native, scanned or mixed PDFs to structured Markdown.",
         href: "/pdf-to-markdown-v2",
         publicHref: "/pdf-to-markdown-v2",
+        badge: "Scanned PDFs",
         category: "convert",
         iconName: "FileCode",
         accept: ".pdf",
@@ -101,10 +107,11 @@ export const OCR_V2_DEVELOPMENT_TOOLS: readonly OcrV2DevelopmentSurface[] = [
     },
     {
         id: "highlight-pdf-v2",
-        title: "Highlight PDF V2",
-        description: "Select native or scanned text visually and apply durable Highlight markup.",
+        title: "Highlight text in PDF",
+        description: "Highlight text in native or scanned PDFs by selecting it on the page.",
         href: "/highlight-pdf-v2",
         publicHref: "/highlight-pdf-v2",
+        badge: "Scanned PDFs",
         category: "edit",
         iconName: "Highlighter",
         accept: ".pdf",
@@ -117,10 +124,11 @@ export const OCR_V2_DEVELOPMENT_TOOLS: readonly OcrV2DevelopmentSurface[] = [
     },
     {
         id: "underline-pdf-v2",
-        title: "Underline PDF V2",
-        description: "Select native or scanned text visually and apply durable Underline markup.",
+        title: "Underline text in PDF",
+        description: "Underline text in native or scanned PDFs by selecting it on the page.",
         href: "/underline-pdf-v2",
         publicHref: "/underline-pdf-v2",
+        badge: "Scanned PDFs",
         category: "edit",
         iconName: "Underline",
         accept: ".pdf",
@@ -133,10 +141,11 @@ export const OCR_V2_DEVELOPMENT_TOOLS: readonly OcrV2DevelopmentSurface[] = [
     },
     {
         id: "strikeout-pdf-v2",
-        title: "Strikeout PDF V2",
-        description: "Select native or scanned text visually and apply durable Strikeout markup.",
+        title: "Strike out text in PDF",
+        description: "Strike out text in native or scanned PDFs by selecting it on the page.",
         href: "/strikeout-pdf-v2",
         publicHref: "/strikeout-pdf-v2",
+        badge: "Scanned PDFs",
         category: "edit",
         iconName: "Strikethrough",
         accept: ".pdf",
