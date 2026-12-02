@@ -106,7 +106,7 @@ export class ExecutionManager {
             const isFlagDisabled = clientSupported && !flagEnabled;
             const isAutoFallback = mode === "auto" && isFlagDisabled;
             try {
-                const blob = await CloudExecutor.execute(options);
+                const blob = await executeCloud(options);
                 const durationMs = (typeof performance !== "undefined" ? performance.now() : Date.now()) - startTime;
                 telemetry.record({
                     toolId: tool,
@@ -129,6 +129,7 @@ export class ExecutionManager {
                     fileName: outputFileName,
                     executionMode: "cloud",
                     fallbackOccurred: isAutoFallback,
+                    cloudSubmissionDeferred: options.cloudSubmission === "caller" ? true : undefined,
                 };
             } catch (err: unknown) {
                 const durationMs = (typeof performance !== "undefined" ? performance.now() : Date.now()) - startTime;
@@ -317,7 +318,7 @@ export class ExecutionManager {
 
                 console.warn("[ExecutionManager] Client execution failed in Auto mode. Triggering Cloud fallback:", err);
                 try {
-                    const blob = await CloudExecutor.execute(options);
+                    const blob = await executeCloud(options);
                     const durationMs = (typeof performance !== "undefined" ? performance.now() : Date.now()) - startTime;
                     telemetry.record({
                         toolId: tool,
@@ -339,6 +340,7 @@ export class ExecutionManager {
                         fileName: outputFileName,
                         executionMode: "cloud",
                         fallbackOccurred: true,
+                        cloudSubmissionDeferred: options.cloudSubmission === "caller" ? true : undefined,
                     };
                 } catch (cloudErr: unknown) {
                     const cloudErrCode = getExecutionErrorCode(cloudErr);
@@ -375,7 +377,7 @@ export class ExecutionManager {
 
         // Safety gate rejected local execution -> Route to Cloud
         try {
-            const blob = await CloudExecutor.execute(options);
+            const blob = await executeCloud(options);
             const durationMs = (typeof performance !== "undefined" ? performance.now() : Date.now()) - startTime;
             telemetry.record({
                 toolId: tool,
@@ -397,6 +399,7 @@ export class ExecutionManager {
                 fileName: outputFileName,
                 executionMode: "cloud",
                 fallbackOccurred: true,
+                cloudSubmissionDeferred: options.cloudSubmission === "caller" ? true : undefined,
             };
         } catch (cloudErr: unknown) {
             const cloudErrCode = getExecutionErrorCode(cloudErr);
@@ -429,6 +432,12 @@ export class ExecutionManager {
             throw cloudErr;
         }
     }
+}
+
+/** Routes to Cloud: sends the request, or leaves it to the caller when `cloudSubmission` is "caller". */
+async function executeCloud(options: ExecutionOptions): Promise<Blob> {
+    if (options.cloudSubmission === "caller") return new Blob([]);
+    return CloudExecutor.execute(options);
 }
 
 function getExecutionErrorCode(error: unknown): string | undefined {

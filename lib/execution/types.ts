@@ -25,6 +25,14 @@ export interface ExecutionOptions {
     cloudAuthorizationTool?: string;
     /** Called at the actual Cloud request boundary, after local validation. */
     onCloudSubmissionInitiated?: () => void;
+    /**
+     * Who sends the Cloud request when this operation routes to Cloud.
+     * "manager" (default): ExecutionManager submits through CloudExecutor.
+     * "caller": ExecutionManager only decides the route and returns a result with
+     * `cloudSubmissionDeferred: true` and an empty blob; the caller submits exactly once
+     * through its own job flow (used by the markup tools, which run async jobs).
+     */
+    cloudSubmission?: "manager" | "caller";
 }
 
 export interface ExecutionResult {
@@ -32,6 +40,8 @@ export interface ExecutionResult {
     fileName: string;
     executionMode: "client" | "cloud";
     fallbackOccurred: boolean;
+    /** True when the operation routed to Cloud but `cloudSubmission: "caller"` left the request to the caller; `blob` is empty. */
+    cloudSubmissionDeferred?: boolean;
     telemetry?: Record<string, any>;
 }
 
