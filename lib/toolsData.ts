@@ -23,15 +23,11 @@ export interface ToolFAQ {
 export interface ToolCapability {
     /** True if the core transformation can run in-browser (via pdf-lib, pdfcpu.wasm, or canvas). */
     clientExecutable: boolean;
-    /** True if the complete standalone workspace workflow (upload -> preview -> configure -> execute -> download) works without backend. */
+    /** True if the main workspace workflow (upload -> preview -> configure -> execute -> download) works without the backend. Some modes may still need the cloud (see `offlineReason`). */
     workspaceOffline: boolean;
-    /** True if the tool strictly requires server-side processing to complete. */
+    /** True only if the tool strictly requires the backend; tools that merely use the cloud for part of their function keep this false. */
     requiresBackend: boolean;
-    /** True if the workspace has client-side fallback when backend auxiliary APIs fail (e.g. metadata extraction). */
-    hasOfflineFallback?: boolean;
-    /** True if the tool is a composite workspace with both local and remote capabilities (e.g. Studio). */
-    isHybridWorkspace?: boolean;
-    /** Human-readable explanation when backend is required. */
+    /** Why the tool cannot work offline, or which part of it may need the cloud. Not shown to users. */
     offlineReason?: string;
 }
 
@@ -70,7 +66,7 @@ export interface ToolItem {
         | "explicit-unlock"
         | "studio-session-consent"
         | "unqualified";
-    /** Human-readable explanation when backend is required. */
+    /** Mirrors `capability.offlineReason`: why the tool cannot work offline, or which part may need the cloud. */
     offlineReason?: string;
 }
 
@@ -314,8 +310,6 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             clientExecutable: true,
             workspaceOffline: true,
             requiresBackend: false,
-            hasOfflineFallback: true,
-            isHybridWorkspace: false,
             offlineReason: "High compression and aggressive raster downsampling may require cloud processing",
         },
         clientCapable: true,
@@ -388,7 +382,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         href: "/edit-metadata",
         iconName: "FileType",
         category: "edit",
-        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: true },
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
         processingDisclosure: "browser-default",
@@ -423,7 +417,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         href: "/lock-pdf",
         iconName: "Lock",
         category: "security",
-        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "HYBRID",
         processingDisclosure: "browser-default",
@@ -458,7 +452,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         href: "/unlock-pdf",
         iconName: "Unlock",
         category: "security",
-        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "HYBRID",
         processingDisclosure: "browser-default",
@@ -529,7 +523,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         href: "/pdf-to-images",
         iconName: "FileImage",
         category: "convert",
-        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "HYBRID",
         processingDisclosure: "browser-default",
@@ -568,8 +562,6 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             clientExecutable: true,
             workspaceOffline: true,
             requiresBackend: false,
-            hasOfflineFallback: true,
-            isHybridWorkspace: false,
             offlineReason: "Image-only pages require cloud OCR for full text extraction",
         },
         clientCapable: true,
@@ -1432,7 +1424,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         href: "/crop-pdf",
         iconName: "Crop",
         category: "organize",
-        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false, hasOfflineFallback: false, isHybridWorkspace: false },
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
         clientCapable: true,
         toolPolicy: "CLIENT_PREFERRED",
         processingDisclosure: "browser-default",
