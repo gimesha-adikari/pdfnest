@@ -2,7 +2,9 @@
 
 import React, { useCallback } from "react";
 import { FileUp, Loader2 } from "lucide-react";
+import Link from "next/link";
 import PdfUploader from "@/components/pdf/PdfUploader";
+import { RETENTION_DETAILS_HREF, STUDIO_SESSION_STORAGE_COPY } from "@/lib/processingCopy";
 import { validateStudioPdfSourceFile } from "@/lib/studio-v2/sourceAdmission";
 
 interface StudioV2EntryProps {
@@ -43,6 +45,12 @@ export const StudioV2Entry: React.FC<StudioV2EntryProps> = ({
           <h1 className="mt-2 text-xl font-semibold text-white">Open a PDF in Studio</h1>
           <p className="mt-2 text-sm text-[#9AA1AD]">
             Choose a PDF to create a new Studio document. Your source file and Version 0 are initialized securely by the backend.
+          </p>
+          <p className="mt-2 text-xs text-[#9AA1AD]">
+            {STUDIO_SESSION_STORAGE_COPY}{" "}
+            <Link href={RETENTION_DETAILS_HREF} className="underline underline-offset-2 hover:text-white">
+              Retention details
+            </Link>
           </p>
         </div>
 

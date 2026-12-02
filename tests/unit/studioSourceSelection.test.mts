@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import axios, { AxiosError } from "axios";
 import { loadStudioSourceModule } from "../helpers/loadStudioSourceModule";
 import * as admission from "../../lib/studio-v2/sourceAdmission";
+import * as processingCopy from "../../lib/processingCopy";
 import * as preparation from "../../lib/security/pdfInputPreparation";
 import * as guard from "../../components/studio-v2/studioV2SubmissionGuard";
 import { ExecutionError } from "../../lib/execution/types";
@@ -63,6 +64,8 @@ async function main() {
   const { StudioV2Entry } = loadStudioSourceModule<Entry>("components/studio-v2/StudioV2Entry.tsx", {
     "@/components/pdf/PdfUploader": uploader,
     "@/lib/studio-v2/sourceAdmission": admission,
+    "@/lib/processingCopy": processingCopy,
+    "next/link": { default: ({ children, href }: React.PropsWithChildren<{ href: string }>) => React.createElement("a", { href }, children) },
   });
   const { useStudioSession } = loadStudioSourceModule<SessionHook>("hooks/studio-v2/useStudioSession.ts", {
     "@/lib/studio-v2/api": api,
@@ -76,6 +79,8 @@ async function main() {
   }
   const initialHTML = renderToString(React.createElement(Harness));
   assert.match(initialHTML, /PDF source files up to 50 MiB/);
+  assert.ok(initialHTML.includes("stored on our servers"), "Studio entry must disclose server-side session storage");
+  assert.ok(initialHTML.includes('href="/privacy#security"'), "Studio entry must link to retention details");
   assert.doesNotMatch(initialHTML, /role="alert"|role="dialog"/);
   const moduleName = "jsdom";
   const { JSDOM } = await import(moduleName);

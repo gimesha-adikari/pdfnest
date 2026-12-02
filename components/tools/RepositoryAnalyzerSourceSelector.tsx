@@ -20,6 +20,13 @@ import { markPdfInputPreparation } from "@/lib/security/pdfInputPreparation";
 
 type SourceTab = "git" | "local" | "zip";
 
+// Folder-picker attributes: `webkitdirectory` and the legacy `directory` are supported by
+// Chromium, Gecko and WebKit but are not all present in React's InputHTMLAttributes typings.
+const FOLDER_PICKER_ATTRIBUTES = {
+    webkitdirectory: "",
+    directory: "",
+} as React.InputHTMLAttributes<HTMLInputElement>;
+
 export default function RepositoryAnalyzerSourceSelector() {
     const router = useRouter();
     const { toolId, setFile } = useSharedTool();
@@ -436,9 +443,7 @@ export default function RepositoryAnalyzerSourceSelector() {
                         <input
                             ref={folderInputRef}
                             type="file"
-                            // @ts-expect-error - webkitdirectory is standard in Chromium/Gecko/WebKit
-                            webkitdirectory=""
-                            directory=""
+                            {...FOLDER_PICKER_ATTRIBUTES}
                             multiple
                             onChange={handleFolderChange}
                             className="hidden"
