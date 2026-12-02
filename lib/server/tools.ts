@@ -30,6 +30,19 @@ for (const item of NAV_TOOLS_FALLBACK) {
     }
 }
 
+function resolveIconName(cmsIcon: unknown, bundledIcon: string | undefined): string {
+    const cms = typeof cmsIcon === "string" ? cmsIcon.trim() : "";
+    if (cms && cms !== "FileText") return cms;
+    return bundledIcon || cms || "FileText";
+}
+
+/** Optional card chip: plain text only, trimmed, max 24 characters, empty is ignored. */
+export function normalizeBadge(value: unknown): string | undefined {
+    if (typeof value !== "string") return undefined;
+    const text = value.replace(/<[^>]*>/g, "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim();
+    return text ? text.slice(0, 24).trim() : undefined;
+}
+
 export function normalizeTool(rawTool: any): ToolItem | null {
     if (!rawTool || typeof rawTool !== "object") return null;
 
@@ -75,11 +88,17 @@ export function normalizeTool(rawTool: any): ToolItem | null {
         isNew: rawTool.isNew !== undefined ? rawTool.isNew : (rawTool.IsNew ?? staticFallback?.isNew ?? false),
         accept: rawTool.accept || rawTool.Accept || staticFallback?.accept || ".pdf",
         multiple: rawTool.multiple !== undefined ? rawTool.multiple : (rawTool.Multiple ?? staticFallback?.multiple ?? false),
-        iconName: rawTool.iconName || rawTool.IconName || rawTool.icon || rawTool.Icon || staticFallback?.iconName || "FileText",
+        // The backend column defaults to the generic "FileText", which would hide a specific
+        // bundled icon, so a generic CMS value only applies when the bundle has none.
+        iconName: resolveIconName(rawTool.iconName || rawTool.IconName || rawTool.icon || rawTool.Icon, staticFallback?.iconName),
+        badge: normalizeBadge(rawTool.badge ?? rawTool.Badge),
         // Capability metadata — precedence: CMS field -> static registry fallback
         capability: rawTool.capability || rawTool.Capability || staticFallback?.capability,
         clientCapable: rawTool.clientCapable ?? rawTool.ClientCapable ?? staticFallback?.clientCapable,
         toolPolicy: rawTool.toolPolicy || rawTool.ToolPolicy || staticFallback?.toolPolicy,
+        // Processing disclosure is user-facing privacy copy: it comes only from the
+        // bundled registry, never from CMS records, so remote data cannot weaken it.
+        processingDisclosure: staticFallback?.processingDisclosure,
         offlineReason: rawTool.offlineReason || rawTool.OfflineReason || staticFallback?.offlineReason || staticFallback?.capability?.offlineReason,
     } as ToolItem;
 

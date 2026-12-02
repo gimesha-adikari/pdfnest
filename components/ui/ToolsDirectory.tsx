@@ -1,25 +1,78 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useCallback, useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { useTools } from "@/context/ToolContext";
 import Stat from "./Stat";
+import { renderToolIcon } from "@/lib/iconResolver";
 
-type Category =
-    | "all"
-    | "organize"
-    | "edit"
-    | "convert"
-    | "create"
-    | "security"
-    | "optimize"
-    | "studio";
+const CATEGORY_PILLS = [
+    { id: "all", label: "All" },
+    { id: "organize", label: "Organize" },
+    { id: "edit", label: "Edit" },
+    { id: "convert", label: "Convert" },
+    { id: "create", label: "Create" },
+    { id: "security", label: "Security" },
+    { id: "optimize", label: "Optimize" },
+    { id: "studio", label: "Studio" },
+] as const;
 
+type Category = (typeof CATEGORY_PILLS)[number]["id"];
+
+/** Unknown, empty or repeated ?category= values fall back to "all". */
+export function parseCategory(value: string | null | undefined): Category {
+    const match = CATEGORY_PILLS.find((pill) => pill.id === value);
+    return match ? match.id : "all";
+}
+
+/**
+ * The selected category lives in the URL (?category=). /tools always keeps its own
+ * canonical URL, so the query only drives the UI. The Suspense fallback renders the
+ * unfiltered directory so the server HTML still contains every tool.
+ */
 export default function ToolsDirectory() {
+    return (
+        <Suspense fallback={<ToolsDirectoryView category="all" onCategoryChange={() => {}} isFallback />}>
+            <ToolsDirectoryFromUrl />
+        </Suspense>
+    );
+}
+
+function ToolsDirectoryFromUrl() {
+    const router = useRouter();
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+    const category = parseCategory(searchParams.get("category"));
+
+    const handleCategoryChange = useCallback(
+        (next: Category) => {
+            const params = new URLSearchParams(searchParams.toString());
+            if (next === "all") params.delete("category");
+            else params.set("category", next);
+            const query = params.toString();
+            router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+        },
+        [pathname, router, searchParams],
+    );
+
+    return <ToolsDirectoryView category={category} onCategoryChange={handleCategoryChange} />;
+}
+
+function ToolsDirectoryView({
+    category,
+    onCategoryChange,
+    isFallback = false,
+}: {
+    category: Category;
+    onCategoryChange: (category: Category) => void;
+    /** The Suspense fallback is a plain div so the page never has two <main> landmarks while streaming. */
+    isFallback?: boolean;
+}) {
+    const Root = isFallback ? "div" : "main";
     const { tools: toolsList } = useTools();
     const [search, setSearch] = useState("");
-    const [category, setCategory] = useState<Category>("all");
 
     const filteredTools = useMemo(() => {
         return toolsList.filter((tool) => {
@@ -47,7 +100,7 @@ export default function ToolsDirectory() {
     const studioCount = toolsList.filter((t) => (t.category || (t as any).Category) === "studio").length;
 
     return (
-        <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 transition-colors">
+        <Root className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 transition-colors">
             {/* Hero */}
             <section className="text-center max-w-3xl mx-auto">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-card)] px-3.5 py-1 text-xs font-mono text-[var(--muted)] shadow-sm">
@@ -95,30 +148,15 @@ export default function ToolsDirectory() {
 
             {/* Filters */}
             <div className="mt-6 flex flex-wrap justify-center gap-2">
-                <CategoryButton active={category === "all"} onClick={() => setCategory("all")}>
-                    All
-                </CategoryButton>
-                <CategoryButton active={category === "organize"} onClick={() => setCategory("organize")}>
-                    Organize
-                </CategoryButton>
-                <CategoryButton active={category === "edit"} onClick={() => setCategory("edit")}>
-                    Edit
-                </CategoryButton>
-                <CategoryButton active={category === "convert"} onClick={() => setCategory("convert")}>
-                    Convert
-                </CategoryButton>
-                <CategoryButton active={category === "create"} onClick={() => setCategory("create")}>
-                    Create
-                </CategoryButton>
-                <CategoryButton active={category === "security"} onClick={() => setCategory("security")}>
-                    Security
-                </CategoryButton>
-                <CategoryButton active={category === "optimize"} onClick={() => setCategory("optimize")}>
-                    Optimize
-                </CategoryButton>
-                <CategoryButton active={category === "studio"} onClick={() => setCategory("studio")}>
-                    Studio
-                </CategoryButton>
+                {CATEGORY_PILLS.map((pill) => (
+                    <CategoryButton
+                        key={pill.id}
+                        active={category === pill.id}
+                        onClick={() => onCategoryChange(pill.id)}
+                    >
+                        {pill.label}
+                    </CategoryButton>
+                ))}
             </div>
 
             {/* Results counter */}
@@ -132,14 +170,26 @@ export default function ToolsDirectory() {
                     <Link
                         key={tool.href}
                         href={tool.href}
+                        prefetch={false}
                         className="group flex flex-col justify-between rounded-lg border border-[var(--border)] bg-[var(--surface-card)] p-5 transition-all duration-200 hover:border-[var(--accent)]/40 hover:bg-[var(--surface-hover)] shadow-sm"
                     >
                         <div>
                             <div className="flex items-start justify-between gap-2">
-                                <h3 className="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
-                                    {tool.title}
-                                </h3>
+                                <div className="flex min-w-0 items-center gap-2">
+                                    <ToolIcon iconName={tool.iconName} category={tool.category} />
+                                    <h3 className="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+                                        {tool.title}
+                                    </h3>
+                                </div>
 
+                                {tool.badge && (
+                                    <span
+                                        data-testid="tool-badge"
+                                        className="shrink-0 rounded border border-[var(--accent)]/40 bg-[var(--accent-subtle)] px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[var(--accent-muted)]"
+                                    >
+                                        {tool.badge}
+                                    </span>
+                                )}
                                 {tool.isNew && (
                                     <span className="rounded bg-[var(--accent)] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-white">
                                         NEW
@@ -173,8 +223,12 @@ export default function ToolsDirectory() {
                     </p>
                 </div>
             )}
-        </main>
+        </Root>
     );
+}
+
+function ToolIcon({ iconName, category }: { iconName?: string; category?: string }) {
+    return renderToolIcon(iconName, category, { size: 16, "aria-hidden": true, className: "shrink-0 text-[var(--accent)]" });
 }
 
 function CategoryButton({
@@ -188,6 +242,8 @@ function CategoryButton({
 }) {
     return (
         <button
+            type="button"
+            aria-pressed={active}
             onClick={onClick}
             className={`
                 rounded-md

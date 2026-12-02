@@ -3,7 +3,7 @@
 import { FILE_RETENTION_COPY } from "@/lib/fileRetentionCopy";
 
 import Link from "next/link";
-import {useEffect, useMemo, useState} from "react";
+import {useEffect, useState} from "react";
 import {
     ArrowRight,
     ArrowUpRight,
@@ -15,22 +15,98 @@ import {
     FileText,
     FolderKanban,
     Layers,
-    Lock,
-    Search,
     Shield,
     Sparkles,
-    Terminal,
     Wand2,
     Zap,
 } from "lucide-react";
 
-import ToolCard from "@/components/ToolCard";
 import { useTools } from "@/context/ToolContext";
 import {useAuth} from "@/context/AuthContext";
 import {fetchJson} from "@/lib/api";
 import {fallbackHomeContent, HomeContent} from "@/lib/contentHome";
 import { TOTAL_TOOL_COUNT } from "@/lib/toolsData";
 import {canStartPurchase} from "@/lib/billingPolicyUi";
+
+const HOME_CATEGORIES = [
+    {
+        slug: "organize",
+        label: "Organize",
+        icon: FolderKanban,
+        links: [
+            { href: "/rotate-pdf", title: "Rotate PDF" },
+            { href: "/split-pdf", title: "Split PDF" },
+            { href: "/crop-pdf", title: "Crop PDF" },
+            { href: "/reorder-pages", title: "Reorder Pages" },
+        ],
+    },
+    {
+        slug: "edit",
+        label: "Edit",
+        icon: FileText,
+        links: [
+            { href: "/sign-pdf", title: "Sign On PDF" },
+            { href: "/watermark-pdf", title: "Watermark PDF" },
+            { href: "/add-text", title: "Add Text" },
+            { href: "/highlight-pdf", title: "Highlight PDF" },
+        ],
+    },
+    {
+        slug: "convert",
+        label: "Convert",
+        icon: Cpu,
+        links: [
+            { href: "/pdf-to-markdown", title: "PDF to Markdown" },
+            { href: "/pdf-to-images", title: "PDF to Images" },
+            { href: "/pdf-to-excel", title: "PDF to Excel" },
+            { href: "/pdf-to-word", title: "PDF to Word" },
+            { href: "/pdf-to-powerpoint", title: "PDF to PowerPoint" },
+        ],
+    },
+    {
+        slug: "create",
+        label: "Create",
+        icon: Sparkles,
+        links: [
+            { href: "/images-to-pdf", title: "Images to PDF" },
+            { href: "/word-to-pdf", title: "Word to PDF" },
+            { href: "/excel-to-pdf", title: "Excel to PDF" },
+            { href: "/powerpoint-to-pdf", title: "PowerPoint to PDF" },
+            { href: "/markdown-to-pdf", title: "Markdown to PDF" },
+            { href: "/url-to-pdf", title: "URL to PDF Website Capture" },
+            { href: "/image-to-searchable-pdf", title: "Image to Searchable PDF" },
+        ],
+    },
+    {
+        slug: "security",
+        label: "Security",
+        icon: Shield,
+        links: [
+            { href: "/lock-pdf", title: "Protect PDF" },
+            { href: "/unlock-pdf", title: "Unlock PDF" },
+            { href: "/redact-pdf", title: "Secure Redaction" },
+        ],
+    },
+    {
+        slug: "optimize",
+        label: "Optimize",
+        icon: Zap,
+        links: [
+            { href: "/compress-pdf", title: "Compress PDF" },
+            { href: "/grayscale-pdf", title: "Grayscale PDF" },
+            { href: "/repair-pdf", title: "Repair PDF" },
+        ],
+    },
+    {
+        slug: "studio",
+        label: "Studio",
+        icon: Wand2,
+        links: [
+            { href: "/studio-v2", title: "PDF Studio" },
+            { href: "/repository-analyzer", title: "Repository Analyzer" },
+        ],
+    },
+] as const;
 
 export default function Home() {
     const {
@@ -43,7 +119,6 @@ export default function Home() {
     const { tools: toolsList } = useTools();
     const resolvedToolCount = toolsList.length || TOTAL_TOOL_COUNT;
 
-    const [search, setSearch] = useState("");
     const [content, setContent] = useState<HomeContent>(fallbackHomeContent);
 
     const isProUser =
@@ -68,68 +143,6 @@ export default function Home() {
             })
             .catch((err) => console.error("Error loading home settings:", err));
     }, []);
-
-    const query = search.trim().toLowerCase();
-
-    const filteredTools = useMemo(() => {
-        if (!query) return toolsList;
-
-        return toolsList.filter((tool) => {
-            const title = (tool.title || "").toLowerCase();
-            const description = (tool.description || "").toLowerCase();
-            return title.includes(query) || description.includes(query);
-        });
-    }, [query, toolsList]);
-
-    const organizeTools = filteredTools.filter((tool) => tool.category === "organize");
-    const editTools = filteredTools.filter((tool) => tool.category === "edit");
-    const convertTools = filteredTools.filter((tool) => tool.category === "convert");
-    const createTools = filteredTools.filter((tool) => tool.category === "create");
-    const securityTools = filteredTools.filter((tool) => tool.category === "security");
-    const optimizeTools = filteredTools.filter((tool) => tool.category === "optimize");
-    const studioTools = filteredTools.filter((tool) => tool.category === "studio");
-
-    const toolGroups = [
-        {
-            title: content.categoryOrganizeTitle || "Organize",
-            desc: content.categoryOrganizeDesc || "Split, merge, rotate, crop, and rearrange pages.",
-            tools: organizeTools,
-        },
-        {
-            title: content.categoryEditingTitle || "Edit",
-            desc: content.categoryEditingDesc || "Edit content, annotate, sign, and add text.",
-            tools: editTools,
-        },
-        {
-            title: content.categoryConvertTitle || "Convert",
-            desc: content.categoryConvertDesc || "Convert PDFs to other formats.",
-            tools: convertTools,
-        },
-        {
-            title: content.categoryCreateTitle || "Create",
-            desc:
-                content.categoryCreateDesc ||
-                "Create PDFs from images, office files, web pages, code, and markdown.",
-            tools: createTools,
-        },
-        {
-            title: content.categorySecurityTitle || "Security",
-            desc: content.categorySecurityDesc || "Protect, unlock, and redact files.",
-            tools: securityTools,
-        },
-        {
-            title: content.categoryOptimizeTitle || "Optimize",
-            desc: content.categoryOptimizeDesc || "Compress, grayscale, and repair PDFs.",
-            tools: optimizeTools,
-        },
-        {
-            title: content.categoryStudioTitle || "Studio",
-            desc: content.categoryStudioDesc || "Advanced all-in-one PDF workspace.",
-            tools: studioTools,
-        },
-    ];
-
-    const visibleGroups = toolGroups.filter((group) => group.tools.length > 0);
 
     return (
         <div className="flex h-full min-h-0 w-full flex-col bg-[var(--background)] text-[var(--foreground)] transition-colors">
@@ -299,7 +312,7 @@ export default function Home() {
                                     </p>
                                 </div>
                                 <div className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-muted)] group-hover:text-[var(--foreground)] transition-colors">
-                                    Open Module <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
+                                    Open <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                                 </div>
                             </Link>
 
@@ -316,11 +329,11 @@ export default function Home() {
                                         PDF Editor
                                     </h3>
                                     <p className="text-xs text-[var(--muted)] leading-relaxed mb-6">
-                                        Edit text, signatures, annotations, and elements directly in your browser.
+                                        Edit text, signatures, annotations, and elements. Edits are compiled on our servers.
                                     </p>
                                 </div>
                                 <div className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-muted)] group-hover:text-[var(--foreground)] transition-colors">
-                                    Open Module <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
+                                    Open <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                                 </div>
                             </Link>
 
@@ -341,18 +354,18 @@ export default function Home() {
                                     </p>
                                 </div>
                                 <div className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-muted)] group-hover:text-[var(--foreground)] transition-colors">
-                                    Open Module <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
+                                    Open <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                                 </div>
                             </Link>
                         </div>
                     </section>
 
-                    {/* Tool Matrix Scope / Category Navigation */}
+                    {/* Category navigation */}
                     <section className="py-14 border-t border-[var(--border)]">
                         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
                             <div>
                                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
-                                    Tool Matrix Scope
+                                    All tools by category
                                 </h2>
                                 <p className="text-sm text-[var(--muted)] mt-1">
                                     Comprehensive suite of document utilities.
@@ -362,66 +375,49 @@ export default function Home() {
                                 href="/tools"
                                 className="text-xs font-mono text-[var(--accent-muted)] hover:text-[var(--foreground)] flex items-center gap-1.5 transition-colors self-start sm:self-auto font-semibold"
                             >
-                                View all {toolsList.length} tools <ArrowRight size={13} />
+                                Browse all {resolvedToolCount} tools <ArrowRight size={13} />
                             </Link>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                            {/* Organize Category */}
-                            <div className="bg-[var(--surface-card)] border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)]/30 transition-colors shadow-sm">
-                                <div className="flex items-center gap-2 mb-3.5 pb-2 border-b border-[var(--border-subtle)]">
-                                    <FolderKanban size={16} className="text-[var(--accent)]" />
-                                    <span className="font-semibold text-sm text-[var(--foreground)]">Organize</span>
-                                </div>
-                                <ul className="space-y-2 text-xs text-[var(--muted)]">
-                                    <li><Link href="/rotate-pdf" className="hover:text-[var(--foreground)] transition-colors">Rotate PDF</Link></li>
-                                    <li><Link href="/split-pdf" className="hover:text-[var(--foreground)] transition-colors">Split PDF</Link></li>
-                                    <li><Link href="/crop-pdf" className="hover:text-[var(--foreground)] transition-colors">Crop PDF</Link></li>
-                                    <li><Link href="/reorder-pages" className="hover:text-[var(--foreground)] transition-colors">Reorder Pages</Link></li>
-                                </ul>
-                            </div>
-
-                            {/* Edit Category */}
-                            <div className="bg-[var(--surface-card)] border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)]/30 transition-colors shadow-sm">
-                                <div className="flex items-center gap-2 mb-3.5 pb-2 border-b border-[var(--border-subtle)]">
-                                    <FileText size={16} className="text-[var(--accent)]" />
-                                    <span className="font-semibold text-sm text-[var(--foreground)]">Edit</span>
-                                </div>
-                                <ul className="space-y-2 text-xs text-[var(--muted)]">
-                                    <li><Link href="/sign-pdf" className="hover:text-[var(--foreground)] transition-colors">Sign On PDF</Link></li>
-                                    <li><Link href="/watermark-pdf" className="hover:text-[var(--foreground)] transition-colors">Watermark PDF</Link></li>
-                                    <li><Link href="/add-text" className="hover:text-[var(--foreground)] transition-colors">Add Text</Link></li>
-                                    <li><Link href="/highlight-pdf" className="hover:text-[var(--foreground)] transition-colors">Highlight PDF</Link></li>
-                                </ul>
-                            </div>
-
-                            {/* Convert Category */}
-                            <div className="bg-[var(--surface-card)] border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)]/30 transition-colors shadow-sm">
-                                <div className="flex items-center gap-2 mb-3.5 pb-2 border-b border-[var(--border-subtle)]">
-                                    <Cpu size={16} className="text-[var(--accent)]" />
-                                    <span className="font-semibold text-sm text-[var(--foreground)]">Convert</span>
-                                </div>
-                                <ul className="space-y-2 text-xs text-[var(--muted)]">
-                                    <li><Link href="/pdf-to-markdown" className="hover:text-[var(--foreground)] transition-colors">PDF to Markdown</Link></li>
-                                    <li><Link href="/pdf-to-images" className="hover:text-[var(--foreground)] transition-colors">PDF to Images</Link></li>
-                                    <li><Link href="/pdf-to-excel" className="hover:text-[var(--foreground)] transition-colors">PDF to Excel</Link></li>
-                                    <li><Link href="/markdown-to-pdf" className="hover:text-[var(--foreground)] transition-colors">Markdown to PDF</Link></li>
-                                </ul>
-                            </div>
-
-                            {/* Security Category */}
-                            <div className="bg-[var(--surface-card)] border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)]/30 transition-colors shadow-sm">
-                                <div className="flex items-center gap-2 mb-3.5 pb-2 border-b border-[var(--border-subtle)]">
-                                    <Shield size={16} className="text-[var(--accent)]" />
-                                    <span className="font-semibold text-sm text-[var(--foreground)]">Security</span>
-                                </div>
-                                <ul className="space-y-2 text-xs text-[var(--muted)]">
-                                    <li><Link href="/lock-pdf" className="hover:text-[var(--foreground)] transition-colors">Protect PDF</Link></li>
-                                    <li><Link href="/unlock-pdf" className="hover:text-[var(--foreground)] transition-colors">Unlock PDF</Link></li>
-                                    <li><Link href="/redact-pdf" className="hover:text-[var(--foreground)] transition-colors">Secure Redaction</Link></li>
-                                    <li><Link href="/repair-pdf" className="hover:text-[var(--foreground)] transition-colors">Repair PDF</Link></li>
-                                </ul>
-                            </div>
+                            {HOME_CATEGORIES.map((category) => {
+                                const CategoryIcon = category.icon;
+                                const count = toolsList.filter((tool) => tool.category === category.slug).length;
+                                return (
+                                    <div
+                                        key={category.slug}
+                                        className="bg-[var(--surface-card)] border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)]/30 transition-colors shadow-sm"
+                                    >
+                                        <div className="flex items-center gap-2 mb-3.5 pb-2 border-b border-[var(--border-subtle)]">
+                                            <CategoryIcon size={16} className="text-[var(--accent)]" />
+                                            <Link
+                                                href={`/tools?category=${category.slug}`}
+                                                className="font-semibold text-sm text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
+                                            >
+                                                {category.label}
+                                            </Link>
+                                            {count > 0 && (
+                                                <span className="ml-auto font-mono text-[10px] text-[var(--muted-foreground)]">{count}</span>
+                                            )}
+                                        </div>
+                                        <ul className="space-y-2 text-xs text-[var(--muted)]">
+                                            {category.links.map((link) => (
+                                                <li key={link.href}>
+                                                    <Link href={link.href} prefetch={false} className="hover:text-[var(--foreground)] transition-colors">
+                                                        {link.title}
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        <Link
+                                            href={`/tools?category=${category.slug}`}
+                                            className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent-muted)] hover:text-[var(--foreground)] transition-colors"
+                                        >
+                                            All {category.label.toLowerCase()} tools <ArrowRight size={11} />
+                                        </Link>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </section>
 
@@ -456,8 +452,8 @@ export default function Home() {
                                     </p>
                                 </div>
                                 <div className="space-y-4">
-                                    <div className="border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--muted-foreground)]">
-                                        &gt; init --env local_studio
+                                    <div className="border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--muted-foreground)]">
+                                        Edit, organize and export in one workspace.
                                     </div>
                                     <Link
                                         href="/studio-v2"
@@ -487,8 +483,8 @@ export default function Home() {
                                     </p>
                                 </div>
                                 <div className="space-y-4">
-                                    <div className="border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--muted-foreground)]">
-                                        &gt; scan ./repo --architecture
+                                    <div className="border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--muted-foreground)]">
+                                        Turn a code repository into an architecture report.
                                     </div>
                                     <Link
                                         href="/repository-analyzer"
@@ -671,66 +667,6 @@ export default function Home() {
                     </section>
 
                     )}
-
-                    {/* Tool Search & Categorized Tool Matrix */}
-                    <section className="py-16 border-t border-[var(--border)]">
-                        <div className="mx-auto max-w-xl text-center mb-10">
-                            <h2 className="text-2xl font-bold tracking-tight text-[var(--foreground)] mb-3">
-                                Search & Filter All Utilities
-                            </h2>
-                            <div className="relative">
-                                <Search
-                                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
-                                    size={16}
-                                />
-                                <input
-                                    type="text"
-                                    value={search}
-                                    onChange={(e) => setSearch(e.target.value)}
-                                    placeholder={content.searchPlaceholder || "Search tools (e.g. merge, word, sign)..."}
-                                    className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-card)] px-4 py-3 pl-10 pr-12 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] outline-none transition-colors focus:border-[var(--accent)] focus:bg-[var(--surface)] shadow-sm"
-                                />
-                                <div className="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-[var(--muted-foreground)]">
-                                    {filteredTools.length} tools
-                                </div>
-                            </div>
-                        </div>
-
-                        {filteredTools.length === 0 && (
-                            <div className="mx-auto max-w-md rounded-lg border border-dashed border-[var(--border)] bg-[var(--surface-card)] p-10 text-center shadow-sm">
-                                <h3 className="text-sm font-semibold text-[var(--foreground)]">
-                                    {content.searchEmptyTitle || "No tools found"}
-                                </h3>
-                                <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                                    {content.searchEmptyDescription || "Try a different search query."}
-                                </p>
-                            </div>
-                        )}
-
-                        {visibleGroups.map((group) => (
-                            <div key={group.title} className="mb-14">
-                                <div className="mb-6">
-                                    <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)]">
-                                        {group.title}
-                                    </h3>
-                                    <p className="text-xs text-[var(--muted)] mt-1">
-                                        {group.desc}
-                                    </p>
-                                </div>
-
-                                <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                                    {group.tools.map((tool, idx) => (
-                                        <ToolCard
-                                            key={tool.href || idx}
-                                            title={tool.title || ""}
-                                            description={tool.description || ""}
-                                            href={tool.href || ""}
-                                        />
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-                    </section>
                 </div>
             </main>
         </div>

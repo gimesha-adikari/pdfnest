@@ -70,11 +70,17 @@ interface UploadQueue {
     cloudSubmissionInitiated: boolean;
 }
 
+function defaultUploadDescription(accept: string): string {
+    const types = accept.toLowerCase();
+    const pdfOnly = types.includes("pdf") && !types.includes("image") && !types.includes("*/*");
+    return pdfOnly || types === "" ? "Drop PDF files here or click to browse" : "Drop files here or click to browse";
+}
+
 export default function PdfUploader({
     onFilesAccepted,
     onFilesSelected,
     title = "Select or Drop Files Here",
-    description = "Supports standard documents configuration formats",
+    description,
     accept = "*/*",
     multiple = false,
     bypassEncryptionCheck = false,
@@ -631,7 +637,7 @@ export default function PdfUploader({
                     {isInspecting ? <Loader2 className="animate-spin" size={22} /> : <UploadCloud size={22} />}
                 </div>
                 <p className="text-sm font-semibold text-[var(--foreground)] mb-1 group-hover:text-[var(--accent)] transition-colors">{title}</p>
-                <p className="text-xs text-[var(--muted)] max-w-sm">{isInspecting ? "Checking PDF protection locally…" : description}</p>
+                <p className="text-xs text-[var(--muted)] max-w-sm">{isInspecting ? "Checking PDF protection locally…" : description ?? defaultUploadDescription(accept)}</p>
             </div>
             {error && <p role="alert" className="absolute bottom-2 left-3 right-3 z-30 rounded bg-[var(--surface-card)] px-2 py-1 text-center text-[11px] text-rose-600">{error}</p>}
             {isInspecting && <ShieldAlert className="sr-only" aria-label="No file has been submitted while protection is checked" />}

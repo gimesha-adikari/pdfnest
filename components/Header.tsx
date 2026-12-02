@@ -231,7 +231,7 @@ export default function Header() {
                                                 text-[var(--foreground)]
                                             "
                                         >
-                                            Tool Matrix Scope
+                                            All tools by category
                                         </h3>
 
                                         <span
@@ -296,6 +296,7 @@ export default function Header() {
                                                     <Link
                                                         key={tool.href || idx}
                                                         href={tool.href}
+                                                        prefetch={false}
                                                         onClick={closeMenu}
                                                         className="
                                                             flex
@@ -353,6 +354,7 @@ export default function Header() {
                                                     <Link
                                                         key={tool.href || idx}
                                                         href={tool.href}
+                                                        prefetch={false}
                                                         onClick={closeMenu}
                                                         className="
                                                             flex
@@ -428,6 +430,7 @@ export default function Header() {
                                                     <Link
                                                         key={tool.href || idx}
                                                         href={tool.href}
+                                                        prefetch={false}
                                                         onClick={closeMenu}
                                                         className="
                                                             flex
@@ -487,6 +490,7 @@ export default function Header() {
                                                         <Link
                                                             key={tool.href || idx}
                                                             href={tool.href}
+                                                            prefetch={false}
                                                             onClick={closeMenu}
                                                             className="
                                                                 flex
