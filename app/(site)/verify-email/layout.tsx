@@ -6,5 +6,5 @@ export const metadata: Metadata = buildNoIndexMetadata({
 });
 
 export default function VerifyEmailLayout({ children }: { children: React.ReactNode }) {
-    return children;
+    return <main>{children}</main>;
 }

@@ -237,13 +237,15 @@ export default function ClientToolLayout({
                 toolPolicy={toolPolicyValue}
                 toolId={toolId}
             >
-                <ToolSchema toolHref={`/${toolId}`} />
-                {toolId === "repository-analyzer" ? (
-                    <RepositoryAnalyzerProvider>{children}</RepositoryAnalyzerProvider>
-                ) : (
-                    children
-                )}
-                <ToolFAQ toolHref={`/${toolId}`} />
+                <main>
+                    <ToolSchema toolHref={`/${toolId}`} />
+                    {toolId === "repository-analyzer" ? (
+                        <RepositoryAnalyzerProvider>{children}</RepositoryAnalyzerProvider>
+                    ) : (
+                        children
+                    )}
+                    <ToolFAQ toolHref={`/${toolId}`} />
+                </main>
             </BackendOnlyToolGuard>
         </SharedToolContext.Provider>
     );

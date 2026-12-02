@@ -7,5 +7,5 @@ export const metadata: Metadata = buildNoIndexMetadata({
 });
 
 export default function ForgotPasswordLayout({ children }: { children: React.ReactNode }) {
-    return children;
+    return <main>{children}</main>;
 }
