@@ -63,6 +63,8 @@ async function main() {
   });
   const { StudioV2Entry } = loadStudioSourceModule<Entry>("components/studio-v2/StudioV2Entry.tsx", {
     "@/components/pdf/PdfUploader": uploader,
+    "@/components/pdf/BackendUnavailableNotice": { default: () => null },
+    "@/context/BackendHealthContext": { useBackendHealth: () => ({ isAvailable: true }) },
     "@/lib/studio-v2/sourceAdmission": admission,
     "@/lib/processingCopy": processingCopy,
     "next/link": { default: ({ children, href }: React.PropsWithChildren<{ href: string }>) => React.createElement("a", { href }, children) },
