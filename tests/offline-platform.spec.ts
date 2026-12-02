@@ -43,6 +43,8 @@ test.describe("PDFNest Truth-Based Capability & Offline Architecture", () => {
         await expect(page.locator("main a[href='/redact-pdf']")).toBeVisible();
         await expect(page.locator("main a[href='/image-to-searchable-pdf']")).toBeVisible();
         await expect(page.locator("main a[href='/edit-pdf']")).toBeVisible();
+        await expect(page.locator("main a[href='/studio-v2']")).toBeVisible();
+        await expect(page.locator("main a[href='/repository-analyzer']")).toBeVisible();
 
         // 4. Verify genuinely offline-capable tools ARE present
         await expect(page.locator("main a[href='/merge-pdf']")).toBeVisible();
@@ -67,7 +69,6 @@ test.describe("PDFNest Truth-Based Capability & Offline Architecture", () => {
         await expect(page.locator("main a[href='/sign-pdf']")).toBeVisible();
         await expect(page.locator("main a[href='/repair-pdf']")).toBeVisible();
         await expect(page.locator("main a[href='/code-to-pdf']")).toBeVisible();
-        await expect(page.locator("main a[href='/studio-v2']")).toBeVisible();
     });
 
     test("2. Footer links remain unchanged during outage", async ({ page }) => {
@@ -157,14 +158,21 @@ test.describe("PDFNest Truth-Based Capability & Offline Architecture", () => {
         await expect(page.locator("input[type='file']")).toBeAttached();
     });
 
-    test("8. Studio workspace remains accessible offline without being blocked", async ({ page }) => {
+    test("8. Studio and Repository Analyzer are not offline-capable but stay discoverable", async ({ page }) => {
         await simulateBackendOffline(page);
-        await page.goto("/studio");
+        await page.goto("/tools");
         await page.waitForLoadState("networkidle");
 
-        // Studio tool page must load without Service Unavailable guard
-        await expect(page.locator("text=Service Temporarily Unavailable")).toHaveCount(0);
-        await expect(page.locator("input[type='file']")).toBeAttached();
+        // Both need server-side sessions, so they are discoverable (SEO) but not listed as working offline.
+        await expect(page.locator("main a[href='/studio-v2']")).toBeVisible();
+        await expect(page.locator("main a[href='/repository-analyzer']")).toBeVisible();
+
+        // Repository Analyzer uses the shared backend-only guard.
+        await page.goto("/repository-analyzer");
+        await page.waitForLoadState("networkidle");
+        await expect(page.locator("h1")).toBeVisible();
+        await expect(page.locator("script[type='application/ld+json']")).toHaveCount(1);
+        await expect(page.getByTestId("backend-unavailable-execution-panel")).toBeVisible();
     });
 
 });
