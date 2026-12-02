@@ -318,3 +318,45 @@ repo), so drop that sentence unless it is verified. The backend `contentfix` rul
 
 No tool rows exist, so none of the tool rules ran. They will apply compare-and-set later if the admin ever saves tool rows with the old
 text. Do not seed the database from this bundle.
+
+## Markup v1 follow-ups
+
+Found while auditing capability flags (2026-12-02). Not changed: the v1 Highlight, Underline and Strikeout workspaces behave as before. Both items
+need a separate task. Line numbers below are for `HighlightPdfWorkspace.tsx`; the Underline and Strikeout workspaces carry the same code (see the table).
+
+| | Highlight | Underline | Strikeout |
+|---|---|---|---|
+| analyze upload on file load | :521 | :521 | :521 |
+| `markCloudSubmissionInitiated` before it | :520 | :520 | :520 |
+| `ExecutionManager.run` with hard-coded `mode: "auto"` | :844-851 | :849-856 | :852-859 |
+| fall-through job submission | :871 | :887 | :890 |
+
+### 1. Unconditional `/api/structure/analyze` upload on file load
+
+- Each workspace's file-load effect always POSTs the whole PDF (plus any `file_password`) to `/api/structure/analyze`
+  ([HighlightPdfWorkspace.tsx:489-522](components/tools/HighlightPdfWorkspace.tsx:489)) and marks the file as cloud-submitted just before the request
+  (:520). It does not look at a processing mode, because these workspaces have no Execution Venue selector: `ExecutionManager.run` is called with
+  `mode: "auto"` hard-coded (:851).
+- Consequence: a user cannot keep the file on their device in v1 markup. The upload happens before they choose anything, and
+  `markCloudSubmissionInitiated` (`lib/security/pdfInputPreparation.ts`) then makes Device-only unavailable for that source.
+- The request is gated only by `assertCloudProcessingAuthorized` (:519), which is why the route has `protectedPdfPolicy: "cloud-consent"`.
+  Unprotected PDFs are uploaded with no prompt.
+- With the backend down the call fails and the workspace shows an "Analysis unavailable" banner (:1019); manual and smart modes still run in the
+  browser (Apply is not gated on the analysis, :1169). So the capability flags (`workspaceOffline: true`) are defensible, but the privacy behaviour
+  is only disclosed as `partial-server`.
+- Possible fixes for the follow-up task: add a mode selector and skip analysis in Device mode, or request analysis lazily (only when the user picks
+  Smart on a page that needs it), or make the analysis a client-side text-layer check.
+
+### 2. Possible double submission through CloudExecutor (read from code, not run)
+
+- In Auto mode, when the client engine throws (or the safety gate rejects the file size/WASM), `ExecutionManager.run` falls back to
+  `CloudExecutor.execute` ([ExecutionManager.ts:318](lib/execution/ExecutionManager.ts:318), safety-gate path at :376). For `highlight`,
+  `underline` and `strikeout` that posts the file and all `params` (boxes, mode) to `/api/markup/<action>` via `uploadAndDownloadFile`
+  ([CloudExecutor.ts:107](lib/execution/CloudExecutor.ts:107), endpoint map :332-348). That endpoint creates an async markup job.
+- The workspace only handles the client result (`if (result.executionMode === "client")`, :857). For any other result it falls through and calls its
+  own `submit*Job` (:871), which POSTs the same file, boxes and mode to the same `/api/markup/<action>` endpoint again (:131-168).
+- Net effect on that path: two job-creating requests for one user click, and the `ExecutionManager` result (a cloud blob that is not used) is
+  discarded. Whether the first request creates a billable or queued job, and what `uploadAndDownloadFile` does with a job-JSON response when it
+  expects a PDF, was not tested. Verify against the local stack (force a client failure, e.g. `NEXT_PUBLIC_HYBRID_ENABLE_HIGHLIGHT=false`, and
+  count `/api/markup/highlight` POSTs) before choosing between: skipping `ExecutionManager`'s cloud fallback with `allowFallback: false` and keeping
+  the workspace's own job flow, or consuming the `ExecutionManager` result instead of re-submitting.
