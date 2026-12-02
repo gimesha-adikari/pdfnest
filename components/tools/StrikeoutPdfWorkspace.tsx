@@ -25,8 +25,8 @@ import { useSharedTool } from "@/app/(site)/[toolId]/ClientToolLayout";
 import PdfFileInfo from "@/components/pdf/PdfFileInfo";
 import PdfActionButton from "@/components/pdf/PdfActionButton";
 import PdfToolHero from "@/components/pdf/PdfToolHero";
-import { usePreview } from "@/lib/preview/usePreview";
-import type { PreviewError } from "@/lib/preview/types";
+import { useMarkupPageAnalysis } from "@/hooks/useMarkupPageAnalysis";
+import type { MarkupPageAnalysis, MarkupPageKind } from "@/lib/markup/pageAnalysis";
 import { ExecutionManager } from "@/lib/execution/ExecutionManager";
 import { assertCloudProcessingAuthorized, markCloudSubmissionInitiated } from "@/lib/security/pdfInputPreparation";
 
@@ -42,6 +42,7 @@ interface PdfJsRenderTask {
 interface PdfJsPage {
     getViewport: (options: { scale: number }) => { width: number; height: number };
     render: (options: { canvasContext: CanvasRenderingContext2D; viewport: unknown }) => PdfJsRenderTask;
+    getTextContent: () => Promise<{ items: Array<{ str?: string }> }>;
 }
 
 interface PdfJsDocument {
@@ -60,23 +61,8 @@ interface StrikeoutBox {
 }
 
 type StrikeoutMode = "smart" | "manual" | "ocr";
-type PageKind = "text" | "scanned" | "mixed" | "blank" | "unknown";
-
-interface PageAnalysis {
-    page: number;
-    kind: PageKind;
-    hasSelectableText: boolean;
-    wordCount: number;
-    textBlockCount: number;
-    imageBlockCount: number;
-    textAreaRatio: number;
-    imageAreaRatio: number;
-}
-
-interface PDFAnalysis {
-    pageCount: number;
-    pages: PageAnalysis[];
-}
+type PageKind = MarkupPageKind;
+type PageAnalysis = MarkupPageAnalysis;
 
 interface JobSubmissionResponse {
     success?: boolean;
@@ -277,10 +263,6 @@ export default function StrikeoutPdfWorkspace() {
     const [historyPast, setHistoryPast] = useState<StrikeoutBox[][]>([]);
     const [historyFuture, setHistoryFuture] = useState<StrikeoutBox[][]>([]);
 
-    const [pageAnalysisMap, setPageAnalysisMap] = useState<Record<number, PageAnalysis>>({});
-    const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
-    const [analysisLoaded, setAnalysisLoaded] = useState<boolean>(false);
-    const [analysisError, setAnalysisError] = useState<string | null>(null);
 
 
 
@@ -298,7 +280,6 @@ export default function StrikeoutPdfWorkspace() {
     const renderTaskRef = useRef<PdfJsRenderTask | null>(null);
     const loadingTaskRef = useRef<any>(null);
     const pdfDocRef = useRef<any>(null);
-    const analysisAbortRef = useRef<AbortController | null>(null);
     const jobAbortRef = useRef<AbortController | null>(null);
 
     const isDrawingRef = useRef(false);
@@ -315,6 +296,9 @@ export default function StrikeoutPdfWorkspace() {
         return formatMB(file.size);
     }, [file]);
 
+    // Page text-layer analysis runs in the browser; it never contacts the server.
+    const { pageAnalysisMap, analysisLoaded, isAnalyzing, analysisError } = useMarkupPageAnalysis(pdfDocument, currentPage);
+
     const currentPageAnalysis = useMemo(() => pageAnalysisMap[currentPage] ?? null, [pageAnalysisMap, currentPage]);
     const pageKind = currentPageAnalysis?.kind ?? (analysisLoaded ? "unknown" : null);
     const isScannedPage = pageKind === "scanned";
@@ -323,14 +307,6 @@ export default function StrikeoutPdfWorkspace() {
     const canUseSmartMode = pageKind !== "scanned" && pageKind !== "blank";
     const currentPageBoxes = useMemo(() => boxes.filter((b) => b.page === currentPage), [boxes, currentPage]);
 
-    // ─── Session-based preview for scanned pages (supplementary) ─────────────
-    const { src: scannedPreviewSrc, isLoading: scannedPreviewLoading } = usePreview({
-        file,
-        page: currentPage,
-        scale: 2.0,
-        enabled: isScannedPage,
-        onError: (err: PreviewError) => console.error("Failed to render scanned page preview:", err.message),
-    });
 
     const updateBoxesStateWithHistory = (
         nextState: StrikeoutBox[] | ((prev: StrikeoutBox[]) => StrikeoutBox[])
@@ -407,10 +383,6 @@ export default function StrikeoutPdfWorkspace() {
             setActiveId(null);
             setSuccess(false);
             setStrikeoutMode("smart");
-            setPageAnalysisMap({});
-            setAnalysisLoaded(false);
-            setAnalysisError(null);
-            setIsAnalyzing(false);
             setPdfLoadError(null);
 
             setJobId("");
@@ -492,78 +464,6 @@ export default function StrikeoutPdfWorkspace() {
         };
     }, [file]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    useEffect(() => {
-        if (!file) return;
-
-        if (analysisAbortRef.current) {
-            analysisAbortRef.current.abort();
-        }
-
-        const controller = new AbortController();
-        analysisAbortRef.current = controller;
-
-        const analyze = async () => {
-            try {
-                setIsAnalyzing(true);
-                setAnalysisLoaded(false);
-                setAnalysisError(null);
-
-                const formData = new FormData();
-                formData.append("file", file);
-
-                const maybePassword = (file as CustomPdfFile).originalPassword;
-                if (maybePassword) {
-                    formData.append("file_password", maybePassword);
-                }
-
-                assertCloudProcessingAuthorized(file, toolId);
-                markCloudSubmissionInitiated([file]);
-                const response = await fetch(buildApiUrl("/api/structure/analyze"), {
-                    method: "POST",
-                    body: formData,
-                    signal: controller.signal,
-                    credentials: "include",
-                });
-
-                const raw = await response.text();
-
-                if (!response.ok) {
-                    let message = raw || `Server rejected request with status ${response.status}`;
-                    try {
-                        const parsed = JSON.parse(raw);
-                        message = parsed.message || parsed.error || message;
-                    } catch {
-                        // keep raw text
-                    }
-                    throw new Error(message);
-                }
-
-                const parsed = JSON.parse(raw) as PDFAnalysis;
-                const map: Record<number, PageAnalysis> = {};
-                for (const page of parsed.pages ?? []) {
-                    map[page.page] = page;
-                }
-
-                setPageAnalysisMap(map);
-                setAnalysisLoaded(true);
-            } catch (err) {
-                if ((err as Error)?.name !== "AbortError") {
-                    console.error("Failed to analyze PDF:", err);
-                    setAnalysisError((err as Error)?.message || "Failed to analyze PDF.");
-                    setPageAnalysisMap({});
-                    setAnalysisLoaded(false);
-                }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setIsAnalyzing(false);
-                }
-            }
-        };
-
-        analyze();
-
-        return () => controller.abort();
-    }, [file]); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         if (!currentPageAnalysis) return;
@@ -857,6 +757,8 @@ export default function StrikeoutPdfWorkspace() {
                         mode: strikeoutMode,
                     },
                     mode: "auto",
+                    // The job flow below owns the Cloud submission, so a Cloud route is submitted exactly once.
+                    cloudSubmission: "caller",
                     password: validFile.originalPassword,
                     signal: operation.signal,
                 });
@@ -992,7 +894,7 @@ export default function StrikeoutPdfWorkspace() {
                                             <div>
                                                 <p className="font-semibold">OCR Target Area Mode</p>
                                                 <p className="opacity-80">
-                                                    Draw boxes over scanned text. Exact word snapping and text recognition will be performed by the server OCR worker upon processing.
+                                                    Draw boxes over scanned text. Exact word snapping and text recognition will be performed by the server OCR worker upon processing. Saving uploads this file to Platen Cloud.
                                                 </p>
                                             </div>
                                         </div>
@@ -1062,9 +964,9 @@ export default function StrikeoutPdfWorkspace() {
                                                 </p>
                                                 <p className="mt-0.5 opacity-80">
                                                     {isScannedPage
-                                                        ? "This page has no selectable text. Choose Manual strikeout or Recognize Text."
+                                                        ? "This page has no selectable text. Choose Manual strikeout, or Recognize Text (uploads this file to Platen Cloud)."
                                                         : isMixedPage
-                                                            ? "Could be scanned document. Manual strikeout or Recognize Text is recommended."
+                                                            ? "Could be scanned document. Manual strikeout or Recognize Text (uploads this file to Platen Cloud) is recommended."
                                                             : isTextPage
                                                                 ? "Selectable text detected. Smart mode is recommended."
                                                                 : "No clear text structure detected on this page."}
@@ -1179,7 +1081,7 @@ export default function StrikeoutPdfWorkspace() {
                             )}
 
                             <PdfActionButton
-                                text="Save Strikeouts"
+                                text={strikeoutMode === "ocr" ? "Upload & Save Strikeouts" : "Save Strikeouts"}
                                 loadingText="Applying Strikeouts..."
                                 loading={isProcessing}
                                 disabled={isProcessing || isRenderingCanvas || boxes.length === 0}
@@ -1189,10 +1091,10 @@ export default function StrikeoutPdfWorkspace() {
                     </div>
 
                     <div className="lg:col-span-7 flex flex-col bg-[color:var(--background)]/30 border border-[color:var(--border)] rounded-2xl p-6 relative w-full">
-                        {(isRenderingCanvas || scannedPreviewLoading) && (
+                        {isRenderingCanvas && (
                             <div className="absolute inset-0 bg-[color:var(--background)]/40 backdrop-blur-sm rounded-2xl z-20 flex flex-col items-center justify-center text-xs font-medium text-[color:var(--muted)]">
                                 <Loader2 className="animate-spin text-indigo-500 mb-2" size={24} />
-                                {isScannedPage ? "Loading scanned preview..." : "Synchronizing view matrix framework..."}
+                                Synchronizing view matrix framework...
                             </div>
                         )}
 
@@ -1255,14 +1157,6 @@ export default function StrikeoutPdfWorkspace() {
                                     ref={canvasRef}
                                     className="max-w-full h-auto block rounded pointer-events-none opacity-100"
                                 />
-
-                                {isScannedPage && scannedPreviewSrc && (
-                                    <img
-                                        src={scannedPreviewSrc}
-                                        alt={`Scanned page preview ${currentPage}`}
-                                        className="absolute inset-0 w-full h-full object-contain rounded pointer-events-none"
-                                    />
-                                )}
 
                                 {boxes.filter((box) => box.page === currentPage).map((box) => {
                                     const isActive = activeId === box.id;

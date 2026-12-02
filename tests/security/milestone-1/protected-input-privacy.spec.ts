@@ -493,7 +493,7 @@ async function runMockedProtectedCloudMerge(
         ["/api/structure/merge", "/api/security/lock"].includes(request.path));
 }
 
-async function runProtectedAnnotationAnalysis(page: Page, toolId: "highlight-pdf" | "underline-pdf" | "strikeout-pdf"): Promise<ApiRequest> {
+async function openProtectedAnnotationWorkspace(page: Page, toolId: "highlight-pdf" | "underline-pdf" | "strikeout-pdf"): Promise<void> {
     await page.goto(`/${toolId}`);
     await waitForInteractiveApp(page);
     await chooseFile(page, "protected-alpha.pdf", protectedAlpha);
@@ -504,20 +504,14 @@ async function runProtectedAnnotationAnalysis(page: Page, toolId: "highlight-pdf
 
     const authorization = page.getByRole("dialog", { name: "Cloud processing authorization" });
     await expect(authorization).toBeVisible();
-    expect(apiRequests.filter((request) => request.method === "POST" && request.path === "/api/structure/analyze")).toHaveLength(0);
-    const beforeAuthorization = apiRequests.length;
+    const markupRequests = () => apiRequests.filter((request) => /^\/api\/(structure|markup)\//.test(request.path));
+    expect(markupRequests()).toHaveLength(0);
     await authorization.getByRole("button", { name: "Authorize Cloud processing" }).click();
-    await expect.poll(() => apiRequests.filter((request) => request.method === "POST" && request.path === "/api/structure/analyze").length).toBeGreaterThan(0);
-    const analysisRequests = apiRequests.filter((request) => request.method === "POST" && request.path === "/api/structure/analyze");
-    expect(analysisRequests.every((request) => apiRequests.indexOf(request) >= beforeAuthorization)).toBe(true);
-    for (const analysisRequest of analysisRequests) {
-        const payload = analysisRequest.body.toString("latin1");
-        expect(payload).toContain('filename="protected-alpha.pdf"');
-        expect(payload).toContain(`name="file_password"\r\n\r\n${alphaPassword}`);
-        expect(analysisRequest.body.indexOf(protectedAlpha)).toBe(-1);
-    }
+    // Page analysis is local: authorization alone must not upload the protected file.
+    await expect(page.locator(".cursor-crosshair")).toBeVisible({ timeout: 30000 });
+    await page.waitForTimeout(2000);
+    expect(markupRequests()).toHaveLength(0);
     expect(unlockRequests()).toHaveLength(0);
-    return analysisRequests[0];
 }
 
 async function waitForInteractiveApp(page: Page): Promise<void> {
@@ -1149,24 +1143,18 @@ test("a queued structured route sends no protected input before its route-scoped
 });
 
 test("Cloud-capable annotation routes do not offer Device for protected input and require route consent", async ({ page }) => {
-    const analysisRequest = await runProtectedAnnotationAnalysis(page, "highlight-pdf");
+    await openProtectedAnnotationWorkspace(page, "highlight-pdf");
     await expect(page.getByRole("heading", { name: "Highlighter Configuration" })).toBeVisible();
-    expect(apiRequests.some((request) => request.method === "POST" && request.path === "/api/markup/highlight")).toBe(false);
-    expect(analysisRequest.path).toBe("/api/structure/analyze");
     expectNoProductionRequests();
 });
 
-test("Underline analysis sends protected input only after route authorization", async ({ page }) => {
-    const analysisRequest = await runProtectedAnnotationAnalysis(page, "underline-pdf");
-    expect(analysisRequest.path).toBe("/api/structure/analyze");
-    expect(apiRequests.some((request) => request.method === "POST" && request.path === "/api/markup/underline")).toBe(false);
+test("Underline sends nothing for protected input after route authorization until the user uploads for OCR", async ({ page }) => {
+    await openProtectedAnnotationWorkspace(page, "underline-pdf");
     expectNoProductionRequests();
 });
 
-test("Strikeout analysis sends protected input only after route authorization", async ({ page }) => {
-    const analysisRequest = await runProtectedAnnotationAnalysis(page, "strikeout-pdf");
-    expect(analysisRequest.path).toBe("/api/structure/analyze");
-    expect(apiRequests.some((request) => request.method === "POST" && request.path === "/api/markup/strikeout")).toBe(false);
+test("Strikeout sends nothing for protected input after route authorization until the user uploads for OCR", async ({ page }) => {
+    await openProtectedAnnotationWorkspace(page, "strikeout-pdf");
     expectNoProductionRequests();
 });
 

@@ -319,44 +319,41 @@ repo), so drop that sentence unless it is verified. The backend `contentfix` rul
 No tool rows exist, so none of the tool rules ran. They will apply compare-and-set later if the admin ever saves tool rows with the old
 text. Do not seed the database from this bundle.
 
-## Markup v1 follow-ups
+## Markup v1 follow-ups (fixed)
 
-Found while auditing capability flags (2026-12-02). Not changed: the v1 Highlight, Underline and Strikeout workspaces behave as before. Both items
-need a separate task. Line numbers below are for `HighlightPdfWorkspace.tsx`; the Underline and Strikeout workspaces carry the same code (see the table).
+Found during the capability-flag audit (2026-12-02) and fixed in the markup v1 tools: `/highlight-pdf`, `/underline-pdf`, `/strikeout-pdf`
+(`components/tools/{Highlight,Underline,Strikeout}PdfWorkspace.tsx`). The v2 markup tools, routes, slugs and `processingDisclosure` ("partial-server") are unchanged.
 
-| | Highlight | Underline | Strikeout |
-|---|---|---|---|
-| analyze upload on file load | :521 | :521 | :521 |
-| `markCloudSubmissionInitiated` before it | :520 | :520 | :520 |
-| `ExecutionManager.run` with hard-coded `mode: "auto"` | :844-851 | :849-856 | :852-859 |
-| fall-through job submission | :871 | :887 | :890 |
+### Measured before the fix (local stack, Playwright request log, dev server)
 
-### 1. Unconditional `/api/structure/analyze` upload on file load
+| Scenario (same for all three tools) | Requests |
+|---|---|
+| Load a text PDF | 2x `POST /api/structure/analyze` (two in the dev server, probably StrictMode re-running the effect; not measured in a production build) |
+| Smart apply, manual apply | the 2 analyze requests above; no `/api/markup/*` (client engine) |
+| Scanned PDF load | 2x `POST /api/structure/analyze` + `POST /api/conversion/preview/session` + `GET .../preview/session/:id/page/1` (a server-rendered preview drawn over the local canvas) |
+| Cloud route forced (low `navigator.deviceMemory`, so the safety gate routes to Cloud) | **2x `POST /api/markup/<action>`**, ~7-10 job polls, 1 download |
 
-- Each workspace's file-load effect always POSTs the whole PDF (plus any `file_password`) to `/api/structure/analyze`
-  ([HighlightPdfWorkspace.tsx:489-522](components/tools/HighlightPdfWorkspace.tsx:489)) and marks the file as cloud-submitted just before the request
-  (:520). It does not look at a processing mode, because these workspaces have no Execution Venue selector: `ExecutionManager.run` is called with
-  `mode: "auto"` hard-coded (:851).
-- Consequence: a user cannot keep the file on their device in v1 markup. The upload happens before they choose anything, and
-  `markCloudSubmissionInitiated` (`lib/security/pdfInputPreparation.ts`) then makes Device-only unavailable for that source.
-- The request is gated only by `assertCloudProcessingAuthorized` (:519), which is why the route has `protectedPdfPolicy: "cloud-consent"`.
-  Unprotected PDFs are uploaded with no prompt.
-- With the backend down the call fails and the workspace shows an "Analysis unavailable" banner (:1019); manual and smart modes still run in the
-  browser (Apply is not gated on the analysis, :1169). So the capability flags (`workspaceOffline: true`) are defensible, but the privacy behaviour
-  is only disclosed as `partial-server`.
-- Possible fixes for the follow-up task: add a mode selector and skip analysis in Device mode, or request analysis lazily (only when the user picks
-  Smart on a page that needs it), or make the analysis a client-side text-layer check.
+So the file was uploaded on load before the user chose anything, and the double submission was real for all three tools.
 
-### 2. Possible double submission through CloudExecutor (read from code, not run)
+### What the analysis fed
 
-- In Auto mode, when the client engine throws (or the safety gate rejects the file size/WASM), `ExecutionManager.run` falls back to
-  `CloudExecutor.execute` ([ExecutionManager.ts:318](lib/execution/ExecutionManager.ts:318), safety-gate path at :376). For `highlight`,
-  `underline` and `strikeout` that posts the file and all `params` (boxes, mode) to `/api/markup/<action>` via `uploadAndDownloadFile`
-  ([CloudExecutor.ts:107](lib/execution/CloudExecutor.ts:107), endpoint map :332-348). That endpoint creates an async markup job.
-- The workspace only handles the client result (`if (result.executionMode === "client")`, :857). For any other result it falls through and calls its
-  own `submit*Job` (:871), which POSTs the same file, boxes and mode to the same `/api/markup/<action>` endpoint again (:131-168).
-- Net effect on that path: two job-creating requests for one user click, and the `ExecutionManager` result (a cloud blob that is not used) is
-  discarded. Whether the first request creates a billable or queued job, and what `uploadAndDownloadFile` does with a job-JSON response when it
-  expects a PDF, was not tested. Verify against the local stack (force a client failure, e.g. `NEXT_PUBLIC_HYBRID_ENABLE_HIGHLIGHT=false`, and
-  count `/api/markup/highlight` POSTs) before choosing between: skipping `ExecutionManager`'s cloud fallback with `allowFallback: false` and keeping
-  the workspace's own job flow, or consuming the `ExecutionManager` result instead of re-submitting.
+The `/api/structure/analyze` response (per-page kind text/scanned/mixed/blank, word count) drove only: the "Page N is ..." banner, disabling Smart mode on
+scanned or blank pages (and auto-switching to Manual), routing "smart on a scanned page" to the OCR job, and enabling the server preview image for scanned
+pages. Nothing in the manual or smart client path depended on it.
+
+### Fix
+
+- **No server call on load.** `hooks/useMarkupPageAnalysis.ts` + `lib/markup/pageAnalysis.ts` read the current page's text layer with pdf.js in the browser
+  (shared by all three workspaces). A page with no selectable text is classified "scanned": Smart is disabled, the tool switches to Manual, and the banner offers
+  "Recognize Text (uploads this file to Platen Cloud)". "Mixed" and "blank" are no longer distinguished (a blank page is treated as having no text).
+- **Cloud OCR only on explicit upload.** Choosing OCR mode requests nothing; the OCR note says saving uploads the file, and the button reads "Upload & Save ...".
+  The existing `assertCloudProcessingAuthorized` / cloud-consent dialog for protected input still gates the submission.
+- **Server scanned-page preview removed.** The local canvas already renders the page; the preview session upload was redundant (a test checks the scanned page still renders).
+- **One submission.** `ExecutionOptions.cloudSubmission: "caller"` (new, default `"manager"`) makes `ExecutionManager` decide the route but not send the Cloud request;
+  the workspace's own job flow (progress, polling, download) is the only submitter. Result: `cloudSubmissionDeferred: true`.
+
+### Tests
+
+`tests/markup-v1-network.spec.ts` (per tool: zero `/api/structure|markup` requests on load; smart and manual apply succeed with every `/api/*` request aborted; scanned PDF makes
+no request until the user uploads, then exactly one POST; a forced Cloud route makes exactly one POST), `tests/unit/cloudSubmissionOwnership.test.ts`,
+`tests/unit/markupPageAnalysis.test.ts`. `tests/security/milestone-1/protected-input-privacy.spec.ts` now asserts that route authorization sends nothing.
