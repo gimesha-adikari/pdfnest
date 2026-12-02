@@ -1,4 +1,4 @@
-import { Page, expect } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 import fs from 'fs';
 import { authenticateProUser } from './auth';
 
@@ -211,6 +211,32 @@ export class PdfToolHelper {
   }
 
   /**
+   * Locates the primary action button by role and accessible name, anywhere on the page
+   * (no dependency on a <main> wrapper). Labels vary per tool, e.g. "Optimize and Compress PDF",
+   * so the default matches an action verb anywhere in the name. Pass a string or RegExp
+   * to target a specific label.
+   */
+  actionButton(customName?: string | RegExp): Locator {
+    if (customName) {
+      const name =
+        typeof customName === 'string'
+          ? new RegExp(customName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+          : customName;
+      return this.page.getByRole('button', { name }).first();
+    }
+
+    // Prefer the primary-styled button; fall back to a verb match on the accessible name.
+    const primary = this.page.locator('button.from-indigo-500').first();
+    const verbs =
+      /\b(merge|compress|convert|process|split|rotate|delete|protect|lock|unlock|repair|watermark|extract|create|save|stamp|update|redact|apply|crop|reorder|generate|analy[sz]e|optimi[sz]e)\b/i;
+    const byRole = this.page
+      .getByRole('button', { name: verbs })
+      .filter({ hasNot: this.page.locator('[aria-haspopup], [aria-expanded]') })
+      .first();
+    return primary.or(byRole).first();
+  }
+
+  /**
    * Clicks the primary action button to start processing.
    */
   async clickAction(customButtonText?: string): Promise<void> {
@@ -221,18 +247,7 @@ export class PdfToolHelper {
       await dismissAdBtn.click();
     }
 
-    let actionBtn;
-    if (customButtonText) {
-      actionBtn = this.page.locator(`button:has-text("${customButtonText}")`).first();
-    } else {
-      actionBtn = this.page.locator('main button.from-indigo-500').first();
-      const primaryCount = await actionBtn.count();
-      if (primaryCount === 0) {
-        actionBtn = this.page.locator('main button').filter({
-          hasText: /^(Merge|Compress|Convert|Process|Split|Rotate|Delete|Protect|Unlock|Repair|Watermark|Extract|Create|Save|Add|Stamp|Update|Redact|Sign|Apply)/i
-        }).first();
-      }
-    }
+    const actionBtn = this.actionButton(customButtonText);
 
     await actionBtn.waitFor({ state: 'visible', timeout: 15000 });
     await expect(actionBtn).toBeEnabled({ timeout: 20000 });
@@ -255,7 +270,7 @@ export class PdfToolHelper {
         this.retryAttemptCount++;
         console.log(`[PdfToolHelper] Navigation timeout (attempt 1/1), checking for rate limit retry...`);
         await this.page.waitForTimeout(3000);
-        const actionBtn = this.page.locator('main button.from-indigo-500, main button:has-text("Convert"), main button:has-text("Process")').first();
+        const actionBtn = this.actionButton();
         if (await actionBtn.isVisible()) {
           console.log(`[PdfToolHelper] Retrying action click after backoff...`);
           await actionBtn.click();

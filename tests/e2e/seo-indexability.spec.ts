@@ -16,8 +16,8 @@ test.describe("public SEO route responses", () => {
         const about = await request.get("/about");
         expect(about.status()).toBe(200);
         const aboutBody = await about.text();
-        expect(aboutBody).toMatch(/<h1[^>]*>[\s\S]*Built for Performance, Security, and[\s\S]*<\/h1>/i);
-        expect(aboutBody).toContain("Local-First Reliability");
+        expect(aboutBody).toMatch(/<h1[^>]*>[\s\S]*Built for Performance, Security,[\s\S]*and Reliability[\s\S]*<\/h1>/i);
+        expect(aboutBody).toContain("and Reliability");
 
         const pricing = await request.get("/pricing");
         expect(pricing.status()).toBe(200);

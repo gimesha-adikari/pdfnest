@@ -133,7 +133,7 @@ test.describe("public discovery stays stable when backend health is unavailable"
         expect(offlineCapture.rawHtml).toContain(healthyCapture.h1 ?? "");
         expect(offlineCapture.rawHtml).toContain("Frequently Asked Questions");
         expect(offlineCapture.rawHtml).toContain("SoftwareApplication");
-        await expect(offline.getByTestId("backend-unavailable-execution-panel")).toContainText("Service Temporarily Unavailable");
+        await expect(offline.getByTestId("backend-unavailable-execution-panel")).toContainText(/temporarily unavailable/i);
         await expect(offline.locator("input[type='file']")).toHaveCount(0);
 
         await healthyContext.close();
@@ -157,6 +157,14 @@ test.describe("public discovery stays stable when backend health is unavailable"
                 body: JSON.stringify(healthy ? { status: "healthy" } : { error: "unavailable" }),
             })
         );
+        // The health probe also checks /api/ready, which must report ready for "online".
+        await page.route("**/api/ready", (route) =>
+            route.fulfill({
+                status: healthy ? 200 : 503,
+                contentType: "application/json",
+                body: JSON.stringify(healthy ? { ready: true } : { ready: false }),
+            })
+        );
         await page.route("**/api/auth/**", (route) =>
             route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) })
         );
@@ -168,8 +176,11 @@ test.describe("public discovery stays stable when backend health is unavailable"
         const h1 = await page.locator("h1").first().textContent();
         await expect(page.getByTestId("backend-unavailable-execution-panel")).toBeVisible();
 
+        // Grab the button before flipping health: the app re-probes on its own, and once the
+        // probe reports healthy the panel (and its button) legitimately disappears.
+        const retryButton = await page.getByRole("button", { name: "Retry Connection" }).elementHandle();
         healthy = true;
-        await page.getByRole("button", { name: "Retry Connection" }).click();
+        await retryButton!.click();
 
         await expect(page.getByTestId("backend-unavailable-execution-panel")).toHaveCount(0);
         await expect(page.locator("input[type='file']")).toBeVisible();

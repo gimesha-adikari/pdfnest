@@ -263,7 +263,9 @@ test.describe('Backend Outage Resilience & Offline-Capable UX Suite', () => {
 
         // Main navbar and brand should render normally
         await expect(page.locator('header')).toBeVisible();
-        await expect(page.getByText('Free PDF Tools')).toBeVisible();
+        // The "Free PDF Tools" wording only exists in the page title, so assert that instead.
+        await expect(page).toHaveTitle(/Free PDF Tools/);
+        await expect(page.getByRole('link', { name: /PLATEN/i }).first()).toBeVisible();
         expect(pageErrors.length).toBe(0);
     });
 
