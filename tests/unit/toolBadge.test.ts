@@ -21,7 +21,16 @@ assert.equal(normalizeTool({ ...base })?.badge, undefined);
 assert.equal(normalizeTool({ ...base, badge: "" })?.badge, undefined);
 assert.equal(normalizeTool({ ...base, badge: " OCR " })?.badge, "OCR");
 assert.equal(normalizeTool({ ...base, Badge: "Scanned PDFs" })?.badge, "Scanned PDFs");
-assert.ok(NAV_TOOLS_FALLBACK.every((tool) => tool.badge === undefined), "the bundle must not set badges");
+
+// Bundled badges (the V2 tools) survive when the backend record has none; the backend value wins when present.
+const bundledV2 = NAV_TOOLS_FALLBACK.find((tool) => tool.href === "/highlight-pdf-v2");
+assert.ok(bundledV2?.badge, "the bundled V2 tool should carry a badge");
+const v2Raw = { href: "/highlight-pdf-v2", title: "T", description: "D", category: "edit" };
+assert.equal(normalizeTool(v2Raw)?.badge, bundledV2?.badge);
+assert.equal(normalizeTool({ ...v2Raw, badge: null })?.badge, bundledV2?.badge);
+assert.equal(normalizeTool({ ...v2Raw, badge: "  " })?.badge, bundledV2?.badge);
+assert.equal(normalizeTool({ ...v2Raw, badge: "Custom" })?.badge, "Custom");
+assert.equal(normalizeTool({ ...base, href: "/merge-pdf" })?.badge, undefined, "tools without a bundled badge stay without one");
 
 // Icons: a generic CMS "FileText" does not hide a bundled icon, and the category icon is the fallback
 assert.equal(normalizeTool({ ...base, href: "/pdf-to-markdown", iconName: "FileText" })?.iconName, "FileCode");
