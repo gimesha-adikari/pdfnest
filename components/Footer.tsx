@@ -83,20 +83,6 @@ export default function Footer() {
                                 >
                                     PLATEN
                                 </span>
-
-                                <span
-                                    className="
-                                        mt-1
-                                        font-mono
-                                        text-[9px]
-                                        uppercase
-                                        leading-none
-                                        tracking-wider
-                                        text-[var(--muted-foreground)]
-                                    "
-                                >
-                                    CORE v2.0
-                                </span>
                             </div>
                         </Link>
 
@@ -105,7 +91,7 @@ export default function Footer() {
                         </p>
 
                         <p className="font-mono text-[11px] text-[var(--muted-foreground)]">
-                            © {new Date().getFullYear()} Platen Engine. All rights reserved.
+                            © {new Date().getFullYear()} Platen PDF. All rights reserved.
                         </p>
                     </div>
 
@@ -287,7 +273,7 @@ export default function Footer() {
                                 text-[var(--foreground)]
                             "
                         >
-                            LEGAL & SECURE
+                            LEGAL & SECURITY
                         </span>
 
                         <div className="flex flex-col gap-1.5 text-xs text-[var(--muted)]">
@@ -363,35 +349,20 @@ export default function Footer() {
                                 text-[var(--foreground)]
                             "
                         >
-                            SYSTEM
+                            SERVICE STATUS
                         </span>
 
-                        <div className="mt-1 flex items-center gap-2">
-                            <div className="h-2 w-2 rounded-full bg-[var(--muted)]"/>
-
-                            <span
-                                className="
-                                    font-mono
-                                    text-xs
-                                    font-medium
-                                    text-[var(--muted)]
-                                "
-                            >
-                                Service availability varies
-                            </span>
-                        </div>
-
-                        <div
+                        <p
                             className="
-                                mt-2
                                 font-mono
                                 text-[11px]
                                 leading-relaxed
                                 text-[var(--muted-foreground)]
                             "
                         >
-                            This is not a live service monitor.
-                        </div>
+                            If cloud processing is unavailable, a notice appears at the top of the page.
+                            Tools that run in your browser keep working.
+                        </p>
                     </div>
                 </div>
             </div>

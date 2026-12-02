@@ -217,7 +217,7 @@ export function Counter() {
 
     // ─── TEST 12: Genuine Network Failure returns CLOUD_UNAVAILABLE ───────────
     CloudExecutor.execute = async () => {
-        const netErr = new Error("PDFNest processing service is currently unavailable.") as any;
+        const netErr = new Error("Platen PDF processing service is currently unavailable.") as any;
         netErr.status = 0;
         const execErr = new ExecutionError("CLOUD_UNAVAILABLE", netErr.message, netErr);
         execErr.status = 0;

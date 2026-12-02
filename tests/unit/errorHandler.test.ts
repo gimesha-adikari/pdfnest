@@ -94,8 +94,8 @@ const tests: Array<[string, () => void]> = [
     }],
 
     ["getFriendlyErrorMessage reports a connection problem for non-Error values", () => {
-        assert.equal(getFriendlyErrorMessage("just a string"), "Unable to connect to PDFNest.");
-        assert.equal(getFriendlyErrorMessage({ status: 500 }), "Unable to connect to PDFNest.");
+        assert.equal(getFriendlyErrorMessage("just a string"), "Unable to connect to Platen PDF.");
+        assert.equal(getFriendlyErrorMessage({ status: 500 }), "Unable to connect to Platen PDF.");
     }],
 
     ["handleClientError notifies with the friendly message and returns it", () => {
@@ -134,9 +134,9 @@ const tests: Array<[string, () => void]> = [
 
         const returned = handleClientError("just a string");
 
-        assert.equal(returned, "Unable to connect to PDFNest.");
+        assert.equal(returned, "Unable to connect to Platen PDF.");
         assert.equal(toasts.length, 1);
-        assert.equal(toasts[0].message, "Unable to connect to PDFNest.");
+        assert.equal(toasts[0].message, "Unable to connect to Platen PDF.");
     }],
 
     ["handleClientError throws on nullish input (known gap: no nullish guard)", () => {

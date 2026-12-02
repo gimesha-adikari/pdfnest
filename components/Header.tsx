@@ -121,20 +121,6 @@ export default function Header() {
                             >
                                 PLATEN
                             </span>
-
-                            <span
-                                className="
-                                    mt-1
-                                    text-[9px]
-                                    font-mono
-                                    uppercase
-                                    leading-none
-                                    tracking-wider
-                                    text-[var(--muted-foreground)]
-                                "
-                            >
-                                CORE v2.0
-                            </span>
                         </div>
                     </Link>
 

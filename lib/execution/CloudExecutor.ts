@@ -142,6 +142,7 @@ function isNetworkOrServiceUnavailable(err: any): boolean {
     if (typeof err.status === "number" && err.status >= 502 && err.status <= 504) return true;
     const msg = typeof err.message === "string" ? err.message.toLowerCase() : "";
     if (
+        msg === "platen pdf processing service is currently unavailable." ||
         msg === "pdfnest processing service is currently unavailable." ||
         msg === "network transport failure" ||
         msg.includes("econnrefused") ||

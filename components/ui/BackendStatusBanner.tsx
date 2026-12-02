@@ -36,9 +36,9 @@ export default function BackendStatusBanner() {
                     <CloudOff size={15} className="text-amber-500 shrink-0" />
                     <span>
                         {status === "degraded" ? (
-                            <><strong>PDFNest cloud processing is temporarily unavailable.</strong> Required backend dependencies are not ready. Local browser tools remain available.</>
+                            <><strong>Platen PDF cloud processing is temporarily unavailable.</strong> Required backend dependencies are not ready. Local browser tools remain available.</>
                         ) : (
-                            <><strong>PDFNest cloud service is unreachable.</strong> Local browser tools remain available.</>
+                            <><strong>Platen PDF cloud service is unreachable.</strong> Local browser tools remain available.</>
                         )}
                     </span>
                 </div>

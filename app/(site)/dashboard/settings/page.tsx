@@ -172,7 +172,7 @@ export default function SettingsPage() {
             const url = window.URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;
-            link.download = "pdfnest-account-data.json";
+            link.download = "platen-account-data.json";
             document.body.appendChild(link);
             link.click();
             link.remove();

@@ -157,7 +157,7 @@ export class ExecutionManager {
                     } else if (!clientSupported) {
                         throw new ExecutionError(
                             "BACKEND_UNAVAILABLE",
-                            "This tool requires the PDFNest processing service, which is currently unavailable.",
+                            "This tool requires the Platen PDF processing service, which is currently unavailable.",
                             err
                         );
                     }

@@ -164,11 +164,11 @@ export default function Home() {
                                     ? "FREE PDF PROCESSING"
                                     : !isLoading && isLoggedIn
                                     ? isProUser
-                                        ? content.heroBadgePro || "PLATEN_CORE_v2.0 • PRO_ACTIVE"
+                                        ? content.heroBadgePro || "PRO PLAN"
                                         : isPlusUser
-                                            ? content.heroBadgePlus || "PLATEN_CORE_v2.0 • PLUS_ACTIVE"
-                                            : content.heroBadgeFree || "PLATEN_CORE_v2.0 • FREE_TIER"
-                                    : content.heroBadgeGuest || "PLATEN_CORE_v2.0 • DOCUMENT_ENGINE"}
+                                            ? content.heroBadgePlus || "PLUS PLAN"
+                                            : content.heroBadgeFree || "FREE PLAN"
+                                    : content.heroBadgeGuest || "PDF TOOLS"}
                             </span>
                         </div>
 

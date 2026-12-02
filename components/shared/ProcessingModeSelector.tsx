@@ -58,7 +58,7 @@ export function ProcessingModeSelector({
                 </div>
                 <p className="text-xs text-[color:var(--muted)] mt-1">
                     {isCloudOffline
-                        ? "This tool requires server-side binary processing, but the PDFNest backend is currently unavailable."
+                        ? "This tool requires server-side binary processing, but the Platen PDF backend is currently unavailable."
                         : "This tool requires server-side binary processing and runs on Platen Cloud."}
                 </p>
             </div>

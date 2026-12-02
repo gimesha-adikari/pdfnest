@@ -256,7 +256,7 @@ async function handleAxiosError(error: unknown): Promise<never> {
 
     if (!response) {
         backendHealth.markOffline(error.message || "Network transport failure");
-        const clientErr = new Error("PDFNest processing service is currently unavailable.") as ClientError;
+        const clientErr = new Error("Platen PDF processing service is currently unavailable.") as ClientError;
         clientErr.status = 0;
         clientErr.raw = error;
         throw clientErr;
@@ -519,7 +519,7 @@ export async function fetchJson<T = unknown>(endpoint: string, options: RequestI
     } catch (networkError: unknown) {
         const message = networkError instanceof Error ? networkError.message : "Failed to connect to backend";
         backendHealth.markOffline(message);
-        const clientErr = new Error("PDFNest processing service is currently unavailable.") as ClientError;
+        const clientErr = new Error("Platen PDF processing service is currently unavailable.") as ClientError;
         clientErr.status = 0;
         clientErr.raw = networkError;
         throw clientErr;
@@ -604,7 +604,7 @@ export async function fetchBlob(endpoint: string, options: RequestInit = {}): Pr
     } catch (networkError: unknown) {
         const message = networkError instanceof Error ? networkError.message : "Failed to connect to backend";
         backendHealth.markOffline(message);
-        const clientErr = new Error("PDFNest processing service is currently unavailable.") as ClientError;
+        const clientErr = new Error("Platen PDF processing service is currently unavailable.") as ClientError;
         clientErr.status = 0;
         clientErr.raw = networkError;
         throw clientErr;

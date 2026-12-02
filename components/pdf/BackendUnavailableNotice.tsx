@@ -67,7 +67,7 @@ export default function BackendUnavailableNotice({
                                 : `${toolName} requires a Worker document-processing capability whose readiness could not be confirmed. Other Backend services are evaluated separately. Device processing remains available where supported.`
                             : isDegraded
                                 ? `${toolName} requires backend dependencies that are currently not ready. Device processing remains available where supported.`
-                                : `${toolName} requires the PDFNest backend processing service, which is currently unreachable.${error ? ` ${error}` : ""}`}
+                                : `${toolName} requires the Platen PDF processing service, which is currently unreachable.${error ? ` ${error}` : ""}`}
                 </p>
             </div>
 

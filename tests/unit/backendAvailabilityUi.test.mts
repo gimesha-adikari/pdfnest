@@ -142,7 +142,7 @@ assert.equal(tracker.backendHealth.getState().readiness, "not_ready");
 assert.equal(document.getElementById("submit"), null, "ready dependencies are required for cloud tools");
 assert.equal((document.getElementById("local") as HTMLButtonElement).disabled, false, "Device processing remains available");
 assert.match(document.body.textContent!, /Required backend dependencies are not ready/);
-assert.doesNotMatch(document.body.textContent!, /PDFNest cloud service is unreachable/);
+assert.doesNotMatch(document.body.textContent!, /Platen PDF cloud service is unreachable/);
 assert.notEqual(document.getElementById("backend-status-banner"), null);
 assert.equal((document.getElementById("catalog-local") as HTMLButtonElement).disabled, false);
 assert.equal((document.getElementById("catalog-cloud") as HTMLButtonElement).disabled, true);
@@ -190,7 +190,8 @@ for (const status of ["unknown", "checking", "online", "degraded", "offline"] as
     for (const Component of [Footer, Contact]) {
         const text = renderToStaticMarkup(React.createElement(Component));
         assert.doesNotMatch(text, /all systems operational|services are operating normally|zero-trust sandbox ready|animate-pulse/i);
-        assert.match(text, /not a live service monitor/i);
+        if (Component === Footer) assert.match(text, /a notice appears at the top of the page/i);
+        else assert.match(text, /not a live service monitor/i);
     }
 }
 dom.window.close();

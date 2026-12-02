@@ -29,7 +29,7 @@ export function getFriendlyErrorMessage(error: unknown): string {
             lowerMsg === "network error" ||
             lowerMsg === "econnrefused"
         ) {
-            return "PDFNest processing service is currently unavailable. Please check your connection or switch to local processing.";
+            return "Platen PDF processing service is currently unavailable. Please check your connection or switch to local processing.";
         }
 
         try {
@@ -67,7 +67,7 @@ export function getFriendlyErrorMessage(error: unknown): string {
         return err.message;
     }
 
-    return "Unable to connect to PDFNest.";
+    return "Unable to connect to Platen PDF.";
 }
 
 export function handleClientError(error: unknown): string {

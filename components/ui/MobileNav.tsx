@@ -222,9 +222,6 @@ export default function MobileNav() {
                                 <h2 id="mobile-nav-title" className="text-base font-bold tracking-tight text-[var(--foreground)]">
                                     PLATEN
                                 </h2>
-                                <p className="text-[10px] font-mono text-[var(--muted-foreground)] uppercase">
-                                    CORE v2.0
-                                </p>
                             </div>
 
                             <button

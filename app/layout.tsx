@@ -13,6 +13,7 @@ import { SITE_META_DESCRIPTION } from "@/lib/processingCopy";
 import SkipToContent from "@/components/ui/SkipToContent";
 
 const SITE_URL = getSiteUrl();
+const SITE_OG_TITLE = "Platen PDF - Free PDF Tools Online";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -27,7 +28,7 @@ const geistMono = Geist({
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     title: {
-        default: "Platen PDF - Free PDF Tools Online",
+        default: SITE_OG_TITLE,
         template: "%s | Platen PDF",
     },
     description: SITE_META_DESCRIPTION,
@@ -44,6 +45,18 @@ export const metadata: Metadata = {
         telephone: false,
     },
     referrer: "origin-when-cross-origin",
+    openGraph: {
+        siteName: "Platen PDF",
+        type: "website",
+        locale: "en_US",
+        title: SITE_OG_TITLE,
+        description: SITE_META_DESCRIPTION,
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: SITE_OG_TITLE,
+        description: SITE_META_DESCRIPTION,
+    },
 };
 
 export default function RootLayout({
