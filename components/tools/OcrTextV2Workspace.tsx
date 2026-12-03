@@ -22,6 +22,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { useSharedTool } from "@/app/(site)/[toolId]/ClientToolLayout";
 import PdfToolHero from "@/components/pdf/PdfToolHero";
+import OcrLimitsNotice from "@/components/tools/OcrLimitsNotice";
 import OcrLanguagePicker from "@/components/tools/OcrLanguagePicker";
 import { languageLabel } from "@/lib/languagePresentation";
 import { assertCloudProcessingAuthorized } from "@/lib/security/pdfInputPreparation";
@@ -113,7 +114,7 @@ function statusLabel(state: OcrTextV2State): string {
 }
 
 export default function OcrTextV2Workspace() {
-    const { openAuthModal, requireAuth, isAuthenticated, isLoading: isAuthLoading } = useAuth();
+    const { openAuthModal, isLoading: isAuthLoading } = useAuth();
     const { file, setFile, toolId } = useSharedTool();
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -139,7 +140,7 @@ export default function OcrTextV2Workspace() {
     const active = state === "SUBMITTING" || state === "QUEUED" || state === "RUNNING" || state === "CANCELLING";
     const languageFallback = state === "FAILED" && errorCodeValue === "LANGUAGE_DETECTION_UNCERTAIN";
     const languageReady = language !== "" && (!languageFallback || language !== "auto");
-    const canSubmit = Boolean(file && isAuthenticated && languageReady && capabilities && (state === "FILE_READY" || languageFallback));
+    const canSubmit = Boolean(file && languageReady && capabilities && (state === "FILE_READY" || languageFallback));
     const selectedLanguageName = useMemo(
         () => language === "auto"
             ? "Detect automatically"
@@ -318,7 +319,7 @@ export default function OcrTextV2Workspace() {
     }, [canSubmit, capabilities, file, language, persistResume, routingPolicy, router, toolId]);
 
     const handleSubmit = () => {
-        requireAuth(() => { void submit(); });
+        void submit();
     };
 
     const cancel = useCallback(async () => {
@@ -398,13 +399,11 @@ export default function OcrTextV2Workspace() {
             : "We couldn't load the available OCR languages.";
     const submitDisabledReason = !file
         ? "Choose a PDF first"
-        : !isAuthenticated
-            ? "Sign in required"
-            : !capabilities
-                ? "Languages unavailable"
-                : !languageReady
-                    ? "Choose at least one language"
-                    : "";
+        : !capabilities
+            ? "Languages unavailable"
+            : !languageReady
+                ? "Choose at least one language"
+                : "";
 
     return (
         <>
@@ -424,7 +423,7 @@ export default function OcrTextV2Workspace() {
                                 <div className="min-w-0">
                                     <p className="truncate text-sm font-bold text-[color:var(--foreground)]">{fileName}</p>
                                     {file && <p className="mt-1 text-xs text-[color:var(--muted)]">{(file.size / 1024 / 1024).toFixed(2)} MB · PDF</p>}
-                                    {!file && jobId && <p className="mt-1 text-xs text-[color:var(--muted)]">Resuming a durable OCR job</p>}
+                                    {!file && jobId && <p className="mt-1 text-xs text-[color:var(--muted)]">Resuming your OCR job</p>}
                                 </div>
                             </div>
                         </div>
@@ -434,6 +433,8 @@ export default function OcrTextV2Workspace() {
                             </button>
                         )}
                     </div>
+
+                    <OcrLimitsNotice kind="pdf" maxLanguages={capabilities?.language_policy?.max_languages} />
 
                     {!file && !jobId && (
                         <div className="mt-7 rounded-2xl border border-dashed border-indigo-500/40 bg-indigo-500/5 p-7 text-center">
@@ -459,8 +460,6 @@ export default function OcrTextV2Workspace() {
                                     <div className="mt-5 flex items-center gap-2 text-sm text-[color:var(--muted)]"><Loader2 className="animate-spin" size={16} /> Loading available languages…</div>
                                 ) : capabilityError ? (
                                     <div className="mt-5 space-y-3"><p className="text-xs text-rose-600">{capabilityErrorMessage}</p>{capabilityRequiresAuth ? <button type="button" onClick={() => openAuthModal("login")} className="inline-flex items-center gap-2 rounded-xl border border-indigo-500/40 px-3 py-2 text-xs font-semibold text-indigo-600"><ShieldCheck size={14} /> Sign in</button> : <button type="button" onClick={() => void loadCapabilities()} className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] px-3 py-2 text-xs font-semibold"><RefreshCw size={14} /> Try again</button>}</div>
-                                ) : !isAuthenticated ? (
-                                    <div className="mt-5 space-y-3"><p className="text-sm font-semibold text-rose-600">Sign in to process this document.</p><button type="button" onClick={() => openAuthModal("login")} className="inline-flex items-center gap-2 rounded-xl border border-indigo-500/40 px-3 py-2 text-xs font-semibold text-indigo-600"><ShieldCheck size={14} /> Sign in</button></div>
                                 ) : (
                                     <OcrLanguagePicker languages={capabilities?.languages || []} value={language} onChange={setLanguage} disabled={!capabilities || active} />
                                 )}
