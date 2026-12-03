@@ -46,6 +46,7 @@ const CLIENT_ENGINE_KEYS: Record<string, string> = {
     "/strikeout-pdf": "strikeout",
     "/extract-pages": "extract_pages",
     "/flatten-pdf": "flatten",
+    "/compare-pdf": "compare_pdf",
     "/remove-blank-pages": "remove_blank_pages",
     "/extract-pdf-images": "extract_images",
 };

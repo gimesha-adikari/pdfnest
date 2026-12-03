@@ -84,8 +84,8 @@ export function isToolAvailableOffline(tool: ToolItem): boolean {
  * Number of tools whose workspace works with the backend down (`workspaceOffline`).
  * tests/unit/toolCapabilityConsistency.test.ts verifies this against the catalog.
  */
-export const OFFLINE_TOOL_COUNT = 29;
-export const CLIENT_CAPABLE_TOOL_COUNT = 29;
+export const OFFLINE_TOOL_COUNT = 30;
+export const CLIENT_CAPABLE_TOOL_COUNT = 30;
 
 const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     {
@@ -2157,6 +2157,46 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             {
                 question: "Does this upload my PDF?",
                 answer: "Extract Images reads your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
+            },
+        ],
+    },
+    {
+        title: "Compare PDF",
+        description: "Compare the text of two PDFs and see the words added and removed on each page.",
+        href: "/compare-pdf",
+        iconName: "GitCompare",
+        category: "edit",
+        badge: "Runs in your browser",
+        isNew: true,
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
+        clientCapable: true,
+        toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-only",
+        protectedPdfPolicy: "explicit-unlock",
+        seoTitle: "Compare PDF Online Free | See Text Differences Between Two PDFs",
+        seoDescription: "Compare two PDF files word by word and see which text was added or removed on each page. Compares extracted text only, not layout or images. Runs in your browser.",
+        intent: "Users want to see which words changed between two versions of a PDF document.",
+        keywords: ["compare pdf", "compare two pdfs", "pdf diff", "pdf text difference", "find changes between pdf versions", "pdf comparison tool"],
+        related: ["/pdf-to-text", "/merge-pdf", "/image-to-searchable-pdf"],
+        features: ["Word-level diff of the extracted text, page by page", "Inline or side-by-side view of added and removed words", "Summary of pages, added and removed words and page-count difference", "Downloadable HTML or plain-text report", "Runs in your browser"],
+        accept: ".pdf",
+        multiple: true,
+        faq: [
+            {
+                question: "What does Compare PDF compare?",
+                answer: "Only the extracted text, word by word, comparing page N of the first file with page N of the second. Layout, images, fonts, colours and other formatting are not compared.",
+            },
+            {
+                question: "Why does it say my PDF has no text?",
+                answer: "Scanned and image-only PDFs have no text layer to extract. Run them through Image to Searchable PDF or OCR Text first, then compare the results.",
+            },
+            {
+                question: "Are there size limits?",
+                answer: "Each file can have up to 300 pages and 3,000 words on a single page, and 2 million characters of text in total, so your browser does not stall. You can cancel a comparison while it runs.",
+            },
+            {
+                question: "Does this upload my PDFs?",
+                answer: "Compare PDF reads both files in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
             },
         ],
     },

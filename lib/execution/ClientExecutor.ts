@@ -20,6 +20,7 @@ import { executeExtractPages } from "./pdftools/extractPages";
 import { executeFlatten } from "./pdftools/flatten";
 import { executeRemoveListedPages } from "./pdftools/removePages";
 import { executeExtractImages } from "./pdftools/extractImagesClient";
+import { executeCompare } from "./pdftools/compareClient";
 import { executeCodeToPdf } from "./document/codeClient";
 import { executeMarkdownToPdf } from "./document/markdownClient";
 import { verifyProtectedPdfBlob } from "@/lib/security/verifyProtectedPdf";
@@ -58,13 +59,14 @@ export class ClientExecutor {
             "flatten",
             "remove_blank_pages",
             "extract_images",
+            "compare_pdf",
         ].includes(normalized);
     }
 
     static async execute(options: ExecutionOptions): Promise<Blob> {
         // Capture the expectation before any asynchronous work or mutable input metadata.
         const tool = normalizeTool(options.tool);
-        const independentOutput = ["merge", "unlock", "lock", "pdf_to_images", "pdf_to_text", "images_to_pdf", "code_to_pdf", "markdown_to_pdf", "extract_images"].includes(tool);
+        const independentOutput = ["merge", "unlock", "lock", "pdf_to_images", "pdf_to_text", "images_to_pdf", "code_to_pdf", "markdown_to_pdf", "extract_images", "compare_pdf"].includes(tool);
         let password: string | undefined;
         try {
             password = independentOutput ? undefined : options.password || (options.files?.[0] ? getPdfOutputRestorationPassword(options.files[0]) : undefined);
@@ -100,6 +102,10 @@ export class ClientExecutor {
 
         if (normalizedTool === "merge") {
             return await executeMerge(files, options);
+        }
+
+        if (normalizedTool === "compare_pdf") {
+            return await executeCompare(files, params, options.signal, options.onProgress);
         }
 
         if (normalizedTool === "images_to_pdf") {

@@ -16,6 +16,7 @@ const KNOWN_ICON_NAMES = [
     "Layers",
     "FileMinus",
     "ImageDown",
+    "GitCompare",
     "Scissors",
     "Merge",
     "Minimize2",
