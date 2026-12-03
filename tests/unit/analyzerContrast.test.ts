@@ -47,6 +47,12 @@ for (const theme of ["light", "dark"] as const) {
     const check = (name: string, fg: Rgb, bg: Rgb) =>
         assert.ok(ratio(fg, bg) >= min, `${theme}: ${name} is ${ratio(fg, bg).toFixed(2)}:1, needs ${min}:1`);
 
+    // --muted-foreground is the default secondary text colour; it must read on every surface token.
+    const surfaces = ["background", "card", "surface", "surface-elevated", "surface-hover", "surface-secondary"];
+    for (const name of surfaces) check(`--muted-foreground on --${name}`, hex(t["muted-foreground"]), hex(t[name]));
+    check("--muted-foreground on brand tint", hex(t["muted-foreground"]), tint);
+    assert.ok(ratio(hex(t["muted-foreground"]), hex(t["foreground"])) >= 1.5, `${theme}: --muted-foreground stays visibly softer than --foreground`);
+
     // Table headers, "unknown" status badge and version pills sit on the brand tint.
     check("text on brand tint (headers, unknown badge, version pills)", hex(t["muted"]), tint);
     check("body text on brand tint (brief panel)", hex(t["foreground"]), tint);
