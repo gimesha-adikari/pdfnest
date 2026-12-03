@@ -145,6 +145,45 @@ export function normalizeArchitectureComponent(raw: unknown): ArchitectureCompon
 }
 
 /** Keeps well-formed module dependencies (target id and positive count); anything else is dropped. */
+const ENV_STATUSES = ["required", "optional", "unknown"];
+const ENV_EXPOSURES = ["server", "browser-public", "ci"];
+
+/** Normalizes one environment variable entry; the status fields are optional for older results. */
+export function normalizeEnvironmentVariable(vRaw: unknown): EnvironmentVariable | null {
+    if (!vRaw || typeof vRaw !== "object") return null;
+    const v = vRaw as Record<string, unknown>;
+    const name = normalizeString(v.name || v.Name, "");
+    if (!name) return null;
+    const out: EnvironmentVariable = {
+        name,
+        required: normalizeBoolean(v.required ?? v.Required, false),
+        inferredType: normalizeString(v.inferredType || v.InferredType, "string") as EnvironmentVariable["inferredType"],
+        source: normalizeString(v.source || v.Source, ""),
+        references: normalizeArray(v.references || v.References, (ref) => normalizeString(ref)),
+    };
+    if (v.defaultValue != null) out.defaultValue = normalizeString(v.defaultValue);
+    const status = normalizeString(v.status, "");
+    if (ENV_STATUSES.includes(status)) out.status = status as EnvironmentVariable["status"];
+    if (v.hasDefault === true) out.hasDefault = true;
+    const exposure = normalizeString(v.exposure, "");
+    if (ENV_EXPOSURES.includes(exposure)) out.exposure = exposure as EnvironmentVariable["exposure"];
+    if (typeof v.group === "string" && v.group) out.group = v.group;
+    const sources = normalizeArray(v.sources, (sRaw) => {
+        if (!sRaw || typeof sRaw !== "object") return null;
+        const s = sRaw as Record<string, unknown>;
+        const file = normalizeString(s.file, "");
+        if (!file) return null;
+        const line = s.line != null ? normalizeNumber(s.line) : 0;
+        return { file, line: line > 0 ? line : undefined, kind: normalizeString(s.kind, "code") };
+    });
+    if (sources.length > 0) out.sources = sources;
+    if (v.sourceCount != null) {
+        const n = normalizeNumber(v.sourceCount);
+        if (n > 0) out.sourceCount = n;
+    }
+    return out;
+}
+
 export function normalizeDependsOn(raw: unknown): ArchitectureDependency[] | undefined {
     if (!Array.isArray(raw)) return undefined;
     const out: ArchitectureDependency[] = [];
@@ -451,18 +490,10 @@ export function normalizeCanonicalAnalysisResult(raw: unknown): CanonicalAnalysi
 
     const envRaw = (r.environment || r.Environment || {}) as Record<string, unknown>;
     const environment: EnvironmentBlock = {
-        variables: normalizeArray(envRaw.variables || envRaw.Variables, (vRaw) => {
-            if (!vRaw || typeof vRaw !== "object") return null;
-            const v = vRaw as Record<string, unknown>;
-            return {
-                name: normalizeString(v.name || v.Name, ""),
-                required: normalizeBoolean(v.required ?? v.Required, false),
-                inferredType: normalizeString(v.inferredType || v.InferredType, "string") as any,
-                source: normalizeString(v.source || v.Source, ""),
-                references: normalizeArray(v.references || v.References, (ref) => normalizeString(ref)),
-            };
-        }),
+        variables: normalizeArray(envRaw.variables || envRaw.Variables, normalizeEnvironmentVariable),
     };
+    const envExample = normalizeString(envRaw.envExample || envRaw.EnvExample, "");
+    if (envExample) environment.envExample = envExample;
 
     const setupRaw = (r.setup || r.Setup || {}) as Record<string, unknown>;
     const normalizeCmd = (cRaw: unknown): SetupCommand | null => {

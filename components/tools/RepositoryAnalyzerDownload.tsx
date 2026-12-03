@@ -31,6 +31,7 @@ import {
 } from "@/context/RepositoryAnalyzerContext";
 import RepositoryMapExplorer from "./explorers/RepositoryMapExplorer";
 import ArchitectureExplorer from "./explorers/ArchitectureExplorer";
+import EnvironmentTable from "./explorers/EnvironmentTable";
 import FlowExplorer from "./explorers/FlowExplorer";
 import ImpactExplorer from "./explorers/ImpactExplorer";
 import HotspotExplorer from "./explorers/HotspotExplorer";
@@ -381,11 +382,19 @@ export default function RepositoryAnalyzerDownload() {
         md += `## 16. Environment / Deployment\n\n`;
         if (res.environment.variables.length > 0) {
             md += `### Environment Variables\n\n`;
-            md += `| Variable | Inferred Type | Required | Source |\n|---|---|---|---|\n`;
+            md += `| Variable | Type | Status | Exposure | Default | Evidence |\n|---|---|---|---|---|---|\n`;
             res.environment.variables.forEach((v) => {
-                md += `| \`${v.name}\` | \`${v.inferredType}\` | ${v.required ? "Yes" : "No"} | \`${v.source}\` |\n`;
+                const status = v.status ?? (v.required ? "required" : "unknown");
+                const def = v.defaultValue ? `\`${v.defaultValue.replace(/`/g, "'")}\`` : v.hasDefault ? "yes" : "-";
+                const total = v.sourceCount ?? v.references.length;
+                const evidence = total > 1 ? `${v.source} (+${total - 1} more)` : v.source;
+                md += `| \`${v.name}\` | \`${v.inferredType}\` | ${status} | ${v.exposure ?? "server"} | ${def} | \`${evidence}\` |\n`;
             });
             md += `\n`;
+            if (res.environment.envExample) {
+                md += `### Generated .env.example\n\n`;
+                md += `Names only; secret and masked values are never included.\n\n\`\`\`dotenv\n${res.environment.envExample}\`\`\`\n\n`;
+            }
         }
         md += `- **Docker Available:** ${res.deployment.dockerAvailable ? "Yes" : "No"}\n`;
         if (res.deployment.dockerfilePaths.length > 0) {
@@ -925,45 +934,13 @@ export default function RepositoryAnalyzerDownload() {
 
                         {result.environment.variables.length === 0 ? (
                             <p className="text-xs text-[color:var(--muted-foreground)] italic">
-                                No environment variables detected in .env.example or source references.
+                                No environment variables detected in templates, source reads or deployment files.
                             </p>
                         ) : (
-                            <div className="overflow-x-auto rounded-2xl border border-[color:var(--border)]">
-                                <table className="w-full text-left text-xs">
-                                    <thead className="bg-[var(--accent)] text-[color:var(--muted-foreground)] font-semibold border-b border-[color:var(--border)]">
-                                        <tr>
-                                            <th className="p-3">Variable</th>
-                                            <th className="p-3">Inferred Type</th>
-                                            <th className="p-3">Required</th>
-                                            <th className="p-3">Source</th>
-                                            <th className="p-3">Value</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="divide-y divide-[color:var(--border)]">
-                                        {result.environment.variables.map((v, i) => (
-                                            <tr key={i} className="hover:bg-[var(--accent)]/50">
-                                                <td className="p-3 font-mono font-bold text-[color:var(--foreground)]">
-                                                    {v.name}
-                                                </td>
-                                                <td className="p-3">
-                                                    <span className="rounded-md bg-[var(--primary)]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--primary)]">
-                                                        {v.inferredType}
-                                                    </span>
-                                                </td>
-                                                <td className="p-3 text-[color:var(--muted-foreground)]">
-                                                    {v.required ? "Yes" : "No"}
-                                                </td>
-                                                <td className="p-3 font-mono text-[11px] text-[color:var(--muted-foreground)]">
-                                                    {v.source}
-                                                </td>
-                                                <td className="p-3 font-mono text-[10px] text-amber-500">
-                                                    •••••••• (Masked)
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
+                            <EnvironmentTable
+                                variables={result.environment.variables}
+                                envExample={result.environment.envExample}
+                            />
                         )}
                     </div>
                 )}

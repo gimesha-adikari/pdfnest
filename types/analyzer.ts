@@ -75,10 +75,27 @@ export interface EnvironmentVariable {
     inferredType: EnvVarType;
     source: string;
     references: string[];
+    status?: EnvVarStatus;
+    hasDefault?: boolean;
+    exposure?: EnvVarExposure;
+    group?: string;
+    sources?: EnvVarSource[];
+    sourceCount?: number;
+}
+
+export type EnvVarStatus = "required" | "optional" | "unknown";
+export type EnvVarExposure = "server" | "browser-public" | "ci";
+
+export interface EnvVarSource {
+    file: string;
+    line?: number;
+    kind: string;
 }
 
 export interface EnvironmentBlock {
     variables: EnvironmentVariable[];
+    /** Server-generated .env.example text (names only, no secret or masked values). */
+    envExample?: string;
 }
 
 export interface SetupCommand {
