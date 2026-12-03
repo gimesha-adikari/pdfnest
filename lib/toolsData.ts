@@ -689,15 +689,15 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
         faq: [
             {
                 question: "Does this tool preserve the original image layout?",
-                answer: "Yes. The original image is preserved exactly as uploaded, including colors, logos, fonts, spacing, and design elements. OCR is added as a hidden text layer without changing the appearance."
+                answer: "Your images become the pages of the PDF, and OCR text is added as a text layer you can search and copy. Each image is prepared first: it is rotated to match its orientation data, converted to RGB and saved as a 300 DPI PNG. Compare the result with your original."
             },
             {
                 question: "Can I search and copy text from the generated PDF?",
-                answer: "Yes. The generated PDF contains a searchable OCR text layer, allowing you to search, select, and copy text while keeping the original image appearance intact."
+                answer: "Yes. The generated PDF has an OCR text layer, so you can search, select and copy the recognized text."
             },
             {
                 question: "Will the PDF look different from my uploaded image?",
-                answer: "No. The visual appearance remains virtually identical to the original image. The OCR process only adds an invisible searchable text layer behind the image."
+                answer: "It can, slightly. Images are re-encoded before OCR (orientation applied, converted to RGB, saved as PNG), so transparency or color profiles may not carry over."
             },
             {
                 question: "What image formats are supported?",
@@ -705,7 +705,7 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             },
             {
                 question: "What languages does OCR support?",
-                answer: "OCR language support depends on the installed OCR engine languages. Most major global languages can be recognized accurately when the corresponding language packs are available."
+                answer: "The language list in the tool shows the languages installed on our server, plus an Auto detect option."
             }
         ]
     },
