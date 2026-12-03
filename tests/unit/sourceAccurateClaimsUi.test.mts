@@ -75,6 +75,9 @@ const common = {
     "next/navigation": { useRouter: () => ({ replace: empty }) },
     "lucide-react": new Proxy({}, { get: () => empty }),
     "@/components/ui/Logo": component(empty),
+    // Footer primitives are rendered for real (they only depend on react, clsx and lucide-react).
+    "@/components/ui/Badge": load("components/ui/Badge.tsx", {}),
+    "@/components/ui/Wordmark": load("components/ui/Wordmark.tsx", {}),
     "@/components/subscription/PlanButtons": component(empty),
     "@/components/ui/EmailButton": { EmailButton: empty },
     "@/components/legal/ContactCard": component(empty),
