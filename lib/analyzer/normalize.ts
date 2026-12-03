@@ -20,6 +20,7 @@ import type {
     GraphMetrics,
     IntelligenceAnalysis,
     ArchitectureComponent,
+    ArchitectureDependency,
     ExecutionFlow,
     ImpactAnalysis,
     HotspotScore,
@@ -136,7 +137,25 @@ export function normalizeArchitectureComponent(raw: unknown): ArchitectureCompon
         tier: normalizeString(r.tier || r.Tier, "API") as any,
         confidence: normalizeConfidence(r.confidence || r.Confidence),
         evidence: normalizeArray(r.evidence || r.Evidence, (ev) => normalizeEvidence(ev)),
+        path: typeof r.path === "string" && r.path ? r.path : undefined,
+        fileCount: typeof r.fileCount === "number" ? r.fileCount : undefined,
+        importedBy: typeof r.importedBy === "number" ? r.importedBy : undefined,
+        dependsOn: normalizeDependsOn(r.dependsOn),
     };
+}
+
+/** Keeps well-formed module dependencies (target id and positive count); anything else is dropped. */
+export function normalizeDependsOn(raw: unknown): ArchitectureDependency[] | undefined {
+    if (!Array.isArray(raw)) return undefined;
+    const out: ArchitectureDependency[] = [];
+    for (const item of raw) {
+        if (!item || typeof item !== "object") continue;
+        const d = item as Record<string, unknown>;
+        if (typeof d.targetId === "string" && d.targetId && typeof d.imports === "number" && d.imports > 0) {
+            out.push({ targetId: d.targetId, imports: d.imports });
+        }
+    }
+    return out.length > 0 ? out : undefined;
 }
 
 export function normalizeExecutionFlow(raw: unknown): ExecutionFlow | null {

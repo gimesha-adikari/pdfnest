@@ -161,6 +161,8 @@ export interface ComponentDescription {
     name: string;
     role: string;
     factIds?: string[];
+    /** Modules this component imports from, most imports first. */
+    dependsOn?: { name: string; imports: number }[];
 }
 
 export interface DataFlowStep {
@@ -438,13 +440,26 @@ export type ComponentTier =
     | "Worker"
     | "Storage"
     | "Database"
-    | "Deployment";
+    | "Deployment"
+    | "Module";
+
+export interface ArchitectureDependency {
+    /** Entity id of the module imported, for example "dir:internal/store". */
+    targetId: string;
+    /** Number of resolved import edges from this module to the target. */
+    imports: number;
+}
 
 export interface ArchitectureComponent {
     entityId: string;
     tier: ComponentTier;
     confidence: EpistemicConfidence;
     evidence?: Evidence[];
+    /** Module-level fields; present only for components derived from import edges. */
+    path?: string;
+    fileCount?: number;
+    importedBy?: number;
+    dependsOn?: ArchitectureDependency[];
 }
 
 export interface FlowStep {

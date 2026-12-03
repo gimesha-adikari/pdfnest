@@ -7,6 +7,38 @@ interface ArchitectureExplorerProps {
     result: CanonicalAnalysisResult;
 }
 
+/** "." is the repository root. */
+function moduleLabel(path: string): string {
+    return path === "." ? "(root)" : path;
+}
+
+const VISIBLE_DEPENDENCIES = 5;
+
+/** Compact "Depends on" list: top entries visible, the rest behind a collapsed "+N more". Renders nothing when empty. */
+export function ModuleDependsOn({ items }: { items?: { name: string; imports: number }[] }) {
+    if (!items || items.length === 0) return null;
+    const visible = items.slice(0, VISIBLE_DEPENDENCIES);
+    const rest = items.slice(VISIBLE_DEPENDENCIES);
+    const row = (d: { name: string; imports: number }) => (
+        <li key={d.name} className="flex justify-between gap-2">
+            <span className="truncate">{d.name}</span>
+            <span className="shrink-0 tabular-nums">{d.imports}</span>
+        </li>
+    );
+    return (
+        <div className="px-2 text-[10px] text-[color:var(--muted-foreground)]">
+            <div className="font-semibold uppercase tracking-wider text-[9px] mb-0.5">Depends on</div>
+            <ul className="space-y-0.5">{visible.map(row)}</ul>
+            {rest.length > 0 && (
+                <details>
+                    <summary className="cursor-pointer select-none mt-0.5">+{rest.length} more</summary>
+                    <ul className="space-y-0.5 mt-0.5">{rest.map(row)}</ul>
+                </details>
+            )}
+        </div>
+    );
+}
+
 export default function ArchitectureExplorer({ result }: ArchitectureExplorerProps) {
     const [selectedComponent, setSelectedComponent] = useState<ComponentDescription | null>(null);
 
@@ -31,7 +63,9 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
         archComponents.forEach(ac => {
             const rawEntityId = ac.entityId || (ac as unknown as { EntityID?: string }).EntityID || "";
             const ent = graphEntities.find(e => e.id === rawEntityId);
-            const name = ent ? ent.name : rawEntityId ? rawEntityId.replace(/^[^:]+:/, "") : "Unknown Component";
+            const name = ac.path
+                ? moduleLabel(ac.path)
+                : ent ? ent.name : rawEntityId ? rawEntityId.replace(/^[^:]+:/, "") : "Unknown Component";
             const factIds = (ac.evidence || []).map(e => e.id).filter(Boolean);
             const tier = ac.tier || (ac as unknown as { Tier?: string }).Tier || "API";
             const confidence = ac.confidence || (ac as unknown as { Confidence?: string }).Confidence || "CONFIRMED";
@@ -39,6 +73,9 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
                 name,
                 role: `${tier} Component (${confidence})`,
                 factIds,
+                dependsOn: (ac.dependsOn || [])
+                    .map(d => ({ name: moduleLabel(d.targetId.replace(/^[^:]+:/, "")), imports: d.imports }))
+                    .sort((a, b) => b.imports - a.imports || a.name.localeCompare(b.name)),
             };
             if (tierMap[tier]) {
                 tierMap[tier].push(comp);
@@ -133,8 +170,8 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
                                     
                                     <div className="flex flex-col gap-3 z-10">
                                         {tier.items.map(comp => (
+                                            <div key={comp.name} className="flex flex-col gap-1">
                                             <button
-                                                key={comp.name}
                                                 type="button"
                                                 onClick={() => handleComponentClick(comp)}
                                                 className={`text-left rounded-xl border p-3 transition-all hover:shadow-md ${
@@ -156,6 +193,8 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
                                                     </div>
                                                 )}
                                             </button>
+                                            <ModuleDependsOn items={comp.dependsOn} />
+                                            </div>
                                         ))}
                                     </div>
                                 </div>
