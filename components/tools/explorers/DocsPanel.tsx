@@ -5,6 +5,9 @@ import { Check, Copy, Download, FileText } from "lucide-react";
 import type { AnalyzerDocFile } from "@/types/analyzer";
 import { buildDocsZipBytes, downloadBlob, safeFileStem } from "@/lib/analyzer/exports";
 import { copyText } from "./RepoBriefPanel";
+import MarkdownPreview from "@/components/markdown/MarkdownPreview";
+
+const isMarkdown = (path: string) => /\.(md|markdown)$/i.test(path);
 
 const btn =
     "inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent-subtle)]";
@@ -85,14 +88,18 @@ export default function DocsPanel({ docs, repoName }: { docs?: AnalyzerDocFile[]
                             Copying was blocked by the browser. Select the text below and copy it manually.
                         </p>
                     ) : null}
-                    <pre
-                        className="max-h-[32rem] max-w-full overflow-auto whitespace-pre-wrap break-words rounded-2xl border border-[color:var(--border)] bg-[var(--accent-subtle)] p-4 font-mono text-[11px] leading-relaxed text-[color:var(--foreground)]"
-                        tabIndex={0}
-                        aria-label={`Preview of ${doc.path}`}
-                        data-testid="doc-preview"
-                    >
-                        {doc.content}
-                    </pre>
+                    {isMarkdown(doc.path) ? (
+                        <MarkdownPreview key={doc.path} source={doc.content} label={`Preview of ${doc.path}`} />
+                    ) : (
+                        <pre
+                            className="max-h-[32rem] max-w-full overflow-auto whitespace-pre-wrap break-words rounded-2xl border border-[color:var(--border)] bg-[var(--accent-subtle)] p-4 font-mono text-[11px] leading-relaxed text-[color:var(--foreground)]"
+                            tabIndex={0}
+                            aria-label={`Preview of ${doc.path}`}
+                            data-testid="doc-preview"
+                        >
+                            {doc.content}
+                        </pre>
+                    )}
                 </div>
             </div>
         </div>

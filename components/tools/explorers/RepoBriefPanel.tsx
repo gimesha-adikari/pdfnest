@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Check, Copy, Download } from "lucide-react";
+import MarkdownPreview from "@/components/markdown/MarkdownPreview";
 
 /** Copies text with the Clipboard API and falls back to a hidden textarea when it is blocked. */
 export async function copyText(text: string): Promise<boolean> {
@@ -98,9 +99,7 @@ export default function RepoBriefPanel({
                     Copying was blocked by the browser. Select the text below and copy it manually.
                 </p>
             ) : null}
-            <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-2xl border border-[color:var(--border)] bg-[var(--accent-subtle)] p-4 font-mono text-[11px] leading-relaxed text-[color:var(--foreground)]">
-                {brief}
-            </pre>
+            <MarkdownPreview source={brief} label="Repo brief" maxHeightClass="max-h-96" />
         </div>
     );
 }

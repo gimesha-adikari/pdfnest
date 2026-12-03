@@ -59,6 +59,24 @@ for (const theme of ["light", "dark"] as const) {
     // Diagrams and Docs panels: titles and notes on the --background card, warning text on it.
     check("body text on --background (diagram cards)", hex(t["foreground"]), hex(t["background"]));
     check("amber copy-blocked note on --background", hex(theme === "light" ? chips.amber[0] : chips.amber[1]), hex(t["background"]));
+    // Rendered Markdown (.md-view): every text pair on the surfaces it can sit on (card, background).
+    const codeSurface = hex(t["surface-secondary"]);
+    for (const surf of ["card", "background"] as const) {
+        const bg = hex(t[surf]);
+        const tintOn = over(rgbOf(t["accent-subtle"]), alphaOf(t["accent-subtle"]), bg);
+        check(`md body text on --${surf}`, hex(t["foreground"]), bg);
+        check(`md link (--primary) on --${surf}`, hex(t["primary"]), bg);
+        check(`md blockquote (--muted-foreground) on --${surf}`, hex(t["muted-foreground"]), bg);
+        check(`md table header text on brand tint over --${surf}`, hex(t["foreground"]), tintOn);
+        check(`md inline code on brand tint over --${surf}`, hex(t["foreground"]), tintOn);
+    }
+    check("md code block text on --surface-secondary", hex(t["foreground"]), codeSurface);
+    for (const tok of ["comment", "keyword", "string", "number", "function", "punct"]) {
+        assert.ok(t[`md-tok-${tok}`], `${theme}: --md-tok-${tok} defined`);
+        check(`md syntax token ${tok} on code surface`, hex(t[`md-tok-${tok}`]), codeSurface);
+    }
+    // Rendered / Raw toggle: inactive text on the --background segmented control.
+    check("md toggle inactive (--muted) on --background", hex(t["muted"]), hex(t["background"]));
     // Active tab chips and primary buttons: solid primary with its foreground token.
     check("active tab / primary button", hex(t["primary-foreground"]), hex(t["primary"]));
     // Inactive tab chips on the card surface.
@@ -78,6 +96,8 @@ assert.match(css, /@custom-variant dark \([^)]*data-theme="dark"/, "dark: varian
 const files = [
     "components/tools/RepositoryAnalyzerDownload.tsx",
     "components/tools/RepositoryAnalyzerArchitectureSummary.tsx",
+    "components/markdown/MarkdownView.tsx",
+    "components/markdown/MarkdownPreview.tsx",
     ...["ArchitectureExplorer", "EnvironmentTable", "EvidenceExplorer", "FlowExplorer", "HotspotExplorer", "ImpactExplorer", "RepoBriefPanel", "DiagramsPanel", "DocsPanel", "RepositoryMapExplorer"].map(
         (n) => `components/tools/explorers/${n}.tsx`,
     ),
