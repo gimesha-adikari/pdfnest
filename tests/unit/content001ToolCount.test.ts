@@ -70,7 +70,7 @@ async function main() {
         TOTAL_TOOL_COUNT,
         "the active fallback catalog length must equal its canonical count"
     );
-    assert.equal(TOTAL_TOOL_COUNT, 51, "39 base tools + 7 promoted OCR V2 tools + 5 browser page tools = 51");
+    assert.equal(TOTAL_TOOL_COUNT, 52, "39 base tools + 7 promoted OCR V2 tools + 6 browser page tools = 52");
     assert.equal(resolveAboutToolCount(TOTAL_TOOL_COUNT), TOTAL_TOOL_COUNT);
     assert.equal(resolveAboutToolCount(TOTAL_TOOL_COUNT + 1), TOTAL_TOOL_COUNT + 1);
     assert.equal(

@@ -84,8 +84,8 @@ export function isToolAvailableOffline(tool: ToolItem): boolean {
  * Number of tools whose workspace works with the backend down (`workspaceOffline`).
  * tests/unit/toolCapabilityConsistency.test.ts verifies this against the catalog.
  */
-export const OFFLINE_TOOL_COUNT = 30;
-export const CLIENT_CAPABLE_TOOL_COUNT = 30;
+export const OFFLINE_TOOL_COUNT = 31;
+export const CLIENT_CAPABLE_TOOL_COUNT = 31;
 
 const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     {
@@ -2197,6 +2197,46 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             {
                 question: "Does this upload my PDFs?",
                 answer: "Compare PDF reads both files in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
+            },
+        ],
+    },
+    {
+        title: "Sanitize PDF",
+        description: "Strip metadata, comments, scripts, attachments and bookmarks from a PDF file and see what was removed.",
+        href: "/sanitize-pdf",
+        iconName: "Eraser",
+        category: "security",
+        badge: "Runs in your browser",
+        isNew: true,
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
+        clientCapable: true,
+        toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-only",
+        protectedPdfPolicy: "explicit-unlock",
+        seoTitle: "Sanitize PDF Online Free | Remove Metadata, Comments, JavaScript & Attachments",
+        seoDescription: "Choose what to strip from a PDF: document metadata, annotations, JavaScript, embedded attachments and bookmarks. See counts before and after. Not redaction. Runs in your browser.",
+        intent: "Users want to remove hidden metadata, comments, scripts or attachments from a PDF before sharing it.",
+        keywords: ["sanitize pdf", "remove pdf metadata", "remove pdf comments", "remove javascript from pdf", "remove pdf attachments", "strip hidden data from pdf"],
+        related: ["/edit-metadata", "/flatten-pdf", "/redact-pdf"],
+        features: ["Pick what to remove: metadata, annotations, JavaScript, attachments, bookmarks", "Counts of what the file contains and what is left afterwards", "Page content is not modified", "Runs in your browser"],
+        accept: ".pdf",
+        multiple: false,
+        faq: [
+            {
+                question: "What does Sanitize PDF remove?",
+                answer: "Only the items you tick: the Info dictionary and XMP metadata, comments and other markup annotations, JavaScript and auto-run actions, embedded file attachments, and bookmarks. The page shows how many of each the file contained and how many remain in the result.",
+            },
+            {
+                question: "Is this redaction?",
+                answer: "No. It does not remove visible text, images, hidden text or layers. To permanently remove visible content use Secure Redaction.",
+            },
+            {
+                question: "Can anything remain in the file?",
+                answer: "Yes. Metadata inside embedded images or fonts, XFA form scripts and unusual file structures are not handled, and links and form fields are kept. Check the After column on the page. This is not a security or anonymization guarantee.",
+            },
+            {
+                question: "Does this upload my PDF?",
+                answer: "Sanitize PDF processes your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
             },
         ],
     },
