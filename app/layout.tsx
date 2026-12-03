@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -15,14 +15,33 @@ import SkipToContent from "@/components/ui/SkipToContent";
 const SITE_URL = getSiteUrl();
 const SITE_OG_TITLE = "Platen PDF - Free PDF Tools Online";
 
-const geistSans = Geist({
-    variable: "--font-geist-sans",
+// Press Room type: Fraunces (display; only weight 500 is used), IBM Plex Sans (body 400, labels 600),
+// IBM Plex Mono (metadata 500). The raw family variables are mapped to --font-display /
+// --font-sans / --font-mono in globals.css (@theme). Latin subset only, display swap.
+// Only the sans is preloaded (first paint). Display and mono load on demand until the stages that use them
+// above the fold (display: stage 3 hero/page titles).
+const fraunces = Fraunces({
+    variable: "--font-fraunces",
     subsets: ["latin"],
+    weight: "variable", // next/font only allows `axes` on the variable file; wght is pinned to 500 in CSS use
+    axes: ["opsz"],
+    display: "swap",
+    preload: false, // nothing paints in the display face yet; flip to true when the hero uses it (stage 3)
 });
 
-const geistMono = Geist({
-    variable: "--font-geist-mono",
+const plexSans = IBM_Plex_Sans({
+    variable: "--font-plex-sans",
     subsets: ["latin"],
+    weight: ["400", "600"],
+    display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+    variable: "--font-plex-mono",
+    subsets: ["latin"],
+    weight: "500",
+    display: "swap",
+    preload: false,
 });
 
 export const metadata: Metadata = {
@@ -78,10 +97,9 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            data-theme="dark"
             data-scroll-behavior="smooth"
             suppressHydrationWarning
-            className={`${geistSans.variable} ${geistMono.variable} h-full antialiased selection:bg-indigo-500/30`}
+            className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable} h-full antialiased`}
         >
         <body className="min-h-full overflow-x-hidden bg-[var(--background)] text-[var(--foreground)] font-sans transition-colors duration-200">
         <SkipToContent />
