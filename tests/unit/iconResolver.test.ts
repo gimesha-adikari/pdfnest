@@ -18,6 +18,7 @@ const KNOWN_ICON_NAMES = [
     "ImageDown",
     "GitCompare",
     "Eraser",
+    "PanelTop",
     "Scissors",
     "Merge",
     "Minimize2",

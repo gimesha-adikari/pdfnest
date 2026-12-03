@@ -22,6 +22,7 @@ import { executeRemoveListedPages } from "./pdftools/removePages";
 import { executeExtractImages } from "./pdftools/extractImagesClient";
 import { executeCompare } from "./pdftools/compareClient";
 import { executeSanitizePdf } from "./pdftools/sanitizeClient";
+import { runHeaderFooter } from "./pdftools/headerFooter";
 import { executeCodeToPdf } from "./document/codeClient";
 import { executeMarkdownToPdf } from "./document/markdownClient";
 import { verifyProtectedPdfBlob } from "@/lib/security/verifyProtectedPdf";
@@ -62,6 +63,7 @@ export class ClientExecutor {
             "extract_images",
             "compare_pdf",
             "sanitize_pdf",
+            "add_header_footer",
         ].includes(normalized);
     }
 
@@ -296,6 +298,9 @@ export class ClientExecutor {
                     break;
                 case "flatten":
                     outputDoc = await executeFlatten(pdfDoc);
+                    break;
+                case "add_header_footer":
+                    outputDoc = await runHeaderFooter(pdfDoc, params);
                     break;
                 case "remove_blank_pages":
                     outputDoc = await executeRemoveListedPages(pdfDoc, params);

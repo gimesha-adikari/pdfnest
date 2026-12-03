@@ -83,6 +83,7 @@ export const NO_ACCOUNT_VERIFIED_HREFS: readonly string[] = [
     "/extract-pages",
     "/compare-pdf",
     "/sanitize-pdf",
+    "/add-header-footer",
 ];
 
 export const ACCOUNT_CARD_COPY = {

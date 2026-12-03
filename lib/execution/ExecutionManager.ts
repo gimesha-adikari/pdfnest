@@ -473,6 +473,8 @@ function buildOutputFileName(tool: string, originalName: string): string {
             return `${base}-flattened.pdf`;
         case "extract_images":
             return `${base}-images.zip`;
+        case "add_header_footer":
+            return `${base}-header-footer.pdf`;
         case "sanitize_pdf":
             return `${base}-sanitized.pdf`;
         case "compare_pdf":

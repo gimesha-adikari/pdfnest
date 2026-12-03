@@ -84,8 +84,8 @@ export function isToolAvailableOffline(tool: ToolItem): boolean {
  * Number of tools whose workspace works with the backend down (`workspaceOffline`).
  * tests/unit/toolCapabilityConsistency.test.ts verifies this against the catalog.
  */
-export const OFFLINE_TOOL_COUNT = 31;
-export const CLIENT_CAPABLE_TOOL_COUNT = 31;
+export const OFFLINE_TOOL_COUNT = 32;
+export const CLIENT_CAPABLE_TOOL_COUNT = 32;
 
 const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     {
@@ -2237,6 +2237,46 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             {
                 question: "Does this upload my PDF?",
                 answer: "Sanitize PDF processes your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
+            },
+        ],
+    },
+    {
+        title: "Add Header & Footer",
+        description: "Stamp text in the top and bottom margins of your pages, with page numbers, the date and Bates numbering.",
+        href: "/add-header-footer",
+        iconName: "PanelTop",
+        category: "edit",
+        badge: "Runs in your browser",
+        isNew: true,
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
+        clientCapable: true,
+        toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-only",
+        protectedPdfPolicy: "explicit-unlock",
+        seoTitle: "Add Header and Footer to PDF Online Free | Bates Numbering & Page Tokens",
+        seoDescription: "Add header and footer text to a PDF in six positions with page, total and date tokens, optional Bates numbering, a page range and a live preview. Latin text only. Runs in your browser.",
+        intent: "Users want to add running header or footer text, dates or Bates numbers to the pages of a PDF.",
+        keywords: ["add header and footer to pdf", "pdf footer text", "pdf header", "bates numbering pdf", "stamp date on pdf pages", "pdf running header"],
+        related: ["/add-page-numbers", "/add-text", "/watermark-pdf"],
+        features: ["Text in six positions: top and bottom, left, center and right", "Tokens for page, total pages, date and Bates number", "Bates numbering with prefix, start, zero-padded digits and suffix", "Page range, font size, margin and a live preview", "Runs in your browser"],
+        accept: ".pdf",
+        multiple: false,
+        faq: [
+            {
+                question: "How is this different from Add Page Numbers?",
+                answer: "Add Page Numbers places a page number. Add Header & Footer places your own text in up to six positions and can include the page, total, date and Bates tokens, so you can build headers, confidentiality lines and document IDs.",
+            },
+            {
+                question: "How does Bates numbering work?",
+                answer: "Switch on Bates numbering, set a prefix, start number, number of digits and suffix, and use {bates} in any position. The first stamped page gets the start number and each following stamped page adds one.",
+            },
+            {
+                question: "Can I write Sinhala, Tamil or other non-Latin text?",
+                answer: "No. The tool draws with the built-in Helvetica font, so it supports Latin letters, digits, punctuation and Western European accents only. If your text contains anything else, the page lists the characters it cannot draw and does not stamp.",
+            },
+            {
+                question: "Does this upload my PDF?",
+                answer: "Add Header & Footer processes your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
             },
         ],
     },
