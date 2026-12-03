@@ -35,7 +35,7 @@ export default function PdfToolHero({
         <div className="text-center max-w-2xl mx-auto mb-8">
             {iconNode && (
                 <div className="mb-4 flex justify-center">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--accent)] shadow-sm">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--primary)] shadow-sm">
                         {iconNode}
                     </div>
                 </div>

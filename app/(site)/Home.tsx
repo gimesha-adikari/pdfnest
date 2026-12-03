@@ -259,7 +259,7 @@ export default function Home() {
                                     {isProUser || isPlusUser ? (
                                         <CheckCircle2 className="text-emerald-500" size={16} />
                                     ) : (
-                                        <Zap className="text-[var(--accent)]" size={16} />
+                                        <Zap className="text-[var(--primary)]" size={16} />
                                     )}
                                     <span>
                                         {isFreeOperatingMode
@@ -302,9 +302,9 @@ export default function Home() {
                             >
                                 <div>
                                     <div className="w-10 h-10 rounded-md bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center mb-4 group-hover:border-[var(--accent)]/30 group-hover:bg-[var(--accent-subtle)] transition-colors">
-                                        <Layers className="text-[var(--accent)]" size={18} />
+                                        <Layers className="text-[var(--primary)]" size={18} />
                                     </div>
-                                    <h3 className="font-semibold text-base text-[var(--foreground)] mb-2 group-hover:text-[var(--accent)] transition-colors">
+                                    <h3 className="font-semibold text-base text-[var(--foreground)] mb-2 group-hover:text-[var(--primary)] transition-colors">
                                         Merge PDF
                                     </h3>
                                     <p className="text-xs text-[var(--muted)] leading-relaxed mb-6">
@@ -323,9 +323,9 @@ export default function Home() {
                             >
                                 <div>
                                     <div className="w-10 h-10 rounded-md bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center mb-4 group-hover:border-[var(--accent)]/30 group-hover:bg-[var(--accent-subtle)] transition-colors">
-                                        <FileText className="text-[var(--accent)]" size={18} />
+                                        <FileText className="text-[var(--primary)]" size={18} />
                                     </div>
-                                    <h3 className="font-semibold text-base text-[var(--foreground)] mb-2 group-hover:text-[var(--accent)] transition-colors">
+                                    <h3 className="font-semibold text-base text-[var(--foreground)] mb-2 group-hover:text-[var(--primary)] transition-colors">
                                         PDF Editor
                                     </h3>
                                     <p className="text-xs text-[var(--muted)] leading-relaxed mb-6">
@@ -344,9 +344,9 @@ export default function Home() {
                             >
                                 <div>
                                     <div className="w-10 h-10 rounded-md bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center mb-4 group-hover:border-[var(--accent)]/30 group-hover:bg-[var(--accent-subtle)] transition-colors">
-                                        <Cpu className="text-[var(--accent)]" size={18} />
+                                        <Cpu className="text-[var(--primary)]" size={18} />
                                     </div>
-                                    <h3 className="font-semibold text-base text-[var(--foreground)] mb-2 group-hover:text-[var(--accent)] transition-colors">
+                                    <h3 className="font-semibold text-base text-[var(--foreground)] mb-2 group-hover:text-[var(--primary)] transition-colors">
                                         PDF to Word
                                     </h3>
                                     <p className="text-xs text-[var(--muted)] leading-relaxed mb-6">
@@ -389,10 +389,10 @@ export default function Home() {
                                         className="bg-[var(--surface-card)] border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)]/30 transition-colors shadow-sm"
                                     >
                                         <div className="flex items-center gap-2 mb-3.5 pb-2 border-b border-[var(--border-subtle)]">
-                                            <CategoryIcon size={16} className="text-[var(--accent)]" />
+                                            <CategoryIcon size={16} className="text-[var(--primary)]" />
                                             <Link
                                                 href={`/tools?category=${category.slug}`}
-                                                className="font-semibold text-sm text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
+                                                className="font-semibold text-sm text-[var(--foreground)] hover:text-[var(--primary)] transition-colors"
                                             >
                                                 {category.label}
                                             </Link>
@@ -438,7 +438,7 @@ export default function Home() {
                                 <div>
                                     <div className="flex justify-between items-start mb-5">
                                         <div className="h-10 w-10 rounded-lg bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center">
-                                            <Wand2 className="text-[var(--accent)]" size={20} />
+                                            <Wand2 className="text-[var(--primary)]" size={20} />
                                         </div>
                                         <span className="bg-[var(--surface-secondary)] text-[var(--muted)] border border-[var(--border)] font-mono text-[10px] uppercase px-2.5 py-1 rounded">
                                             WORKSPACE
@@ -469,7 +469,7 @@ export default function Home() {
                                 <div>
                                     <div className="flex justify-between items-start mb-5">
                                         <div className="h-10 w-10 rounded-lg bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center">
-                                            <Code className="text-[var(--accent)]" size={20} />
+                                            <Code className="text-[var(--primary)]" size={20} />
                                         </div>
                                         <span className="bg-[var(--accent)] text-white font-mono text-[10px] uppercase px-2.5 py-1 rounded font-bold">
                                             NEW
@@ -502,8 +502,8 @@ export default function Home() {
                         <div className="bg-[var(--surface-card)] border border-[var(--border)] rounded-xl p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
                             <div className="md:w-1/2 space-y-4">
                                 <div className="inline-flex items-center gap-2">
-                                    <Shield className="text-rose-500" size={16} />
-                                    <span className="font-mono text-xs uppercase tracking-wider text-rose-500 font-semibold">
+                                    <Shield className="text-[var(--primary)]" size={16} />
+                                    <span className="font-mono text-xs uppercase tracking-wider text-[var(--primary)] font-semibold">
                                         File Handling
                                     </span>
                                 </div>
@@ -516,7 +516,7 @@ export default function Home() {
                                 <div>
                                     <Link
                                         href="/security"
-                                        className="text-xs font-mono text-[var(--foreground)] border-b border-[var(--foreground)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors pb-0.5"
+                                        className="text-xs font-mono text-[var(--foreground)] border-b border-[var(--foreground)] hover:text-[var(--primary)] hover:border-[var(--accent)] transition-colors pb-0.5"
                                     >
                                         Read File Handling Details →
                                     </Link>
@@ -611,7 +611,7 @@ export default function Home() {
                                 <div>
                                     <h3 className="text-base font-bold text-[var(--foreground)] mb-1 flex items-center gap-2">
                                         {isFreeOperatingMode ? "Pro subscription" : isBillingPolicyUnknown ? "Pro plan" : "Pro High-Capacity"}
-                                        {!isFreeOperatingMode && !isBillingPolicyUnknown && <Zap size={15} className="text-[var(--accent)] fill-[var(--accent)]" />}
+                                        {!isFreeOperatingMode && !isBillingPolicyUnknown && <Zap size={15} className="text-[var(--primary)] fill-[var(--primary)]" />}
                                     </h3>
                                     <p className="text-xs text-[var(--muted)] mb-6">
                                         {isFreeOperatingMode
@@ -624,10 +624,10 @@ export default function Home() {
                                         {isFreeOperatingMode ? (
                                             <>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--accent)]" /> Processing-unit billing limits are not enforced
+                                                    <Check size={14} className="text-[var(--primary)]" /> Processing-unit billing limits are not enforced
                                                 </li>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--accent)]" /> Technical and safety limits still apply
+                                                    <Check size={14} className="text-[var(--primary)]" /> Technical and safety limits still apply
                                                 </li>
                                             </>
                                         ) : isBillingPolicyUnknown ? (
@@ -637,13 +637,13 @@ export default function Home() {
                                         ) : (
                                             <>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--accent)]" /> 400 processing units per day allowance
+                                                    <Check size={14} className="text-[var(--primary)]" /> 400 processing units per day allowance
                                                 </li>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--accent)]" /> 150 units / 3-hour window • 2,000 units / month
+                                                    <Check size={14} className="text-[var(--primary)]" /> 150 units / 3-hour window • 2,000 units / month
                                                 </li>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--accent)]" /> Extended page duplication batch limits
+                                                    <Check size={14} className="text-[var(--primary)]" /> Extended page duplication batch limits
                                                 </li>
                                             </>
                                         )}

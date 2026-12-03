@@ -82,7 +82,7 @@ export default function BackendUnavailableNotice({
                     type="button"
                     onClick={handleRetry}
                     disabled={isRetrying || isPending}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 text-white font-semibold text-xs transition hover:brightness-105 disabled:opacity-50 shadow-sm cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--on-primary)] font-semibold text-xs transition hover:brightness-105 disabled:opacity-50 shadow-sm cursor-pointer"
                 >
                     <RefreshCw size={13} className={isRetrying ? "animate-spin" : ""} />
                     <span>{isPending ? "Checking…" : isRetrying ? "Reconnecting..." : "Retry Connection"}</span>

@@ -177,7 +177,7 @@ function ToolsDirectoryView({
                             <div className="flex items-start justify-between gap-2">
                                 <div className="flex min-w-0 items-center gap-2">
                                     <ToolIcon iconName={tool.iconName} category={tool.category} />
-                                    <h3 className="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+                                    <h3 className="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
                                         {tool.title}
                                     </h3>
                                 </div>
@@ -228,7 +228,7 @@ function ToolsDirectoryView({
 }
 
 function ToolIcon({ iconName, category }: { iconName?: string; category?: string }) {
-    return renderToolIcon(iconName, category, { size: 16, "aria-hidden": true, className: "shrink-0 text-[var(--accent)]" });
+    return renderToolIcon(iconName, category, { size: 16, "aria-hidden": true, className: "shrink-0 text-[var(--primary)]" });
 }
 
 function CategoryButton({

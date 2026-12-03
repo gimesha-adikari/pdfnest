@@ -633,10 +633,10 @@ export default function PdfUploader({
         <div onDrop={handleDrop} onDragOver={handleDragOver} className="relative border border-dashed rounded-xl transition-all outline-none border-[var(--border)] bg-[var(--surface-card)] hover:border-[var(--accent)]/50 hover:bg-[var(--surface-hover)] overflow-hidden group shadow-sm">
             {fileInput}
             <div className="flex flex-col items-center justify-center py-14 px-6 w-full h-full select-none pointer-events-none text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--accent)] mb-4 group-hover:border-[var(--accent)]/30 group-hover:bg-[var(--accent-subtle)] transition-colors">
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--primary)] mb-4 group-hover:border-[var(--accent)]/30 group-hover:bg-[var(--accent-subtle)] transition-colors">
                     {isInspecting ? <Loader2 className="animate-spin" size={22} /> : <UploadCloud size={22} />}
                 </div>
-                <p className="text-sm font-semibold text-[var(--foreground)] mb-1 group-hover:text-[var(--accent)] transition-colors">{title}</p>
+                <p className="text-sm font-semibold text-[var(--foreground)] mb-1 group-hover:underline group-hover:underline-offset-2 transition-colors">{title}</p>
                 <p className="text-xs text-[var(--muted)] max-w-sm">{isInspecting ? "Checking PDF protection locally…" : description ?? defaultUploadDescription(accept)}</p>
             </div>
             {error && <p role="alert" className="absolute bottom-2 left-3 right-3 z-30 rounded bg-[var(--surface-card)] px-2 py-1 text-center text-[11px] text-rose-600">{error}</p>}

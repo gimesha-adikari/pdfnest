@@ -419,6 +419,13 @@ body:has([data-grain="off"])::before {
   select {
     font: inherit;
   }
+
+  /* Default ink for form controls. Layered (it used to be unlayered) so text-* utilities on a control win. */
+  input,
+  textarea,
+  select {
+    color: var(--foreground);
+  }
 }
 
 /* iOS Safari zooms the page when a text control under 16px gets focus.
@@ -431,12 +438,6 @@ body:has([data-grain="off"])::before {
   select {
     font-size: 16px;
   }
-}
-
-input,
-textarea,
-select {
-  color: var(--foreground);
 }
 
 ::placeholder {

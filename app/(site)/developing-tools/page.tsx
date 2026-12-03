@@ -41,7 +41,7 @@ function SurfaceCard({ surface }: { surface: OcrV2DevelopmentSurface }) {
                         <ShieldCheck size={16} aria-label="Public route preserved" className="text-emerald-600" />
                     )}
                 </div>
-                <h2 className="mt-4 text-base font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)]">
+                <h2 className="mt-4 text-base font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)]">
                     {surface.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{surface.description}</p>
@@ -51,7 +51,7 @@ function SurfaceCard({ surface }: { surface: OcrV2DevelopmentSurface }) {
                     {surface.classification}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">{surface.notes}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)]">
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)]">
                     Open surface <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                 </span>
             </div>
@@ -67,10 +67,10 @@ export default function DevelopingToolsPage() {
     return (
         <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8" data-testid="developing-tools-page">
             <section className="mx-auto max-w-3xl text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--accent)]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--primary)]">
                     <FlaskConical size={22} />
                 </div>
-                <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+                <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
                     Temporary development directory
                 </p>
                 <h1 className="mt-3 text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">

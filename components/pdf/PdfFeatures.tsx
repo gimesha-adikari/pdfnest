@@ -37,7 +37,7 @@ export default function PdfFeatures({ toolId }: PdfFeaturesProps) {
                     {feature.linkHref && (
                         <Link
                             href={feature.linkHref}
-                            className="mt-2 inline-block text-xs font-medium text-[var(--accent)] underline-offset-2 hover:underline"
+                            className="mt-2 inline-block text-xs font-medium text-[var(--primary)] underline-offset-2 hover:underline"
                         >
                             {feature.linkLabel ?? "Retention details"}
                         </Link>
