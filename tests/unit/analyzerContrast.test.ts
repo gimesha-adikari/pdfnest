@@ -86,3 +86,19 @@ for (const f of files) {
         if (/(?<![:\w-])bg-\[var\(--primary\)\](?!\/)/.test(line)) assert.ok(!line.includes("text-white"), `${f}: text-white on --primary (unreadable in dark theme): ${line.trim()}`);
     }
 }
+
+// The analyzer landing page must not hard-code dark-theme colours (unreadable in light theme).
+const landing = readFileSync(join(root, "components/tools/RepositoryAnalyzerSourceSelector.tsx"), "utf8");
+assert.ok(!/(?:bg|text|border)-\[#[0-9a-fA-F]{3,6}\]|border-white\/|text-white(?! shadow| hover)/.test(landing.replace(/bg-\[var\(--primary-container\)\][^"]*?text-white/g, "")), "landing page uses theme tokens, not hard-coded dark colours");
+// Active chips/buttons pair solid --primary-container (#7c3aed in both themes) with white text.
+assert.equal(tokens("light")["primary-container"], "#7c3aed");
+assert.equal(tokens("dark")["primary-container"], "#7c3aed");
+check_white_on_container();
+function check_white_on_container() {
+    assert.ok(ratio([255, 255, 255], hex("#7c3aed")) >= 4.5, "white on --primary-container");
+}
+
+// Anchors: the unlayered `a { color: inherit }` beats Tailwind text utilities, so the header's
+// "Create Account" link must force its text colour with the important modifier.
+const header = readFileSync(join(root, "components/Header.tsx"), "utf8");
+assert.match(header, /text-\[color:var\(--accent-foreground\)\]!/, "Create Account link forces its text colour");

@@ -711,7 +711,7 @@ export default function Header() {
                                             py-1.5
                                             text-xs
                                             font-medium
-                                            text-white
+                                            text-[color:var(--accent-foreground)]!
                                             shadow-sm
                                             transition-colors
                                             hover:bg-[var(--accent-hover)]

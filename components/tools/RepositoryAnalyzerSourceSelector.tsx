@@ -323,21 +323,21 @@ export default function RepositoryAnalyzerSourceSelector() {
         <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
             {/* Header */}
             <div className="text-center space-y-3">
-                <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#1c1b1b] px-3.5 py-1 font-mono text-xs text-[#d2bbff]">
+                <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[color:var(--border)] bg-[var(--surface-secondary)] px-3.5 py-1 font-mono text-xs text-[color:var(--primary)]">
                     <Sparkles size={13} />
                     DEVELOPER ARCHITECTURE ENGINE
                 </div>
-                <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <h1 className="text-3xl font-bold tracking-tight text-[color:var(--foreground)] sm:text-4xl">
                     Repository Architecture Analyzer
                 </h1>
-                <p className="mx-auto max-w-2xl text-xs sm:text-sm text-[#a1a1aa] leading-relaxed">
+                <p className="mx-auto max-w-2xl text-xs sm:text-sm text-[color:var(--muted)] leading-relaxed">
                     Inspect project structures, dependencies, tech stacks, environment requirements, and API routes with zero build execution.
                 </p>
             </div>
 
             {/* Source Selection Tabs */}
-            <div className="rounded-xl border border-white/10 bg-[#121212] p-6 shadow-sm sm:p-8">
-                <div className="flex border-b border-white/10 pb-4">
+            <div className="rounded-xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm sm:p-8">
+                <div className="flex border-b border-[color:var(--border)] pb-4">
                     <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto">
                         <button
                             type="button"
@@ -347,8 +347,8 @@ export default function RepositoryAnalyzerSourceSelector() {
                             }}
                             className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-mono text-xs transition ${
                                 activeTab === "git"
-                                    ? "bg-[#7c3aed] text-white shadow-sm font-semibold"
-                                    : "text-[#a1a1aa] hover:bg-[#1c1b1b] hover:text-white"
+                                    ? "bg-[var(--primary-container)] text-white shadow-sm font-semibold"
+                                    : "text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)]"
                             }`}
                         >
                             <GitBranch size={15} />
@@ -362,8 +362,8 @@ export default function RepositoryAnalyzerSourceSelector() {
                             }}
                             className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
                                 activeTab === "local"
-                                    ? "bg-[var(--primary)] text-white shadow-sm"
-                                    : "text-[color:var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[color:var(--foreground)]"
+                                    ? "bg-[var(--primary-container)] text-white shadow-sm"
+                                    : "text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)]"
                             }`}
                         >
                             <Folder size={16} />
@@ -377,8 +377,8 @@ export default function RepositoryAnalyzerSourceSelector() {
                             }}
                             className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
                                 activeTab === "zip"
-                                    ? "bg-[var(--primary)] text-white shadow-sm"
-                                    : "text-[color:var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[color:var(--foreground)]"
+                                    ? "bg-[var(--primary-container)] text-white shadow-sm"
+                                    : "text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)]"
                             }`}
                         >
                             <Archive size={16} />
@@ -430,7 +430,7 @@ export default function RepositoryAnalyzerSourceSelector() {
                             <button
                                 type="submit"
                                 disabled={isSubmitting || !gitUrl.trim()}
-                                className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:opacity-50"
+                                className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary-container)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:opacity-50"
                             >
                                 {isSubmitting ? (
                                     <>
@@ -513,7 +513,7 @@ export default function RepositoryAnalyzerSourceSelector() {
                                         type="button"
                                         onClick={handleLocalSubmit}
                                         disabled={isSubmitting}
-                                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:opacity-50"
+                                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary-container)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:opacity-50"
                                     >
                                         {isSubmitting ? (
                                             <>
@@ -597,7 +597,7 @@ export default function RepositoryAnalyzerSourceSelector() {
                                         type="button"
                                         onClick={handleZipSubmit}
                                         disabled={isSubmitting}
-                                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:opacity-50"
+                                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary-container)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:opacity-50"
                                     >
                                         {isSubmitting ? (
                                             <>
