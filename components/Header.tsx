@@ -1,11 +1,8 @@
 "use client";
 
-import {useState} from "react";
+import {useEffect, useId, useRef, useState, type ReactNode} from "react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import ThemeToggle from "./ThemeToggle";
-import ToolSearch from "./ui/ToolSearch";
-import {useTools} from "@/context/ToolContext";
 import {
     ChevronDown,
     Cpu,
@@ -16,9 +13,366 @@ import {
     ShieldAlert,
     Wand2,
     Zap,
+    type LucideIcon,
 } from "lucide-react";
+import clsx from "clsx";
+import ThemeToggle from "./ThemeToggle";
+import ToolSearch from "./ui/ToolSearch";
+import {Badge} from "@/components/ui/Badge";
+import {Button} from "@/components/ui/Button";
+import {Wordmark} from "@/components/ui/Wordmark";
+import {useTools} from "@/context/ToolContext";
 import {useAuth} from "@/context/AuthContext";
-import Logo from "@/components/ui/Logo";
+import {mastheadLeft, mastheadRight} from "@/lib/mastheadStrap";
+import type {ToolItem} from "@/lib/toolsData";
+
+/**
+ * Press Room masthead (spec §4 "Masthead header").
+ *
+ * Row 1: wordmark · nav (active = primary text + 2px primary underline) · search · account / Create Account · theme.
+ * Below a double rule (1px ink, 4px gap, 1px outline): a mono strip. Left "<N> TOOLS" (+ " · FREE CLOUD PROCESSING" only in
+ * free billing mode); right strap varies by route (lib/mastheadStrap.ts). Both come from the catalog and the billing
+ * policy, never from constants.
+ *
+ * `Header` reads the contexts; `HeaderView` is the same markup driven by props so the dev review page can show
+ * every state (logged out, logged in, free/normal billing) without a session.
+ */
+
+export interface HeaderViewProps {
+    pathname: string;
+    tools: ToolItem[];
+    billingMode?: "free" | "normal" | null;
+    isLoggedIn: boolean;
+    isGuest: boolean;
+    /** Signed-in user (for the account chip initial and the admin link). */
+    userEmail?: string | null;
+    userRole?: string | null;
+    /** Subscription tier, shown in the account chip when billing is in normal mode. */
+    tier?: string | null;
+    hasSubscription?: boolean;
+    onLogout?: () => void | Promise<void>;
+    /** Sticky to the viewport (site layout). The dev review page renders several headers and turns it off. */
+    sticky?: boolean;
+}
+
+const navBase =
+    "inline-flex items-center gap-1 border-b-2 px-1 py-1.5 text-[14px] font-semibold leading-[18px] tracking-[0.2px] transition-colors duration-[var(--duration-stamp)]";
+const navActive = "border-[var(--primary)] text-[var(--primary)]";
+const navIdle = "border-transparent text-[var(--muted)] hover:text-[var(--foreground)]";
+
+function NavLink({href, active, children}: { href: string; active: boolean; children: ReactNode }) {
+    return (
+        <Link href={href} aria-current={active ? "page" : undefined} className={clsx(navBase, active ? navActive : navIdle)}>
+            {children}
+        </Link>
+    );
+}
+
+const columnHeading =
+    "flex items-center gap-1.5 border-b border-[var(--outline)] pb-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]";
+const menuLink =
+    "flex items-center justify-between rounded-[var(--radius-press)] px-2 py-1 text-[13px] text-[var(--foreground)] transition-colors duration-[var(--duration-stamp)] hover:bg-[var(--container)]";
+
+function AccountMenu({
+    email,
+    label,
+    pro,
+    onLogout,
+}: { email?: string | null; label: string; pro: boolean; onLogout?: () => void | Promise<void> }) {
+    const [open, setOpen] = useState(false);
+    const rootRef = useRef<HTMLDivElement>(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    const panelId = useId();
+    const initial = (email?.trim()?.[0] ?? "A").toUpperCase();
+
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setOpen(false);
+                buttonRef.current?.focus();
+            }
+        };
+        const onPointer = (event: MouseEvent) => {
+            if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
+        };
+        window.addEventListener("keydown", onKey);
+        window.addEventListener("mousedown", onPointer);
+        return () => {
+            window.removeEventListener("keydown", onKey);
+            window.removeEventListener("mousedown", onPointer);
+        };
+    }, [open]);
+
+    return (
+        <div ref={rootRef} className="relative">
+            <button
+                ref={buttonRef}
+                type="button"
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => setOpen((value) => !value)}
+                className={clsx(
+                    "flex h-9 items-center gap-2 rounded-[var(--radius-press)] border bg-[var(--surface)] pl-1 pr-2.5 text-[var(--foreground)] transition-colors duration-[var(--duration-stamp)] hover:border-[var(--ink)]",
+                    pro ? "border-[var(--primary)]" : "border-[var(--outline)]",
+                )}
+            >
+                <span
+                    aria-hidden="true"
+                    className="flex h-7 w-7 items-center justify-center rounded-[var(--radius-press)] bg-[var(--primary)] font-mono text-[13px] font-medium text-[var(--on-primary)]"
+                >
+                    {initial}
+                </span>
+                <span className="hidden items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.8px] sm:flex">
+                    <Zap size={12} aria-hidden className={pro ? "text-[var(--primary)] motion-safe:animate-pulse" : "text-[var(--muted)]"}/>
+                    {label}
+                </span>
+                <ChevronDown size={12} aria-hidden className={clsx("text-[var(--muted)] transition-transform duration-[var(--duration-stamp)]", open && "rotate-180")}/>
+            </button>
+
+            {open && (
+                <div
+                    id={panelId}
+                    className="absolute right-0 top-full z-50 mt-2 w-56 rounded-[var(--radius-press-lg)] border border-[var(--ink)] bg-[var(--surface)] p-1.5 [box-shadow:var(--shadow-stamp)]"
+                >
+                    {email ? (
+                        <p className="truncate border-b border-[var(--outline)] px-2 pb-1.5 pt-1 font-mono text-[11px] font-medium text-[var(--muted)]">{email}</p>
+                    ) : null}
+                    <Link href="/dashboard" onClick={() => setOpen(false)} className={clsx(menuLink, "mt-1")}>
+                        Dashboard
+                    </Link>
+                    <Link href="/dashboard/studio-sessions" onClick={() => setOpen(false)} className={menuLink}>
+                        Saved Studio Sessions
+                    </Link>
+                    <button
+                        type="button"
+                        title="Sign Out"
+                        onClick={() => {
+                            setOpen(false);
+                            void onLogout?.();
+                        }}
+                        className={clsx(menuLink, "w-full text-left")}
+                    >
+                        <span>Sign Out</span>
+                        <LogOut size={14} aria-hidden className="text-[var(--muted)]"/>
+                    </button>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export function HeaderView({
+    pathname,
+    tools,
+    billingMode,
+    isLoggedIn,
+    isGuest,
+    userEmail,
+    userRole,
+    tier,
+    hasSubscription = true,
+    onLogout,
+    sticky = true,
+}: HeaderViewProps) {
+    const [forceHide, setForceHide] = useState(false);
+
+    const closeMenu = () => {
+        setForceHide(true);
+        setTimeout(() => setForceHide(false), 150);
+    };
+
+    const byCategory = (category: ToolItem["category"]) => tools.filter((tool) => tool.category === category && !!tool.href);
+
+    const columns: Array<{ title: string; category: ToolItem["category"]; Icon: LucideIcon; limit: number; showNew?: boolean; color: string }> = [
+        {title: "Organize", category: "organize", Icon: FolderKanban, limit: 5, color: "text-[var(--cat-organize)]"},
+        {title: "Edit", category: "edit", Icon: FileText, limit: 5, showNew: true, color: "text-[var(--cat-edit)]"},
+        {title: "Convert", category: "convert", Icon: Cpu, limit: 5, color: "text-[var(--cat-convert)]"},
+    ];
+    const securityTools = byCategory("security");
+
+    const renderToolLinks = (list: ToolItem[], limit: number, showNew?: boolean) => (
+        <div className="space-y-0.5">
+            {list.slice(0, limit).map((tool, idx) => (
+                <Link key={tool.href || idx} href={tool.href} prefetch={false} onClick={closeMenu} className={menuLink}>
+                    <span className="truncate">{tool.title}</span>
+                    {showNew && tool.isNew && (
+                        <span className="rounded-[var(--radius-press)] bg-[var(--primary)] px-1 py-0.5 font-mono text-[11px] font-medium uppercase leading-[11px] text-[var(--on-primary)]">
+                            NEW
+                        </span>
+                    )}
+                </Link>
+            ))}
+        </div>
+    );
+
+    const isPro = billingMode === "normal" && tier === "pro";
+    const chipLabel = billingMode === "free" ? "Account" : (tier ?? "Account");
+
+    return (
+        <header className={clsx(sticky ? "sticky top-0 z-50" : "relative", "w-full border-b border-[var(--header-border)] bg-[var(--header-bg)]/90 backdrop-blur-md")}>
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="flex h-14 items-center justify-between gap-4 sm:h-16">
+                    {/* BRAND */}
+                    <Link href="/" className="group flex shrink-0 items-center rounded-[var(--radius-press)]">
+                        <Wordmark textClassName="transition-colors duration-[var(--duration-stamp)] group-hover:text-[var(--primary)]"/>
+                    </Link>
+
+                    {/* PRIMARY NAVIGATION */}
+                    <nav className="hidden items-center gap-5 md:flex">
+                        <NavLink href="/" active={pathname === "/"}>Home</NavLink>
+
+                        {/* TOOLS MEGA MENU */}
+                        <div className="group/menu relative">
+                            <button
+                                type="button"
+                                className={clsx(navBase, pathname.startsWith("/tools") ? navActive : navIdle)}
+                            >
+                                <span>Tools</span>
+                                <ChevronDown
+                                    size={12}
+                                    aria-hidden
+                                    className="transition-transform duration-[var(--duration-stamp)] group-hover/menu:rotate-180 group-focus-within/menu:rotate-180"
+                                />
+                            </button>
+
+                            <div
+                                style={forceHide ? {display: "none"} : undefined}
+                                className="
+                                    invisible absolute left-1/2 top-full z-50 w-[820px] -translate-x-1/2 pt-2 opacity-0
+                                    transition-opacity duration-[var(--duration-sheet)]
+                                    group-hover/menu:visible group-hover/menu:opacity-100
+                                    group-focus-within/menu:visible group-focus-within/menu:opacity-100
+                                "
+                            >
+                                <div className="rounded-[var(--radius-press-lg)] border border-[var(--ink)] bg-[var(--surface)] p-6 [box-shadow:var(--shadow-stamp)]">
+                                    <div className="mb-4 flex items-center justify-between border-b border-[var(--outline)] pb-3">
+                                        <div className="flex items-center gap-2">
+                                            {billingMode === "free" && (
+                                                <Badge variant="success" role="status" className="hidden lg:inline-flex">
+                                                    Processing is free
+                                                </Badge>
+                                            )}
+                                            <h3 className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--foreground)]">
+                                                All tools by category
+                                            </h3>
+                                            <span className="text-[13px] text-[var(--muted)]">
+                                                — Precision utilities & workspaces
+                                            </span>
+                                        </div>
+
+                                        <Link
+                                            href="/tools"
+                                            onClick={closeMenu}
+                                            className="flex items-center gap-1 font-mono text-[13px] font-medium uppercase tracking-[0.4px] text-[var(--primary)] transition-colors hover:text-[var(--foreground)]"
+                                        >
+                                            View all {tools.length} tools →
+                                        </Link>
+                                    </div>
+
+                                    <div className="grid grid-cols-4 gap-5">
+                                        {columns.map(({title, category, Icon, limit, showNew, color}) => (
+                                            <div key={category} className="space-y-2">
+                                                <div className={columnHeading}>
+                                                    <Icon size={13} aria-hidden className={color}/>
+                                                    <span>{title}</span>
+                                                </div>
+                                                {renderToolLinks(byCategory(category), limit, showNew)}
+                                            </div>
+                                        ))}
+
+                                        {/* SECURITY + ECOSYSTEM */}
+                                        <div className="space-y-4">
+                                            <div className="space-y-2">
+                                                <div className={columnHeading}>
+                                                    <Shield size={13} aria-hidden className="text-[var(--cat-security)]"/>
+                                                    <span>Security</span>
+                                                </div>
+                                                {renderToolLinks(securityTools, 3)}
+                                            </div>
+
+                                            <div className="space-y-1.5 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-2.5">
+                                                <div className="flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">
+                                                    <Wand2 size={11} aria-hidden className="text-[var(--cat-studio)]"/>
+                                                    Ecosystem
+                                                </div>
+
+                                                <Link href="/studio-v2" onClick={closeMenu} className="block text-[13px] font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary)]">
+                                                    PDF Studio →
+                                                </Link>
+
+                                                {isLoggedIn && (
+                                                    <Link href="/dashboard/studio-sessions" onClick={closeMenu} className="block text-[13px] font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary)]">
+                                                        Saved Studio Sessions →
+                                                    </Link>
+                                                )}
+
+                                                <Link href="/repository-analyzer" onClick={closeMenu} className="block text-[13px] font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary)]">
+                                                    Repository Analyzer →
+                                                </Link>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Pricing is only shown after normal policy is confirmed. */}
+                        {billingMode === "normal" && (
+                            <NavLink href="/pricing" active={pathname === "/pricing"}>Pricing</NavLink>
+                        )}
+
+                        <NavLink href="/about" active={pathname === "/about"}>About</NavLink>
+
+                        <ToolSearch/>
+
+                        {isLoggedIn && userRole === "admin" && (
+                            <Link
+                                href="/admin"
+                                className="flex items-center gap-1.5 rounded-[var(--radius-press)] border border-[var(--primary)] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.8px] text-[var(--foreground)] transition-colors duration-[var(--duration-stamp)] hover:bg-[var(--container)]"
+                            >
+                                <ShieldAlert size={12} aria-hidden className="text-[var(--primary)]"/>
+                                Admin
+                            </Link>
+                        )}
+                    </nav>
+
+                    {/* SECONDARY ACTIONS */}
+                    <div className="flex shrink-0 items-center gap-3">
+                        {isLoggedIn && hasSubscription ? (
+                            <AccountMenu email={userEmail} label={chipLabel} pro={isPro} onLogout={onLogout}/>
+                        ) : (
+                            <>
+                                <Link
+                                    href={`/login?callbackUrl=${encodeURIComponent(pathname)}`}
+                                    className="hidden px-1 py-1.5 text-[14px] font-semibold leading-[18px] tracking-[0.2px] text-[var(--foreground)] transition-colors duration-[var(--duration-stamp)] hover:text-[var(--primary)] sm:block"
+                                >
+                                    Sign In
+                                </Link>
+
+                                {isGuest && (
+                                    <Button size="sm" href={`/register?callbackUrl=${encodeURIComponent(pathname)}`}>
+                                        Create Account
+                                    </Button>
+                                )}
+                            </>
+                        )}
+
+                        <ThemeToggle/>
+                    </div>
+                </div>
+
+                {/* METADATA STRIP: double rule (1px ink, 4px gap, 1px outline), then mono-sm text. */}
+                <div className="border-t border-[var(--ink)] pt-1">
+                    <div className="flex items-center justify-between gap-4 border-t border-[var(--outline)] py-1.5 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px]">
+                        <span className="min-w-0 truncate text-[var(--muted)]">{mastheadLeft(tools.length, billingMode)}</span>
+                        <span className="hidden shrink-0 text-[var(--secondary)] sm:block">{mastheadRight(pathname, tools)}</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+    );
+}
 
 export default function Header() {
     const {
@@ -30,703 +384,21 @@ export default function Header() {
         user,
     } = useAuth();
 
-    const {tools: toolsList} = useTools();
+    const {tools} = useTools();
     const pathname = usePathname();
-    const [forceHide, setForceHide] = useState(false);
-
-    const closeMenu = () => {
-        setForceHide(true);
-        setTimeout(() => setForceHide(false), 150);
-    };
-
-    const organizeTools = toolsList.filter(
-        (tool) => tool.category === "organize" && !!tool.href
-    );
-
-    const editTools = toolsList.filter(
-        (tool) => tool.category === "edit" && !!tool.href
-    );
-
-    const convertTools = toolsList.filter(
-        (tool) => tool.category === "convert" && !!tool.href
-    );
-
-    const createTools = toolsList.filter(
-        (tool) => tool.category === "create" && !!tool.href
-    );
-
-    const securityTools = toolsList.filter(
-        (tool) => tool.category === "security" && !!tool.href
-    );
-
-    const optimizeTools = toolsList.filter(
-        (tool) => tool.category === "optimize" && !!tool.href
-    );
-
-    const studioTools = toolsList.filter(
-        (tool) => tool.category === "studio" && !!tool.href
-    );
-
-    const isPro = subscription?.tier === "pro";
 
     return (
-        <header
-            className="sticky top-0 z-50 w-full border-b border-[var(--header-border)] bg-[var(--header-bg)]/90 backdrop-blur-md transition-colors"
-        >
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="flex h-16 items-center justify-between gap-4">
-
-                    {/* =====================================================
-                        BRAND
-                    ====================================================== */}
-                    <Link
-                        href="/"
-                        className="group flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                    >
-                        <div
-                            className="
-                                relative
-                                flex
-                                h-10
-                                w-10
-                                shrink-0
-                                items-center
-                                justify-center
-                                rounded-[10px]
-                                border
-                                border-[var(--border)]
-                                bg-[var(--surface-secondary)]
-                                transition-all
-                                duration-200
-                                group-hover:border-[var(--accent)]/50
-                                group-hover:bg-[var(--surface-hover)]
-                            "
-                        >
-                            <div className="relative h-10 w-10 shrink-0">
-                                <Logo />
-                            </div>
-                        </div>
-
-                        <div className="flex min-w-0 flex-col">
-                            <span
-                                className="
-                                    text-sm
-                                    font-bold
-                                    leading-none
-                                    tracking-tight
-                                    text-[var(--foreground)]
-                                    transition-colors
-                                    group-hover:text-[var(--accent)]
-                                "
-                            >
-                                PLATEN
-                            </span>
-                        </div>
-                    </Link>
-
-                    {/* =====================================================
-                        PRIMARY NAVIGATION
-                    ====================================================== */}
-                    <nav className="hidden items-center gap-1.5 md:flex">
-
-                        {/* Home */}
-                        <Link
-                            href="/"
-                            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                                pathname === "/"
-                                    ? "bg-[var(--surface-hover)] font-semibold text-[var(--foreground)]"
-                                    : "text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
-                            }`}
-                        >
-                            Home
-                        </Link>
-
-                        {/* =================================================
-                            TOOLS MEGA MENU
-                        ================================================== */}
-                        <div className="group/menu relative">
-                            <button
-                                type="button"
-                                className={`flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                                    pathname.startsWith("/tools")
-                                        ? "bg-[var(--surface-hover)] font-semibold text-[var(--foreground)]"
-                                        : "text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
-                                }`}
-                            >
-                                <span>Tools</span>
-
-                                <ChevronDown
-                                    size={12}
-                                    className="text-[var(--muted-foreground)] transition-transform duration-200 group-hover/menu:rotate-180"
-                                />
-                            </button>
-
-                            {/* Mega Menu */}
-                            <div
-                                style={forceHide ? {display: "none"} : undefined}
-                                className="
-                                    invisible
-                                    absolute
-                                    left-1/2
-                                    top-full
-                                    z-50
-                                    mt-2
-                                    w-[820px]
-                                    -translate-x-1/2
-                                    rounded-xl
-                                    border
-                                    border-[var(--border)]
-                                    bg-[var(--surface-elevated)]
-                                    p-6
-                                    opacity-0
-                                    shadow-2xl
-                                    transition-all
-                                    duration-200
-                                    group-hover/menu:visible
-                                    group-hover/menu:opacity-100
-                                "
-                            >
-                                <div
-                                    className="
-                                        mb-4
-                                        flex
-                                        items-center
-                                        justify-between
-                                        border-b
-                                        border-[var(--border-subtle)]
-                                        pb-3
-                                    "
-                                >
-                                    <div className="flex items-center gap-2">
-                                        {billingPolicy?.mode === "free" && (
-                                            <span role="status" className="hidden lg:inline-flex rounded-full border border-emerald-500/20 bg-emerald-500/5 px-2.5 py-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-                                                Processing is free
-                                            </span>
-                                        )}
-                                        <div
-                                            className="h-2 w-2 rounded-full bg-[var(--accent)]"
-                                        />
-
-                                        <h3
-                                            className="
-                                                font-mono
-                                                text-xs
-                                                font-semibold
-                                                uppercase
-                                                tracking-wider
-                                                text-[var(--foreground)]
-                                            "
-                                        >
-                                            All tools by category
-                                        </h3>
-
-                                        <span
-                                            className="text-[11px] text-[var(--muted-foreground)]"
-                                        >
-                                            — Precision utilities & workspaces
-                                        </span>
-                                    </div>
-
-                                    <Link
-                                        href="/tools"
-                                        onClick={closeMenu}
-                                        className="
-                                            flex
-                                            items-center
-                                            gap-1
-                                            font-mono
-                                            text-xs
-                                            font-semibold
-                                            text-[var(--accent-muted)]
-                                            transition-colors
-                                            hover:text-[var(--accent)]
-                                        "
-                                    >
-                                        View all {toolsList.length} tools →
-                                    </Link>
-                                </div>
-
-                                <div className="grid grid-cols-4 gap-5">
-
-                                    {/* ================================
-                                        ORGANIZE
-                                    ================================= */}
-                                    <div className="space-y-2">
-                                        <div
-                                            className="
-                                                flex
-                                                items-center
-                                                gap-1.5
-                                                border-b
-                                                border-[var(--border-subtle)]
-                                                pb-1.5
-                                                font-mono
-                                                text-[11px]
-                                                uppercase
-                                                tracking-wider
-                                                text-[var(--muted-foreground)]
-                                            "
-                                        >
-                                            <FolderKanban
-                                                size={13}
-                                                className="text-[var(--accent)]"
-                                            />
-
-                                            <span>Organize</span>
-                                        </div>
-
-                                        <div className="space-y-0.5">
-                                            {organizeTools
-                                                .slice(0, 5)
-                                                .map((tool, idx) => (
-                                                    <Link
-                                                        key={tool.href || idx}
-                                                        href={tool.href}
-                                                        prefetch={false}
-                                                        onClick={closeMenu}
-                                                        className="
-                                                            flex
-                                                            items-center
-                                                            justify-between
-                                                            rounded
-                                                            px-2
-                                                            py-1
-                                                            text-xs
-                                                            text-[var(--muted)]
-                                                            transition-colors
-                                                            hover:bg-[var(--surface-hover)]
-                                                            hover:text-[var(--foreground)]
-                                                        "
-                                                    >
-                                                        <span className="truncate">
-                                                            {tool.title}
-                                                        </span>
-                                                    </Link>
-                                                ))}
-                                        </div>
-                                    </div>
-
-                                    {/* ================================
-                                        EDIT
-                                    ================================= */}
-                                    <div className="space-y-2">
-                                        <div
-                                            className="
-                                                flex
-                                                items-center
-                                                gap-1.5
-                                                border-b
-                                                border-[var(--border-subtle)]
-                                                pb-1.5
-                                                font-mono
-                                                text-[11px]
-                                                uppercase
-                                                tracking-wider
-                                                text-[var(--muted-foreground)]
-                                            "
-                                        >
-                                            <FileText
-                                                size={13}
-                                                className="text-[var(--accent)]"
-                                            />
-
-                                            <span>Edit</span>
-                                        </div>
-
-                                        <div className="space-y-0.5">
-                                            {editTools
-                                                .slice(0, 5)
-                                                .map((tool, idx) => (
-                                                    <Link
-                                                        key={tool.href || idx}
-                                                        href={tool.href}
-                                                        prefetch={false}
-                                                        onClick={closeMenu}
-                                                        className="
-                                                            flex
-                                                            items-center
-                                                            justify-between
-                                                            rounded
-                                                            px-2
-                                                            py-1
-                                                            text-xs
-                                                            text-[var(--muted)]
-                                                            transition-colors
-                                                            hover:bg-[var(--surface-hover)]
-                                                            hover:text-[var(--foreground)]
-                                                        "
-                                                    >
-                                                        <span className="truncate">
-                                                            {tool.title}
-                                                        </span>
-
-                                                        {tool.isNew && (
-                                                            <span
-                                                                className="
-                                                                    rounded
-                                                                    bg-[var(--accent)]
-                                                                    px-1
-                                                                    py-0.5
-                                                                    font-mono
-                                                                    text-[8px]
-                                                                    font-bold
-                                                                    uppercase
-                                                                    text-white
-                                                                "
-                                                            >
-                                                                NEW
-                                                            </span>
-                                                        )}
-                                                    </Link>
-                                                ))}
-                                        </div>
-                                    </div>
-
-                                    {/* ================================
-                                        CONVERT
-                                    ================================= */}
-                                    <div className="space-y-2">
-                                        <div
-                                            className="
-                                                flex
-                                                items-center
-                                                gap-1.5
-                                                border-b
-                                                border-[var(--border-subtle)]
-                                                pb-1.5
-                                                font-mono
-                                                text-[11px]
-                                                uppercase
-                                                tracking-wider
-                                                text-[var(--muted-foreground)]
-                                            "
-                                        >
-                                            <Cpu
-                                                size={13}
-                                                className="text-[var(--accent)]"
-                                            />
-
-                                            <span>Convert</span>
-                                        </div>
-
-                                        <div className="space-y-0.5">
-                                            {convertTools
-                                                .slice(0, 5)
-                                                .map((tool, idx) => (
-                                                    <Link
-                                                        key={tool.href || idx}
-                                                        href={tool.href}
-                                                        prefetch={false}
-                                                        onClick={closeMenu}
-                                                        className="
-                                                            flex
-                                                            items-center
-                                                            justify-between
-                                                            rounded
-                                                            px-2
-                                                            py-1
-                                                            text-xs
-                                                            text-[var(--muted)]
-                                                            transition-colors
-                                                            hover:bg-[var(--surface-hover)]
-                                                            hover:text-[var(--foreground)]
-                                                        "
-                                                    >
-                                                        <span className="truncate">
-                                                            {tool.title}
-                                                        </span>
-                                                    </Link>
-                                                ))}
-                                        </div>
-                                    </div>
-
-                                    {/* ================================
-                                        SECURITY + ECOSYSTEM
-                                    ================================= */}
-                                    <div className="space-y-4">
-
-                                        <div className="space-y-2">
-                                            <div
-                                                className="
-                                                    flex
-                                                    items-center
-                                                    gap-1.5
-                                                    border-b
-                                                    border-[var(--border-subtle)]
-                                                    pb-1.5
-                                                    font-mono
-                                                    text-[11px]
-                                                    uppercase
-                                                    tracking-wider
-                                                    text-[var(--muted-foreground)]
-                                                "
-                                            >
-                                                <Shield
-                                                    size={13}
-                                                    className="text-[var(--accent)]"
-                                                />
-
-                                                <span>Security</span>
-                                            </div>
-
-                                            <div className="space-y-0.5">
-                                                {securityTools
-                                                    .slice(0, 3)
-                                                    .map((tool, idx) => (
-                                                        <Link
-                                                            key={tool.href || idx}
-                                                            href={tool.href}
-                                                            prefetch={false}
-                                                            onClick={closeMenu}
-                                                            className="
-                                                                flex
-                                                                items-center
-                                                                justify-between
-                                                                rounded
-                                                                px-2
-                                                                py-1
-                                                                text-xs
-                                                                text-[var(--muted)]
-                                                                transition-colors
-                                                                hover:bg-[var(--surface-hover)]
-                                                                hover:text-[var(--foreground)]
-                                                            "
-                                                        >
-                                                            <span className="truncate">
-                                                                {tool.title}
-                                                            </span>
-                                                        </Link>
-                                                    ))}
-                                            </div>
-                                        </div>
-
-                                        {/* Ecosystem */}
-                                        <div
-                                            className="
-                                                space-y-1.5
-                                                rounded-lg
-                                                border
-                                                border-[var(--border)]
-                                                bg-[var(--surface-secondary)]
-                                                p-2.5
-                                            "
-                                        >
-                                            <div
-                                                className="
-                                                    flex
-                                                    items-center
-                                                    gap-1
-                                                    font-mono
-                                                    text-[10px]
-                                                    font-semibold
-                                                    uppercase
-                                                    tracking-wider
-                                                    text-[var(--muted-foreground)]
-                                                "
-                                            >
-                                                <Wand2
-                                                    size={11}
-                                                    className="text-[var(--accent)]"
-                                                />
-
-                                                Ecosystem
-                                            </div>
-
-                                            <Link
-                                                href="/studio-v2"
-                                                onClick={closeMenu}
-                                                className="
-                                                    block
-                                                    text-xs
-                                                    font-semibold
-                                                    text-[var(--foreground)]
-                                                    transition-colors
-                                                    hover:text-[var(--accent)]
-                                                "
-                                            >
-                                                PDF Studio →
-                                            </Link>
-
-                                            {isLoggedIn && (
-                                                <Link
-                                                    href="/dashboard/studio-sessions"
-                                                    onClick={closeMenu}
-                                                    className="block text-xs font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--accent)]"
-                                                >
-                                                    Saved Studio Sessions →
-                                                </Link>
-                                            )}
-
-                                            <Link
-                                                href="/repository-analyzer"
-                                                onClick={closeMenu}
-                                                className="
-                                                    block
-                                                    text-xs
-                                                    font-semibold
-                                                    text-[var(--foreground)]
-                                                    transition-colors
-                                                    hover:text-[var(--accent)]
-                                                "
-                                            >
-                                                Repository Analyzer →
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Pricing is only shown after normal policy is confirmed. */}
-                        {billingPolicy?.mode === "normal" && (
-                        <Link
-                            href="/pricing"
-                            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                                pathname === "/pricing"
-                                    ? "bg-[var(--surface-hover)] font-semibold text-[var(--foreground)]"
-                                    : "text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
-                            }`}
-                        >
-                            Pricing
-                        </Link>
-                        )}
-
-                        {/* About */}
-                        <Link
-                            href="/about"
-                            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                                pathname === "/about"
-                                    ? "bg-[var(--surface-hover)] font-semibold text-[var(--foreground)]"
-                                    : "text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
-                            }`}
-                        >
-                            About
-                        </Link>
-
-                        {/* Search */}
-                        <ToolSearch />
-
-                        {/* Admin */}
-                        {isLoggedIn && user?.role === "admin" && (
-                            <Link
-                                href="/admin"
-                                className="
-                                    flex
-                                    items-center
-                                    gap-1
-                                    rounded-md
-                                    border
-                                    border-[var(--accent)]/30
-                                    bg-[var(--accent-subtle)]
-                                    px-2.5
-                                    py-1
-                                    font-mono
-                                    text-xs
-                                    text-[var(--accent-muted)]
-                                    transition-colors
-                                    hover:bg-[var(--accent)]/20
-                                "
-                            >
-                                <ShieldAlert size={12}/>
-                                Admin
-                            </Link>
-                        )}
-                    </nav>
-
-                    {/* =====================================================
-                        SECONDARY ACTIONS
-                    ====================================================== */}
-                    <div className="flex shrink-0 items-center gap-2.5">
-
-                        {isLoggedIn && subscription ? (
-                            <div className="flex items-center gap-2">
-
-                                <Link
-                                    href="/dashboard"
-                                    className={`flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs transition-all ${
-                                        billingPolicy?.mode === "normal" && subscription.tier === "pro"
-                                            ? "border-[var(--accent)]/40 bg-[var(--accent-subtle)] text-[var(--accent-muted)] hover:bg-[var(--accent)]/25"
-                                            : "border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--muted)] hover:border-[var(--muted)] hover:text-[var(--foreground)]"
-                                    }`}
-                                >
-                                    <Zap
-                                        size={12}
-                                        className={
-                                            billingPolicy?.mode === "normal" && subscription.tier === "pro"
-                                                ? "animate-pulse text-[var(--accent)]"
-                                                : "text-[var(--muted-foreground)]"
-                                        }
-                                    />
-
-                                    <span className="font-semibold uppercase tracking-wider">
-                                        {billingPolicy?.mode === "free" ? "Account" : subscription.tier}
-                                    </span>
-                                </Link>
-
-                                <button
-                                    type="button"
-                                    onClick={logout}
-                                    className="
-                                        rounded-md
-                                        p-1.5
-                                        text-[var(--muted-foreground)]
-                                        transition-colors
-                                        hover:bg-[var(--surface-hover)]
-                                        hover:text-[var(--foreground)]
-                                    "
-                                    title="Sign Out"
-                                >
-                                    <LogOut size={15}/>
-                                </button>
-                            </div>
-                        ) : (
-                            <div className="flex items-center gap-2">
-
-                                <Link
-                                    href={`/login?callbackUrl=${encodeURIComponent(pathname)}`}
-                                    className="
-                                        hidden
-                                        rounded-md
-                                        px-2.5
-                                        py-1.5
-                                        text-xs
-                                        font-medium
-                                        text-[var(--muted)]
-                                        transition-colors
-                                        hover:bg-[var(--surface-hover)]
-                                        hover:text-[var(--foreground)]
-                                        sm:block
-                                    "
-                                >
-                                    Sign In
-                                </Link>
-
-                                {isGuest && (
-                                    <Link
-                                        href={`/register?callbackUrl=${encodeURIComponent(pathname)}`}
-                                        className="
-                                            rounded-lg
-                                            bg-[var(--accent)]
-                                            px-3.5
-                                            py-1.5
-                                            text-xs
-                                            font-medium
-                                            text-[color:var(--accent-foreground)]!
-                                            shadow-sm
-                                            transition-colors
-                                            hover:bg-[var(--accent-hover)]
-                                        "
-                                    >
-                                        Create Account
-                                    </Link>
-                                )}
-                            </div>
-                        )}
-
-                        <ThemeToggle/>
-                    </div>
-                </div>
-            </div>
-        </header>
+        <HeaderView
+            pathname={pathname}
+            tools={tools}
+            billingMode={billingPolicy?.mode ?? null}
+            isLoggedIn={isLoggedIn}
+            isGuest={isGuest}
+            userEmail={user?.email}
+            userRole={user?.role}
+            tier={subscription?.tier}
+            hasSubscription={Boolean(subscription)}
+            onLogout={logout}
+        />
     );
 }

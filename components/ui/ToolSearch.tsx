@@ -22,25 +22,25 @@ export default function ToolSearch() {
         <div className="relative hidden lg:block">
             <Search
                 size={14}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"
             />
 
             <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search tools..."
-                className="w-52 rounded-md border border-[var(--border)] bg-[var(--surface-secondary)] pl-8 pr-12 py-1.5 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] outline-none transition-colors focus:border-[var(--accent)] focus:bg-[var(--surface-card)]"
+                className="w-60 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] pl-8 pr-12 py-1.5 text-xs text-[var(--foreground)] placeholder:text-[var(--muted)] transition-colors duration-[var(--duration-stamp)] hover:border-[var(--ink)] focus:border-[var(--ink)]"
             />
 
             <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5 pointer-events-none">
-                <kbd className="rounded border border-[var(--border)] bg-[var(--surface)] px-1 py-0.5 font-mono text-[9px] text-[var(--muted-foreground)]">
+                <kbd className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-1 py-0.5 font-mono text-[11px] font-medium text-[var(--muted)]">
                     ⌘K
                 </kbd>
             </div>
 
             {results.length > 0 && (
-                <div className="absolute top-full left-0 mt-2 w-72 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-1.5 shadow-xl z-50">
-                    <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)] border-b border-[var(--border-subtle)] mb-1">
+                <div className="absolute top-full left-0 z-50 mt-2 w-72 rounded-[var(--radius-press-lg)] border border-[var(--ink)] bg-[var(--surface)] p-1.5 [box-shadow:var(--shadow-stamp)]">
+                    <div className="mb-1 border-b border-[var(--outline)] px-2 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">
                         Matching Tools ({results.length})
                     </div>
                     {results.map((tool) => (
@@ -48,10 +48,10 @@ export default function ToolSearch() {
                             key={tool.href}
                             href={tool.href}
                             onClick={() => setQuery("")}
-                            className="flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-hover)] transition-colors"
+                            className="flex items-center justify-between rounded-[var(--radius-press)] px-2.5 py-1.5 text-xs text-[var(--foreground)] transition-colors hover:bg-[var(--container)]"
                         >
                             <span className="truncate">{tool.title}</span>
-                            <span className="font-mono text-[10px] text-[var(--muted-foreground)] uppercase">
+                            <span className="font-mono text-[11px] uppercase text-[var(--muted)]">
                                 {tool.category}
                             </span>
                         </Link>
