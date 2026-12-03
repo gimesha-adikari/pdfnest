@@ -362,7 +362,6 @@ export function normalizeCanonicalAnalysisResult(raw: unknown): CanonicalAnalysi
         includedFiles: normalizeNumber(metricsRaw.includedFiles ?? metricsRaw.IncludedFiles, 0),
         excludedFiles: normalizeNumber(metricsRaw.excludedFiles ?? metricsRaw.ExcludedFiles, 0),
         totalBytes: normalizeNumber(metricsRaw.totalBytes ?? metricsRaw.TotalBytes, 0),
-        linesOfCode: normalizeNumber(metricsRaw.linesOfCode ?? metricsRaw.LinesOfCode, 0),
         languages: normalizeArray(metricsRaw.languages || metricsRaw.Languages, (lRaw) => {
             if (!lRaw || typeof lRaw !== "object") return null;
             const l = lRaw as Record<string, unknown>;
@@ -408,6 +407,7 @@ export function normalizeCanonicalAnalysisResult(raw: unknown): CanonicalAnalysi
             version: normalizeString(d.version || d.Version, ""),
             manager: normalizeString(d.manager || d.Manager, "npm"),
             isDev: normalizeBoolean(d.isDev ?? d.IsDev, false),
+            scope: normalizeString(d.scope || d.Scope, "") || undefined,
         };
     };
 
@@ -451,6 +451,7 @@ export function normalizeCanonicalAnalysisResult(raw: unknown): CanonicalAnalysi
         return {
             label: normalizeString(c.label || c.Label, ""),
             cmd: normalizeString(c.cmd || c.Cmd, ""),
+            source: normalizeString(c.source || c.Source, "") || undefined,
         };
     };
 
@@ -459,6 +460,8 @@ export function normalizeCanonicalAnalysisResult(raw: unknown): CanonicalAnalysi
         installCommands: normalizeArray(setupRaw.installCommands || setupRaw.InstallCommands, normalizeCmd),
         runCommands: normalizeArray(setupRaw.runCommands || setupRaw.RunCommands, normalizeCmd),
         buildCommands: normalizeArray(setupRaw.buildCommands || setupRaw.BuildCommands, normalizeCmd),
+        message: normalizeString(setupRaw.message || setupRaw.Message, "") || undefined,
+        searchedFor: normalizeArray(setupRaw.searchedFor || setupRaw.SearchedFor, (f) => normalizeString(f)),
     };
 
     const testRaw = (r.testing || r.Testing || {}) as Record<string, unknown>;

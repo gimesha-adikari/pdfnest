@@ -134,9 +134,6 @@ export default function RepositoryAnalyzerDownload() {
         md += `| Included Files Analyzed | ${res.metrics.includedFiles} |\n`;
         md += `| Excluded Files | ${res.metrics.excludedFiles} |\n`;
         md += `| Total File Size | ${(res.metrics.totalBytes / (1024 * 1024)).toFixed(2)} MB (${res.metrics.totalBytes} bytes) |\n`;
-        if (res.metrics.linesOfCode) {
-            md += `| Estimated Lines of Code | ${res.metrics.linesOfCode} |\n`;
-        }
         if (res.repository.defaultBranch) {
             md += `| Default Branch | \`${res.repository.defaultBranch}\` |\n`;
         }
@@ -144,7 +141,7 @@ export default function RepositoryAnalyzerDownload() {
             md += `| Commit Hash | \`${res.repository.commitHash}\` |\n`;
         }
         md += `| Runtime Dependencies | ${res.dependencies.runtime.length} |\n`;
-        md += `| Development Dependencies | ${res.dependencies.development.length} |\n`;
+        md += `| Development / Optional / Indirect Dependencies | ${res.dependencies.development.length} |\n`;
         md += `| Static API Routes | ${res.routes.length} |\n\n`;
 
         // Section 3: Project Structure
@@ -414,9 +411,9 @@ export default function RepositoryAnalyzerDownload() {
             md += `\n`;
         }
         if (res.dependencies.development.length > 0) {
-            md += `### Development Dependencies\n\n`;
+            md += `### Development, Optional and Indirect Dependencies\n\n`;
             res.dependencies.development.forEach((d) => {
-                md += `- \`${d.name}\` (${d.version}) [${d.manager}]\n`;
+                md += `- \`${d.name}\` (${d.version}) [${d.manager}${d.scope ? `, ${d.scope}` : ""}]\n`;
             });
             md += `\n`;
         }
@@ -766,11 +763,11 @@ export default function RepositoryAnalyzerDownload() {
                         {/* Dev Dependencies */}
                         <div className="space-y-3 pt-2">
                             <h3 className="text-sm font-bold text-[color:var(--foreground)]">
-                                Development Dependencies ({result.dependencies.development.length})
+                                Development, Optional &amp; Indirect ({result.dependencies.development.length})
                             </h3>
                             {result.dependencies.development.length === 0 ? (
                                 <p className="text-xs text-[color:var(--muted-foreground)] italic">
-                                    No development dependencies declared.
+                                    No development, optional or indirect dependencies declared.
                                 </p>
                             ) : (
                                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -782,8 +779,15 @@ export default function RepositoryAnalyzerDownload() {
                                             <span className="font-mono text-xs font-semibold text-[color:var(--foreground)] truncate max-w-[160px]">
                                                 {d.name}
                                             </span>
-                                            <span className="rounded-md bg-[var(--accent)] px-1.5 py-0.5 font-mono text-[10px] text-[color:var(--muted-foreground)]">
-                                                {d.version || "latest"}
+                                            <span className="flex items-center gap-1.5">
+                                                {d.scope && (
+                                                    <span className="rounded-md bg-[var(--primary)]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--primary)]">
+                                                        {d.scope}
+                                                    </span>
+                                                )}
+                                                <span className="rounded-md bg-[var(--accent)] px-1.5 py-0.5 font-mono text-[10px] text-[color:var(--muted-foreground)]">
+                                                    {d.version || "not pinned"}
+                                                </span>
                                             </span>
                                         </div>
                                     ))}
@@ -796,6 +800,21 @@ export default function RepositoryAnalyzerDownload() {
                 {/* Tab Content 4: Setup & Run Guide */}
                 {activeTab === "Setup & Run Guide" && (
                     <div className="space-y-6">
+                        {result.setup.prerequisites.length === 0 &&
+                            result.setup.installCommands.length === 0 &&
+                            result.setup.runCommands.length === 0 && (
+                                <div className="space-y-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-4 text-xs">
+                                    <p className="font-semibold text-[color:var(--foreground)]">
+                                        {result.setup.message || "No setup commands detected"}
+                                    </p>
+                                    {result.setup.searchedFor && result.setup.searchedFor.length > 0 && (
+                                        <p className="text-[color:var(--muted-foreground)]">
+                                            Looked for: {result.setup.searchedFor.join(", ")}
+                                        </p>
+                                    )}
+                                </div>
+                            )}
+
                         {/* Prerequisites */}
                         {result.setup.prerequisites.length > 0 && (
                             <div className="space-y-2">
@@ -821,9 +840,15 @@ export default function RepositoryAnalyzerDownload() {
                                         key={i}
                                         className="flex items-center justify-between rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-3 font-mono text-xs"
                                     >
-                                        <span className="text-[color:var(--foreground)]">{c.cmd}</span>
+                                        <span className="min-w-0 break-all text-[color:var(--foreground)]">
+                                            {c.cmd}
+                                            {c.source && (
+                                                <span className="block text-[10px] text-[color:var(--muted-foreground)]">from {c.source}</span>
+                                            )}
+                                        </span>
                                         <button
                                             type="button"
+                                            aria-label={`Copy command: ${c.cmd}`}
                                             onClick={() => copyText(c.cmd, `install-${i}`)}
                                             className="text-[color:var(--muted-foreground)] hover:text-[var(--primary)]"
                                         >
@@ -845,9 +870,15 @@ export default function RepositoryAnalyzerDownload() {
                                         key={i}
                                         className="flex items-center justify-between rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-3 font-mono text-xs"
                                     >
-                                        <span className="text-[color:var(--foreground)]">{c.cmd}</span>
+                                        <span className="min-w-0 break-all text-[color:var(--foreground)]">
+                                            {c.cmd}
+                                            {c.source && (
+                                                <span className="block text-[10px] text-[color:var(--muted-foreground)]">from {c.source}</span>
+                                            )}
+                                        </span>
                                         <button
                                             type="button"
+                                            aria-label={`Copy command: ${c.cmd}`}
                                             onClick={() => copyText(c.cmd, `run-${i}`)}
                                             className="text-[color:var(--muted-foreground)] hover:text-[var(--primary)]"
                                         >

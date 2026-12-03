@@ -48,6 +48,8 @@ export interface DependencyItem {
     manager: string;
     license?: string | null;
     isDev: boolean;
+    /** Why the package is listed: runtime, dev, peer, indirect, "optional: <group>". */
+    scope?: string;
 }
 
 export interface DependenciesBlock {
@@ -82,6 +84,8 @@ export interface EnvironmentBlock {
 export interface SetupCommand {
     label: string;
     cmd: string;
+    /** Repository file that is the evidence for this command. */
+    source?: string;
 }
 
 export interface SetupInfo {
@@ -89,6 +93,10 @@ export interface SetupInfo {
     installCommands: SetupCommand[];
     runCommands: SetupCommand[];
     buildCommands: SetupCommand[];
+    /** Explains an empty result, e.g. "No setup commands detected". */
+    message?: string;
+    /** Files that were looked for when nothing was detected. */
+    searchedFor?: string[];
 }
 
 export interface TestingInfo {
@@ -124,7 +132,7 @@ export interface AnalysisMetrics {
     includedFiles: number;
     excludedFiles: number;
     totalBytes: number;
-    linesOfCode: number;
+    linesOfCode?: number;
     languages: LanguageMetric[];
 }
 
