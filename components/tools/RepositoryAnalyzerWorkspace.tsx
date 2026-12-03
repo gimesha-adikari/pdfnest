@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { displayRepositoryName } from "@/lib/analyzer/presentation";
 import { useRouter } from "next/navigation";
 import {
     GitBranch,
@@ -67,6 +68,11 @@ export default function RepositoryAnalyzerWorkspace() {
         startAnalysis,
         reset,
     } = useRepositoryAnalyzer();
+
+    const errorRef = useRef<HTMLDivElement | null>(null);
+    useEffect(() => {
+        if (error) errorRef.current?.focus();
+    }, [error]);
 
     const [customPatternInput, setCustomPatternInput] = useState("");
     const [forceIncludeInput, setForceIncludeInput] = useState("");
@@ -166,14 +172,14 @@ export default function RepositoryAnalyzerWorkspace() {
                     <div>
                         <div className="flex items-center gap-2">
                             <h2 className="text-lg font-bold text-[color:var(--foreground)] sm:text-xl">
-                                {source.name}
+                                {displayRepositoryName(source.name)}
                             </h2>
                             <span className="rounded-full bg-[var(--primary)]/10 px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)] uppercase">
                                 {source.type}
                             </span>
                         </div>
                         <p className="mt-0.5 text-xs text-[color:var(--muted-foreground)]">
-                            {source.url || source.storageKey || "Local Source"}
+                            {source.url || (source.type === "git" ? "Git repository" : "Uploaded archive")}
                         </p>
                     </div>
                 </div>
@@ -196,7 +202,13 @@ export default function RepositoryAnalyzerWorkspace() {
 
             {/* Error Banner with Retry Action */}
             {error && (
-                <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 shadow-sm animate-in fade-in duration-200">
+                <div
+                    ref={errorRef}
+                    role="alert"
+                    tabIndex={-1}
+                    data-testid="analyzer-workspace-error"
+                    className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 shadow-sm outline-none animate-in fade-in duration-200"
+                >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-start gap-3">
                             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
@@ -515,6 +527,7 @@ export default function RepositoryAnalyzerWorkspace() {
                             Scoping Summary
                         </h3>
 
+                        {totalFiles > 0 ? (
                         <div className="grid grid-cols-3 gap-2">
                             <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-2.5 text-center">
                                 <p className="text-[9px] font-semibold uppercase tracking-wider text-[color:var(--muted-foreground)]">
@@ -541,6 +554,11 @@ export default function RepositoryAnalyzerWorkspace() {
                                 </p>
                             </div>
                         </div>
+                        ) : (
+                            <p className="text-xs text-[color:var(--muted-foreground)]">
+                                File counts appear after the analysis runs.
+                            </p>
+                        )}
 
                         {scope?.scopeHash && (
                             <div className="rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-3 space-y-1">

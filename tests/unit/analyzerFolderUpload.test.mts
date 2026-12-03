@@ -7,6 +7,8 @@ import { unzipSync } from "fflate";
 import JSZip from "jszip";
 import * as folderZipper from "../../lib/folderZipper";
 import * as pdfInputPreparation from "../../lib/security/pdfInputPreparation";
+import * as analyzerLimits from "../../lib/analyzerLimits";
+import * as analyzerErrors from "../../lib/analyzer/errors";
 
 const require = createRequire(import.meta.url);
 const { outputText } = ts.transpileModule(fs.readFileSync("components/tools/RepositoryAnalyzerSourceSelector.tsx", "utf8"), {
@@ -35,6 +37,9 @@ const mocks: Record<string, unknown> = {
     "lucide-react": new Proxy({}, { get: () => () => null }),
     "@/app/(site)/[toolId]/ClientToolLayout": { useSharedTool: () => ({ toolId: "repository-analyzer", setFile(f: File | null) { stagedFile = f; } }) },
     "@/context/RepositoryAnalyzerContext": { useRepositoryAnalyzer: () => ({ reset() {}, createZipSession() { sessions++; }, createGitSession() {} }) },
+    "@/context/AuthContext": { useOptionalAuth: () => undefined },
+    "@/lib/analyzerLimits": analyzerLimits,
+    "@/lib/analyzer/errors": analyzerErrors,
     "@/lib/folderZipper": folderZipper,
     "@/lib/security/pdfInputPreparation": pdfInputPreparation,
     "@/lib/analyzerUploader": { uploadArchiveToStorage: async (blob: Blob, _name: string, _repo: string, signal?: AbortSignal) => {
@@ -96,7 +101,8 @@ assert.equal(pdfInputPreparation.isSyntheticRepositoryPlaceholder(stagedFile), t
 await select([secret]);
 await act(async () => button("Continue to Scoping").click());
 assert.equal(uploads, 1, "no upload or fallback on filtering failure");
-assert.equal(alerts.length, 1);
+assert.equal(alerts.length, 0, "no native alert is used");
+assert.ok(document.querySelector('[role="alert"][data-testid="analyzer-inline-error"]'), "filtering failure shows an inline alert");
 await act(async () => button("ZIP Archive").click());
 assert.match(document.body.textContent!, /inspected and filtered on this device/);
 const sourceZip = new JSZip();

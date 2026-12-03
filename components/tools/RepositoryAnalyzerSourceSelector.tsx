@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, ChangeEvent, FormEvent } from "react";
+import React, { useState, useRef, useEffect, ChangeEvent, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
     GitBranch,
@@ -14,10 +14,12 @@ import {
 } from "lucide-react";
 import { useSharedTool } from "@/app/(site)/[toolId]/ClientToolLayout";
 import { useRepositoryAnalyzer } from "@/context/RepositoryAnalyzerContext";
+import { useOptionalAuth } from "@/context/AuthContext";
 import { uploadArchiveToStorage } from "@/lib/analyzerUploader";
 import { bundleDirectoryToZip, sanitizeZipArchive } from "@/lib/folderZipper";
 import { markPdfInputPreparation } from "@/lib/security/pdfInputPreparation";
 import { ANALYZER_MAX_UPLOAD_MB } from "@/lib/analyzerLimits";
+import { classifyAnalyzerError } from "@/lib/analyzer/errors";
 
 type SourceTab = "git" | "local" | "zip";
 
@@ -30,6 +32,8 @@ const FOLDER_PICKER_ATTRIBUTES = {
 
 export default function RepositoryAnalyzerSourceSelector() {
     const router = useRouter();
+    const auth = useOptionalAuth();
+    const skipPresign = Boolean(auth?.isGuest) && !auth?.isLoading;
     const { toolId, setFile } = useSharedTool();
     const { createGitSession, createZipSession, reset } = useRepositoryAnalyzer();
 
@@ -54,6 +58,17 @@ export default function RepositoryAnalyzerSourceSelector() {
     const [selectedZip, setSelectedZip] = useState<File | null>(null);
     const uploadAbortRef = useRef<AbortController | null>(null);
     const [additionalExclusions, setAdditionalExclusions] = useState("");
+
+    // Inline, accessible submit error (replaces native alert dialogs).
+    const [submitError, setSubmitError] = useState<{ code: string; message: string; retry: () => void } | null>(null);
+    const submitErrorRef = useRef<HTMLDivElement | null>(null);
+    const showSubmitError = (err: unknown, retry: () => void) => {
+        const info = classifyAnalyzerError(err, "Could not prepare or upload the repository. Please try again.");
+        setSubmitError({ ...info, retry });
+    };
+    useEffect(() => {
+        if (submitError) submitErrorRef.current?.focus();
+    }, [submitError]);
 
     const exclusionPatterns = () => additionalExclusions.split(/\r?\n/).map((pattern) => pattern.trim()).filter(Boolean);
 
@@ -186,6 +201,7 @@ export default function RepositoryAnalyzerSourceSelector() {
     };
 
     const handleLocalSubmit = async () => {
+        setSubmitError(null);
         if (!selectedFolder) return;
         const controller = new AbortController();
         uploadAbortRef.current = controller;
@@ -210,6 +226,7 @@ export default function RepositoryAnalyzerSourceSelector() {
                 `${folderName}.zip`,
                 folderName,
                 controller.signal,
+                { skipPresign },
             );
 
             uploadAbortRef.current = null;
@@ -234,8 +251,7 @@ export default function RepositoryAnalyzerSourceSelector() {
             router.push(`/${toolId}/workspace`);
         } catch (err: unknown) {
             if (!(err instanceof DOMException && err.name === "AbortError")) {
-                const msg = err instanceof Error ? err.message : "Failed to bundle or upload folder.";
-                alert(msg);
+                showSubmitError(err, handleLocalSubmit);
             }
         } finally {
             if (uploadAbortRef.current === controller) uploadAbortRef.current = null;
@@ -256,6 +272,7 @@ export default function RepositoryAnalyzerSourceSelector() {
 
     const handleZipSubmit = async () => {
         if (!selectedZip) return;
+        setSubmitError(null);
         const controller = new AbortController();
         uploadAbortRef.current = controller;
         setIsSubmitting(true);
@@ -269,7 +286,7 @@ export default function RepositoryAnalyzerSourceSelector() {
             });
             if (controller.signal.aborted) throw new DOMException("Repository upload cancelled", "AbortError");
             setBundlingProgress("Uploading filtered repository archive...");
-            const uploadRes = await uploadArchiveToStorage(sanitized.zipBlob, `${cleanName}.zip`, cleanName, controller.signal);
+            const uploadRes = await uploadArchiveToStorage(sanitized.zipBlob, `${cleanName}.zip`, cleanName, controller.signal, { skipPresign });
 
             uploadAbortRef.current = null;
             setBundlingProgress("Creating Analyzer session...");
@@ -293,8 +310,7 @@ export default function RepositoryAnalyzerSourceSelector() {
             router.push(`/${toolId}/workspace`);
         } catch (err: unknown) {
             if (!(err instanceof DOMException && err.name === "AbortError")) {
-                const msg = err instanceof Error ? err.message : "Failed to filter, upload or initialize ZIP session.";
-                alert(msg);
+                showSubmitError(err, handleZipSubmit);
             }
         } finally {
             if (uploadAbortRef.current === controller) uploadAbortRef.current = null;
@@ -601,6 +617,42 @@ export default function RepositoryAnalyzerSourceSelector() {
                     </div>
                 )}
             </div>
+
+            {submitError && (
+                <div
+                    ref={submitErrorRef}
+                    role="alert"
+                    tabIndex={-1}
+                    data-testid="analyzer-inline-error"
+                    data-error-code={submitError.code}
+                    className="mt-4 flex flex-col gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-rose-500/50 sm:flex-row sm:items-center sm:justify-between"
+                >
+                    <div className="flex items-start gap-3">
+                        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" aria-hidden="true" />
+                        <p className="text-sm text-rose-900 dark:text-rose-200">{submitError.message}</p>
+                    </div>
+                    <div className="flex shrink-0 gap-2">
+                        <button
+                            type="button"
+                            onClick={() => {
+                                const retry = submitError.retry;
+                                setSubmitError(null);
+                                retry();
+                            }}
+                            className="rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
+                        >
+                            Try again
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setSubmitError(null)}
+                            className="rounded-xl border border-rose-500/40 px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-500/10 dark:text-rose-200"
+                        >
+                            Dismiss
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

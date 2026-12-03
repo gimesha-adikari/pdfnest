@@ -15,6 +15,12 @@ interface BackendUnavailableNoticeProps {
     onRetry?: () => void;
 }
 
+/** Raw browser network errors ("Failed to fetch") are noise to users; other messages are kept. */
+function plainBackendError(error: string | null | undefined): string {
+    if (!error || /failed to fetch|network ?error|load failed|networkerror/i.test(error)) return " Please try again in a moment.";
+    return ` ${error}`;
+}
+
 export default function BackendUnavailableNotice({
     toolName = "This tool",
     availabilityService = "backend",
@@ -67,7 +73,7 @@ export default function BackendUnavailableNotice({
                                 : `${toolName} requires a Worker document-processing capability whose readiness could not be confirmed. Other Backend services are evaluated separately. Device processing remains available where supported.`
                             : isDegraded
                                 ? `${toolName} requires backend dependencies that are currently not ready. Device processing remains available where supported.`
-                                : `${toolName} requires the Platen PDF processing service, which is currently unreachable.${error ? ` ${error}` : ""}`}
+                                : `${toolName} requires the Platen PDF processing service, which is currently unreachable.${plainBackendError(error)}`}
                 </p>
             </div>
 

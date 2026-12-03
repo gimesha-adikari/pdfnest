@@ -18,6 +18,7 @@ import type {
     TechnologyItem,
     SourceType,
 } from "@/types/analyzer";
+import { analyzerTaskFailureMessage, classifyAnalyzerError } from "@/lib/analyzer/errors";
 
 export const ALL_REPORTS = [
     {
@@ -157,11 +158,9 @@ interface RepositoryAnalyzerContextType {
 function extractErrorMessage(err: unknown, fallback: string): string {
     if (err && typeof err === "object") {
         const ax = err as { response?: { data?: { code?: string; message?: string } }; message?: string };
-        if (ax.response?.data?.message) {
-            const code = ax.response.data.code;
-            return code ? `[${code}] ${ax.response.data.message}` : ax.response.data.message;
+        if (ax.response?.data?.message || ax.response?.data?.code || ax.message) {
+            return classifyAnalyzerError(err, fallback).message;
         }
-        if (ax.message) return ax.message;
     }
     return fallback;
 }
@@ -257,7 +256,7 @@ export function RepositoryAnalyzerProvider({ children }: { children: ReactNode }
                     }
                 } else if (p.status === "FAILED") {
                     setIsAnalyzing(false);
-                    setError(p.errorMessage || "Analysis task failed");
+                    setError(analyzerTaskFailureMessage(p.errorCode, p.errorMessage));
                 }
             },
             () => {

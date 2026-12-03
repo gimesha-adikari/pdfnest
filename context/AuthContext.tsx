@@ -342,3 +342,8 @@ export function useAuth() {
     if (!context) throw new Error("useAuth must be wrapped inside an AuthProvider");
     return context;
 }
+
+/** Like useAuth, but returns undefined outside an AuthProvider (e.g. isolated component tests). */
+export function useOptionalAuth() {
+    return useContext(AuthContext);
+}

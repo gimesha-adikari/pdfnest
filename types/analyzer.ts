@@ -327,6 +327,8 @@ export interface TaskStatusResponse {
     progressPercent: number;
     stageMessage: string;
     errorMessage?: string;
+    /** Stable failure code from the backend (e.g. SYMLINK_NOT_PERMITTED). */
+    errorCode?: string;
     updatedAt: string;
 }
 

@@ -28,14 +28,16 @@ export async function uploadArchiveToStorage(
     fileName: string,
     repositoryName?: string,
     signal?: AbortSignal,
+    options?: { skipPresign?: boolean },
 ): Promise<AnalyzerUploadResult> {
     if (signal?.aborted) throw new DOMException("Repository upload cancelled", "AbortError");
     if (file.size > ANALYZER_MAX_UPLOAD_BYTES) throw new Error(ANALYZER_ZIP_TOO_LARGE_MESSAGE);
     const safeName = fileName.endsWith(".zip") ? fileName : `${fileName}.zip`;
     const cleanRepoName = repositoryName || safeName.replace(/\.zip$/i, "") || "repository";
 
-    // 1. Try R2 Presigned Upload if available
+    // 1. Try R2 Presigned Upload if available (presign requires an account; guests go straight to step 2)
     try {
+        if (options?.skipPresign) throw new Error("presign skipped for guest");
         const uploadableFile = file instanceof File ? file : new File([file], safeName, { type: "application/zip" });
         const fileLike = {
             name: safeName,
