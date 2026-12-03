@@ -14,6 +14,7 @@ export const ANALYZER_ERROR_MESSAGES: Record<string, string> = {
     EXTRACTED_TOO_LARGE: "The ZIP expands to more than the allowed size. Exclude large folders and try again.",
     NOTHING_ANALYZABLE: "No analyzable source files were found.",
     TIMED_OUT: "The analysis took too long and was stopped. Try excluding large folders.",
+    STORAGE_UNAVAILABLE: "We couldn't store your upload right now. Please try again in a few minutes.",
     ARCHIVE_EXPIRED: "The uploaded archive has expired. Upload the repository again.",
     SERVICE_UNAVAILABLE: "The analysis service is unavailable right now. Please try again shortly.",
     CANCELED: "The analysis was canceled.",

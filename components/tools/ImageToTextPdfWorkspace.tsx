@@ -140,7 +140,9 @@ function formatBytes(bytes: number) {
 }
 
 export default function ImageToTextPdfWorkspace() {
-    const { requireAuth } = useAuth();
+    const { requireAuth, isLoggedIn, isLoading: authLoading, openAuthModal } = useAuth();
+    // Image uploads use account-scoped upload URLs, so a guest session cannot upload here.
+    const signInRequired = !authLoading && !isLoggedIn;
     const router = useRouter();
     const { toolId, file, setFile, setDownloadData } = useSharedTool();
 
@@ -299,6 +301,10 @@ export default function ImageToTextPdfWorkspace() {
 
     const handleConversion = async () => {
         if (!canProcess || submissionPendingRef.current) return;
+        if (signInRequired) {
+            openAuthModal("login");
+            return;
+        }
         const targetImages = [...images];
         if (targetImages.length === 0) return;
         const nextLang = lang.trim() || defaultLang || "auto";
@@ -991,6 +997,20 @@ export default function ImageToTextPdfWorkspace() {
                                     />
                                 </div>
                             ) : (
+                                <>
+                                {signInRequired && (
+                                    <div role="status" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-[color:var(--foreground)]">
+                                        <p className="font-semibold">Sign in required</p>
+                                        <p className="mt-1 text-[color:var(--muted)]">Sign in to create a searchable PDF from images. Nothing is uploaded until you sign in.</p>
+                                        <button
+                                            type="button"
+                                            onClick={() => openAuthModal("login")}
+                                            className="mt-2 rounded-lg border border-indigo-500/40 px-3 py-1.5 text-xs font-semibold text-indigo-600"
+                                        >
+                                            Sign in
+                                        </button>
+                                    </div>
+                                )}
                                 <PdfActionButton
                                     text="Create Searchable PDF"
                                     loadingText="Uploading to R2 and creating job..."
@@ -998,6 +1018,7 @@ export default function ImageToTextPdfWorkspace() {
                                     disabled={isProcessing || !canProcess}
                                     onClick={handleConversion}
                                 />
+                                </>
                             )}
 
                             <button

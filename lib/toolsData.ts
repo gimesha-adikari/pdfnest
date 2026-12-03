@@ -704,6 +704,10 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
                 answer: "You can upload JPG, JPEG, PNG, WebP, GIF, and most common image formats for OCR conversion."
             },
             {
+                question: "Do I need an account?",
+                answer: "Yes. Uploading images for this tool requires signing in. You are asked to sign in before any file is uploaded."
+            },
+            {
                 question: "What languages does OCR support?",
                 answer: "The language list in the tool shows the languages installed on our server, plus an Auto detect option."
             }

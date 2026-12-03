@@ -4,7 +4,7 @@ import { displayRepositoryName, isEmptyAnalysis } from "../../lib/analyzer/prese
 import type { CanonicalAnalysisResult } from "../../types/analyzer";
 
 // Backend codes map to their own messages.
-for (const code of ["INVALID_ARCHIVE", "UNSAFE_PATH", "SYMLINK_NOT_PERMITTED", "TOO_MANY_FILES", "ARCHIVE_TOO_LARGE", "NOTHING_ANALYZABLE", "TIMED_OUT", "ARCHIVE_EXPIRED"]) {
+for (const code of ["INVALID_ARCHIVE", "UNSAFE_PATH", "SYMLINK_NOT_PERMITTED", "TOO_MANY_FILES", "ARCHIVE_TOO_LARGE", "NOTHING_ANALYZABLE", "TIMED_OUT", "ARCHIVE_EXPIRED", "STORAGE_UNAVAILABLE"]) {
     const info = classifyAnalyzerError({ response: { data: { code, message: "internal /tmp/x detail" } } });
     assert.equal(info.code, code);
     assert.equal(info.message, ANALYZER_ERROR_MESSAGES[code]);
