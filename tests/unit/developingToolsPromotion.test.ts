@@ -32,7 +32,7 @@ for (const surface of promotedSurfaces) {
 }
 
 assert.equal(NAV_TOOLS_FALLBACK.length, TOTAL_TOOL_COUNT);
-assert.equal(TOTAL_TOOL_COUNT, 53, "39 existing tools, 7 promoted OCR V2 tools and 7 browser page tools (extract pages, flatten, remove blank pages, extract images, compare, sanitize, header and footer)");
+assert.equal(TOTAL_TOOL_COUNT, 54, "39 existing tools, 7 promoted OCR V2 tools and 8 browser page tools (extract pages, flatten, remove blank pages, extract images, compare, sanitize, header and footer, resize)");
 
 for (const href of ["/edit-pdf", "/pdf-to-word", "/studio-v2"]) {
     assert.equal(

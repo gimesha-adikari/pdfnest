@@ -84,8 +84,8 @@ export function isToolAvailableOffline(tool: ToolItem): boolean {
  * Number of tools whose workspace works with the backend down (`workspaceOffline`).
  * tests/unit/toolCapabilityConsistency.test.ts verifies this against the catalog.
  */
-export const OFFLINE_TOOL_COUNT = 32;
-export const CLIENT_CAPABLE_TOOL_COUNT = 32;
+export const OFFLINE_TOOL_COUNT = 33;
+export const CLIENT_CAPABLE_TOOL_COUNT = 33;
 
 const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     {
@@ -2277,6 +2277,46 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             {
                 question: "Does this upload my PDF?",
                 answer: "Add Header & Footer processes your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
+            },
+        ],
+    },
+    {
+        title: "Resize PDF Pages",
+        description: "Scale pages to A3, A4, A5, Letter, Legal or a custom size, fitting or filling the new page.",
+        href: "/resize-pdf",
+        iconName: "Scaling",
+        category: "organize",
+        badge: "Runs in your browser",
+        isNew: true,
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
+        clientCapable: true,
+        toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-only",
+        protectedPdfPolicy: "explicit-unlock",
+        seoTitle: "Resize PDF Pages Online Free | Change PDF Page Size to A4, Letter, A3",
+        seoDescription: "Change the page size of a PDF to A3, A4, A5, Letter, Legal or a custom size. Scale content to fit or fill, choose orientation and pages, and preview the first page. Runs in your browser.",
+        intent: "Users want to change the page size of a PDF and scale its content to the new size, for example to print on A4 or Letter.",
+        keywords: ["resize pdf", "change pdf page size", "convert pdf to a4", "pdf to letter size", "scale pdf pages", "resize pdf pages online"],
+        related: ["/crop-pdf", "/rotate-pdf", "/compress-pdf"],
+        features: ["Presets: A3, A4, A5, Letter, Legal, or a custom size in mm, inches or points", "Fit with a margin or fill the page; content is never stretched", "Portrait, landscape or match each page", "All pages or a page range, with a first-page preview", "Runs in your browser"],
+        accept: ".pdf",
+        multiple: false,
+        faq: [
+            {
+                question: "How is this different from Crop PDF?",
+                answer: "Crop PDF changes which part of the page is visible. Resize PDF Pages changes the page size and scales the whole page to fit it, so the content gets smaller or larger instead of being cut away. The Fill option can push parts off the page edge; they are hidden, not deleted.",
+            },
+            {
+                question: "Is the text still selectable?",
+                answer: "Yes. Pages are scaled as vector content, not turned into pictures, so text and images are kept and text stays selectable.",
+            },
+            {
+                question: "What happens to links, comments and form fields?",
+                answer: "Links and other annotations on resized pages are removed because their positions no longer match. You can flatten form fields and annotations that have a stored appearance first, which keeps them visible; that applies to the whole document.",
+            },
+            {
+                question: "Does this upload my PDF?",
+                answer: "Resize PDF Pages processes your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
             },
         ],
     },

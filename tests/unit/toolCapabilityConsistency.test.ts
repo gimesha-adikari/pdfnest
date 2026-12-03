@@ -49,6 +49,7 @@ const CLIENT_ENGINE_KEYS: Record<string, string> = {
     "/compare-pdf": "compare_pdf",
     "/sanitize-pdf": "sanitize_pdf",
     "/add-header-footer": "add_header_footer",
+    "/resize-pdf": "resize_pdf",
     "/remove-blank-pages": "remove_blank_pages",
     "/extract-pdf-images": "extract_images",
 };

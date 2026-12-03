@@ -50,6 +50,7 @@ import FlattenPdfWorkspace from "@/components/tools/FlattenPdfWorkspace";
 import ComparePdfWorkspace from "@/components/tools/ComparePdfWorkspace";
 import SanitizePdfWorkspace from "@/components/tools/SanitizePdfWorkspace";
 import HeaderFooterWorkspace from "@/components/tools/HeaderFooterWorkspace";
+import ResizePagesWorkspace from "@/components/tools/ResizePagesWorkspace";
 import RemoveBlankPagesWorkspace from "@/components/tools/RemoveBlankPagesWorkspace";
 import ExtractPdfImagesWorkspace from "@/components/tools/ExtractPdfImagesWorkspace";
 import RepositoryAnalyzerWorkspace from "@/components/tools/RepositoryAnalyzerWorkspace";
@@ -202,6 +203,7 @@ export default function SharedWorkspacePage() {
             {toolId === "compare-pdf" && <ComparePdfWorkspace />}
             {toolId === "sanitize-pdf" && <SanitizePdfWorkspace />}
             {toolId === "add-header-footer" && <HeaderFooterWorkspace />}
+            {toolId === "resize-pdf" && <ResizePagesWorkspace />}
             {toolId === "remove-blank-pages" && <RemoveBlankPagesWorkspace />}
             {toolId === "extract-pdf-images" && <ExtractPdfImagesWorkspace />}
             {toolId === "repository-analyzer" && <RepositoryAnalyzerWorkspace />}

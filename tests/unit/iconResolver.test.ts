@@ -19,6 +19,7 @@ const KNOWN_ICON_NAMES = [
     "GitCompare",
     "Eraser",
     "PanelTop",
+    "Scaling",
     "Scissors",
     "Merge",
     "Minimize2",
