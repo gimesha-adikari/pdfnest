@@ -108,7 +108,6 @@ export default function ResizePagesWorkspace() {
             }
         }, 250);
         return () => clearTimeout(timer);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [params, pageCount, firstTarget, problem]);
 
     const handleResize = () => {

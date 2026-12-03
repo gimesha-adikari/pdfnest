@@ -55,9 +55,14 @@ export default function ComparePdfWorkspace() {
     useEffect(() => {
         if (!file) return;
         const batch = (file as File & { initialBatch?: File[] }).initialBatch ?? [file];
-        setFileA(batch[0] ?? file);
-        setFileB(batch[1] ?? null);
-        setResult(null);
+        let active = true;
+        queueMicrotask(() => {
+            if (!active) return;
+            setFileA(batch[0] ?? file);
+            setFileB(batch[1] ?? null);
+            setResult(null);
+        });
+        return () => { active = false; };
     }, [file]);
 
     useEffect(() => () => abortRef.current?.abort(), []);

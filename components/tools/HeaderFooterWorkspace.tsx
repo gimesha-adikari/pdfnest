@@ -106,7 +106,6 @@ export default function HeaderFooterWorkspace() {
             }
         }, 250);
         return () => clearTimeout(timer);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [params, charset, pageCount, firstTarget, allProblems.length]);
 
     const setText = (position: Position, value: string) => setTexts((prev) => ({ ...prev, [position]: value }));
