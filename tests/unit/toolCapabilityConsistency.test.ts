@@ -46,6 +46,7 @@ const CLIENT_ENGINE_KEYS: Record<string, string> = {
     "/extract-pages": "extract_pages",
     "/flatten-pdf": "flatten",
     "/remove-blank-pages": "remove_blank_pages",
+    "/extract-pdf-images": "extract_images",
 };
 
 const BACKEND_POLICIES = new Set(["BACKEND_ONLY", "SECURITY_CRITICAL_BACKEND"]);

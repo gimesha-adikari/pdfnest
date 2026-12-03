@@ -68,6 +68,9 @@ export const NO_ACCOUNT_VERIFIED_HREFS: readonly string[] = [
     "/crop-pdf",
     "/edit-metadata",
     "/unlock-pdf",
+    "/flatten-pdf",
+    "/remove-blank-pages",
+    "/extract-pdf-images",
     "/extract-pages",
 ];
 

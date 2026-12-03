@@ -84,8 +84,8 @@ export function isToolAvailableOffline(tool: ToolItem): boolean {
  * Number of tools whose workspace works with the backend down (`workspaceOffline`).
  * tests/unit/toolCapabilityConsistency.test.ts verifies this against the catalog.
  */
-export const OFFLINE_TOOL_COUNT = 28;
-export const CLIENT_CAPABLE_TOOL_COUNT = 28;
+export const OFFLINE_TOOL_COUNT = 29;
+export const CLIENT_CAPABLE_TOOL_COUNT = 29;
 
 const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     {
@@ -2118,6 +2118,45 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             {
                 question: "Does this upload my PDF?",
                 answer: "Remove Blank Pages scans and edits your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
+            },
+        ],
+    },
+    {
+        title: "Extract Images",
+        description: "Save the pictures stored inside a PDF as JPEG or PNG files, one by one or as a ZIP.",
+        href: "/extract-pdf-images",
+        iconName: "ImageDown",
+        category: "convert",
+        badge: "Runs in your browser",
+        isNew: true,
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
+        clientCapable: true,
+        toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
+        seoTitle: "Extract Images from PDF Online Free | Save Embedded JPG & PNG",
+        seoDescription: "Extract the embedded pictures from a PDF in their original quality: JPEGs stay JPEG, others become PNG. Preview thumbnails and download one by one or as a ZIP. Runs in your browser by default.",
+        intent: "Users want to save the pictures stored inside a PDF as separate image files, not render the pages as images.",
+        keywords: ["extract images from pdf", "save pdf images", "pull pictures out of pdf", "extract embedded images pdf", "pdf image extractor", "get images from pdf"],
+        related: ["/pdf-to-images", "/images-to-pdf", "/compress-pdf"],
+        features: ["Extracts the embedded images, not rendered pages", "JPEGs are saved unchanged; other images as PNG", "Thumbnails, count and per-image download", "Optional filter to skip small images", "Runs in your browser"],
+        accept: ".pdf",
+        multiple: false,
+        faq: [
+            {
+                question: "How is this different from PDF to Images?",
+                answer: "PDF to Images draws each page as a picture. Extract Images pulls out the picture files stored inside the PDF, at their original resolution, without the surrounding text or layout.",
+            },
+            {
+                question: "Which formats do I get?",
+                answer: "JPEG images are saved byte-for-byte as JPG. Other images are rebuilt as lossless PNG. JPEG 2000, JBIG2 and CCITT fax images, and pictures drawn inline in page content, are not extracted; any skipped images are listed on the page.",
+            },
+            {
+                question: "Will tiny decorative images be included?",
+                answer: "Yes, everything is listed by default. Switch on Skip small images to hide anything below a size you choose, and the ZIP follows that setting.",
+            },
+            {
+                question: "Does this upload my PDF?",
+                answer: "Extract Images reads your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
             },
         ],
     },

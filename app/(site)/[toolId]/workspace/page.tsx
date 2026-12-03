@@ -48,6 +48,7 @@ import StrikeoutPdfWorkspace from "@/components/tools/StrikeoutPdfWorkspace";
 import ExtractPagesWorkspace from "@/components/tools/ExtractPagesWorkspace";
 import FlattenPdfWorkspace from "@/components/tools/FlattenPdfWorkspace";
 import RemoveBlankPagesWorkspace from "@/components/tools/RemoveBlankPagesWorkspace";
+import ExtractPdfImagesWorkspace from "@/components/tools/ExtractPdfImagesWorkspace";
 import RepositoryAnalyzerWorkspace from "@/components/tools/RepositoryAnalyzerWorkspace";
 import OcrTextV2Workspace from "@/components/tools/OcrTextV2Workspace";
 import SearchablePdfV2Workspace from "@/components/tools/SearchablePdfV2Workspace";
@@ -196,6 +197,7 @@ export default function SharedWorkspacePage() {
             {toolId === "extract-pages" && <ExtractPagesWorkspace />}
             {toolId === "flatten-pdf" && <FlattenPdfWorkspace />}
             {toolId === "remove-blank-pages" && <RemoveBlankPagesWorkspace />}
+            {toolId === "extract-pdf-images" && <ExtractPdfImagesWorkspace />}
             {toolId === "repository-analyzer" && <RepositoryAnalyzerWorkspace />}
             {toolId === "ocr-text-v2" && <OcrTextV2Workspace />}
             {toolId === "searchable-pdf-v2" && <SearchablePdfV2Workspace />}
