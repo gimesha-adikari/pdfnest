@@ -113,12 +113,12 @@ export default function ExtractPdfImagesWorkspace() {
 
                         {extraction && (
                             <>
-                                <div className="mb-4 flex flex-wrap items-center gap-3 text-sm">
+                                <div className="mb-4 flex flex-col gap-3 text-sm sm:flex-row sm:items-center">
                                     <label className="flex items-center gap-2">
                                         <input type="checkbox" checked={skipSmall} onChange={(event) => setSkipSmall(event.target.checked)} />
                                         Skip small images
                                     </label>
-                                    <label className="flex items-center gap-2">
+                                    <label className="flex flex-wrap items-center gap-2">
                                         <span>smaller than</span>
                                         <input
                                             type="number"
