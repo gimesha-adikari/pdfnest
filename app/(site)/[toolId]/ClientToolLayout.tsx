@@ -240,7 +240,7 @@ export default function ClientToolLayout({
                 <main>
                     <ToolSchema toolHref={`/${toolId}`} />
                     {toolId === "repository-analyzer" ? (
-                        <RepositoryAnalyzerProvider>{children}</RepositoryAnalyzerProvider>
+                        <RepositoryAnalyzerProvider><div data-grain="off" className="contents">{children}</div></RepositoryAnalyzerProvider>
                     ) : (
                         children
                     )}

@@ -11,7 +11,7 @@ export default function StudioLayout({
     children: React.ReactNode;
 }) {
     return (
-        <div className="relative h-[100dvh] w-full overflow-hidden bg-[var(--background)] text-[var(--foreground)]">
+        <div data-grain="off" className="relative h-[100dvh] w-full overflow-hidden bg-[var(--background)] text-[var(--foreground)]">
             <GlobalNotifications />
             <AuthModal />
             <div className="h-full w-full overflow-hidden">{children}</div>
