@@ -245,6 +245,8 @@ export interface CanonicalAnalysisResult {
     intelligence?: IntelligenceAnalysis | null;
     ai?: ArchitectureSummary | null;
     architectureSummary?: ArchitectureSummary | null;
+    /** Short, content-free notes about skipped or capped analysis. Absent on older stored results. */
+    warnings?: string[];
 }
 
 // API DTOs

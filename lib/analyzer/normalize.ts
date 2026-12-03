@@ -5,6 +5,7 @@
  * CanonicalAnalysisResult shape required by all frontend components and report generators.
  */
 
+import { analyzerWarnings } from "./presentation";
 import type {
     CanonicalAnalysisResult,
     RepositoryInfo,
@@ -571,5 +572,6 @@ export function normalizeCanonicalAnalysisResult(raw: unknown): CanonicalAnalysi
         intelligence,
         ai,
         architectureSummary: ai,
+        warnings: analyzerWarnings(r.warnings ?? r.Warnings),
     };
 }

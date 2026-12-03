@@ -30,3 +30,12 @@ export function displayRepositoryName(...candidates: Array<string | null | undef
     }
     return "Repository";
 }
+
+/** Returns the non-empty string entries of a result's `warnings`; anything else (missing, wrong type) is an empty list. */
+export function analyzerWarnings(raw: unknown): string[] {
+    if (!Array.isArray(raw)) return [];
+    return raw
+        .filter((w): w is string => typeof w === "string" && w.trim() !== "")
+        .map((w) => w.trim())
+        .slice(0, 100);
+}

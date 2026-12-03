@@ -1,5 +1,6 @@
 "use client";
 
+import RepositoryAnalyzerNotes from "./RepositoryAnalyzerNotes";
 import React, { useState, useEffect, useRef } from "react";
 import { displayRepositoryName } from "@/lib/analyzer/presentation";
 import { useRouter } from "next/navigation";
@@ -685,6 +686,7 @@ export default function RepositoryAnalyzerWorkspace() {
             {/* 5. Deep Intelligence Explorers (Wave 2) */}
             {result && (
                 <div className="space-y-6 pt-8 border-t border-[color:var(--border)]">
+                    <RepositoryAnalyzerNotes warnings={result.warnings} />
                     <div className="flex items-center justify-between">
                         <div>
                             <h3 className="text-xl font-bold text-[color:var(--foreground)]">Intelligence Explorers</h3>
