@@ -12,6 +12,10 @@ import { NAV_TOOLS_FALLBACK } from "../../lib/toolsData";
 
 const KNOWN_ICON_NAMES = [
     "FileText",
+    "FileOutput",
+    "Layers",
+    "FileMinus",
+    "ImageDown",
     "Scissors",
     "Merge",
     "Minimize2",
