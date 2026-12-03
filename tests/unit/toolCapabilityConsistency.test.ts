@@ -44,6 +44,7 @@ const CLIENT_ENGINE_KEYS: Record<string, string> = {
     "/underline-pdf": "underline",
     "/strikeout-pdf": "strikeout",
     "/extract-pages": "extract_pages",
+    "/flatten-pdf": "flatten",
 };
 
 const BACKEND_POLICIES = new Set(["BACKEND_ONLY", "SECURITY_CRITICAL_BACKEND"]);

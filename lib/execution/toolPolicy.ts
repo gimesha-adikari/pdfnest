@@ -57,6 +57,7 @@ const TOOL_KEY_HREFS: Readonly<Record<string, string>> = {
     image_to_text: "/image-to-searchable-pdf",
     redact: "/redact-pdf",
     redact_text: "/redact-pdf",
+    flatten: "/flatten-pdf",
 };
 
 function normalizeKey(tool: string): string {

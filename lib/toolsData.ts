@@ -84,8 +84,8 @@ export function isToolAvailableOffline(tool: ToolItem): boolean {
  * Number of tools whose workspace works with the backend down (`workspaceOffline`).
  * tests/unit/toolCapabilityConsistency.test.ts verifies this against the catalog.
  */
-export const OFFLINE_TOOL_COUNT = 26;
-export const CLIENT_CAPABLE_TOOL_COUNT = 26;
+export const OFFLINE_TOOL_COUNT = 27;
+export const CLIENT_CAPABLE_TOOL_COUNT = 27;
 
 const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     {
@@ -2040,6 +2040,45 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             {
                 question: "Does this upload my PDF?",
                 answer: "Extract Pages processes your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
+            },
+        ],
+    },
+    {
+        title: "Flatten PDF",
+        description: "Bake form fields and annotations that have a stored appearance into the page so they stop being editable.",
+        href: "/flatten-pdf",
+        iconName: "Layers",
+        category: "security",
+        badge: "Runs in your browser",
+        isNew: true,
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
+        clientCapable: true,
+        toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
+        seoTitle: "Flatten PDF Online Free | Make Form Fields & Annotations Permanent",
+        seoDescription: "Flatten a PDF to lock filled form fields and annotations with stored appearances into the page. See what changes before you run it. Runs in your browser by default.",
+        intent: "Users want to make filled form fields and annotations in a PDF permanent so recipients cannot edit them.",
+        keywords: ["flatten pdf", "flatten pdf form", "make pdf form fields uneditable", "flatten pdf annotations", "lock filled pdf form", "bake pdf fields into page"],
+        related: ["/lock-pdf", "/redact-pdf", "/sign-pdf"],
+        features: ["Flattens AcroForm fields and annotations with a stored appearance", "Shows what will and will not change before you run it", "Page text and appearance are kept", "Runs in your browser"],
+        accept: ".pdf",
+        multiple: false,
+        faq: [
+            {
+                question: "What does Flatten PDF change?",
+                answer: "It draws form fields and annotations that have a stored appearance (for example highlights, shapes, stamps and free text) into the page and removes the editable objects. You see the exact list for your file before you run it.",
+            },
+            {
+                question: "Which annotations are not flattened?",
+                answer: "Links are left clickable, annotations without a stored appearance have nothing to bake in, and hidden annotations are left alone. These are listed on the page for your file.",
+            },
+            {
+                question: "Does it affect digital signatures?",
+                answer: "Yes. Signature fields are flattened like other fields, which invalidates the signature. Flatten a copy if you need the signed original.",
+            },
+            {
+                question: "Does this upload my PDF?",
+                answer: "Flatten PDF processes your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
             },
         ],
     },

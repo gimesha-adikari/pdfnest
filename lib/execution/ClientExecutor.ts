@@ -17,6 +17,7 @@ import { executeCompressPdf } from "./optimize/compressClient";
 import { executeMarkup } from "./markup/markupClient";
 import { executeSignPdf } from "./sign/signClient";
 import { executeExtractPages } from "./pdftools/extractPages";
+import { executeFlatten } from "./pdftools/flatten";
 import { executeCodeToPdf } from "./document/codeClient";
 import { executeMarkdownToPdf } from "./document/markdownClient";
 import { verifyProtectedPdfBlob } from "@/lib/security/verifyProtectedPdf";
@@ -52,6 +53,7 @@ export class ClientExecutor {
             "code_to_pdf",
             "markdown_to_pdf",
             "extract_pages",
+            "flatten",
         ].includes(normalized);
     }
 
@@ -271,6 +273,9 @@ export class ClientExecutor {
                     break;
                 case "extract_pages":
                     outputDoc = await executeExtractPages(pdfDoc, params);
+                    break;
+                case "flatten":
+                    outputDoc = await executeFlatten(pdfDoc);
                     break;
                 default:
                     throw new ExecutionError(

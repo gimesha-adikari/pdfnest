@@ -460,6 +460,8 @@ function buildOutputFileName(tool: string, originalName: string): string {
             return `${base}-split.pdf`;
         case "extract_pages":
             return `${base}-extracted-pages.pdf`;
+        case "flatten":
+            return `${base}-flattened.pdf`;
         case "highlight":
         case "highlight_pdf":
         case "highlight-pdf":
