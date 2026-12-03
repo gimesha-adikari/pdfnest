@@ -18,6 +18,7 @@ import { executeMarkup } from "./markup/markupClient";
 import { executeSignPdf } from "./sign/signClient";
 import { executeExtractPages } from "./pdftools/extractPages";
 import { executeFlatten } from "./pdftools/flatten";
+import { executeRemoveListedPages } from "./pdftools/removePages";
 import { executeCodeToPdf } from "./document/codeClient";
 import { executeMarkdownToPdf } from "./document/markdownClient";
 import { verifyProtectedPdfBlob } from "@/lib/security/verifyProtectedPdf";
@@ -54,6 +55,7 @@ export class ClientExecutor {
             "markdown_to_pdf",
             "extract_pages",
             "flatten",
+            "remove_blank_pages",
         ].includes(normalized);
     }
 
@@ -276,6 +278,9 @@ export class ClientExecutor {
                     break;
                 case "flatten":
                     outputDoc = await executeFlatten(pdfDoc);
+                    break;
+                case "remove_blank_pages":
+                    outputDoc = await executeRemoveListedPages(pdfDoc, params);
                     break;
                 default:
                     throw new ExecutionError(

@@ -84,8 +84,8 @@ export function isToolAvailableOffline(tool: ToolItem): boolean {
  * Number of tools whose workspace works with the backend down (`workspaceOffline`).
  * tests/unit/toolCapabilityConsistency.test.ts verifies this against the catalog.
  */
-export const OFFLINE_TOOL_COUNT = 27;
-export const CLIENT_CAPABLE_TOOL_COUNT = 27;
+export const OFFLINE_TOOL_COUNT = 28;
+export const CLIENT_CAPABLE_TOOL_COUNT = 28;
 
 const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     {
@@ -2079,6 +2079,45 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
             {
                 question: "Does this upload my PDF?",
                 answer: "Flatten PDF processes your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
+            },
+        ],
+    },
+    {
+        title: "Remove Blank Pages",
+        description: "Find blank and nearly blank pages in a PDF, review them, and remove the ones you confirm.",
+        href: "/remove-blank-pages",
+        iconName: "FileMinus",
+        category: "organize",
+        badge: "Runs in your browser",
+        isNew: true,
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
+        clientCapable: true,
+        toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
+        seoTitle: "Remove Blank Pages from PDF Online Free | Review Before Removing",
+        seoDescription: "Detect blank and near-blank pages in a PDF with adjustable sensitivity, review them as thumbnails, then remove only the pages you confirm. Runs in your browser by default.",
+        intent: "Users want to delete empty or nearly empty pages, such as blank scan backs, from a PDF without checking every page by hand.",
+        keywords: ["remove blank pages from pdf", "delete empty pages pdf", "remove blank pages scanned pdf", "detect blank pages", "strip blank pages from pdf", "remove empty pages from pdf"],
+        related: ["/delete-pages", "/extract-pages", "/crop-pdf"],
+        features: ["Detects blank and near-blank pages with adjustable sensitivity", "Thumbnail review: untick any page to keep it", "Handles grey scans and scanner specks", "Nothing is removed until you confirm", "Runs in your browser"],
+        accept: ".pdf",
+        multiple: false,
+        faq: [
+            {
+                question: "How does it decide a page is blank?",
+                answer: "Each page is drawn at low resolution and the share of clearly dark pixels is measured against the page's own paper colour. Pages below the sensitivity threshold are proposed. Isolated specks and the outer page edge, where scanners leave shadows, are ignored.",
+            },
+            {
+                question: "Will it remove pages without asking?",
+                answer: "No. Detected pages are marked in a thumbnail grid, you can untick any of them or mark others, and pages are only removed when you press the Remove button.",
+            },
+            {
+                question: "What about pages with only a footer or page number?",
+                answer: "By default they count as content and are kept. Move the sensitivity slider to the right to also propose pages with very little ink, then check them in the thumbnails.",
+            },
+            {
+                question: "Does this upload my PDF?",
+                answer: "Remove Blank Pages scans and edits your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
             },
         ],
     },

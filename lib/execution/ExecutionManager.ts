@@ -462,6 +462,8 @@ function buildOutputFileName(tool: string, originalName: string): string {
             return `${base}-extracted-pages.pdf`;
         case "flatten":
             return `${base}-flattened.pdf`;
+        case "remove_blank_pages":
+            return `${base}-no-blank-pages.pdf`;
         case "highlight":
         case "highlight_pdf":
         case "highlight-pdf":

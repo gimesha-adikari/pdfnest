@@ -8,6 +8,7 @@
 
 import {
     FileText,
+    FileMinus,
     Layers,
     FileOutput,
     Scissors,
@@ -49,6 +50,7 @@ type LucideIcon = FC<LucideProps>;
 
 const ICON_MAP: Record<string, LucideIcon> = {
     FileText,
+    FileMinus,
     Layers,
     FileOutput,
     Scissors,
