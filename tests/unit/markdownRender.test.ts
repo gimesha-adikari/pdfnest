@@ -1,18 +1,21 @@
 import assert from "node:assert/strict";
+// @ts-expect-error jsdom ships no type declarations; it is already installed via isomorphic-dompurify
 import { JSDOM } from "jsdom";
 import { renderMarkdownSafe } from "../../lib/markdown/renderMarkdown";
 
-const parse = (md: string) => new JSDOM(`<body>${renderMarkdownSafe(md)}</body>`).window.document;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const parse = (md: string): any => new JSDOM(`<body>${renderMarkdownSafe(md)}</body>`).window.document;
 
 // Nothing executable may survive: no active elements, no event handlers, no unsafe URLs, no stray classes.
 function assertInert(md: string, label: string) {
     const html = renderMarkdownSafe(md);
-    const doc = new JSDOM(`<body>${html}</body>`).window.document;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const doc: any = new JSDOM(`<body>${html}</body>`).window.document;
     for (const sel of ["script", "iframe", "img", "svg", "form", "style", "object", "embed", "link", "meta", "input", "button", "video", "audio", "base"]) {
         assert.equal(doc.querySelectorAll(sel).length, 0, `${label}: <${sel}> survived`);
     }
-    for (const el of Array.from(doc.querySelectorAll("*"))) {
-        for (const a of Array.from(el.attributes)) {
+    for (const el of Array.from(doc.querySelectorAll("*")) as Element[]) {
+        for (const a of Array.from(el.attributes) as Attr[]) {
             assert.ok(!/^on/i.test(a.name), `${label}: ${a.name} survived on <${el.tagName}>`);
             assert.ok(["href", "title", "class", "align", "target", "rel"].includes(a.name), `${label}: unexpected attribute ${a.name}`);
         }
@@ -58,8 +61,9 @@ assert.ok(!renderMarkdownSafe("![alt text](https://evil.test/p.png)").includes("
 assert.ok(renderMarkdownSafe("![alt text](https://evil.test/p.png)").includes("alt text"));
 
 // Links: http(s) and mailto stay, everything else loses its href but keeps its text.
-let d = parse("[a](https://a.test) [m](mailto:x@y.test) [j](javascript:alert(1)) [d](data:text/plain,hi) [r](.env.example)");
-const links = Array.from(d.querySelectorAll("a"));
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let d: any = parse("[a](https://a.test) [m](mailto:x@y.test) [j](javascript:alert(1)) [d](data:text/plain,hi) [r](.env.example)");
+const links = (Array.from(d.querySelectorAll("a")) as any[]);
 assert.deepEqual(links.map((a) => a.getAttribute("href")), ["https://a.test", "mailto:x@y.test", null, null, null]);
 assert.deepEqual(links.map((a) => a.textContent), ["a", "m", "j", "d", "r"]);
 
@@ -83,10 +87,10 @@ assert.equal(d.querySelectorAll("strong").length, 1);
 assert.equal(d.querySelectorAll("em").length, 1);
 assert.equal(d.querySelectorAll("pre").length, 3);
 assert.ok(d.querySelectorAll("pre code.language-go span.token.keyword").length >= 1, "Go is highlighted");
-const mermaid = Array.from(d.querySelectorAll("pre code")).find((c) => c.textContent?.includes("flowchart LR"))!;
+const mermaid = (Array.from(d.querySelectorAll("pre code")) as any[]).find((c) => c.textContent?.includes("flowchart LR"))!;
 assert.equal(mermaid.querySelectorAll("span").length, 0, "mermaid stays a plain code block");
 assert.equal(mermaid.getAttribute("class"), null);
-const plain = Array.from(d.querySelectorAll("pre code")).find((c) => c.textContent === "plain\n" || c.textContent === "plain")!;
+const plain = (Array.from(d.querySelectorAll("pre code")) as any[]).find((c) => c.textContent === "plain\n" || c.textContent === "plain")!;
 assert.equal(plain.querySelectorAll("span").length, 0);
 
 // Languages: each supported fence highlights; others stay plain.
