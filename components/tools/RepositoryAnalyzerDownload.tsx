@@ -32,6 +32,7 @@ import {
 import RepositoryMapExplorer from "./explorers/RepositoryMapExplorer";
 import ArchitectureExplorer from "./explorers/ArchitectureExplorer";
 import EnvironmentTable from "./explorers/EnvironmentTable";
+import RepoBriefPanel from "./explorers/RepoBriefPanel";
 import FlowExplorer from "./explorers/FlowExplorer";
 import ImpactExplorer from "./explorers/ImpactExplorer";
 import HotspotExplorer from "./explorers/HotspotExplorer";
@@ -567,6 +568,13 @@ export default function RepositoryAnalyzerDownload() {
             <RepositoryAnalyzerArchitectureSummary
                 summary={result.ai || result.architectureSummary}
                 aiRequested={enableAi}
+            />
+
+            {/* Repo brief (server-generated; absent on older results) */}
+            <RepoBriefPanel
+                brief={result.brief}
+                approxTokens={result.briefApproxTokens}
+                repoName={result.repository.name}
             />
 
             {/* Interactive Relationship & Intelligence Explorers */}

@@ -184,6 +184,13 @@ export function normalizeEnvironmentVariable(vRaw: unknown): EnvironmentVariable
     return out;
 }
 
+/** Passes the server-generated brief through; absent or empty briefs add nothing. */
+export function normalizeBrief(brief: unknown, tokens: unknown): { brief?: string; briefApproxTokens?: number } {
+    if (typeof brief !== "string" || brief.trim() === "") return {};
+    const n = typeof tokens === "number" && Number.isFinite(tokens) && tokens > 0 ? Math.round(tokens) : undefined;
+    return n ? { brief, briefApproxTokens: n } : { brief };
+}
+
 export function normalizeDependsOn(raw: unknown): ArchitectureDependency[] | undefined {
     if (!Array.isArray(raw)) return undefined;
     const out: ArchitectureDependency[] = [];
@@ -623,5 +630,6 @@ export function normalizeCanonicalAnalysisResult(raw: unknown): CanonicalAnalysi
         ai,
         architectureSummary: ai,
         warnings: analyzerWarnings(r.warnings ?? r.Warnings),
+        ...normalizeBrief(r.brief ?? r.Brief, r.briefApproxTokens ?? r.BriefApproxTokens),
     };
 }
