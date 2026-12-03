@@ -17,6 +17,7 @@ import { useRepositoryAnalyzer } from "@/context/RepositoryAnalyzerContext";
 import { uploadArchiveToStorage } from "@/lib/analyzerUploader";
 import { bundleDirectoryToZip, sanitizeZipArchive } from "@/lib/folderZipper";
 import { markPdfInputPreparation } from "@/lib/security/pdfInputPreparation";
+import { ANALYZER_MAX_UPLOAD_MB } from "@/lib/analyzerLimits";
 
 type SourceTab = "git" | "local" | "zip";
 
@@ -546,7 +547,7 @@ export default function RepositoryAnalyzerSourceSelector() {
                                     Select repository ZIP archive
                                 </h3>
                                     <p className="mt-1 text-xs text-[color:var(--muted-foreground)]">
-                                        Max compressed archive size: 250 MB; excluded members are filtered locally.
+                                        Max upload size: {ANALYZER_MAX_UPLOAD_MB} MB, measured after excluded members are filtered locally.
                                 </p>
                             </button>
                         ) : (

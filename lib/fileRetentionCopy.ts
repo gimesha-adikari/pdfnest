@@ -16,11 +16,20 @@ export const FILE_RETENTION_COPY = {
  */
 export const OCR_RETENTION_COPY = `These OCR tools upload your file to our servers to process it. Results stay available for ${OCR_RESULT_RETENTION_HOURS} hours so you can come back to them, then they are scheduled for deletion. Cleanup is not instant, and storage-provider retention can delay physical deletion.`;
 
+/**
+ * Retention statement for the Repository Analyzer. Backed by pdfnest-backend
+ * internal/analyzer/api/retention.go (archive deleted about 24 hours after upload, a
+ * session in active use keeps it longer) and worker/queue.go (result kept 7 days).
+ */
+export const REPOSITORY_ANALYZER_RETENTION_COPY =
+    "Repository Analyzer uploads your project as a ZIP to our servers. A folder is packed into a ZIP before upload, and a Git URL is cloned by our servers. Your uploaded archive is scheduled for deletion about 24 hours after you upload it, and analysis results are kept for up to 7 days. Cleanup is not instant, and storage-provider retention can delay physical deletion. Optional AI summaries are off unless enabled.";
+
 const OCR_RETENTION_HREFS: readonly string[] = ["/ocr-text-v2", "/searchable-pdf-v2"];
 
 /** Retention summary shown on a tool page; the OCR tools get their own, other tools keep the general one. */
 export function getRetentionSummaryForHref(href: string): string {
     const normalized = (href.startsWith("/") ? href : `/${href}`).toLowerCase();
+    if (normalized === "/repository-analyzer") return REPOSITORY_ANALYZER_RETENTION_COPY;
     return OCR_RETENTION_HREFS.includes(normalized) ? OCR_RETENTION_COPY : FILE_RETENTION_COPY.summary;
 }
 

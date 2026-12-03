@@ -1,4 +1,5 @@
 import { requestR2PresignedUploads, uploadFileToPresignedUrl } from "./r2";
+import { ANALYZER_MAX_UPLOAD_BYTES, ANALYZER_ZIP_TOO_LARGE_MESSAGE } from "@/lib/analyzerLimits";
 
 export interface AnalyzerUploadResult {
     storageKey: string;
@@ -29,6 +30,7 @@ export async function uploadArchiveToStorage(
     signal?: AbortSignal,
 ): Promise<AnalyzerUploadResult> {
     if (signal?.aborted) throw new DOMException("Repository upload cancelled", "AbortError");
+    if (file.size > ANALYZER_MAX_UPLOAD_BYTES) throw new Error(ANALYZER_ZIP_TOO_LARGE_MESSAGE);
     const safeName = fileName.endsWith(".zip") ? fileName : `${fileName}.zip`;
     const cleanRepoName = repositoryName || safeName.replace(/\.zip$/i, "") || "repository";
 

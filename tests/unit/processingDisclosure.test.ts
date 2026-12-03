@@ -3,7 +3,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import PdfFeatures from "../../components/pdf/PdfFeatures";
-import { FILE_RETENTION_COPY, OCR_RETENTION_COPY, getRetentionSummaryForHref } from "../../lib/fileRetentionCopy";
+import { FILE_RETENTION_COPY, OCR_RETENTION_COPY, REPOSITORY_ANALYZER_RETENTION_COPY, getRetentionSummaryForHref } from "../../lib/fileRetentionCopy";
 import {
     getToolFeatureCards,
     isProcessingDisclosure,
@@ -120,3 +120,11 @@ console.log(
 }
 
 run();
+
+assert.equal(
+    getRetentionSummaryForHref("/repository-analyzer"),
+    REPOSITORY_ANALYZER_RETENTION_COPY,
+    "Repository Analyzer must use its own retention statement",
+);
+assert.ok(/24 hours/.test(REPOSITORY_ANALYZER_RETENTION_COPY) && /7 days/.test(REPOSITORY_ANALYZER_RETENTION_COPY));
+assert.ok(!/studio/i.test(REPOSITORY_ANALYZER_RETENTION_COPY), "Analyzer retention statement must not mention Studio");
