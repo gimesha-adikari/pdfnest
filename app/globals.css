@@ -9,6 +9,10 @@
 @source not "../public";
 
 @import "tailwindcss";
+
+/* Tailwind's default `dark:` follows the OS (prefers-color-scheme); the app themes via
+   next-themes `data-theme`, so bind the variant to that attribute instead. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @import "../components/studio-v2/studioV2Tokens.css";
 
 /* =========================
