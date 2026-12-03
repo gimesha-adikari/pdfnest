@@ -525,7 +525,7 @@ export default function Home() {
 
                             {/* Terminal Mockup */}
                             <div className="md:w-1/2 w-full bg-[var(--terminal-bg)] text-[var(--terminal-foreground)] border border-[var(--terminal-border)] rounded-lg p-5 font-mono text-xs leading-relaxed shadow-inner">
-                                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[var(--terminal-border)] text-[11px] text-[var(--muted-foreground)]">
+                                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[var(--terminal-border)] text-[11px] text-[color:var(--terminal-foreground)]/70">
                                     <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                                     <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
