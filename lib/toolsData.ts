@@ -84,8 +84,8 @@ export function isToolAvailableOffline(tool: ToolItem): boolean {
  * Number of tools whose workspace works with the backend down (`workspaceOffline`).
  * tests/unit/toolCapabilityConsistency.test.ts verifies this against the catalog.
  */
-export const OFFLINE_TOOL_COUNT = 25;
-export const CLIENT_CAPABLE_TOOL_COUNT = 25;
+export const OFFLINE_TOOL_COUNT = 26;
+export const CLIENT_CAPABLE_TOOL_COUNT = 26;
 
 const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
     {
@@ -2003,6 +2003,45 @@ const BASE_NAV_TOOLS_FALLBACK: ToolItem[] = [
                 answer: "Yes. ZIP archives can be used as another way to provide a project."
             }
         ]
+    },
+    {
+        title: "Extract Pages",
+        description: "Pull chosen pages or ranges out of a PDF and save them as a new, smaller PDF.",
+        href: "/extract-pages",
+        iconName: "FileOutput",
+        category: "organize",
+        badge: "Runs in your browser",
+        isNew: true,
+        capability: { clientExecutable: true, workspaceOffline: true, requiresBackend: false },
+        clientCapable: true,
+        toolPolicy: "CLIENT_PREFERRED",
+        processingDisclosure: "browser-default",
+        seoTitle: "Extract Pages from PDF Online Free | Save Selected Pages",
+        seoDescription: "Type page numbers or ranges like 1,3-5, or tick thumbnails, and save only those pages as a new PDF. Runs in your browser by default.",
+        intent: "Users want to save selected pages or page ranges from a PDF as a new, separate PDF.",
+        keywords: ["extract pages from pdf", "save selected pages as pdf", "pull pages out of pdf", "pdf page extractor", "extract page range pdf", "get pages from pdf"],
+        related: ["/split-pdf", "/delete-pages", "/reorder-pages"],
+        features: ["Type ranges like 1,3-5 or tick page thumbnails", "One PDF with the chosen pages, in original order", "Clear messages for invalid ranges", "Runs in your browser"],
+        accept: ".pdf",
+        multiple: false,
+        faq: [
+            {
+                question: "How do I choose which pages to extract?",
+                answer: "Type page numbers and ranges such as 1,3-5 in the box, or click page thumbnails. The box and the thumbnails stay in sync. Use 7- to mean page 7 through the last page.",
+            },
+            {
+                question: "In what order do the extracted pages appear?",
+                answer: "Always the original page order, with duplicates removed. Typing 5,1,3 gives a PDF with pages 1, 3 and 5. To change the order afterwards, use Reorder Pages.",
+            },
+            {
+                question: "What happens to bookmarks and form fields?",
+                answer: "Page content is copied as it is, but bookmarks, document-level form data and attachments from the original are not carried into the extracted file.",
+            },
+            {
+                question: "Does this upload my PDF?",
+                answer: "Extract Pages processes your PDF in the browser and has no server path of its own. Password-protected files are not supported here; unlock them first.",
+            },
+        ],
     },
 ];
 

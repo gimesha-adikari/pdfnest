@@ -8,6 +8,7 @@
 
 import {
     FileText,
+    FileOutput,
     Scissors,
     Merge,
     Minimize2,
@@ -47,6 +48,7 @@ type LucideIcon = FC<LucideProps>;
 
 const ICON_MAP: Record<string, LucideIcon> = {
     FileText,
+    FileOutput,
     Scissors,
     Merge,
     Minimize2,

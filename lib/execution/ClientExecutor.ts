@@ -16,6 +16,7 @@ import { executePdfToText } from "./text/pdfToTextClient";
 import { executeCompressPdf } from "./optimize/compressClient";
 import { executeMarkup } from "./markup/markupClient";
 import { executeSignPdf } from "./sign/signClient";
+import { executeExtractPages } from "./pdftools/extractPages";
 import { executeCodeToPdf } from "./document/codeClient";
 import { executeMarkdownToPdf } from "./document/markdownClient";
 import { verifyProtectedPdfBlob } from "@/lib/security/verifyProtectedPdf";
@@ -50,6 +51,7 @@ export class ClientExecutor {
             "repair",
             "code_to_pdf",
             "markdown_to_pdf",
+            "extract_pages",
         ].includes(normalized);
     }
 
@@ -266,6 +268,9 @@ export class ClientExecutor {
                     break;
                 case "crop":
                     outputDoc = await executeCrop(pdfDoc, params);
+                    break;
+                case "extract_pages":
+                    outputDoc = await executeExtractPages(pdfDoc, params);
                     break;
                 default:
                     throw new ExecutionError(

@@ -45,6 +45,7 @@ import AddTextWorkspace from "@/components/tools/AddTextWorkspace";
 import HighlightPdfWorkspace from "@/components/tools/HighlightPdfWorkspace";
 import UnderlinePdfWorkspace from "@/components/tools/UnderlinePdfWorkspace";
 import StrikeoutPdfWorkspace from "@/components/tools/StrikeoutPdfWorkspace";
+import ExtractPagesWorkspace from "@/components/tools/ExtractPagesWorkspace";
 import RepositoryAnalyzerWorkspace from "@/components/tools/RepositoryAnalyzerWorkspace";
 import OcrTextV2Workspace from "@/components/tools/OcrTextV2Workspace";
 import SearchablePdfV2Workspace from "@/components/tools/SearchablePdfV2Workspace";
@@ -190,6 +191,7 @@ export default function SharedWorkspacePage() {
             {toolId === "highlight-pdf" && <HighlightPdfWorkspace />}
             {toolId === "underline-pdf" && <UnderlinePdfWorkspace />}
             {toolId === "strikeout-pdf" && <StrikeoutPdfWorkspace />}
+            {toolId === "extract-pages" && <ExtractPagesWorkspace />}
             {toolId === "repository-analyzer" && <RepositoryAnalyzerWorkspace />}
             {toolId === "ocr-text-v2" && <OcrTextV2Workspace />}
             {toolId === "searchable-pdf-v2" && <SearchablePdfV2Workspace />}

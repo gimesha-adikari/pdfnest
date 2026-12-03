@@ -68,6 +68,7 @@ export const NO_ACCOUNT_VERIFIED_HREFS: readonly string[] = [
     "/crop-pdf",
     "/edit-metadata",
     "/unlock-pdf",
+    "/extract-pages",
 ];
 
 export const ACCOUNT_CARD_COPY = {
