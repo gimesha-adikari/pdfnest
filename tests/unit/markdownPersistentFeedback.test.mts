@@ -86,7 +86,7 @@ async function main() {
         "./CloudExecutor": { CloudExecutor },
         "./ExecutionSafetyGate": { ExecutionSafetyGate: { evaluate: () => ({ eligible: false, reason: "fixture" }) } },
         "./flags": { isClientExecutionEnabled: () => true },
-        "./toolPolicy": { getToolPolicy: () => "CLIENT_PREFERRED" },
+        "./browserOnly": { isBrowserOnlyTool: () => false }, "./toolPolicy": { getToolPolicy: () => "CLIENT_PREFERRED" },
         "./telemetry": { extractFileMetrics: () => ({ fileSizeMB: 0, fileCount: 1 }), telemetry: { record: () => {} } },
         "../notify": { notifyHybridFallback: () => {} }, "./types": { ExecutionError },
     });

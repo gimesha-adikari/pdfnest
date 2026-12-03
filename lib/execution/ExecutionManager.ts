@@ -6,6 +6,7 @@ import { CloudExecutor } from "./CloudExecutor";
 import { ExecutionSafetyGate } from "./ExecutionSafetyGate";
 import { isClientExecutionEnabled } from "./flags";
 import { getToolPolicy } from "./toolPolicy";
+import { isBrowserOnlyTool } from "./browserOnly";
 import { extractFileMetrics, telemetry } from "./telemetry";
 import { notifyHybridFallback } from "../notify";
 import {
@@ -59,6 +60,14 @@ export class ExecutionManager {
                 timestamp: Date.now(),
             });
             throw new ExecutionError("USER_CANCELLATION", "Execution was cancelled by the user.");
+        }
+
+        // Browser-only tools have no cloud route: never let Auto/Cloud reach CloudExecutor.
+        if (mode !== "device" && isBrowserOnlyTool(tool)) {
+            throw new ExecutionError(
+                "UNSUPPORTED_CLIENT_OP",
+                `Tool '${tool}' runs only in your browser and cannot be processed in the cloud.`,
+            );
         }
 
         // Resource policy is independent of venue, flags and device capacity.

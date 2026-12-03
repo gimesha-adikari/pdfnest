@@ -8,11 +8,12 @@
  * Do not edit lib/fileRetentionCopy.ts wording from here; it is legal-sensitive.
  */
 
-export type ProcessingDisclosure = "server" | "browser-default" | "partial-server";
+export type ProcessingDisclosure = "server" | "browser-default" | "browser-only" | "partial-server";
 
 export const PROCESSING_DISCLOSURES: readonly ProcessingDisclosure[] = [
     "server",
     "browser-default",
+    "browser-only",
     "partial-server",
 ];
 
@@ -22,12 +23,20 @@ export const PROCESSING_CARD_COPY: Record<ProcessingDisclosure, string> = {
     server: "Processed on our servers. Your file is uploaded to run this tool.",
     "browser-default":
         "Runs in your browser by default. If your browser can't process a file, or you choose Cloud mode, it may be sent to our servers.",
+    "browser-only": "Processed in your browser, on your device. Your file is not uploaded.",
     "partial-server": "Parts of this tool run on our servers. Your file may be uploaded for processing.",
 };
 
 /** Retention card for tools that run in the browser by default. */
 export const RETENTION_BROWSER_DEFAULT_COPY =
     "In Device mode your file is not uploaded. Cloud retention details apply only if Cloud processing is used.";
+
+/**
+ * Retention card for tools that have no cloud route at all ("browser-only").
+ * Only for tools whose spec proves zero /api requests while processing.
+ */
+export const RETENTION_BROWSER_ONLY_COPY =
+    "Your file is not uploaded, so no copy of it is kept on our servers.";
 
 export const RETENTION_DETAILS_HREF = "/privacy#security";
 
@@ -100,7 +109,7 @@ export function isProcessingDisclosure(value: unknown): value is ProcessingDiscl
 
 /**
  * Cards for a tool page. An unknown or missing disclosure falls back to the
- * conservative "partial-server" wording, which never claims browser-only.
+ * conservative "partial-server" wording, which never claims browser processing.
  */
 export function getToolFeatureCards(
     disclosure: ProcessingDisclosure | undefined,
@@ -114,7 +123,15 @@ export function getToolFeatureCards(
     const account = noAccount ? ACCOUNT_CARD_COPY.noAccount : ACCOUNT_CARD_COPY.someFeatures;
 
     const retention: ToolFeatureCard =
-        effective === "browser-default"
+        effective === "browser-only"
+            ? {
+                key: "retention",
+                title: "File Privacy and Retention",
+                description: RETENTION_BROWSER_ONLY_COPY,
+                linkHref: RETENTION_DETAILS_HREF,
+                linkLabel: "Retention details",
+            }
+            : effective === "browser-default"
             ? {
                 key: "retention",
                 title: "File Privacy and Retention",
@@ -136,7 +153,7 @@ export function getToolFeatureCards(
             key: "processing",
             title: PROCESSING_CARD_TITLE,
             description: PROCESSING_CARD_COPY[effective],
-            ...(effective === "browser-default"
+            ...(effective === "browser-default" || effective === "browser-only"
                 ? {}
                 : { linkHref: RETENTION_DETAILS_HREF, linkLabel: "Retention details" }),
         },

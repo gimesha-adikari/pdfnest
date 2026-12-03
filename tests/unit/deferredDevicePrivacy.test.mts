@@ -75,7 +75,7 @@ Object.assign(mocks, {
     "./CloudExecutor": { CloudExecutor: { execute: cloudExecute } },
     "./document/markdownPolicy": { prepareMarkdown: () => { throw new Error("Unexpected Markdown"); } },
     "./ExecutionSafetyGate": { ExecutionSafetyGate: { evaluate: () => ({ eligible: true }) } },
-    "./flags": flags, "./toolPolicy": { getToolPolicy: () => "CLIENT_PREFERRED" }, "./telemetry": telemetry, "./types": executionTypes,
+    "./flags": flags, "./browserOnly": { isBrowserOnlyTool: () => false }, "./toolPolicy": { getToolPolicy: () => "CLIENT_PREFERRED" }, "./telemetry": telemetry, "./types": executionTypes,
     "../notify": { notifyHybridFallback: () => {} },
     "@/components/pdf/PdfFileInfo": interop({ default: empty }),
     "@/components/pdf/PdfActionButton": interop({ default: ({ text, onClick, disabled }: { text: string; onClick: () => void; disabled?: boolean }) =>

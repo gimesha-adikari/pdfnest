@@ -11,6 +11,7 @@ import {
     STUDIO_SESSION_STORAGE_COPY,
     SITE_LLMS_SUMMARY,
     SITE_META_DESCRIPTION,
+    PROCESSING_CARD_COPY,
 } from "../../lib/processingCopy";
 import { NAV_TOOLS_FALLBACK } from "../../lib/toolsData";
 
@@ -37,13 +38,13 @@ function toolStrings(tool: (typeof NAV_TOOLS_FALLBACK)[number]): string[] {
 function run() {
     assert.ok(NAV_TOOLS_FALLBACK.length > 0, "tool registry must not be empty");
 
-    const counts = { server: 0, "browser-default": 0, "partial-server": 0 };
+    const counts = { server: 0, "browser-default": 0, "browser-only": 0, "partial-server": 0 };
 
     for (const tool of NAV_TOOLS_FALLBACK) {
         // 1. Every tool declares a valid disclosure.
         assert.ok(
             isProcessingDisclosure(tool.processingDisclosure),
-            `${tool.href} must declare processingDisclosure ("server" | "browser-default" | "partial-server")`,
+            `${tool.href} must declare processingDisclosure ("server" | "browser-default" | "browser-only" | "partial-server")`,
         );
         const disclosure = tool.processingDisclosure!;
         counts[disclosure] += 1;
@@ -57,6 +58,9 @@ function run() {
             const cardText = cards.map((card) => card.description).join(" ");
             assert.ok(!BROWSER_CLAIM.test(cardText), `${tool.href} (${disclosure}) card copy claims browser/local processing`);
             assert.ok(html.includes(FILE_RETENTION_COPY.summary), `${tool.href} must show the unchanged retention summary`);
+        } else if (disclosure === "browser-only") {
+            assert.ok(html.includes(PROCESSING_CARD_COPY["browser-only"]), `${tool.href} must show the browser-only processing copy`);
+            assert.ok(!/may be sent|Cloud mode/i.test(html), `${tool.href} (browser-only) must not mention a cloud path`);
         } else {
             assert.ok(html.includes("Runs in your browser by default"), `${tool.href} must use the hedged browser-default wording`);
             assert.ok(!/stays on your device/i.test(html), `${tool.href} must not promise the file always stays on the device`);
@@ -79,7 +83,10 @@ function run() {
     for (const href of NO_ACCOUNT_VERIFIED_HREFS) {
         const tool = NAV_TOOLS_FALLBACK.find((item) => item.href === href);
         assert.ok(tool, `${href} in NO_ACCOUNT_VERIFIED_HREFS must exist in the registry`);
-        assert.equal(tool!.processingDisclosure, "browser-default", `${href} must be browser-default to claim no account is required`);
+        assert.ok(
+            tool!.processingDisclosure === "browser-default" || tool!.processingDisclosure === "browser-only",
+            `${href} must be browser-default or browser-only to claim no account is required`,
+        );
     }
 
     // Studio stores session files on our servers, so it must never be "browser-default"
@@ -101,7 +108,7 @@ function run() {
 
     console.log(
         `Processing disclosure copy verified for ${NAV_TOOLS_FALLBACK.length} tools ` +
-        `(server ${counts.server}, browser-default ${counts["browser-default"]}, partial-server ${counts["partial-server"]}). ✓`,
+        `(server ${counts.server}, browser-default ${counts["browser-default"]}, browser-only ${counts["browser-only"]}, partial-server ${counts["partial-server"]}). ✓`,
     );
 }
 

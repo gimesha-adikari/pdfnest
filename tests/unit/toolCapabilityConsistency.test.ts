@@ -7,6 +7,7 @@ import {
 } from "@/lib/toolsData";
 import { ClientExecutor } from "@/lib/execution/ClientExecutor";
 import { getToolPolicy } from "@/lib/execution/toolPolicy";
+import { ExecutionManager } from "@/lib/execution/ExecutionManager";
 
 /**
  * Cross-checks capability flags, toolPolicy, processingDisclosure and the
@@ -101,6 +102,14 @@ for (const tool of NAV_TOOLS_FALLBACK) {
             fail(href, 'processingDisclosure "browser-default" should not carry an offlineReason; use "partial-server" if part of it needs the cloud');
         }
     }
+    if (disclosure === "browser-only") {
+        if (!cap.clientExecutable || !cap.workspaceOffline || cap.requiresBackend || cap.offlineReason) {
+            fail(href, 'processingDisclosure "browser-only" needs clientExecutable and workspaceOffline, no requiresBackend and no offlineReason');
+        }
+        if (BACKEND_POLICIES.has(policy)) {
+            fail(href, `processingDisclosure "browser-only" cannot have backend toolPolicy ${policy}`);
+        }
+    }
     if (disclosure === "partial-server" && !cap.requiresBackend && !cap.offlineReason) {
         fail(href, 'processingDisclosure "partial-server" with a client path needs an offlineReason naming the part that uses the server');
     }
@@ -159,4 +168,35 @@ assert.equal(getToolPolicy("redact_text"), "SECURITY_CRITICAL_BACKEND");
 assert.equal(getToolPolicy("lock"), "HYBRID");
 assert.equal(getToolPolicy("some_unknown_tool"), "CLIENT_PREFERRED");
 
-console.log(`PASS: capability flags, toolPolicy and processingDisclosure are consistent for ${NAV_TOOLS_FALLBACK.length} tools`);
+// "browser-only" means no cloud route: Auto and Cloud modes must be refused before any network request.
+async function assertBrowserOnlyToolsNeverSubmit() {
+    const originalFetch = globalThis.fetch;
+    const calls: string[] = [];
+    globalThis.fetch = (async (input: unknown) => {
+        calls.push(String(input));
+        throw new Error("network must not be used");
+    }) as typeof fetch;
+    try {
+        const browserOnly = NAV_TOOLS_FALLBACK.filter((tool) => tool.processingDisclosure === "browser-only");
+        assert.ok(browserOnly.length >= 4, "the four page tools are declared browser-only");
+        for (const tool of browserOnly) {
+            const key = CLIENT_ENGINE_KEYS[tool.href];
+            assert.ok(key, `${tool.href} has an engine key`);
+            for (const mode of ["cloud", "auto"] as const) {
+                await assert.rejects(
+                    ExecutionManager.run({ tool: key, files: [new File(["%PDF-1.4"], "x.pdf")], mode }),
+                    (error: { code?: string }) => error.code === "UNSUPPORTED_CLIENT_OP",
+                    `${tool.href} must refuse ${mode} mode`,
+                );
+            }
+        }
+        assert.deepEqual(calls, [], "browser-only tools made no network request");
+    } finally {
+        globalThis.fetch = originalFetch;
+    }
+}
+
+assertBrowserOnlyToolsNeverSubmit().then(
+    () => console.log(`PASS: capability flags, toolPolicy and processingDisclosure are consistent for ${NAV_TOOLS_FALLBACK.length} tools`),
+    (error) => { console.error(error); process.exit(1); },
+);
