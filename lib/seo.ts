@@ -111,7 +111,7 @@ export async function getToolMetadata(toolHref: string): Promise<Metadata> {
         if (developmentSurface) {
             return {
                 metadataBase: new URL(CANONICAL_URL),
-                title: `${developmentSurface.title} | OCR V2 Developing Tools`,
+                title: `${developmentSurface.title} | Platen PDF`,
                 description: developmentSurface.description,
                 robots: { index: false, follow: false },
                 alternates: { canonical: null },

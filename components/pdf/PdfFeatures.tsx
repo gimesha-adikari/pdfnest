@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FILE_RETENTION_COPY } from "@/lib/fileRetentionCopy";
+import { getRetentionSummaryForHref } from "@/lib/fileRetentionCopy";
 import { getToolFeatureCards } from "@/lib/processingCopy";
 import { NAV_TOOLS_FALLBACK } from "@/lib/toolsData";
 
@@ -16,7 +16,7 @@ export default function PdfFeatures({ toolId }: PdfFeaturesProps) {
     const href = (toolId.startsWith("/") ? toolId : `/${toolId}`).toLowerCase();
     const features = getToolFeatureCards(DISCLOSURE_BY_HREF.get(href), {
         href,
-        retentionSummary: FILE_RETENTION_COPY.summary,
+        retentionSummary: getRetentionSummaryForHref(href),
     });
 
     return (

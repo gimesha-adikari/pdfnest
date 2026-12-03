@@ -1,8 +1,8 @@
 /**
- * Temporary inventory for the OCR V2 development surface.
+ * Inventory of the OCR V2 surfaces.
  *
  * This registry is the single metadata source for OCR V2 route fallbacks and
- * the internal development-surface directory. Dedicated entries that are
+ * the internal surface directory. Dedicated entries that are
  * ready for normal discovery are classified as public-main-catalog and are
  * composed into the public fallback catalog by lib/toolsData.ts.
  */
@@ -25,6 +25,14 @@ export type OcrV2DevelopmentSurface = {
      * owned by lib/toolsData.ts (e.g. studio-v2) so the policy has one source.
      */
     toolPolicy?: "BACKEND_ONLY" | "CLIENT_PREFERRED";
+    /** Optional public SEO and help content, copied into the catalog entry. */
+    seoTitle?: string;
+    seoDescription?: string;
+    intent?: string;
+    keywords?: string[];
+    related?: string[];
+    features?: string[];
+    faq?: { question: string; answer: string }[];
     kind: "dedicated" | "shared" | "stable" | "hybrid";
     classification: string;
     discovery: "hidden-from-public-catalog" | "public-main-catalog" | "public-shared-route" | "public-stable-route" | "public-hybrid-route";
@@ -44,8 +52,8 @@ export const OCR_V2_DEDICATED_TOOL_IDS = [
 export const OCR_V2_DEVELOPMENT_TOOLS: readonly OcrV2DevelopmentSurface[] = [
     {
         id: "ocr-text-v2",
-        title: "Extract text from scanned PDFs",
-        description: "Extract copyable text from native or scanned PDFs.",
+        title: "Extract Text from PDF (OCR)",
+        description: "Extract copyable text from scanned or digital PDFs with OCR.",
         href: "/ocr-text-v2",
         publicHref: "/ocr-text-v2",
         badge: "OCR",
@@ -53,6 +61,43 @@ export const OCR_V2_DEVELOPMENT_TOOLS: readonly OcrV2DevelopmentSurface[] = [
         iconName: "ScanText",
         accept: ".pdf",
         multiple: false,
+        seoTitle: "OCR PDF Online - Extract Text from Scanned PDFs",
+        seoDescription: "Run OCR on a scanned or digital PDF and copy or download the text. Choose up to 3 languages or let the tool detect them. Files are processed on our servers.",
+        intent: "Users want to extract readable text from scanned or digital PDF documents with OCR.",
+        keywords: ["ocr pdf", "scanned pdf to text", "extract text from scanned pdf", "pdf ocr online", "image pdf to text"],
+        related: ["/searchable-pdf-v2", "/document-extraction-v2", "/pdf-to-markdown-v2"],
+        features: [
+            "Works on scanned and digital PDFs",
+            "Choose up to 3 languages or detect automatically",
+            "Page-by-page progress you can cancel",
+            "Copy or download the extracted text",
+        ],
+        faq: [
+            {
+                question: "Is my PDF uploaded to a server?",
+                answer: "Yes. OCR runs on our servers, so your PDF is uploaded to be processed.",
+            },
+            {
+                question: "How long are results kept?",
+                answer: "Results stay available for 24 hours so you can reopen a job after leaving the page. After that they are scheduled for deletion. Cleanup is not instant and storage providers can delay physical deletion, so this is not an immediate erase.",
+            },
+            {
+                question: "What are the limits?",
+                answer: "PDFs up to 100 MB and 150 pages, with up to 3 languages per run.",
+            },
+            {
+                question: "Which languages can I use?",
+                answer: "Choose from the languages listed in the tool, or let it detect the language. If detection is unsure, you are asked to pick the language and run it again.",
+            },
+            {
+                question: "How accurate is the text?",
+                answer: "OCR works best on clear, straight, high-resolution scans. It can misread handwriting and low-resolution pages, and tables may lose their layout in plain text. Check important text before relying on it.",
+            },
+            {
+                question: "Do I need an account?",
+                answer: "No. You can start without signing in.",
+            },
+        ],
         toolPolicy: "BACKEND_ONLY",
         kind: "dedicated",
         classification: "MIGRATED_SDK_CONSUMER",
@@ -61,15 +106,52 @@ export const OCR_V2_DEVELOPMENT_TOOLS: readonly OcrV2DevelopmentSurface[] = [
     },
     {
         id: "searchable-pdf-v2",
-        title: "Build a searchable PDF",
-        description: "Turn ordered page images into a searchable PDF that keeps the page's look.",
+        title: "Searchable PDF from Images",
+        description: "Arrange scanned page images and build one searchable PDF.",
         href: "/searchable-pdf-v2",
         publicHref: "/searchable-pdf-v2",
-        badge: "Scanned PDFs",
+        badge: "Images only",
         category: "create",
         iconName: "ScanSearch",
         accept: "image/jpeg, image/png, image/webp",
         multiple: true,
+        seoTitle: "Searchable PDF from Scanned Images - JPG, PNG, WebP",
+        seoDescription: "Put scanned page images in order and build one searchable PDF with a hidden OCR text layer. Accepts JPG, PNG and WebP. Files are processed on our servers.",
+        intent: "Users want to turn an ordered set of scanned page images into one searchable PDF.",
+        keywords: ["searchable pdf from images", "scanned images to searchable pdf", "jpg to searchable pdf", "ocr images to pdf", "make scanned pages searchable"],
+        related: ["/ocr-text-v2", "/image-to-searchable-pdf", "/images-to-pdf"],
+        features: [
+            "Accepts JPG, PNG and WebP page images",
+            "Arrange page order before processing",
+            "Choose up to 3 languages or detect automatically",
+            "Download one PDF with a hidden text layer",
+        ],
+        faq: [
+            {
+                question: "Can I upload a PDF here?",
+                answer: "No. This tool builds a PDF from page images (JPG, PNG or WebP). To read text from an existing PDF, use Extract Text from PDF (OCR).",
+            },
+            {
+                question: "Can I change the page order?",
+                answer: "Yes. Add your images, then drag pages into the order you want, or use the move controls.",
+            },
+            {
+                question: "Will the pages look like my images?",
+                answer: "Each image is used as the visible page and the OCR text is added as a hidden layer, so you can search and select text. Check the result before relying on it.",
+            },
+            {
+                question: "Is my file uploaded, and how long is the result kept?",
+                answer: "Yes. Your images are uploaded to our servers to be processed. The finished PDF stays available for 24 hours so you can come back to it, then it is scheduled for deletion. Cleanup is not instant, so this is not an immediate erase.",
+            },
+            {
+                question: "What are the limits?",
+                answer: "Up to 150 images and 100 MB in total per run, with up to 3 languages.",
+            },
+            {
+                question: "How accurate is the searchable text?",
+                answer: "OCR works best on clear, straight, high-resolution scans. It can misread handwriting and low-resolution pages, and text inside tables may be found less reliably.",
+            },
+        ],
         toolPolicy: "BACKEND_ONLY",
         kind: "dedicated",
         classification: "MIGRATED_SDK_CONSUMER",

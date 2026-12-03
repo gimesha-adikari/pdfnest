@@ -1,4 +1,4 @@
-import { FILE_RETENTION_COPY } from "@/lib/fileRetentionCopy";
+import { FILE_RETENTION_COPY, OCR_RETENTION_COPY } from "@/lib/fileRetentionCopy";
 import ContactCard from "@/components/legal/ContactCard";
 import { EMAILS, LEGAL_OPERATOR } from "@/lib/constants";
 
@@ -188,6 +188,7 @@ export default function PrivacyPolicyPage() {
                                 </div>
                                 <p className="text-muted-foreground">{FILE_RETENTION_COPY.exports}</p>
                                 <p className="text-muted-foreground">{FILE_RETENTION_COPY.cleanup}</p>
+                                <p className="text-muted-foreground">{OCR_RETENTION_COPY}</p>
                             </div>
                         </section>
 

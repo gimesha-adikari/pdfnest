@@ -3,7 +3,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import PdfFeatures from "../../components/pdf/PdfFeatures";
-import { FILE_RETENTION_COPY } from "../../lib/fileRetentionCopy";
+import { FILE_RETENTION_COPY, OCR_RETENTION_COPY, getRetentionSummaryForHref } from "../../lib/fileRetentionCopy";
 import {
     getToolFeatureCards,
     isProcessingDisclosure,
@@ -51,13 +51,13 @@ function run() {
 
         // 2. Rendered feature cards (the real PdfFeatures component).
         const html = textOf(renderToStaticMarkup(React.createElement(PdfFeatures, { toolId: tool.href.slice(1) })));
-        const cards = getToolFeatureCards(disclosure, { href: tool.href, retentionSummary: FILE_RETENTION_COPY.summary });
+        const cards = getToolFeatureCards(disclosure, { href: tool.href, retentionSummary: getRetentionSummaryForHref(tool.href) });
 
         if (disclosure === "server" || disclosure === "partial-server") {
             assert.ok(!BROWSER_CLAIM.test(html), `${tool.href} (${disclosure}) renders browser/local copy: ${html}`);
             const cardText = cards.map((card) => card.description).join(" ");
             assert.ok(!BROWSER_CLAIM.test(cardText), `${tool.href} (${disclosure}) card copy claims browser/local processing`);
-            assert.ok(html.includes(FILE_RETENTION_COPY.summary), `${tool.href} must show the unchanged retention summary`);
+            assert.ok(html.includes(getRetentionSummaryForHref(tool.href)), `${tool.href} must show its retention summary`);
         } else if (disclosure === "browser-only") {
             assert.ok(html.includes(PROCESSING_CARD_COPY["browser-only"]), `${tool.href} must show the browser-only processing copy`);
             assert.ok(!/may be sent|Cloud mode/i.test(html), `${tool.href} (browser-only) must not mention a cloud path`);
@@ -106,7 +106,14 @@ function run() {
         assert.ok(/server/i.test(text), `site copy must say some tools use servers: ${text}`);
     }
 
-    console.log(
+    for (const href of ["/ocr-text-v2", "/searchable-pdf-v2"]) {
+    assert.equal(getRetentionSummaryForHref(href), OCR_RETENTION_COPY, `${href} must use the OCR retention statement`);
+}
+assert.ok(!/studio/i.test(OCR_RETENTION_COPY), "OCR retention statement must not mention Studio");
+assert.ok(/24 hours/.test(OCR_RETENTION_COPY), "OCR retention statement must state the verified 24-hour window");
+assert.equal(getRetentionSummaryForHref("/merge-pdf"), FILE_RETENTION_COPY.summary, "other tools keep the general summary");
+
+console.log(
         `Processing disclosure copy verified for ${NAV_TOOLS_FALLBACK.length} tools ` +
         `(server ${counts.server}, browser-default ${counts["browser-default"]}, browser-only ${counts["browser-only"]}, partial-server ${counts["partial-server"]}). ✓`,
     );

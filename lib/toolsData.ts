@@ -2179,6 +2179,13 @@ const PROMOTED_OCR_V2_TOOLS: ToolItem[] = OCR_V2_DEVELOPMENT_TOOLS
         multiple: surface.multiple,
         iconName: surface.iconName,
         badge: surface.badge,
+        seoTitle: surface.seoTitle,
+        seoDescription: surface.seoDescription,
+        intent: surface.intent,
+        keywords: surface.keywords,
+        related: surface.related,
+        features: surface.features,
+        faq: surface.faq,
         capability: {
             clientExecutable: !surfaceRequiresBackend(surface.toolPolicy),
             workspaceOffline: !surfaceRequiresBackend(surface.toolPolicy),
