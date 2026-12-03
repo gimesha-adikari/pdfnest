@@ -270,6 +270,27 @@ export interface CanonicalAnalysisResult {
     brief?: string;
     /** Approximate token count of the brief (characters / 4). */
     briefApproxTokens?: number;
+    /** Deterministic architecture and API route diagrams. Absent on older stored results. */
+    diagrams?: AnalyzerDiagram[];
+    /** Deterministic generated documentation files. Absent on older stored results. */
+    docs?: AnalyzerDocFile[];
+}
+
+export interface AnalyzerDiagram {
+    id: string;
+    title: string;
+    /** Mermaid flowchart text. */
+    mermaid: string;
+    /** Standalone SVG markup (untrusted text: only ever shown as an <img> data URI). */
+    svg?: string;
+    /** Set when nodes were collapsed or edges capped. */
+    truncatedNote?: string;
+}
+
+export interface AnalyzerDocFile {
+    path: string;
+    title: string;
+    content: string;
 }
 
 // API DTOs

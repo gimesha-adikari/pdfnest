@@ -56,6 +56,9 @@ for (const theme of ["light", "dark"] as const) {
     // Table headers, "unknown" status badge and version pills sit on the brand tint.
     check("text on brand tint (headers, unknown badge, version pills)", hex(t["muted"]), tint);
     check("body text on brand tint (brief panel)", hex(t["foreground"]), tint);
+    // Diagrams and Docs panels: titles and notes on the --background card, warning text on it.
+    check("body text on --background (diagram cards)", hex(t["foreground"]), hex(t["background"]));
+    check("amber copy-blocked note on --background", hex(theme === "light" ? chips.amber[0] : chips.amber[1]), hex(t["background"]));
     // Active tab chips and primary buttons: solid primary with its foreground token.
     check("active tab / primary button", hex(t["primary-foreground"]), hex(t["primary"]));
     // Inactive tab chips on the card surface.
@@ -75,7 +78,7 @@ assert.match(css, /@custom-variant dark \([^)]*data-theme="dark"/, "dark: varian
 const files = [
     "components/tools/RepositoryAnalyzerDownload.tsx",
     "components/tools/RepositoryAnalyzerArchitectureSummary.tsx",
-    ...["ArchitectureExplorer", "EnvironmentTable", "EvidenceExplorer", "FlowExplorer", "HotspotExplorer", "ImpactExplorer", "RepoBriefPanel", "RepositoryMapExplorer"].map(
+    ...["ArchitectureExplorer", "EnvironmentTable", "EvidenceExplorer", "FlowExplorer", "HotspotExplorer", "ImpactExplorer", "RepoBriefPanel", "DiagramsPanel", "DocsPanel", "RepositoryMapExplorer"].map(
         (n) => `components/tools/explorers/${n}.tsx`,
     ),
 ];

@@ -23,6 +23,8 @@ import {
     GitFork,
     Flame,
     Activity,
+    Workflow,
+    FileText,
 } from "lucide-react";
 import { useSharedTool } from "@/app/(site)/[toolId]/ClientToolLayout";
 import {
@@ -33,6 +35,8 @@ import RepositoryMapExplorer from "./explorers/RepositoryMapExplorer";
 import ArchitectureExplorer from "./explorers/ArchitectureExplorer";
 import EnvironmentTable from "./explorers/EnvironmentTable";
 import RepoBriefPanel from "./explorers/RepoBriefPanel";
+import DiagramsPanel from "./explorers/DiagramsPanel";
+import DocsPanel from "./explorers/DocsPanel";
 import FlowExplorer from "./explorers/FlowExplorer";
 import ImpactExplorer from "./explorers/ImpactExplorer";
 import HotspotExplorer from "./explorers/HotspotExplorer";
@@ -97,7 +101,16 @@ export default function RepositoryAnalyzerDownload() {
         "API Overview": <Network size={18} className="text-cyan-500" />,
         "Testing": <TestTube2 size={18} className="text-rose-500" />,
         "Deployment": <Rocket size={18} className="text-orange-500" />,
+        "Diagrams": <Workflow size={18} className="text-sky-500" />,
+        "Docs": <FileText size={18} className="text-teal-500" />,
     };
+
+    // Diagrams and Docs only exist on results that carry them (older stored results do not).
+    const resultTabs: { id: string; title: string }[] = [
+        ...ALL_REPORTS.map((r) => ({ id: r.id, title: r.title })),
+        ...(result.diagrams?.length ? [{ id: "Diagrams", title: "Diagrams" }] : []),
+        ...(result.docs?.length ? [{ id: "Docs", title: "Docs" }] : []),
+    ];
 
     const copyText = (text: string, id: string) => {
         navigator.clipboard.writeText(text);
@@ -650,7 +663,7 @@ export default function RepositoryAnalyzerDownload() {
             <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm space-y-6">
                 {/* Tab Navigation */}
                 <div className="flex min-w-0 overflow-x-auto border-b border-[color:var(--border)] p-1 pb-3 gap-2">
-                    {ALL_REPORTS.map((r) => {
+                    {resultTabs.map((r) => {
                         const isActive = activeTab === r.id;
                         return (
                             <button
@@ -1067,6 +1080,9 @@ export default function RepositoryAnalyzerDownload() {
                         </div>
                     </div>
                 )}
+
+                {activeTab === "Diagrams" && <DiagramsPanel diagrams={result.diagrams} repoName={result.repository.name} />}
+                {activeTab === "Docs" && <DocsPanel docs={result.docs} repoName={result.repository.name} />}
 
                 {/* Tab Content 8: Deployment */}
                 {activeTab === "Deployment" && (

@@ -32,6 +32,8 @@ import type {
     Scorecard,
     ArchitectureSummary,
     EpistemicConfidence,
+    AnalyzerDiagram,
+    AnalyzerDocFile,
 } from "../../types/analyzer";
 
 function normalizeString(val: unknown, fallback: string = ""): string {
@@ -189,6 +191,38 @@ export function normalizeBrief(brief: unknown, tokens: unknown): { brief?: strin
     if (typeof brief !== "string" || brief.trim() === "") return {};
     const n = typeof tokens === "number" && Number.isFinite(tokens) && tokens > 0 ? Math.round(tokens) : undefined;
     return n ? { brief, briefApproxTokens: n } : { brief };
+}
+
+/** Keeps well-formed diagrams only. SVG that does not start with an <svg> root is dropped. */
+export function normalizeDiagrams(raw: unknown): { diagrams?: AnalyzerDiagram[] } {
+    if (!Array.isArray(raw)) return {};
+    const out: AnalyzerDiagram[] = [];
+    for (const d of raw) {
+        if (!d || typeof d !== "object") continue;
+        const v = d as Record<string, unknown>;
+        const mermaid = typeof v.mermaid === "string" ? v.mermaid : "";
+        const svg = typeof v.svg === "string" && /^\s*<svg[\s>]/.test(v.svg) ? v.svg : "";
+        if (!mermaid && !svg) continue;
+        const id = typeof v.id === "string" && v.id ? v.id : `diagram-${out.length + 1}`;
+        const item: AnalyzerDiagram = { id, title: typeof v.title === "string" && v.title ? v.title : id, mermaid };
+        if (svg) item.svg = svg;
+        if (typeof v.truncatedNote === "string" && v.truncatedNote) item.truncatedNote = v.truncatedNote;
+        out.push(item);
+    }
+    return out.length ? { diagrams: out } : {};
+}
+
+/** Keeps well-formed doc files only (a path and text content). */
+export function normalizeDocs(raw: unknown): { docs?: AnalyzerDocFile[] } {
+    if (!Array.isArray(raw)) return {};
+    const out: AnalyzerDocFile[] = [];
+    for (const d of raw) {
+        if (!d || typeof d !== "object") continue;
+        const v = d as Record<string, unknown>;
+        if (typeof v.path !== "string" || !v.path || typeof v.content !== "string" || !v.content) continue;
+        out.push({ path: v.path, title: typeof v.title === "string" && v.title ? v.title : v.path, content: v.content });
+    }
+    return out.length ? { docs: out } : {};
 }
 
 export function normalizeDependsOn(raw: unknown): ArchitectureDependency[] | undefined {
@@ -631,5 +665,7 @@ export function normalizeCanonicalAnalysisResult(raw: unknown): CanonicalAnalysi
         architectureSummary: ai,
         warnings: analyzerWarnings(r.warnings ?? r.Warnings),
         ...normalizeBrief(r.brief ?? r.Brief, r.briefApproxTokens ?? r.BriefApproxTokens),
+        ...normalizeDiagrams(r.diagrams ?? r.Diagrams),
+        ...normalizeDocs(r.docs ?? r.Docs),
     };
 }
