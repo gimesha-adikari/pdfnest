@@ -16,184 +16,291 @@
 @import "../components/studio-v2/studioV2Tokens.css";
 
 /* =========================
-   Theme tokens
+   Press Room tokens: Paper (light) and Darkroom (dark)
+   Source of truth: docs/design/press-room-spec.md. "(D)" = derived, rule given.
+   Existing token NAMES are kept; their VALUES and roles are remapped.
+
+   Role notes for the legacy names
+   - --primary / --accent-muted : readable accent as TEXT, link, icon, border (light #C8361D, dark #FF6A4D).
+   - --accent / --primary-container : accent as a SOLID FILL that carries WHITE text (existing components hard-code
+     text-white on it). Same fill in both themes: #C8361D (white 5.25:1). (D) The spec's Darkroom on-primary pairing
+     (dark ink on #FF6A4D) applies to --primary + --on-primary only.
+   - --surface, --surface-card, --surface-elevated, --card are one value (the spec has a single surface).
+   - --muted and --muted-foreground are one value. --border and --border-subtle are one value (outline).
+
+   Allowed text pairs (all >= 4.5:1, checked in tests/unit/analyzerContrast.test.ts)
+     --foreground on --background | --surface | --container | --accent-subtle
+     --muted on --background | --surface | --container | --accent-subtle (over surface/background)
+     --primary on --background | --surface | --accent-subtle over --surface
+     --secondary on --background | --surface
+     --on-primary on --primary     --accent-foreground / white on --accent / --primary-container
+   Forbidden text pairs (fail 4.5:1)
+     --primary on --container (4.14 Paper) and on any tint over --container
+     --secondary on --container (4.47 Paper)
+     --muted on --accent-subtle over --container (4.14 Paper / 4.28 Darkroom)
+     status colours as TEXT on their own tint: use --foreground (success/info/error text on tint is 4.3-5.2 in
+     Paper). Warning text uses --warning-text, never --warning.
+   Non-text (3:1): --outline is 1.3-1.5:1, decoration only. Field/boundary borders use --outline-strong.
    ========================= */
 
-:root {
-  --background: #F7F8FA;
-  --foreground: #17191F;
-
-  --surface: #FFFFFF;
-  --surface-card: #FFFFFF;
-  --surface-elevated: #FFFFFF;
-  --surface-hover: #F1F3F7;
-  --surface-secondary: #EDF0F5;
-
-  --card: #FFFFFF;
-  --card-foreground: #17191F;
-
-  --muted: #4B5565;
-  --muted-foreground: #5F6A7D;
-
-  --border: #E2E5EA;
-  --border-subtle: #EAECF0;
-
-  --primary: #7c3aed;
-  --primary-foreground: #FFFFFF;
-  --primary-container: #7c3aed;
-  --primary-tint: #7c3aed;
-
-  --secondary: #EDF0F5;
-  --secondary-foreground: #17191F;
-
-  --accent: #7c3aed;
-  --accent-hover: #6d28d9;
-  --accent-foreground: #FFFFFF;
-  --accent-muted: #7c3aed;
-  --accent-subtle: rgba(124, 58, 237, 0.08);
-
-  --header-bg: #FFFFFF;
-  --header-border: #E5E7EB;
-
-  --terminal-bg: #111318;
-  --terminal-foreground: #F5F7FA;
-  --terminal-border: #292D35;
-
-  --ring: rgba(124, 58, 237, 0.24);
-
-  color-scheme: light;
-}
-
+:root,
 [data-theme="light"] {
-  --background: #F7F8FA;
-  --foreground: #17191F;
+  /* Paper */
+  --background: #F3EFE6;
+  --foreground: #1C1A16;
+  --ink: #1C1A16;
 
-  --surface: #FFFFFF;
-  --surface-card: #FFFFFF;
-  --surface-elevated: #FFFFFF;
-  --surface-hover: #F1F3F7;
-  --surface-secondary: #EDF0F5;
+  --surface: #FBF9F4;
+  --surface-card: #FBF9F4;
+  --surface-elevated: #FBF9F4;
+  --container: #EAE4D7;
+  --surface-hover: #EAE4D7;
+  --surface-secondary: #EAE4D7;
 
-  --card: #FFFFFF;
-  --card-foreground: #17191F;
+  --card: #FBF9F4;
+  --card-foreground: #1C1A16;
 
-  --muted: #4B5565;
-  --muted-foreground: #5F6A7D;
+  --muted: #6B6458;
+  --muted-foreground: #6B6458;
 
-  --border: #E2E5EA;
-  --border-subtle: #EAECF0;
+  --outline: #D9D2C3;
+  --outline-strong: #6B6458; /* (D) = muted: 5.1-5.6:1 on background/surface, meets 3:1 for field borders */
+  --border: #D9D2C3;
+  --border-subtle: #D9D2C3;
 
-  --primary: #7c3aed;
-  --primary-foreground: #FFFFFF;
-  --primary-container: #7c3aed;
-  --primary-tint: #7c3aed;
+  --primary: #C8361D;
+  --on-primary: #FBF9F4;
+  --primary-foreground: #FBF9F4;
+  --primary-container: #C8361D; /* solid fill with white text */
+  --primary-tint: #C8361D;
 
-  --secondary: #EDF0F5;
-  --secondary-foreground: #17191F;
+  --secondary: #1F6F8B;
+  --on-secondary: #FBF9F4;
+  --secondary-foreground: #FBF9F4;
 
-  --accent: #7c3aed;
-  --accent-hover: #6d28d9;
-  --accent-foreground: #FFFFFF;
-  --accent-muted: #7c3aed;
-  --accent-subtle: rgba(124, 58, 237, 0.08);
-  /* Rendered Markdown syntax tokens (AA-checked in analyzerContrast.test.ts) */
-  --md-tok-comment: #4b5563;
-  --md-tok-keyword: #6d28d9;
-  --md-tok-string: #065f46;
-  --md-tok-number: #92400e;
-  --md-tok-function: #1d4ed8;
-  --md-tok-punct: #374151;
+  --accent: #C8361D;
+  --accent-hover: #AE321C; /* (D) primary mixed 15% toward ink */
+  --accent-foreground: #FBF9F4;
+  --accent-muted: #C8361D;
+  --accent-subtle: rgba(200, 54, 29, 0.06); /* (D) 6% primary tint: keeps --primary text on it >= 4.5 over --surface (4.56; 8% gave 4.43) */
 
-  --header-bg: #FFFFFF;
-  --header-border: #E5E7EB;
+  /* Semantic: status colours from the tab palette (spec rule). Text on tints = --foreground. */
+  --success: #3B6E4C;
+  --warning: #B57A1F;
+  --warning-text: #855810; /* (D) amber darkened to 5.1:1 on its tint over surface */
+  --error: #C8361D;
+  --info: #1F6F8B;
+  --success-subtle: rgba(59, 110, 76, 0.10);
+  --warning-subtle: rgba(181, 122, 31, 0.10);
+  --error-subtle: rgba(200, 54, 29, 0.10);
+  --info-subtle: rgba(31, 111, 139, 0.10);
 
-  --terminal-bg: #111318;
-  --terminal-foreground: #F5F7FA;
-  --terminal-border: #292D35;
+  /* Index-tab top rules (spec). Convert (D): #B57A1F darkened ~8% toward ink, 3.32:1 vs container (was 2.87). */
+  --cat-organize: #C8361D;
+  --cat-edit: #1F6F8B;
+  --cat-convert: #A8701A;
+  --cat-create: #3B6E4C;
+  --cat-security: #7C3F2C;
+  --cat-optimize: #4A5568;
+  --cat-studio: #8C4A27;
 
-  --ring: rgba(124, 58, 237, 0.24);
+  /* Stamp / hard-offset shadows */
+  --shadow-ink: #1C1A16;
+  --shadow-stamp: 2px 2px 0 var(--shadow-ink);
+  --shadow-stamp-hover: 1px 1px 0 var(--shadow-ink);
+  --shadow-stamp-active: none;
+  --shadow-dialog: 4px 4px 0 var(--shadow-ink); /* (D) stamp offset x2 */
+
+  --header-bg: #F3EFE6;
+  --header-border: #D9D2C3;
+
+  /* Terminal panels stay Darkroom in both themes (they are dark consoles). */
+  --terminal-bg: #15130F;
+  --terminal-foreground: #EDE6D6;
+  --terminal-border: #3A352C;
+
+  --focus-ring: #1C1A16;
+  --ring: #1C1A16;
+  --selection: rgba(200, 54, 29, 0.25); /* ink on it 10.5:1 */
+
+  /* Rendered Markdown syntax tokens (AA on --container, --surface and --background; see the contrast test) */
+  --md-tok-comment: #6B6458;
+  --md-tok-keyword: #AE321C;  /* (D) = --accent-hover */
+  --md-tok-string: #3B6E4C;
+  --md-tok-number: #8C4A27;
+  --md-tok-function: #1B6580; /* (D) secondary mixed ~5% toward ink: 5.15 on container */
+  --md-tok-punct: #1C1A16;
+
+  /* Grain (page background only; see body::before) */
+  --grain-opacity: 0.04; /* (D) starting value, tune in QA */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .09 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --background: #0B0C0F;
-  --foreground: #F5F7FA;
+  /* Darkroom */
+  --background: #15130F;
+  --foreground: #EDE6D6;
+  --ink: #EDE6D6;
 
-  --surface: #101216;
-  --surface-card: #14171C;
-  --surface-elevated: #181B21;
-  --surface-hover: #1D2027;
-  --surface-secondary: #1C1F26;
+  --surface: #1F1C17;
+  --surface-card: #1F1C17;
+  --surface-elevated: #1F1C17;
+  --container: #28241E;
+  --surface-hover: #28241E;
+  --surface-secondary: #28241E;
 
-  --card: #14171C;
-  --card-foreground: #F5F7FA;
+  --card: #1F1C17;
+  --card-foreground: #EDE6D6;
 
-  --muted: #9AA1AD;
-  --muted-foreground: #8B93A1;
+  --muted: #9C9384;
+  --muted-foreground: #9C9384;
 
-  --border: #292D35;
-  --border-subtle: #20242B;
+  --outline: #3A352C;
+  --outline-strong: #9C9384; /* (D) = muted: 5.6-6.1:1 */
+  --border: #3A352C;
+  --border-subtle: #3A352C;
 
-  --primary: #d2bbff;
-  --primary-foreground: #0B0C0F;
-  --primary-container: #7c3aed;
-  --primary-tint: #d2bbff;
+  --primary: #FF6A4D;
+  --on-primary: #15130F;
+  --primary-foreground: #15130F;
+  --primary-container: #C8361D; /* solid fill with white text; (D) Paper primary, white 5.25:1 */
+  --primary-tint: #FF6A4D;
 
-  --secondary: #1C1F26;
-  --secondary-foreground: #F5F7FA;
+  --secondary: #4BA3C3;
+  --on-secondary: #15130F;
+  --secondary-foreground: #15130F;
 
-  --accent: #7c3aed;
-  --accent-hover: #6d28d9;
-  --accent-foreground: #FFFFFF;
-  --accent-muted: #d2bbff;
-  --accent-subtle: rgba(124, 58, 237, 0.15);
-  /* Rendered Markdown syntax tokens (AA-checked in analyzerContrast.test.ts) */
-  --md-tok-comment: #aab2c0;
-  --md-tok-keyword: #c4b5fd;
-  --md-tok-string: #6ee7b7;
-  --md-tok-number: #fcd34d;
-  --md-tok-function: #93c5fd;
-  --md-tok-punct: #d1d5db;
+  --accent: #C8361D; /* solid fill with white text */
+  --accent-hover: #A92D17; /* (D) darker solid, white 6.8:1 */
+  --accent-foreground: #FBF9F4;
+  --accent-muted: #FF6A4D;
+  --accent-subtle: rgba(255, 106, 77, 0.12); /* (D) 12% primary tint */
 
-  --header-bg: #0F1115;
-  --header-border: #242830;
+  --success: #5BA373;
+  --warning: #D99B38;
+  --warning-text: #D99B38;
+  --error: #FF6A4D;
+  --info: #4BA3C3;
+  --success-subtle: rgba(91, 163, 115, 0.10);
+  --warning-subtle: rgba(217, 155, 56, 0.10);
+  --error-subtle: rgba(255, 106, 77, 0.10);
+  --info-subtle: rgba(75, 163, 195, 0.10);
 
-  --terminal-bg: #0B0C0F;
-  --terminal-foreground: #F5F7FA;
-  --terminal-border: #242830;
+  --cat-organize: #FF6A4D;
+  --cat-edit: #4BA3C3;
+  --cat-convert: #D99B38;
+  --cat-create: #5BA373;
+  --cat-security: #C97A63;
+  --cat-optimize: #8FA0B8;
+  --cat-studio: #D18258;
 
-  --ring: rgba(124, 58, 237, 0.45);
+  /* (D) Spec shadow #0A0907 is 1.07:1 on the background (invisible); owner decision: derive from outline. */
+  --shadow-ink: #3A352C;
+
+  --header-bg: #15130F;
+  --header-border: #3A352C;
+
+  --terminal-bg: #15130F;
+  --terminal-foreground: #EDE6D6;
+  --terminal-border: #3A352C;
+
+  --focus-ring: #EDE6D6;
+  --ring: #EDE6D6;
+  --selection: rgba(255, 106, 77, 0.25); /* ink on it 10.1:1 */
+
+  --md-tok-comment: #9C9384;
+  --md-tok-keyword: #FF6A4D;
+  --md-tok-string: #5BA373;
+  --md-tok-number: #D18258;
+  --md-tok-function: #4BA3C3;
+  --md-tok-punct: #EDE6D6;
+
+  --grain-opacity: 0.05; /* (D) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 .84 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   color-scheme: dark;
+}
+
+/* Theme-independent Darkroom constants. Studio (dark-only until stage 5) aliases its --studio-* set to these so
+   it keeps its Darkroom look in both themes. (D) border-hover = outline mixed 35% toward muted. */
+:root {
+  --dr-bg: #15130F;
+  --dr-surface: #1F1C17;
+  --dr-container: #28241E;
+  --dr-ink: #EDE6D6;
+  --dr-muted: #9C9384;
+  --dr-outline: #3A352C;
+  --dr-outline-hover: #5A5348;
+  --dr-primary: #FF6A4D;
+  --dr-solid: #C8361D;
+  --dr-solid-hover: #A92D17;
+  --dr-deep: #0A0907;
+
+  /* Motion and radii (spec §3). Radius tokens are namespaced "press" so Tailwind's rounded-* scale is untouched
+     until the component stages decide to adopt them. */
+  --duration-stamp: 100ms;
+  --duration-sheet: 150ms;
+  --ease-stamp: ease-out;
+  --ease-sheet: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Legacy font aliases (Studio CSS, markdown, og image comment). Removed in stage 7. */
+  --font-geist-sans: var(--font-sans);
+  --font-geist-mono: var(--font-mono);
+}
+
+@theme {
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-press: 2px;
+  --radius-press-md: 3px;
+  --radius-press-lg: 4px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
   --color-surface: var(--surface);
   --color-surface-card: var(--surface-card);
   --color-surface-elevated: var(--surface-elevated);
   --color-surface-hover: var(--surface-hover);
   --color-surface-secondary: var(--surface-secondary);
+  --color-container: var(--container);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-border-subtle: var(--border-subtle);
+  --color-outline: var(--outline);
+  --color-outline-strong: var(--outline-strong);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-on-primary: var(--on-primary);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-on-secondary: var(--on-secondary);
   --color-accent: var(--accent);
   --color-accent-muted: var(--accent-muted);
   --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+  --color-cat-organize: var(--cat-organize);
+  --color-cat-edit: var(--cat-edit);
+  --color-cat-convert: var(--cat-convert);
+  --color-cat-create: var(--cat-create);
+  --color-cat-security: var(--cat-security);
+  --color-cat-optimize: var(--cat-optimize);
+  --color-cat-studio: var(--cat-studio);
   --color-header-bg: var(--header-bg);
   --color-header-border: var(--header-border);
   --color-ring: var(--ring);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 /* =========================
@@ -617,7 +724,7 @@ select {
 .md-view > :last-child { margin-bottom: 0; }
 .md-view h1, .md-view h2, .md-view h3, .md-view h4, .md-view h5, .md-view h6 {
   color: var(--foreground);
-  font-weight: 700;
+  font-weight: 500; /* display face is loaded at 500 only */
   line-height: 1.3;
   margin: 1.6em 0 0.6em;
 }

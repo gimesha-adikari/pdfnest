@@ -1,15 +1,17 @@
 :root {
-  --studio-surface: #14171c;
-  --studio-surface-raised: #181b21;
-  --studio-border: #303640;
-  --studio-border-hover: #4a5260;
-  --studio-border-active: #81769d;
-  --studio-focus: #b6a5e6;
-  --studio-accent: #9f91c2;
-  --studio-cta: #705ca8;
-  --studio-cta-hover: #806db8;
-  --studio-text: #f5f7fa;
-  --studio-muted: #9aa1ad;
+  /* Press Room stage 1: --studio-* is an alias layer over the theme-independent Darkroom constants in
+     globals.css (--dr-*), so Studio keeps a Darkroom look in both themes. Retired in stage 5. */
+  --studio-surface: var(--dr-surface);
+  --studio-surface-raised: var(--dr-container);
+  --studio-border: var(--dr-outline);
+  --studio-border-hover: var(--dr-outline-hover);
+  --studio-border-active: var(--dr-primary);
+  --studio-focus: var(--dr-ink);
+  --studio-accent: var(--dr-primary);
+  --studio-cta: var(--dr-solid);
+  --studio-cta-hover: var(--dr-solid-hover);
+  --studio-text: var(--dr-ink);
+  --studio-muted: var(--dr-muted);
 }
 
 .studio-v2-focus:focus-visible {
@@ -45,21 +47,21 @@
 /* Approved standalone Studio prototype presentation. Production state and
    renderer components remain authoritative beneath these surfaces. */
 .studio-v2-theme {
-  --studio-ink: #0b0d10;
-  --studio-shell: #101318;
-  --studio-surface: #151920;
-  --studio-raised: #1b2029;
-  --studio-line: #2a313b;
-  --studio-violet: #9b8bc4;
-  --studio-violet-strong: #7861ae;
-  --studio-muted: #99a1ad;
-  --studio-border: #303640;
-  --studio-border-hover: #4a5260;
-  --studio-border-active: #9b8bc4;
-  --studio-focus: #b6a5e6;
-  --studio-accent: #b6a5df;
-  --studio-cta: #705ca8;
-  --studio-cta-hover: #806db8;
+  --studio-ink: var(--dr-deep);
+  --studio-shell: var(--dr-bg);
+  --studio-surface: var(--dr-surface);
+  --studio-raised: var(--dr-container);
+  --studio-line: var(--dr-outline);
+  --studio-violet: var(--dr-primary);
+  --studio-violet-strong: var(--dr-solid);
+  --studio-muted: var(--dr-muted);
+  --studio-border: var(--dr-outline);
+  --studio-border-hover: var(--dr-outline-hover);
+  --studio-border-active: var(--dr-primary);
+  --studio-focus: var(--dr-ink);
+  --studio-accent: var(--dr-primary);
+  --studio-cta: var(--dr-solid);
+  --studio-cta-hover: var(--dr-solid-hover);
 }
 
 .studio-v2-appbar {
