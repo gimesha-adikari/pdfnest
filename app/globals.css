@@ -488,6 +488,18 @@ select {
   }
 }
 
+/* Press Room primitives (components/ui): indeterminate roller strip. One hatch period is 6px / sin(45deg) = 8.49px. */
+@keyframes roller {
+  from { transform: translateX(-8.49px); }
+  to { transform: translateX(0); }
+}
+
+/* Dialog surface rise (components/ui/surfaces.ts): 4px rise + fade, 150ms; reduced motion shortens it to nothing. */
+@keyframes dialog-rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* Small shared helpers that components still reference by name. */
 .border-subtle {
   border-color: var(--border-subtle);
