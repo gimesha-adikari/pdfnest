@@ -35,11 +35,11 @@ export default function EvidenceExplorer({
     const getConfidenceColor = (confidence: EpistemicConfidence) => {
         switch (confidence) {
             case "CONFIRMED":
-                return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20";
+                return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20";
             case "STRONGLY_INFERRED":
-                return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20";
+                return "bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/20";
             case "WEAKLY_INFERRED":
-                return "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20";
+                return "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20";
             default:
                 return "bg-gray-500/10 text-gray-600 dark:text-gray-400 border-gray-500/20";
         }
@@ -66,7 +66,7 @@ export default function EvidenceExplorer({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-xl p-2 text-[color:var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[color:var(--foreground)] transition-colors"
+                        className="rounded-xl p-2 text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)] transition-colors"
                     >
                         <X size={20} />
                     </button>
@@ -139,7 +139,7 @@ export default function EvidenceExplorer({
                                             </div>
                                             {/* Note: snippet is not natively on the Evidence type in analyzer.ts (only in EvidenceItem which is older), but if it exists we show it, else we just show the fact */}
                                             {ev.symbol && (
-                                                <div className="text-[11px] font-mono bg-[var(--accent)] p-2 rounded text-[color:var(--foreground)]">
+                                                <div className="text-[11px] font-mono bg-[var(--accent-subtle)] p-2 rounded text-[color:var(--foreground)]">
                                                     Symbol: {ev.symbol}
                                                 </div>
                                             )}

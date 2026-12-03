@@ -10,9 +10,9 @@ export function filterEnvVariables(vars: EnvironmentVariable[], requiredOnly: bo
 }
 
 const STATUS_STYLES: Record<string, string> = {
-    required: "bg-red-500/10 text-red-500",
-    optional: "bg-emerald-500/10 text-emerald-500",
-    unknown: "bg-[var(--accent)] text-[color:var(--muted-foreground)]",
+    required: "bg-red-500/10 text-red-700 dark:text-red-300",
+    optional: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    unknown: "bg-[var(--accent-subtle)] text-[color:var(--muted)]",
 };
 
 const EXPOSURE_LABELS: Record<string, string> = {
@@ -73,7 +73,7 @@ export default function EnvironmentTable({
                     <button
                         type="button"
                         onClick={() => downloadEnvExample(envExample)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent)]"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent-subtle)]"
                     >
                         <Download size={14} />
                         Download .env.example
@@ -86,7 +86,7 @@ export default function EnvironmentTable({
             ) : (
                 <div className="overflow-x-auto rounded-2xl border border-[color:var(--border)]">
                     <table className="w-full text-left text-xs">
-                        <thead className="border-b border-[color:var(--border)] bg-[var(--accent)] font-semibold text-[color:var(--muted-foreground)]">
+                        <thead className="border-b border-[color:var(--border)] bg-[var(--accent-subtle)] font-semibold text-[color:var(--muted)]">
                             <tr>
                                 <th className="p-3">Variable</th>
                                 <th className="p-3">Status</th>
@@ -101,7 +101,7 @@ export default function EnvironmentTable({
                                 const items = v.sources && v.sources.length > 0 ? v.sources.map(evidenceLabel) : v.references;
                                 const status = v.status ?? (v.required ? "required" : "unknown");
                                 return (
-                                    <tr key={v.name} className="align-top hover:bg-[var(--accent)]/50">
+                                    <tr key={v.name} className="align-top hover:bg-[var(--accent-subtle)]">
                                         <td className="p-3 font-mono font-bold text-[color:var(--foreground)]">{v.name}</td>
                                         <td className="p-3">
                                             <span className={`rounded-md px-2 py-0.5 text-[10px] font-semibold ${STATUS_STYLES[status] ?? STATUS_STYLES.unknown}`}>

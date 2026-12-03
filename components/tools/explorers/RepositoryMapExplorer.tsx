@@ -29,7 +29,7 @@ export default function RepositoryMapExplorer({ result }: RepositoryMapExplorerP
                 <button
                     type="button"
                     onClick={() => isDir && toggleFolder(node.path)}
-                    className={`flex items-center gap-2 py-1.5 px-2 hover:bg-[var(--accent)] text-left transition-colors rounded-lg group ${
+                    className={`flex items-center gap-2 py-1.5 px-2 hover:bg-[var(--accent-subtle)] text-left transition-colors rounded-lg group ${
                         !isDir ? "cursor-default" : "cursor-pointer"
                     }`}
                     style={{ paddingLeft }}

@@ -64,19 +64,19 @@ export default function FlowExplorer({ result }: FlowExplorerProps) {
         switch (confidence) {
             case "CONFIRMED":
                 return (
-                    <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                         <ShieldCheck size={12} /> CONFIRMED
                     </span>
                 );
             case "STRONGLY_INFERRED":
                 return (
-                    <span className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                    <span className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:text-amber-300">
                         <ShieldAlert size={12} /> STRONGLY INFERRED
                     </span>
                 );
             case "WEAKLY_INFERRED":
                 return (
-                    <span className="inline-flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-600 dark:text-rose-400">
+                    <span className="inline-flex items-center gap-1 rounded bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:text-rose-300">
                         <ShieldQuestion size={12} /> WEAKLY INFERRED
                     </span>
                 );
@@ -97,7 +97,7 @@ export default function FlowExplorer({ result }: FlowExplorerProps) {
                     {displaySteps.map((flow, index) => {
                         const isLast = index === displaySteps.length - 1;
                         return (
-                            <div key={flow.step} className="relative flex items-start gap-6 pb-6">
+                            <div key={flow.step} className="relative flex items-start gap-3 pb-6 sm:gap-6">
                                 {/* Timeline Node */}
                                 <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--background)] border-2 border-[var(--primary)] text-[var(--primary)] font-bold text-sm shadow-sm">
                                     {flow.step}
@@ -105,14 +105,14 @@ export default function FlowExplorer({ result }: FlowExplorerProps) {
                                 
                                 {/* Step Content */}
                                 <div 
-                                    className="flex-1 rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-4 transition-colors hover:border-[var(--primary)]/50 cursor-pointer shadow-sm group"
+                                    className="min-w-0 flex-1 rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-4 transition-colors hover:border-[var(--primary)]/50 cursor-pointer shadow-sm group"
                                     onClick={() => setSelectedStep(flow)}
                                 >
-                                    <div className="flex items-start justify-between gap-4">
-                                        <p className="text-sm font-medium text-[color:var(--foreground)] leading-relaxed group-hover:text-[var(--primary)] transition-colors">
+                                    <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4">
+                                        <p className="min-w-0 [overflow-wrap:anywhere] text-sm font-medium text-[color:var(--foreground)] leading-relaxed group-hover:text-[var(--primary)] transition-colors">
                                             {flow.description}
                                         </p>
-                                        <div className="shrink-0 flex flex-col items-end gap-2">
+                                        <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
                                             {renderConfidenceTag(getStepConfidence(flow))}
                                             {flow.factIds && flow.factIds.length > 0 && (
                                                 <span className="inline-flex items-center gap-1 text-[10px] text-[color:var(--muted-foreground)] font-semibold">

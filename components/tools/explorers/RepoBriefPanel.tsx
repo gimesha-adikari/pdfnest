@@ -78,7 +78,7 @@ export default function RepoBriefPanel({
                     <button
                         type="button"
                         onClick={onCopy}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent)]"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent-subtle)]"
                     >
                         {state === "copied" ? <Check size={14} /> : <Copy size={14} />}
                         {state === "copied" ? "Copied" : "Copy brief"}
@@ -86,7 +86,7 @@ export default function RepoBriefPanel({
                     <button
                         type="button"
                         onClick={() => downloadBrief(brief, repoName ?? "repo")}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent)]"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent-subtle)]"
                     >
                         <Download size={14} />
                         Download brief (.md)
@@ -94,11 +94,11 @@ export default function RepoBriefPanel({
                 </div>
             </div>
             {state === "failed" ? (
-                <p role="status" className="text-xs text-amber-500">
+                <p role="status" className="text-xs text-amber-800 dark:text-amber-300">
                     Copying was blocked by the browser. Select the text below and copy it manually.
                 </p>
             ) : null}
-            <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-2xl border border-[color:var(--border)] bg-[var(--accent)] p-4 font-mono text-[11px] leading-relaxed text-[color:var(--foreground)]">
+            <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-2xl border border-[color:var(--border)] bg-[var(--accent-subtle)] p-4 font-mono text-[11px] leading-relaxed text-[color:var(--foreground)]">
                 {brief}
             </pre>
         </div>

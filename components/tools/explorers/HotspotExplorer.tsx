@@ -27,19 +27,19 @@ export default function HotspotExplorer({ result }: HotspotExplorerProps) {
             {/* 1. Scorecard Summary */}
             {scorecard && (
                 <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6 space-y-6">
-                    <div className="flex items-center justify-between border-b border-[color:var(--border)] pb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[color:var(--border)] pb-4">
                         <div className="flex items-center gap-2">
                             <Award size={20} className="text-emerald-500" />
                             <h3 className="text-base font-bold text-[color:var(--foreground)]">Architecture Quality Scorecard</h3>
                         </div>
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-3">
                             <span className="text-xs text-[color:var(--muted-foreground)]">Overall Score:</span>
                             <span className="text-xl font-black text-[var(--primary)]">{scorecard.overallScore.toFixed(0)}/100</span>
                             <span className={`px-2 py-0.5 rounded text-xs font-black uppercase ${
-                                scorecard.overallGrade === "A" ? "bg-emerald-500/10 text-emerald-600" :
-                                scorecard.overallGrade === "B" ? "bg-blue-500/10 text-blue-600" :
-                                scorecard.overallGrade === "C" ? "bg-amber-500/10 text-amber-600" :
-                                "bg-rose-500/10 text-rose-600"
+                                scorecard.overallGrade === "A" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" :
+                                scorecard.overallGrade === "B" ? "bg-blue-500/10 text-blue-700 dark:text-blue-300" :
+                                scorecard.overallGrade === "C" ? "bg-amber-500/10 text-amber-800 dark:text-amber-300" :
+                                "bg-rose-500/10 text-rose-700 dark:text-rose-300"
                             }`}>
                                 Grade {scorecard.overallGrade}
                             </span>
@@ -72,9 +72,9 @@ export default function HotspotExplorer({ result }: HotspotExplorerProps) {
                                         <div className="flex items-center justify-between">
                                             <span className="text-xs font-bold text-[color:var(--foreground)]">{rec.title}</span>
                                             <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ${
-                                                rec.priority === "high" ? "bg-rose-500/10 text-rose-600" :
-                                                rec.priority === "medium" ? "bg-amber-500/10 text-amber-600" :
-                                                "bg-blue-500/10 text-blue-600"
+                                                rec.priority === "high" ? "bg-rose-500/10 text-rose-700 dark:text-rose-300" :
+                                                rec.priority === "medium" ? "bg-amber-500/10 text-amber-800 dark:text-amber-300" :
+                                                "bg-blue-500/10 text-blue-700 dark:text-blue-300"
                                             }`}>{rec.priority}</span>
                                         </div>
                                         <p className="text-[11px] text-[color:var(--muted-foreground)]">{rec.description}</p>
@@ -114,7 +114,7 @@ export default function HotspotExplorer({ result }: HotspotExplorerProps) {
                                     </div>
                                     <p className="text-xs text-[color:var(--muted-foreground)]">{description}</p>
                                     {remediation && (
-                                        <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">💡 Remediation: {remediation}</p>
+                                        <p className="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium">💡 Remediation: {remediation}</p>
                                     )}
                                 </div>
                             );
@@ -142,20 +142,20 @@ export default function HotspotExplorer({ result }: HotspotExplorerProps) {
 
                             return (
                                 <div key={idx} className="p-4 rounded-xl border border-[color:var(--border)] bg-[var(--background)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                                    <div className="flex flex-col gap-1">
-                                        <span className="font-mono text-xs font-bold text-[color:var(--foreground)]">
+                                    <div className="flex min-w-0 flex-col gap-1">
+                                        <span className="break-all font-mono text-xs font-bold text-[color:var(--foreground)]">
                                             {entityDisplayName}
                                         </span>
-                                        <div className="flex items-center gap-3 text-[10px] text-[color:var(--muted-foreground)]">
+                                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-[color:var(--muted-foreground)]">
                                             <span>Fan-In: <strong>{fanIn}</strong></span>
                                             <span>Fan-Out: <strong>{fanOut}</strong></span>
                                             <span>Centrality: <strong>{typeof centrality === "number" ? centrality.toFixed(2) : centrality}</strong></span>
-                                            <span>Tested: <strong className={isTested ? "text-emerald-500" : "text-rose-500"}>{isTested ? "YES" : "NO"}</strong></span>
+                                            <span>Tested: <strong className={isTested ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"}>{isTested ? "YES" : "NO"}</strong></span>
                                         </div>
                                     </div>
                                     <div className="shrink-0 flex items-center gap-2">
                                         <span className="text-[10px] text-[color:var(--muted-foreground)]">Hotspot Metric</span>
-                                        <span className="text-sm font-black text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-lg">
+                                        <span className="text-sm font-black text-amber-800 dark:text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-lg">
                                             {typeof hotspotMetric === "number" ? hotspotMetric.toFixed(1) : hotspotMetric}
                                         </span>
                                     </div>

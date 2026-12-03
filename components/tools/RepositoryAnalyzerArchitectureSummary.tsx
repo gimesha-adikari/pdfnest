@@ -24,7 +24,7 @@ export default function RepositoryAnalyzerArchitectureSummary({
         if (aiRequested) {
             return (
                 <div className="rounded-3xl border border-amber-500/30 bg-amber-500/[0.04] p-5 text-xs text-[color:var(--foreground)]">
-                    <div className="flex items-center gap-2 font-bold text-amber-700 dark:text-amber-400">
+                    <div className="flex items-center gap-2 font-bold text-amber-800 dark:text-amber-300">
                         <AlertTriangle size={15} />
                         <span>AI Architecture Synthesis Unavailable</span>
                     </div>
@@ -178,7 +178,7 @@ export default function RepositoryAnalyzerArchitectureSummary({
                                 key={idx}
                                 className="rounded-2xl border border-amber-500/20 bg-amber-500/[0.03] p-3.5 text-xs text-[color:var(--foreground)]"
                             >
-                                <div className="font-semibold text-amber-700 dark:text-amber-400">
+                                <div className="font-semibold text-amber-800 dark:text-amber-300">
                                     {risk.category}
                                 </div>
                                 <p className="mt-1 text-[color:var(--muted-foreground)] leading-normal">
@@ -189,7 +189,7 @@ export default function RepositoryAnalyzerArchitectureSummary({
                                         {risk.factIds.map((id) => (
                                             <span
                                                 key={id}
-                                                className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-mono font-medium text-amber-700 dark:text-amber-400"
+                                                className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-mono font-medium text-amber-800 dark:text-amber-300"
                                             >
                                                 {id}
                                             </span>
@@ -206,7 +206,7 @@ export default function RepositoryAnalyzerArchitectureSummary({
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[color:var(--border)] pt-4 text-[11px] text-[color:var(--muted-foreground)]">
                 <div className="flex items-center gap-2">
                     <span className="font-medium text-[color:var(--foreground)]">Synthesis Engine:</span>
-                    <span className="rounded bg-[var(--accent)] px-2 py-0.5 font-mono text-[10px]">
+                    <span className="rounded bg-[var(--accent-subtle)] px-2 py-0.5 font-mono text-[10px]">
                         {summary.provider ? `${summary.provider} / ${summary.model || "default"}` : "Gemini"}
                     </span>
                 </div>

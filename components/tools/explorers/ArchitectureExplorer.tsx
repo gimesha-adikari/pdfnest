@@ -142,9 +142,9 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
 
     return (
         <div className="flex flex-col gap-6">
-            <div className="flex flex-col lg:flex-row gap-6">
+            <div className="flex min-w-0 flex-col xl:flex-row gap-6">
                 {/* Topology Visualization (Left/Top) */}
-                <div className="flex-1 rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-6 space-y-8 overflow-x-auto">
+                <div className="min-w-0 flex-1 rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-4 sm:p-6 space-y-8 overflow-x-auto">
                     <div className="flex items-center gap-2 mb-4 border-b border-[color:var(--border)] pb-4">
                         <Boxes size={20} className="text-[var(--primary)]" />
                         <h3 className="text-base font-bold text-[color:var(--foreground)]">System Topology</h3>
@@ -155,14 +155,9 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
                             Could not auto-classify component tiers.
                         </div>
                     ) : (
-                        <div className="flex flex-col sm:flex-row gap-8 sm:gap-4 justify-between min-w-[600px]">
-                            {tiers.map((tier, idx) => (
-                                <div key={tier.name} className="flex-1 flex flex-col gap-3 relative">
-                                    {/* Arrow connecting to next tier */}
-                                    {idx < tiers.length - 1 && (
-                                        <div className="hidden sm:block absolute top-1/2 -right-3 w-6 h-px bg-[color:var(--border)] -translate-y-1/2 z-0" />
-                                    )}
-                                    
+                        <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-6">
+                            {tiers.map((tier) => (
+                                <div key={tier.name} className="flex min-w-0 flex-col gap-3 relative">
                                     <div className="flex items-center gap-2 px-1 text-xs font-bold uppercase tracking-wider text-[color:var(--muted-foreground)] mb-2">
                                         {tier.icon}
                                         {tier.name}
@@ -183,11 +178,11 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
                                                 <div className="font-bold text-sm text-[color:var(--foreground)] truncate">
                                                     {comp.name}
                                                 </div>
-                                                <div className="text-[10px] text-[color:var(--muted-foreground)] mt-1 line-clamp-2">
+                                                <div className="text-[10px] text-[color:var(--muted)] mt-1 line-clamp-2">
                                                     {comp.role}
                                                 </div>
                                                 {comp.factIds && comp.factIds.length > 0 && (
-                                                    <div className="mt-2 inline-flex items-center gap-1 rounded bg-[var(--accent)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--muted-foreground)]">
+                                                    <div className="mt-2 inline-flex items-center gap-1 rounded bg-[var(--accent-subtle)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--muted)]">
                                                         <Code size={10} />
                                                         {comp.factIds.length} facts
                                                     </div>
@@ -205,7 +200,7 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
 
                 {/* Data Flow (Right/Bottom) */}
                 {((summary && summary.dataFlow && summary.dataFlow.length > 0) || (result.intelligence?.flow && result.intelligence.flow.length > 0)) && (
-                    <div className="lg:w-80 shrink-0 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6 flex flex-col h-full">
+                    <div className="min-w-0 xl:w-80 xl:shrink-0 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6 flex flex-col h-full">
                         <h3 className="text-base font-bold text-[color:var(--foreground)] border-b border-[color:var(--border)] pb-4 mb-4">
                             Data & Request Flow
                         </h3>
@@ -219,8 +214,8 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
                                             </div>
                                             <div className="w-px h-full bg-[color:var(--border)] mt-2" />
                                         </div>
-                                        <div className="pb-4 pt-0.5">
-                                            <p className="text-xs text-[color:var(--foreground)] leading-relaxed">
+                                        <div className="min-w-0 pb-4 pt-0.5">
+                                            <p className="text-xs text-[color:var(--foreground)] leading-relaxed [overflow-wrap:anywhere]">
                                                 {flow.description}
                                             </p>
                                         </div>
@@ -235,11 +230,11 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
                                             </div>
                                             <div className="w-px h-full bg-[color:var(--border)] mt-2" />
                                         </div>
-                                        <div className="pb-4 pt-0.5">
-                                            <p className="text-xs font-semibold text-[color:var(--foreground)]">
+                                        <div className="min-w-0 pb-4 pt-0.5">
+                                            <p className="text-xs font-semibold text-[color:var(--foreground)] [overflow-wrap:anywhere]">
                                                 {step.action}: {step.targetId.replace(/^[^:]+:/, "")}
                                             </p>
-                                            <p className="text-[10px] text-[color:var(--muted-foreground)]">
+                                            <p className="text-[10px] text-[color:var(--muted-foreground)] [overflow-wrap:anywhere]">
                                                 From: {step.entityId.replace(/^[^:]+:/, "")} ({step.confidence})
                                             </p>
                                         </div>

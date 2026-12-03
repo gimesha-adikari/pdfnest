@@ -115,19 +115,19 @@ export default function ImpactExplorer({ result }: ImpactExplorerProps) {
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 flex flex-col gap-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Direct Dependents</span>
-                            <span className="text-2xl font-extrabold text-amber-700 dark:text-amber-300">{impactData?.direct.length || 0}</span>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">Direct Dependents</span>
+                            <span className="text-2xl font-extrabold text-amber-800 dark:text-amber-300">{impactData?.direct.length || 0}</span>
                         </div>
                         <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-4 flex flex-col gap-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Transitive Impact</span>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">Transitive Impact</span>
                             <span className="text-2xl font-extrabold text-rose-700 dark:text-rose-300">{impactData?.transitive.length || 0}</span>
                         </div>
                         <div className="rounded-xl border border-purple-500/20 bg-purple-500/5 p-4 flex flex-col gap-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Affected Routes</span>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300">Affected Routes</span>
                             <span className="text-2xl font-extrabold text-purple-700 dark:text-purple-300">{impactData?.affectedRoutes.length || 0}</span>
                         </div>
                         <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 flex flex-col gap-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Test Coverage</span>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Test Coverage</span>
                             <span className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">{impactData?.testCoverage.length || 0}</span>
                         </div>
                     </div>

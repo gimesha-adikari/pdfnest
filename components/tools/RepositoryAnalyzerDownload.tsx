@@ -79,7 +79,7 @@ export default function RepositoryAnalyzerDownload() {
                         reset();
                         router.push(`/${toolId}`);
                     }}
-                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:brightness-105"
+                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-[color:var(--primary-foreground)] shadow-md transition hover:brightness-105"
                 >
                     <ArrowLeft size={16} />
                     Start Analysis
@@ -474,7 +474,7 @@ export default function RepositoryAnalyzerDownload() {
     const emptyAnalysis = isEmptyAnalysis(result);
 
     return (
-        <div className="mx-auto max-w-5xl space-y-8 px-4 py-6">
+        <div className="mx-auto w-full min-w-0 max-w-[1760px] space-y-8 px-4 py-6 sm:px-6 lg:px-10">
             {/* Step Progress Bar */}
             <div className="flex items-center justify-center">
                 <nav aria-label="Progress" className="flex items-center gap-2 rounded-full border border-[color:var(--border)] bg-[var(--card)] px-4 py-1.5 text-xs font-semibold">
@@ -483,7 +483,7 @@ export default function RepositoryAnalyzerDownload() {
                     <span className="text-[color:var(--muted-foreground)]">2 Scoping</span>
                     <span className="text-[color:var(--border)]">/</span>
                     <span className="flex items-center gap-1 text-[var(--primary)] font-bold">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--primary)] text-[10px] text-white">3</span>
+                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--primary)] text-[10px] text-[color:var(--primary-foreground)]">3</span>
                         Documentation
                     </span>
                 </nav>
@@ -493,7 +493,7 @@ export default function RepositoryAnalyzerDownload() {
             <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm space-y-4">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-4">
-                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500">
+                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
                             <CheckCircle2 size={24} />
                         </div>
                         <div>
@@ -502,11 +502,11 @@ export default function RepositoryAnalyzerDownload() {
                                     {repoDisplayName}
                                 </h1>
                                 {emptyAnalysis ? (
-                                    <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
+                                    <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
                                         Nothing to analyze
                                     </span>
                                 ) : (
-                                    <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                                    <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                                         Analysis Complete
                                     </span>
                                 )}
@@ -528,7 +528,7 @@ export default function RepositoryAnalyzerDownload() {
                         <button
                             type="button"
                             onClick={downloadMarkdown}
-                            className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:brightness-105"
+                            className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-xs font-semibold text-[color:var(--primary-foreground)] shadow-sm transition hover:brightness-105"
                         >
                             <Download size={14} />
                             Export Markdown
@@ -540,7 +540,7 @@ export default function RepositoryAnalyzerDownload() {
                                 reset();
                                 router.push(`/${toolId}`);
                             }}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3.5 py-2.5 text-xs font-semibold text-[color:var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[color:var(--foreground)]"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3.5 py-2.5 text-xs font-semibold text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)]"
                         >
                             <ArrowLeft size={14} />
                             New Analysis
@@ -588,14 +588,14 @@ export default function RepositoryAnalyzerDownload() {
                             Explore semantic relationship graphs, blast radius, execution flows, and engineering hotspots.
                         </p>
                     </div>
-                    <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--background)] border border-[color:var(--border)] overflow-x-auto">
+                    <div className="flex max-w-full min-w-0 items-center gap-1.5 p-1 rounded-xl bg-[var(--background)] border border-[color:var(--border)] overflow-x-auto">
                         <button
                             type="button"
                             onClick={() => setActiveExplorerTab("topology")}
                             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
                                 activeExplorerTab === "topology"
-                                    ? "bg-[var(--primary)] text-white shadow-xs"
-                                    : "text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)]"
+                                    ? "bg-[var(--primary)] text-[color:var(--primary-foreground)] shadow-xs"
+                                    : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
                             }`}
                         >
                             <Layers size={14} />
@@ -606,8 +606,8 @@ export default function RepositoryAnalyzerDownload() {
                             onClick={() => setActiveExplorerTab("flow")}
                             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
                                 activeExplorerTab === "flow"
-                                    ? "bg-[var(--primary)] text-white shadow-xs"
-                                    : "text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)]"
+                                    ? "bg-[var(--primary)] text-[color:var(--primary-foreground)] shadow-xs"
+                                    : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
                             }`}
                         >
                             <Activity size={14} />
@@ -618,8 +618,8 @@ export default function RepositoryAnalyzerDownload() {
                             onClick={() => setActiveExplorerTab("impact")}
                             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
                                 activeExplorerTab === "impact"
-                                    ? "bg-[var(--primary)] text-white shadow-xs"
-                                    : "text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)]"
+                                    ? "bg-[var(--primary)] text-[color:var(--primary-foreground)] shadow-xs"
+                                    : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
                             }`}
                         >
                             <GitFork size={14} />
@@ -630,8 +630,8 @@ export default function RepositoryAnalyzerDownload() {
                             onClick={() => setActiveExplorerTab("hotspot")}
                             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
                                 activeExplorerTab === "hotspot"
-                                    ? "bg-[var(--primary)] text-white shadow-xs"
-                                    : "text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)]"
+                                    ? "bg-[var(--primary)] text-[color:var(--primary-foreground)] shadow-xs"
+                                    : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
                             }`}
                         >
                             <Flame size={14} />
@@ -649,7 +649,7 @@ export default function RepositoryAnalyzerDownload() {
             {/* 8 Documentation Domain Tabs */}
             <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm space-y-6">
                 {/* Tab Navigation */}
-                <div className="flex overflow-x-auto border-b border-[color:var(--border)] pb-3 gap-2">
+                <div className="flex min-w-0 overflow-x-auto border-b border-[color:var(--border)] p-1 pb-3 gap-2">
                     {ALL_REPORTS.map((r) => {
                         const isActive = activeTab === r.id;
                         return (
@@ -659,8 +659,8 @@ export default function RepositoryAnalyzerDownload() {
                                 onClick={() => setActiveTab(r.id)}
                                 className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition ${
                                     isActive
-                                        ? "bg-[var(--primary)] text-white shadow-xs"
-                                        : "text-[color:var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[color:var(--foreground)]"
+                                        ? "bg-[var(--primary)] text-[color:var(--primary-foreground)] shadow-xs"
+                                        : "text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)]"
                                 }`}
                             >
                                 {reportIcons[r.id]}
@@ -751,7 +751,7 @@ export default function RepositoryAnalyzerDownload() {
                                         </div>
 
                                         {tech.negativeAssertionsPassed && tech.negativeAssertionsPassed.length > 0 && (
-                                            <div className="text-[10px] text-emerald-600 dark:text-emerald-400">
+                                            <div className="text-[10px] text-emerald-700 dark:text-emerald-300">
                                                 ✓ Negated: {tech.negativeAssertionsPassed.join(", ")}
                                             </div>
                                         )}
@@ -759,7 +759,7 @@ export default function RepositoryAnalyzerDownload() {
                                         <button
                                             type="button"
                                             onClick={() => openEvidenceModal(tech)}
-                                            className="inline-flex items-center justify-center gap-1 rounded-xl border border-[color:var(--border)] bg-[var(--card)] py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent)]"
+                                            className="inline-flex items-center justify-center gap-1 rounded-xl border border-[color:var(--border)] bg-[var(--card)] py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent-subtle)]"
                                         >
                                             <Eye size={12} />
                                             Inspect Proof ({tech.evidence.length})
@@ -793,7 +793,7 @@ export default function RepositoryAnalyzerDownload() {
                                             <span className="font-mono text-xs font-semibold text-[color:var(--foreground)] truncate max-w-[160px]">
                                                 {d.name}
                                             </span>
-                                            <span className="rounded-md bg-[var(--accent)] px-1.5 py-0.5 font-mono text-[10px] text-[color:var(--muted-foreground)]">
+                                            <span className="rounded-md bg-[var(--accent-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[color:var(--muted)]">
                                                 {d.version || "latest"}
                                             </span>
                                         </div>
@@ -827,7 +827,7 @@ export default function RepositoryAnalyzerDownload() {
                                                         {d.scope}
                                                     </span>
                                                 )}
-                                                <span className="rounded-md bg-[var(--accent)] px-1.5 py-0.5 font-mono text-[10px] text-[color:var(--muted-foreground)]">
+                                                <span className="rounded-md bg-[var(--accent-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[color:var(--muted)]">
                                                     {d.version || "not pinned"}
                                                 </span>
                                             </span>
@@ -967,7 +967,7 @@ export default function RepositoryAnalyzerDownload() {
                         ) : (
                             <div className="overflow-x-auto rounded-2xl border border-[color:var(--border)]">
                                 <table className="w-full text-left text-xs">
-                                    <thead className="bg-[var(--accent)] text-[color:var(--muted-foreground)] font-semibold border-b border-[color:var(--border)]">
+                                    <thead className="bg-[var(--accent-subtle)] text-[color:var(--muted)] font-semibold border-b border-[color:var(--border)]">
                                         <tr>
                                             <th className="p-3">Method</th>
                                             <th className="p-3">Endpoint Path</th>
@@ -977,17 +977,17 @@ export default function RepositoryAnalyzerDownload() {
                                     </thead>
                                     <tbody className="divide-y divide-[color:var(--border)]">
                                         {result.routes.map((r, i) => (
-                                            <tr key={i} className="hover:bg-[var(--accent)]/50">
+                                            <tr key={i} className="hover:bg-[var(--accent-subtle)]">
                                                 <td className="p-3">
                                                     <span
                                                         className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-bold ${
                                                             r.method === "GET"
-                                                                ? "bg-blue-500/10 text-blue-500"
+                                                                ? "bg-blue-500/10 text-blue-700 dark:text-blue-300"
                                                                 : r.method === "POST"
-                                                                ? "bg-emerald-500/10 text-emerald-500"
+                                                                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                                                                 : r.method === "DELETE"
-                                                                ? "bg-red-500/10 text-red-500"
-                                                                : "bg-amber-500/10 text-amber-500"
+                                                                ? "bg-red-500/10 text-red-700 dark:text-red-300"
+                                                                : "bg-amber-500/10 text-amber-800 dark:text-amber-300"
                                                         }`}
                                                     >
                                                         {r.method}
