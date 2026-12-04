@@ -32,7 +32,7 @@ const flat = (value: string, backdrop: Rgb): Rgb => {
     return over([Number(m[1]), Number(m[2]), Number(m[3])], Number(m[4]), backdrop);
 };
 
-// Theme-independent tokens (:root block): --page-overlay, --page-paper, --dr-*.
+// Theme-independent tokens (:root block): --page-overlay, --page-paper.
 const rootTokens: Record<string, string> = {};
 for (const m of css.matchAll(/^\s*--([\w-]+):\s*(#[0-9A-Fa-f]{6});/gm)) rootTokens[m[1]] = m[2];
 for (const theme of ["light", "dark"] as const) {
@@ -103,9 +103,9 @@ for (const theme of ["light", "dark"] as const) {
     // Error line with icon + label
     check("error icon (error, 3:1) on surface", c("error"), surface, 3);
     check("error label (foreground) on surface", c("foreground"), surface);
-    // Editor chrome keeps the Studio Darkroom surface in both themes: Darkroom ink must read on it
-    check("editor toolbar text (dr-ink) on Studio dark toolbar #151920", hex(rootTokens["dr-ink"]), hex("#151920"));
-    check("editor toolbar text (dr-ink) on Studio dark panel #1F1C17 (dr-surface)", hex(rootTokens["dr-ink"]), hex(rootTokens["dr-surface"]));
+    // Editor chrome follows the theme since stage 5a (the --dr-* Darkroom constants are retired)
+    check("editor toolbar text (foreground) on surface", c("foreground"), surface);
+    check("editor toolbar text (foreground) on container", c("foreground"), container);
     check("IconButton pressed (background on foreground)", bg, c("foreground"), 3);
 
     // Preview frames keep a theme-independent white page (the document, not UI): edge must read against the container

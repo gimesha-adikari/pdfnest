@@ -226,21 +226,7 @@
   color-scheme: dark;
 }
 
-/* Theme-independent Darkroom constants. Studio (dark-only until stage 5) aliases its --studio-* set to these so
-   it keeps its Darkroom look in both themes. (D) border-hover = outline mixed 35% toward muted. */
 :root {
-  --dr-bg: #15130F;
-  --dr-surface: #1F1C17;
-  --dr-container: #28241E;
-  --dr-ink: #EDE6D6;
-  --dr-muted: #9C9384;
-  --dr-outline: #3A352C;
-  --dr-outline-hover: #5A5348;
-  --dr-primary: #FF6A4D;
-  --dr-solid: #C8361D;
-  --dr-solid-hover: #A92D17;
-  --dr-deep: #0A0907;
-
   /* Motion and radii (spec §3). Radius tokens are namespaced "press" so Tailwind's rounded-* scale is untouched
      until the component stages decide to adopt them. */
   --duration-stamp: 100ms;

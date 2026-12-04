@@ -227,11 +227,9 @@ assert.match(css, /:focus-visible/, "global focus-visible ring");
 assert.match(css, /prefers-reduced-motion:\s*reduce/, "global reduced-motion rule");
 assert.match(css, /data-grain="off"/, "grain can be switched off per route");
 
-// Studio keeps working through aliases: every --studio-* value points at a theme-independent --dr-* token (no hard-coded colours).
+// Stage 5a retired the Studio aliases: no --studio-* declarations remain (Studio uses the Press Room tokens directly).
 const studioCss = read("components/studio-v2/studioV2Tokens.css");
-const studioDecls = [...studioCss.matchAll(/--studio-[\w-]+:\s*([^;]+);/g)].map((m) => m[1].trim());
-assert.ok(studioDecls.length > 0, "studio tokens exist");
-for (const v of studioDecls) assert.match(v, /^var\(--dr-[\w-]+\)$/, `studio alias points at a --dr-* token: ${v}`);
+assert.equal([...studioCss.matchAll(/--studio-[\w-]+:/g)].length, 0, "no --studio-* declarations remain");
 
 // Solid brand colour must not be used as a "subtle" surface in the result UI, and --primary (light text role in
 // Darkroom: #FF6A4D) must not carry white text.
