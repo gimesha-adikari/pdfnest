@@ -3,7 +3,7 @@ import { captureCloudPdfOutputRestoration } from "@/lib/api";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, FileText, Highlighter, Languages, Loader2, RotateCcw, ShieldCheck, Strikethrough, Underline } from "lucide-react";
+import { CheckCircle2, FileText, Highlighter, Languages, Loader2, RotateCcw, ShieldCheck, Strikethrough, Underline, AlertCircle } from "lucide-react";
 
 import { useSharedTool } from "@/app/(site)/[toolId]/ClientToolLayout";
 import { useAuth } from "@/context/AuthContext";
@@ -31,6 +31,9 @@ import {
 } from "@/lib/ocrAwareMarkupV2";
 import { assertCloudProcessingAuthorizedInputs } from "@/lib/security/pdfInputPreparation";
 
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
+import { Button } from "@/components/ui/Button";
 const MAX_PDF_BYTES = 100 * 1024 * 1024;
 
 const LABELS: Record<OcrAwareMarkupAction, { title: string; verb: string; color: string }> = {
@@ -483,20 +486,20 @@ export default function OcrAwareMarkupV2Workspace({ action }: { action: OcrAware
     return (
         <div className="mx-auto w-full max-w-7xl space-y-6" data-testid={`markup-v2-${action}`}>
             <div className="text-center">
-                <div className="mb-4 flex justify-center"><div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-secondary)]"><FileText className="text-[var(--primary)]" /></div></div>
-                <h1 className="text-3xl font-bold text-[var(--foreground)]">{meta.title}</h1>
+                <div className="mb-4 flex justify-center"><div className="flex h-12 w-12 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)]"><FileText className="text-[var(--primary)]" /></div></div>
+                <h1 className="text-3xl font-medium text-[var(--foreground)]">{meta.title}</h1>
                 <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">Review your PDF, select text visually or find a phrase, then {ACTION_INSTRUCTIONS[action]} with a durable PDF result.</p>
             </div>
 
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)] lg:items-start">
                 <div className="space-y-4">
-                    <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm sm:p-5">
+                    <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4  sm:p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
-                                <h2 className="text-base font-semibold text-[var(--foreground)]">Review your document</h2>
+                                <h2 className="text-base font-medium text-[var(--foreground)]">Review your document</h2>
                                 <p className="mt-1 text-xs text-[var(--muted)]">Check the page and drag across selectable text before you apply a mark.</p>
                             </div>
-                            {file && <button type="button" data-testid="markup-v2-choose-another" onClick={openFileChooser} disabled={active} className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-xs font-semibold"><RotateCcw size={14} /> Choose another PDF</button>}
+                            {file && <button type="button" data-testid="markup-v2-choose-another" onClick={openFileChooser} disabled={active} className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] px-3 py-2 text-xs font-semibold"><RotateCcw size={14} /> Choose another PDF</button>}
                         </div>
                         <div className="mt-4">
                             <MarkupPdfPreview file={file} ocrPreview={visibleOcrPreview} ocrPreviewStatus={visibleOcrPreviewStatus} ocrPreviewError={visibleOcrPreviewError} findQuery={submittedFindQuery} activeFindOccurrence={findOccurrence} onTextSelected={handleTextSelected} onFindStateChange={handleFindStateChange} onStateChange={handlePreviewStateChange} />
@@ -504,16 +507,16 @@ export default function OcrAwareMarkupV2Workspace({ action }: { action: OcrAware
                     </section>
                 </div>
 
-                <form onSubmit={(event) => { event.preventDefault(); void submit(); }} className="space-y-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-6">
+                <form onSubmit={(event) => { event.preventDefault(); void submit(); }} className="space-y-5 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5  sm:p-6">
                     <div>
-                        <h2 className="text-base font-semibold text-[var(--foreground)]">Set up your mark</h2>
+                        <h2 className="text-base font-medium text-[var(--foreground)]">Set up your mark</h2>
                         <p className="mt-1 text-xs text-[var(--muted)]">Choose text in the preview or use Find text for a keyboard-friendly workflow.</p>
                     </div>
 
                     <div className="block text-sm font-medium text-[var(--foreground)]">
                         <span>PDF document</span>
                         <div className="mt-2 flex flex-wrap items-center gap-3">
-                            {!file && <button type="button" data-testid="markup-v2-choose-pdf" onClick={openFileChooser} disabled={active} className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-white"><FileText size={15} /> Choose PDF</button>}
+                            {!file && <button type="button" data-testid="markup-v2-choose-pdf" onClick={openFileChooser} disabled={active} className="inline-flex items-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-[var(--on-primary)]"><FileText size={15} /> Choose PDF</button>}
                             <span className="text-xs font-normal text-[var(--muted)]">Choose a PDF to review before applying a mark.</span>
                         </div>
                         <PdfUploader
@@ -527,59 +530,59 @@ export default function OcrAwareMarkupV2Workspace({ action }: { action: OcrAware
                             showDropZone={false}
                         />
                     </div>
-                    {file && <div data-testid="markup-v2-selected-file" className="rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3 py-2 text-sm"><p className="truncate font-semibold text-[var(--foreground)]">{file.name}</p><p className="mt-1 text-xs text-[var(--muted)]">{formatFileSize(file.size)} · PDF selected</p></div>}
-                    {uploadError && <p role="alert" data-testid="markup-v2-upload-error" className="text-xs text-red-700 dark:text-red-300">{uploadError}</p>}
+                    {file && <div data-testid="markup-v2-selected-file" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-3 py-2 text-sm"><p className="truncate font-semibold text-[var(--foreground)]">{file.name}</p><p className="mt-1 text-xs text-[var(--muted)]">{formatFileSize(file.size)} · PDF selected</p></div>}
+                    {uploadError && <div className="flex items-start gap-2 border-l-2 border-[var(--error)] pl-2"><AlertCircle size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--error)]" /><span aria-hidden="true" className="mt-px shrink-0 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px] text-[var(--foreground)]">Error</span><p role="alert" data-testid="markup-v2-upload-error" className="min-w-0 text-xs text-[var(--foreground)]">{uploadError}</p></div>}
 
                     <label className="block text-sm font-medium text-[var(--foreground)]">
                         <span>Text to {meta.verb.toLowerCase()}</span>
-                        <input data-testid="markup-v2-query" aria-label="Text query" value={query} onChange={(event) => { setQuery(event.target.value); setSelection(null); setError(null); }} placeholder="Select text in the preview or enter an exact phrase" className="mt-2 w-full rounded-lg border border-[var(--border)] bg-transparent px-3 py-2" />
+                        <Input data-testid="markup-v2-query" aria-label="Text query" value={query} onChange={(event) => { setQuery(event.target.value); setSelection(null); setError(null); }} placeholder="Select text in the preview or enter an exact phrase" />
                     </label>
 
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] p-3" data-testid="markup-v2-find">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-3" data-testid="markup-v2-find">
                         <label className="block text-sm font-medium text-[var(--foreground)]" htmlFor="markup-v2-find-query">
                             <span>Find text in this page</span>
                             <div className="mt-2 flex gap-2">
-                                <input id="markup-v2-find-query" data-testid="markup-v2-find-query" aria-label="Find text in this page" value={findQuery} onChange={(event) => { const value = event.target.value; setFindQuery(value); if (!value.trim()) { setSubmittedFindQuery(""); setFindOccurrence(0); } }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); runFind(); } }} placeholder="Search the visible page" className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm" />
-                                <button type="button" data-testid="markup-v2-find-submit" onClick={runFind} disabled={!findQuery.trim()} className="rounded-lg border border-indigo-500/40 px-3 py-2 text-xs font-semibold text-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 dark:text-indigo-300">Find</button>
+                                <Input id="markup-v2-find-query" data-testid="markup-v2-find-query" aria-label="Find text in this page" value={findQuery} onChange={(event) => { const value = event.target.value; setFindQuery(value); if (!value.trim()) { setSubmittedFindQuery(""); setFindOccurrence(0); } }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); runFind(); } }} placeholder="Search the visible page" />
+                                <button type="button" data-testid="markup-v2-find-submit" onClick={runFind} disabled={!findQuery.trim()} className="rounded-[var(--radius-press)] border border-[var(--primary)] px-3 py-2 text-xs font-semibold text-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-50">Find</button>
                             </div>
                         </label>
                         {submittedFindQuery && <div className="mt-3 flex flex-wrap items-center gap-2 text-xs" role="status" aria-live="polite" data-testid="markup-v2-find-status">
-                            {findState.count === 0 ? <span className="font-semibold text-amber-700 dark:text-amber-300">No matches on this page.</span> : <><span className="font-semibold text-[var(--foreground)]">Match {findState.activeIndex + 1} of {findState.count}</span><button type="button" data-testid="markup-v2-find-previous" onClick={previousFindOccurrence} aria-label="Previous text match" className="rounded border border-[var(--border)] px-2 py-1">Previous</button><button type="button" data-testid="markup-v2-find-next" onClick={nextFindOccurrence} aria-label="Next text match" className="rounded border border-[var(--border)] px-2 py-1">Next</button><button type="button" data-testid="markup-v2-find-select" onClick={selectFindOccurrence} disabled={!findState.current} className="rounded bg-indigo-600 px-2 py-1 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">Use this match</button></>}
+                            {findState.count === 0 ? <span className="font-semibold text-[var(--foreground)]">No matches on this page.</span> : <><span className="font-semibold text-[var(--foreground)]">Match {findState.activeIndex + 1} of {findState.count}</span><button type="button" data-testid="markup-v2-find-previous" onClick={previousFindOccurrence} aria-label="Previous text match" className="rounded border border-[var(--outline)] px-2 py-1">Previous</button><button type="button" data-testid="markup-v2-find-next" onClick={nextFindOccurrence} aria-label="Next text match" className="rounded border border-[var(--outline)] px-2 py-1">Next</button><button type="button" data-testid="markup-v2-find-select" onClick={selectFindOccurrence} disabled={!findState.current} className="rounded bg-[var(--primary)] px-2 py-1 font-semibold text-[var(--on-primary)] disabled:cursor-not-allowed disabled:opacity-50">Use this match</button></>}
                         </div>}
                         <p className="mt-2 text-xs text-[var(--muted)]">Find highlights text already discovered on the visible page. It does not start the final mark.</p>
                     </div>
 
-                    {selection && <div data-testid="markup-v2-selection-summary" className="rounded-xl border border-indigo-300/60 bg-indigo-500/5 px-3 py-3 text-xs text-[var(--muted)]"><p className="font-semibold text-[var(--foreground)]">Selected text</p><p className="mt-1 break-words">“{selection.text}”</p><p className="mt-2">Page {selection.page} · {selection.geometry ? "Only this selected range will be marked." : "All matching occurrences will be marked."}</p></div>}
+                    {selection && <div data-testid="markup-v2-selection-summary" className="rounded-[var(--radius-press)] border border-[var(--primary)] bg-[var(--container)] px-3 py-3 text-xs text-[var(--muted)]"><p className="font-semibold text-[var(--foreground)]">Selected text</p><p className="mt-1 break-words">“{selection.text}”</p><p className="mt-2">Page {selection.page} · {selection.geometry ? "Only this selected range will be marked." : "All matching occurrences will be marked."}</p></div>}
                     {query.trim() && !selection && <p className="text-xs text-[var(--muted)]">Find text mode marks every matching occurrence of this phrase.</p>}
 
                     <label className="block text-sm font-medium text-[var(--foreground)]">
                         <span>How should we find the text?</span>
-                        <select data-testid="markup-v2-mode" aria-label="How should we find the text?" value={mode} onChange={(event) => setMode(event.target.value as OcrAwareMarkupMode)} disabled={active} className="mt-2 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
+                        <Select data-testid="markup-v2-mode" aria-label="How should we find the text?" value={mode} onChange={(event) => setMode(event.target.value as OcrAwareMarkupMode)} disabled={active}>
                             {availableModes.map((item) => <option key={item} value={item}>{item === "smart" ? "Smart (recommended)" : item === "ocr" ? "Recognize scanned text" : "Use existing PDF text"}</option>)}
-                        </select>
+                        </Select>
                         <span className="mt-2 block text-xs font-normal text-[var(--muted)]">{mode === "smart" ? "Uses existing PDF text when available and OCR when needed." : mode === "ocr" ? "Finds text in image-based pages with OCR." : "Uses the PDF's existing text layer."}</span>
                     </label>
 
-                    <div className="rounded-xl border border-[var(--border)] p-4">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                         <div className="flex items-center gap-2 text-sm font-medium text-[var(--foreground)]"><Languages size={16} className="text-[var(--primary)]" /> Language</div>
                         <p className="mt-1 text-xs text-[var(--muted)]">Detect automatically, or choose languages manually when the document needs guidance.</p>
-                        {isLoadingCapabilities ? <p className="mt-3 text-xs text-[var(--muted)]">Loading available languages…</p> : capabilityError ? <div className="mt-3 space-y-3"><p role="alert" className="text-xs text-red-700 dark:text-red-300">{capabilityError}</p><button type="button" data-testid="markup-v2-capability-retry" onClick={() => void loadCapabilities()} className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold">Try again</button></div> : <OcrLanguagePicker languages={capabilities?.languages || []} value={language} onChange={handleLanguageChange} disabled={active} />}
+                        {isLoadingCapabilities ? <p className="mt-3 text-xs text-[var(--muted)]">Loading available languages…</p> : capabilityError ? <div className="mt-3 space-y-3"><p role="alert" className="text-xs text-[var(--foreground)]">{capabilityError}</p><button type="button" data-testid="markup-v2-capability-retry" onClick={() => void loadCapabilities()} className="rounded-[var(--radius-press)] border border-[var(--outline)] px-3 py-1.5 text-xs font-semibold">Try again</button></div> : <OcrLanguagePicker languages={capabilities?.languages || []} value={language} onChange={handleLanguageChange} disabled={active} />}
                     </div>
 
-                    <label className="block text-sm font-medium text-[var(--foreground)]">Mark color<input aria-label="Mark color" type="color" value={color} onChange={(event) => setColor(event.target.value)} disabled={active} className="mt-2 h-10 w-full cursor-pointer rounded-lg border border-[var(--border)] bg-transparent p-1" /></label>
+                    <label className="block text-sm font-medium text-[var(--foreground)]">Mark color<input aria-label="Mark color" type="color" value={color} onChange={(event) => setColor(event.target.value)} disabled={active} className="mt-2 h-10 w-full cursor-pointer rounded-[var(--radius-press)] border border-[var(--outline)] bg-transparent p-1" /></label>
 
-                    {isGuest && <div className="rounded-xl border border-emerald-300/60 bg-emerald-500/5 px-3 py-3 text-xs text-[var(--muted)]"><p className="flex items-center gap-2 font-semibold text-[var(--foreground)]"><ShieldCheck size={14} /> Guest access is available.</p><p className="mt-1">Guest usage limits still apply to processing.</p></div>}
-                    {!isAuthLoading && !isAuthenticated && <div className="rounded-xl border border-amber-300/60 bg-amber-500/5 px-3 py-3 text-xs text-[var(--muted)]"><p className="flex items-center gap-2 font-semibold text-[var(--foreground)]"><ShieldCheck size={14} /> Sign in to continue when guest access is unavailable.</p><button type="button" onClick={() => openAuthModal("login")} className="mt-3 inline-flex items-center gap-2 rounded-lg border border-indigo-500/40 px-3 py-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300">Sign in</button></div>}
+                    {isGuest && <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] px-3 py-3 text-xs text-[var(--muted)]"><p className="flex items-center gap-2 font-semibold text-[var(--foreground)]"><ShieldCheck size={14} /> Guest access is available.</p><p className="mt-1">Guest usage limits still apply to processing.</p></div>}
+                    {!isAuthLoading && !isAuthenticated && <div className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] px-3 py-3 text-xs text-[var(--muted)]"><p className="flex items-center gap-2 font-semibold text-[var(--foreground)]"><ShieldCheck size={14} /> Sign in to continue when guest access is unavailable.</p><Button variant="secondary" size="sm" type="button" onClick={() => openAuthModal("login")}>Sign in</Button></div>}
 
                     <div className="flex flex-wrap gap-3">
-                        <button data-testid="markup-v2-submit" type="submit" disabled={!canSubmit || active} className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{isSubmitting ? <Loader2 className="animate-spin" size={16} /> : <Icon size={16} />}{isSubmitting ? "Processing" : recoveryRequired ? `Recover ${meta.verb.toLowerCase()}` : capacityRejected ? `Retry ${meta.verb.toLowerCase()}` : `${meta.verb} text`}</button>
-                        {active && <button data-testid="markup-v2-cancel" type="button" onClick={() => void cancel()} className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-semibold">Cancel processing</button>}
-                        <button data-testid="markup-v2-reset" type="button" onClick={startOver} disabled={active} className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm"><RotateCcw size={16} /> Start over</button>
+                        <button data-testid="markup-v2-submit" type="submit" disabled={!canSubmit || active} className="inline-flex items-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--on-primary)] disabled:cursor-not-allowed disabled:opacity-50">{isSubmitting ? <Loader2 className="animate-spin motion-reduce:animate-none" size={16} /> : <Icon size={16} />}{isSubmitting ? "Processing" : recoveryRequired ? `Recover ${meta.verb.toLowerCase()}` : capacityRejected ? `Retry ${meta.verb.toLowerCase()}` : `${meta.verb} text`}</button>
+                        {active && <button data-testid="markup-v2-cancel" type="button" onClick={() => void cancel()} className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] px-4 py-2 text-sm font-semibold">Cancel processing</button>}
+                        <button data-testid="markup-v2-reset" type="button" onClick={startOver} disabled={active} className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] px-4 py-2 text-sm"><RotateCcw size={16} /> Start over</button>
                     </div>
                     {disabledReason && <p data-testid="markup-v2-disabled-reason" className="text-xs text-[var(--muted)]">{disabledReason}</p>}
 
-                    {job && <div aria-live="polite" data-testid="markup-v2-job-status" className="rounded-xl border border-[var(--border)] p-3 text-sm"><div className="flex items-center gap-2 font-semibold text-[var(--foreground)]"><span>{statusLabel(job)}</span>{job.status === "SUCCEEDED" && <CheckCircle2 className="text-green-600" size={17} />}</div><p className="mt-1 text-xs text-[var(--muted)]">{job.progress?.completed_pages || 0}/{job.progress?.total_pages || 0} pages · {job.progress?.percent || 0}%</p></div>}
-                    {error && <p role="alert" data-testid="markup-v2-error" className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/20 dark:text-red-200">{error}</p>}
+                    {job && <div aria-live="polite" data-testid="markup-v2-job-status" className="rounded-[var(--radius-press)] border border-[var(--outline)] p-3 text-sm"><div className="flex items-center gap-2 font-semibold text-[var(--foreground)]"><span>{statusLabel(job)}</span>{job.status === "SUCCEEDED" && <CheckCircle2 className="text-[var(--foreground)]" size={17} />}</div><p className="mt-1 text-xs text-[var(--muted)]">{job.progress?.completed_pages || 0}/{job.progress?.total_pages || 0} pages · {job.progress?.percent || 0}%</p></div>}
+                    {error && <p role="alert" data-testid="markup-v2-error" className="rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] px-3 py-2 text-sm text-[var(--foreground)]">{error}</p>}
                 </form>
             </div>
 
