@@ -231,7 +231,7 @@ export const StudioV2CommandPalette: React.FC<StudioV2CommandPaletteProps> = ({
           <button onClick={onClose} aria-label="Close command palette"><X className="w-4 h-4" /></button>
         </div>
         <div className="studio-v2-command-search">
-          <Search className="w-4 h-4 text-[#9AA1AD] mr-3 shrink-0" />
+          <Search className="w-4 h-4 text-[var(--muted)] mr-3 shrink-0" />
           <input
             ref={inputRef}
             role="combobox"
@@ -246,14 +246,14 @@ export const StudioV2CommandPalette: React.FC<StudioV2CommandPaletteProps> = ({
               setSelectedIndex(0);
             }}
             placeholder="Type a command or search action..."
-            className="w-full bg-transparent text-sm text-[#F5F7FA] placeholder-[#717784] focus:outline-none"
+            className="w-full bg-transparent text-sm text-[var(--foreground)] placeholder-[var(--muted)] focus:outline-none"
           />
         </div>
 
         {/* Command List */}
         <div id="studio-command-list" role="listbox" aria-label="Studio commands" className="studio-v2-command-list">
           {filteredCommands.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#717784]">
+            <div className="py-8 text-center text-xs text-[var(--muted)]">
               No commands found for &ldquo;{query}&rdquo;
             </div>
           ) : (

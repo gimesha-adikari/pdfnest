@@ -69,7 +69,7 @@ export const StudioV2BottomSheet: React.FC<StudioV2BottomSheetProps> = ({
         </h3>
         <button
           onClick={onClose}
-          className="text-[#9AA1AD] hover:text-white p-1 rounded"
+          className="text-[var(--muted)] hover:text-[var(--foreground)] p-1 rounded-[var(--radius-press)]"
           aria-label="Close bottom sheet"
         >
           <X className="w-4 h-4" />

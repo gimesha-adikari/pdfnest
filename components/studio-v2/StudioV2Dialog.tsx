@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { AlertTriangle, X } from "lucide-react";
+import { IconButton } from "@/components/ui/IconButton";
+import { DIALOG_BACKDROP, DIALOG_SURFACE, DIALOG_TITLE } from "@/components/ui/surfaces";
 
 interface StudioV2DialogProps {
   open: boolean;
@@ -63,13 +65,11 @@ export const StudioV2Dialog: React.FC<StudioV2DialogProps> = ({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/65 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full max-w-md rounded-xl border border-[var(--studio-border)] bg-[#14171C] p-5 text-[#F5F7FA] shadow-2xl">
+    <div className={`${DIALOG_BACKDROP} z-[70] flex items-center justify-center p-4`} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className={`w-full max-w-md p-5 ${DIALOG_SURFACE}`}>
         <div className="flex items-start justify-between gap-4">
-          <h2 id={titleId} className="text-sm font-semibold">{title}</h2>
-          <button type="button" onClick={onClose} className="rounded p-1 text-[#9AA1AD] hover:bg-[#20242B] hover:text-white" aria-label={`Close ${title}`}>
-            <X className="h-4 w-4" />
-          </button>
+          <h2 id={titleId} className={`flex-1 ${DIALOG_TITLE}`}>{title}</h2>
+          <IconButton size="sm" onClick={onClose} aria-label={`Close ${title}`} icon={<X className="h-4 w-4" aria-hidden="true" />} />
         </div>
         {children}
       </div>
@@ -107,11 +107,11 @@ export const StudioV2ConfirmDialog: React.FC<StudioV2ConfirmDialogProps> = ({
   const cancelRef = useRef<HTMLButtonElement>(null);
   return (
     <StudioV2Dialog open={open} title={title} onClose={onCancel} initialFocusRef={cancelRef}>
-      <p className="mt-3 text-xs leading-5 text-[#B7BDC8]">{description}</p>
-      {error && <p role="alert" className="mt-3 rounded border border-red-800/70 bg-red-950/30 p-2 text-xs text-red-200">{error}</p>}
+      <p className="mt-3 text-[13px] leading-[19px] text-[var(--foreground)]">{description}</p>
+      {error && <p role="alert" className="mt-3 flex items-start gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] border-l-2 border-l-[var(--error)] bg-[var(--surface)] p-2 text-[13px] leading-[19px] text-[var(--foreground)]"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--error)]" aria-hidden="true" /><span>{error}</span></p>}
       <div className="mt-5 flex justify-end gap-2">
-        <button ref={cancelRef} type="button" onClick={onCancel} disabled={cancelDisabled} className="rounded border border-[var(--studio-border)] px-3 py-2 text-xs text-[#D8DCE3] hover:bg-[#20242B] disabled:cursor-not-allowed disabled:opacity-50">{cancelLabel}</button>
-        <button type="button" onClick={onConfirm} disabled={confirmDisabled} className={`rounded px-3 py-2 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${destructive ? "bg-red-700 hover:bg-red-600" : "studio-v2-primary"}`}>{confirmLabel}</button>
+        <button ref={cancelRef} type="button" onClick={onCancel} disabled={cancelDisabled} className="studio-v2-focus inline-flex min-h-9 items-center justify-center rounded-[var(--radius-press)] border border-[var(--ink)] bg-transparent px-4 py-2 text-[14px] font-semibold leading-[18px] text-[var(--foreground)] hover:bg-[var(--container)] disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)]">{cancelLabel}</button>
+        <button type="button" onClick={onConfirm} disabled={confirmDisabled} className={`studio-v2-focus ${destructive ? "inline-flex min-h-9 items-center justify-center rounded-[var(--radius-press)] border border-[var(--primary)] bg-transparent px-4 py-2 text-[14px] font-semibold leading-[18px] text-[var(--primary)] hover:bg-[var(--surface)] disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)]" : "studio-v2-primary inline-flex min-h-9 items-center justify-center rounded-[var(--radius-press)] px-4 py-2 text-[14px] font-semibold leading-[18px] text-[var(--on-primary)] disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)] disabled:shadow-none"}`}>{confirmLabel}</button>
       </div>
     </StudioV2Dialog>
   );

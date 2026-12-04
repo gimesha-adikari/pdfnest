@@ -100,12 +100,15 @@ export function StudioV2Popover({
       aria-label={label}
       style={{
         position: "fixed",
+        // Inline like `position`: the unlayered `body > * { position: relative; z-index: 1 }` rule in globals.css beats the
+        // z-[70] utility on this body-level portal, which left the popover under the inspector (z-index 40).
+        zIndex: 70,
         top: position?.top ?? 0,
         left: position?.left ?? 0,
         width: position?.width ?? width,
         visibility: position ? "visible" : "hidden",
       }}
-      className={`fixed z-[70] max-h-[calc(100vh-24px)] overflow-y-auto rounded-lg border border-[var(--studio-border-active)] bg-[var(--studio-surface)] p-3 text-[var(--studio-text)] shadow-2xl outline-none ${className}`}
+      className={`fixed z-[70] max-h-[calc(100vh-24px)] overflow-y-auto rounded-[var(--radius-press-lg)] border border-[var(--ink)] bg-[var(--surface)] p-3 text-[var(--foreground)] [box-shadow:var(--shadow-dialog)] outline-none ${className}`}
     >
       {children}
     </div>,

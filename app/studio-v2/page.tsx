@@ -20,7 +20,7 @@ function StudioV2AuthGate() {
   }, [isLoading, isLoggedIn, pathname, router]);
 
   if (isLoading || !isLoggedIn) {
-    return <div className="flex h-screen w-screen items-center justify-center bg-[#0B0C0F] text-xs text-[#9AA1AD]">Checking Studio access…</div>;
+    return <div className="flex h-screen w-screen items-center justify-center bg-[var(--background)] text-xs text-[var(--muted)]">Checking Studio access…</div>;
   }
 
   return <StudioV2Shell />;
