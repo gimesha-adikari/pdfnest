@@ -23,6 +23,7 @@ import { ProcessingModeSelector } from "@/components/shared/ProcessingModeSelect
 import { ProcessingMode } from "@/lib/execution/types";
 import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 
+import { Tile } from "@/components/ui/Tile";
 type CompressionLevel = "low" | "medium" | "high";
 
 function formatBytes(bytes: number): string {
@@ -222,15 +223,10 @@ export default function CompressPdfWorkspace() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-3">
                             {/* LOW */}
-                            <button
+                            <Tile
                                 type="button"
                                 disabled={isProcessing}
-                                onClick={() => setCompressionLevel("low")}
-                                className={`flex flex-col items-start p-4 rounded-[var(--radius-press)] border text-left transition-all ${
-                                    compressionLevel === "low"
-                                        ? "border-[var(--primary)] bg-[var(--container)] ring-2 ring-[var(--primary)]"
-                                        : "border-[var(--outline)] hover:border-[var(--ink)] bg-transparent"
-                                }`}
+                                onClick={() => setCompressionLevel("low")} selected={compressionLevel === "low"} toggle={false} className="items-start"
                             >
                                 <div className="flex items-center justify-between w-full">
                                     <span className="font-semibold text-sm text-[var(--foreground)]">
@@ -246,18 +242,13 @@ export default function CompressPdfWorkspace() {
                                 <span className="mt-3 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-[var(--radius-press)] bg-[var(--success-subtle)] text-[var(--foreground)]">
                                     100% Lossless
                                 </span>
-                            </button>
+                            </Tile>
 
                             {/* MEDIUM */}
-                            <button
+                            <Tile
                                 type="button"
                                 disabled={isProcessing}
-                                onClick={() => setCompressionLevel("medium")}
-                                className={`flex flex-col items-start p-4 rounded-[var(--radius-press)] border text-left transition-all ${
-                                    compressionLevel === "medium"
-                                        ? "border-[var(--primary)] bg-[var(--container)] ring-2 ring-[var(--primary)]"
-                                        : "border-[var(--outline)] hover:border-[var(--ink)] bg-transparent"
-                                }`}
+                                onClick={() => setCompressionLevel("medium")} selected={compressionLevel === "medium"} toggle={false} className="items-start"
                             >
                                 <div className="flex items-center justify-between w-full">
                                     <span className="font-semibold text-sm text-[var(--foreground)]">
@@ -273,18 +264,13 @@ export default function CompressPdfWorkspace() {
                                 <span className="mt-3 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-[var(--radius-press)] bg-[var(--container)] text-[var(--foreground)]">
                                     Recommended
                                 </span>
-                            </button>
+                            </Tile>
 
                             {/* HIGH */}
-                            <button
+                            <Tile
                                 type="button"
                                 disabled={isProcessing}
-                                onClick={() => setCompressionLevel("high")}
-                                className={`flex flex-col items-start p-4 rounded-[var(--radius-press)] border text-left transition-all ${
-                                    compressionLevel === "high"
-                                        ? "border-[var(--primary)] bg-[var(--container)] ring-2 ring-[var(--primary)]"
-                                        : "border-[var(--outline)] hover:border-[var(--ink)] bg-transparent"
-                                }`}
+                                onClick={() => setCompressionLevel("high")} selected={compressionLevel === "high"} toggle={false} className="items-start"
                             >
                                 <div className="flex items-center justify-between w-full">
                                     <span className="font-semibold text-sm text-[var(--foreground)]">
@@ -300,7 +286,7 @@ export default function CompressPdfWorkspace() {
                                 <span className="mt-3 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-[var(--radius-press)] bg-[var(--warning-subtle)] text-[var(--foreground)]">
                                     Max Reduction
                                 </span>
-                            </button>
+                            </Tile>
                         </div>
                     </div>
 

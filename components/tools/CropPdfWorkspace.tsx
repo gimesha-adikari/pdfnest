@@ -17,6 +17,7 @@ import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 
 import { Input } from "@/components/ui";
 import { Button } from "@/components/ui/Button";
+import { Tile } from "@/components/ui/Tile";
 interface CustomPdfFile extends File {
     originalPassword?: string;
 }
@@ -427,39 +428,24 @@ export default function CropPdfWorkspace() {
                             </h3>
 
                             <div className="grid grid-cols-3 gap-2">
-                                <button
+                                <Tile
                                     type="button"
-                                    onClick={() => setPageSelectionMode("current")}
-                                    className={`rounded-[var(--radius-press)] border px-3 py-2 text-xs font-semibold transition ${
-                                        pageSelectionMode === "current"
-                                            ? "border-[var(--primary)] bg-[var(--container)] text-[var(--foreground)]"
-                                            : "border-[var(--outline)] bg-[var(--background)] text-[var(--muted)] hover:text-[var(--foreground)]"
-                                    }`}
+                                    onClick={() => setPageSelectionMode("current")} selected={pageSelectionMode === "current"} toggle={false} className="items-center justify-center py-2 text-[13px] font-semibold"
                                 >
                                     Current page
-                                </button>
-                                <button
+                                </Tile>
+                                <Tile
                                     type="button"
-                                    onClick={() => setPageSelectionMode("all")}
-                                    className={`rounded-[var(--radius-press)] border px-3 py-2 text-xs font-semibold transition ${
-                                        pageSelectionMode === "all"
-                                            ? "border-[var(--primary)] bg-[var(--container)] text-[var(--foreground)]"
-                                            : "border-[var(--outline)] bg-[var(--background)] text-[var(--muted)] hover:text-[var(--foreground)]"
-                                    }`}
+                                    onClick={() => setPageSelectionMode("all")} selected={pageSelectionMode === "all"} toggle={false} className="items-center justify-center py-2 text-[13px] font-semibold"
                                 >
                                     All pages
-                                </button>
-                                <button
+                                </Tile>
+                                <Tile
                                     type="button"
-                                    onClick={() => setPageSelectionMode("custom")}
-                                    className={`rounded-[var(--radius-press)] border px-3 py-2 text-xs font-semibold transition ${
-                                        pageSelectionMode === "custom"
-                                            ? "border-[var(--primary)] bg-[var(--container)] text-[var(--foreground)]"
-                                            : "border-[var(--outline)] bg-[var(--background)] text-[var(--muted)] hover:text-[var(--foreground)]"
-                                    }`}
+                                    onClick={() => setPageSelectionMode("custom")} selected={pageSelectionMode === "custom"} toggle={false} className="items-center justify-center py-2 text-[13px] font-semibold"
                                 >
                                     Custom range
-                                </button>
+                                </Tile>
                             </div>
 
                             {pageSelectionMode === "custom" && (

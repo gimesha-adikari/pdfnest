@@ -19,6 +19,8 @@ export type { CheckboxProps } from "./CheckboxField";
 export { Radio } from "./Radio";
 export type { RadioProps } from "./Radio";
 export { Switch } from "./Switch";
+export { Tile } from "./Tile";
+export type { TileProps } from "./Tile";
 export type { SwitchProps } from "./Switch";
 export { Roller, clampPercent } from "./Roller";
 export type { RollerProps, RollerState } from "./Roller";

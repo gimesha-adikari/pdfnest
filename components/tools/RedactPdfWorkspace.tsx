@@ -15,6 +15,7 @@ import type { PDFDocumentProxy } from "pdfjs-dist";
 
 import { Textarea } from "@/components/ui";
 import { Button } from "@/components/ui/Button";
+import { Tile } from "@/components/ui/Tile";
 interface DrawnBox {
     id: string;
     page: number;
@@ -260,19 +261,17 @@ export default function RedactPdfWorkspace() {
                                     Redaction Controls
                                 </h4>
 
-                                <div className="grid grid-cols-2 gap-1 rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-[var(--background)] p-1">
-                                    <button
-                                        onClick={() => setMode("text")}
-                                        className={`flex items-center justify-center gap-2 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.8px] rounded-[var(--radius-press)] transition ${mode === "text" ? "border border-[var(--ink)] bg-[var(--foreground)] text-[var(--background)]" : "border border-transparent text-[var(--muted)] hover:bg-[var(--container)]"}`}
+                                <div className="grid grid-cols-2 gap-2">
+                                    <Tile
+                                        onClick={() => setMode("text")} selected={mode === "text"} toggle={false} className="flex-row items-center justify-center gap-2 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.8px]"
                                     >
                                         <Type size={14} /> Text Search
-                                    </button>
-                                    <button
-                                        onClick={() => setMode("draw")}
-                                        className={`flex items-center justify-center gap-2 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.8px] rounded-[var(--radius-press)] transition ${mode === "draw" ? "border border-[var(--ink)] bg-[var(--foreground)] text-[var(--background)]" : "border border-transparent text-[var(--muted)] hover:bg-[var(--container)]"}`}
+                                    </Tile>
+                                    <Tile
+                                        onClick={() => setMode("draw")} selected={mode === "draw"} toggle={false} className="flex-row items-center justify-center gap-2 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.8px]"
                                     >
                                         <MousePointerSquareDashed size={14} /> Draw Areas
-                                    </button>
+                                    </Tile>
                                 </div>
 
                                 {mode === "text" ? (
