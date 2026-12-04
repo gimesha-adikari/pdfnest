@@ -314,7 +314,7 @@ const PageTileRenderer: React.FC<PageTileRendererProps> = ({
       type="button"
       aria-label={label}
       title={label}
-      className={`absolute z-30 border border-[var(--studio-border-active)] bg-[var(--studio-surface)] shadow-sm ${className}`}
+      className={`absolute z-30 border border-[var(--page-overlay)] bg-[var(--page-paper)] ${className}`}
       onPointerDown={(event) => beginCropDrag(event, handle)}
       onClick={(event) => event.stopPropagation()}
     />
@@ -375,8 +375,8 @@ const PageTileRenderer: React.FC<PageTileRendererProps> = ({
       }}
       className={`studio-v2-page-frame ${
         isSelected
-          ? "ring-2 ring-[var(--studio-border-active)] ring-offset-2 ring-offset-[#0B0C0F]"
-          : "border border-[var(--studio-border)] hover:border-[var(--studio-border-hover)]"
+          ? "ring-2 ring-[var(--ink)] ring-offset-2 ring-offset-[var(--container)]"
+          : "border border-[var(--outline)] hover:border-[var(--ink)]"
       }`}
       onPointerDown={(event) => {
         if (cropDragRef.current) return;
@@ -525,7 +525,7 @@ const PageTileRenderer: React.FC<PageTileRendererProps> = ({
           >
             {overlay.type === "signature" ? (
               <div
-                className={`h-full w-full rounded border bg-[var(--studio-cta)]/5 ${selected ? "border-[var(--studio-border-active)]" : "border-transparent hover:border-[var(--studio-border-hover)]"}`}
+                className={`h-full w-full rounded-[var(--radius-press)] border bg-[var(--page-overlay-fill)] ${selected ? "border-[var(--page-overlay)]" : "border-transparent hover:border-[var(--page-overlay)]"}`}
                 aria-hidden="true"
               />
             ) : textEditing ? (
@@ -534,7 +534,7 @@ const PageTileRenderer: React.FC<PageTileRendererProps> = ({
                 value={draft.text ?? overlay.text ?? ""}
                 aria-label="Edit selected text inline"
                 data-testid={`studio-inline-text-${overlay.id}`}
-                className="h-full w-full resize-none overflow-hidden rounded border border-[var(--studio-border-active)] bg-white/10 p-1 outline-none"
+                className="h-full w-full resize-none overflow-hidden rounded-[var(--radius-press)] border border-[var(--page-overlay)] bg-[var(--page-paper)] p-1 outline-none"
                 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize: `${(draft.fontSize ?? 24) * zoomScale}px`, lineHeight: 1.2, color: draft.color ?? "#000000" }}
                 onPointerDown={(event) => event.stopPropagation()}
                 onChange={(event) => onOverlayDraftChange?.({ ...draft, text: event.target.value })}
@@ -545,7 +545,7 @@ const PageTileRenderer: React.FC<PageTileRendererProps> = ({
               />
             ) : (
               <div
-                className="h-full w-full overflow-hidden rounded px-1"
+                className="h-full w-full overflow-hidden rounded-[var(--radius-press)] px-1"
                 aria-hidden="true"
                 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize: `${(draft.fontSize ?? 24) * zoomScale}px`, lineHeight: 1.2, color: draft.color ?? "#000000", whiteSpace: "pre" }}
               >
@@ -562,7 +562,7 @@ const PageTileRenderer: React.FC<PageTileRendererProps> = ({
           <div
             key={box.id}
             data-testid={`studio-markup-box-${box.id}`}
-            className="pointer-events-none absolute z-20 border-2 border-[var(--studio-accent)] bg-violet-300/20"
+            className="pointer-events-none absolute z-20 border-2 border-[var(--page-overlay)] bg-[var(--page-overlay-fill)]"
             style={{ left: `${visible.x * zoomScale}px`, top: `${visible.y * zoomScale}px`, width: `${visible.width * zoomScale}px`, height: `${visible.height * zoomScale}px` }}
           />
         );
@@ -574,7 +574,7 @@ const PageTileRenderer: React.FC<PageTileRendererProps> = ({
           data-testid={`studio-redaction-box-${box.id}`}
           role="img"
           aria-label={`Pending permanent redaction region on page ${box.page}`}
-          className="pointer-events-none absolute z-24 border-2 border-red-700 bg-red-900/45"
+          className="pointer-events-none absolute z-24 border-2 border-[var(--page-overlay)] bg-[var(--page-overlay-fill)]"
           style={{ left: `${box.rect.x * zoomScale}px`, top: `${box.rect.y * zoomScale}px`, width: `${box.rect.width * zoomScale}px`, height: `${box.rect.height * zoomScale}px` }}
         />
       ))}
@@ -583,7 +583,7 @@ const PageTileRenderer: React.FC<PageTileRendererProps> = ({
           data-testid="studio-redaction-draft"
           role="img"
           aria-label={`Pending permanent redaction region on page ${redactionDraft.page}`}
-          className="pointer-events-none absolute z-24 border-2 border-dashed border-red-500 bg-red-950/35"
+          className="pointer-events-none absolute z-24 border-2 border-dashed border-[var(--page-overlay)] bg-[var(--page-overlay-fill)]"
           style={{ left: `${redactionDraft.rect.x * zoomScale}px`, top: `${redactionDraft.rect.y * zoomScale}px`, width: `${redactionDraft.rect.width * zoomScale}px`, height: `${redactionDraft.rect.height * zoomScale}px` }}
         />
       )}
@@ -593,7 +593,7 @@ const PageTileRenderer: React.FC<PageTileRendererProps> = ({
           data-testid={`studio-crop-overlay-${page.page_id}`}
           role="group"
           aria-label="Crop rectangle"
-          className="absolute z-25 border-2 border-[var(--studio-border-active)] bg-[var(--studio-accent)]/10 shadow-[0_0_0_9999px_rgba(5,7,10,0.42)] cursor-move"
+          className="absolute z-25 border-2 border-[var(--page-overlay)] bg-[var(--page-overlay-fill)] shadow-[0_0_0_9999px_color-mix(in_srgb,var(--page-overlay-ink)_42%,transparent)] cursor-move"
           style={{ left: `${cropRect.x * zoomScale}px`, top: `${cropRect.y * zoomScale}px`, width: `${cropRect.width * zoomScale}px`, height: `${cropRect.height * zoomScale}px` }}
           onPointerDown={(event) => beginCropDrag(event, "move")}
           onPointerMove={updateCropFromPointer}
@@ -602,30 +602,30 @@ const PageTileRenderer: React.FC<PageTileRendererProps> = ({
           onLostPointerCapture={() => { cropDragRef.current = null; }}
           onClick={(event) => event.stopPropagation()}
         >
-          {cropHandle("north-west", "Resize crop top left", "-left-2 -top-2 h-4 w-4 cursor-nwse-resize rounded-full")}
-          {cropHandle("north", "Resize crop top edge", "left-1/2 -top-2 h-4 w-8 -translate-x-1/2 cursor-ns-resize rounded")}
-          {cropHandle("north-east", "Resize crop top right", "-right-2 -top-2 h-4 w-4 cursor-nesw-resize rounded-full")}
-          {cropHandle("west", "Resize crop left edge", "-left-2 top-1/2 h-8 w-4 -translate-y-1/2 cursor-ew-resize rounded")}
-          {cropHandle("east", "Resize crop right edge", "-right-2 top-1/2 h-8 w-4 -translate-y-1/2 cursor-ew-resize rounded")}
-          {cropHandle("south-west", "Resize crop bottom left", "-bottom-2 -left-2 h-4 w-4 cursor-nesw-resize rounded-full")}
-          {cropHandle("south", "Resize crop bottom edge", "-bottom-2 left-1/2 h-4 w-8 -translate-x-1/2 cursor-ns-resize rounded")}
-          {cropHandle("south-east", "Resize crop bottom right", "-bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-full")}
+          {cropHandle("north-west", "Resize crop top left", "-left-2 -top-2 h-4 w-4 cursor-nwse-resize rounded-[var(--radius-press)]")}
+          {cropHandle("north", "Resize crop top edge", "left-1/2 -top-2 h-4 w-8 -translate-x-1/2 cursor-ns-resize rounded-[var(--radius-press)]")}
+          {cropHandle("north-east", "Resize crop top right", "-right-2 -top-2 h-4 w-4 cursor-nesw-resize rounded-[var(--radius-press)]")}
+          {cropHandle("west", "Resize crop left edge", "-left-2 top-1/2 h-8 w-4 -translate-y-1/2 cursor-ew-resize rounded-[var(--radius-press)]")}
+          {cropHandle("east", "Resize crop right edge", "-right-2 top-1/2 h-8 w-4 -translate-y-1/2 cursor-ew-resize rounded-[var(--radius-press)]")}
+          {cropHandle("south-west", "Resize crop bottom left", "-bottom-2 -left-2 h-4 w-4 cursor-nesw-resize rounded-[var(--radius-press)]")}
+          {cropHandle("south", "Resize crop bottom edge", "-bottom-2 left-1/2 h-4 w-8 -translate-x-1/2 cursor-ns-resize rounded-[var(--radius-press)]")}
+          {cropHandle("south-east", "Resize crop bottom right", "-bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-[var(--radius-press)]")}
         </div>
       )}
 
       {/* Loading Skeleton */}
       {isLoading && (
-        <div className="absolute inset-0 bg-[#14171C]/5 flex flex-col items-center justify-center gap-2 text-[#9AA1AD]">
-          <Loader2 className="w-5 h-5 animate-spin text-[var(--studio-accent)]" />
-          <span className="text-[10px] font-mono">Rasterizing page...</span>
+        <div className="absolute inset-0 bg-[var(--page-paper)] flex flex-col items-center justify-center gap-2 text-[var(--page-overlay-ink)]">
+          <Loader2 className="w-5 h-5 animate-spin text-[var(--page-overlay)]" />
+          <span className="text-[11px] font-mono">Rasterizing page...</span>
         </div>
       )}
 
       {/* Error Fallback with Retry */}
       {hasError && (
-        <div className="absolute inset-0 bg-red-950/20 border border-red-800/40 flex flex-col items-center justify-center gap-2 p-4 text-center">
-          <AlertTriangle className="w-6 h-6 text-red-400" />
-          <span role="alert" className="text-xs text-red-200 font-medium">
+        <div className="absolute inset-0 bg-[var(--page-paper)] border-l-2 border-[var(--page-overlay)] flex flex-col items-center justify-center gap-2 p-4 text-center">
+          <AlertTriangle className="w-6 h-6 text-[var(--page-overlay)]" />
+          <span role="alert" className="text-xs text-[var(--page-overlay-ink)] font-medium">
             {previewError || "Failed to render page preview"}
           </span>
           <button
@@ -633,7 +633,7 @@ const PageTileRenderer: React.FC<PageTileRendererProps> = ({
               e.stopPropagation();
               loadTile();
             }}
-            className="flex items-center gap-1.5 bg-[#181B21] border border-[#292D35] text-xs text-[#9AA1AD] hover:text-white px-2.5 py-1 rounded mt-1"
+            className="flex items-center gap-1.5 bg-[var(--surface)] border border-[var(--outline)] text-xs text-[var(--muted)] hover:text-[var(--foreground)] px-2.5 py-1 rounded-[var(--radius-press)] mt-1"
           >
             <RefreshCw className="w-3 h-3" />
             <span>Retry</span>
@@ -924,10 +924,10 @@ export const StudioV2Canvas: React.FC<StudioV2CanvasProps> = ({
       <div className="studio-v2-zoom-dock">
         <button
           onClick={onTogglePan}
-          className={`p-1.5 rounded-full transition-colors ${
+          className={`p-1.5 rounded-[var(--radius-press)] border transition-colors ${
             isPanning
-              ? "bg-[var(--studio-cta)] text-white"
-              : "text-[#9AA1AD] hover:text-white hover:bg-[#181B21]"
+              ? "border-[var(--ink)] bg-[var(--foreground)] text-[var(--background)]"
+              : "border-transparent text-[var(--muted)] hover:border-[var(--outline-strong)] hover:text-[var(--foreground)] hover:bg-[var(--container)]"
           }`}
           aria-label="Pan tool"
           title="Pan tool (drag canvas)"
@@ -935,11 +935,11 @@ export const StudioV2Canvas: React.FC<StudioV2CanvasProps> = ({
           <Hand className="w-4 h-4" />
         </button>
 
-        <div className="w-px h-4 bg-[#292D35] mx-1" />
+        <div className="w-px h-4 bg-[var(--outline)] mx-1" />
 
         <button
           onClick={onZoomOut}
-          className="p-1.5 text-[#9AA1AD] hover:text-white hover:bg-[#181B21] rounded-full transition-colors"
+          className="p-1.5 text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--container)] rounded-[var(--radius-press)] transition-colors"
           aria-label="Zoom out"
           title="Zoom out"
         >
@@ -948,7 +948,7 @@ export const StudioV2Canvas: React.FC<StudioV2CanvasProps> = ({
 
         <button
           onClick={onFitToScreen}
-          className="px-2 py-1 text-xs font-mono text-[#9AA1AD] hover:text-white hover:bg-[#181B21] rounded transition-colors"
+          className="px-2 py-1 text-xs font-mono text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--container)] rounded-[var(--radius-press)] transition-colors"
           aria-label="Fit to screen"
           title="Reset zoom to 90%"
         >
@@ -957,18 +957,18 @@ export const StudioV2Canvas: React.FC<StudioV2CanvasProps> = ({
 
         <button
           onClick={onZoomIn}
-          className="p-1.5 text-[#9AA1AD] hover:text-white hover:bg-[#181B21] rounded-full transition-colors"
+          className="p-1.5 text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--container)] rounded-[var(--radius-press)] transition-colors"
           aria-label="Zoom in"
           title="Zoom in"
         >
           <Plus className="w-4 h-4" />
         </button>
 
-        <div className="w-px h-4 bg-[#292D35] mx-1" />
+        <div className="w-px h-4 bg-[var(--outline)] mx-1" />
 
         <button
           onClick={onFitToScreen}
-          className="p-1.5 text-[#9AA1AD] hover:text-white hover:bg-[#181B21] rounded-full transition-colors"
+          className="p-1.5 text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--container)] rounded-[var(--radius-press)] transition-colors"
           aria-label="Fit to screen"
           title="Fit to screen"
         >

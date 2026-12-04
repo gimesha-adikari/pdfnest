@@ -149,7 +149,7 @@ export const StudioV2InteractiveOverlay: React.FC<StudioV2InteractiveOverlayProp
       role="group"
       aria-label={label}
       tabIndex={0}
-      className={`absolute z-30 outline-none ${selected ? "ring-2 ring-[var(--studio-border-active)] ring-offset-1 ring-offset-transparent" : "hover:ring-1 hover:ring-[var(--studio-border-hover)]"}`}
+      className={`absolute z-30 outline-none ${selected ? "ring-2 ring-[var(--page-overlay)] ring-offset-1 ring-offset-transparent" : "hover:ring-1 hover:ring-[var(--page-overlay)]"}`}
       style={{ left: `${rect.x * zoomScale}px`, top: `${rect.y * zoomScale}px`, width: `${rect.width * zoomScale}px`, height: `${rect.height * zoomScale}px` }}
       onPointerDown={(event) => beginPointer(event, "move")}
       onPointerMove={updateFromPointer}
@@ -170,7 +170,7 @@ export const StudioV2InteractiveOverlay: React.FC<StudioV2InteractiveOverlayProp
           type="button"
           aria-label={HANDLE_LABELS[handle]}
           title={HANDLE_LABELS[handle]}
-          className={`absolute z-30 h-3 w-3 rounded-full border border-[var(--studio-border-active)] bg-[var(--studio-surface)] shadow-sm ${HANDLE_CLASSES[handle]}`}
+          className={`absolute z-30 h-3 w-3 rounded-[var(--radius-press)] border border-[var(--page-overlay)] bg-[var(--page-paper)] ${HANDLE_CLASSES[handle]}`}
           onPointerDown={(event) => beginPointer(event, handle)}
           onClick={(event) => event.stopPropagation()}
         />

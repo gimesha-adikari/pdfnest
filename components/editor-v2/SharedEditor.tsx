@@ -2,7 +2,7 @@
 
 import React, { ReactNode, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
-import { ChevronLeft, ChevronRight, Maximize2, Redo2, RotateCcw, Undo2, ZoomIn, ZoomOut, Type, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Redo2, RotateCcw, Undo2, ZoomIn, ZoomOut, Type, Search, AlertTriangle } from "lucide-react";
 import { clampPageIndex, clampZoom, EditorElement, EditorElementStyle, EditorLayout, editorKeyboardIntent, editorMatches, fitWidthZoom, visibleNativeWordRect } from "./model";
 import { createEditorState, editorReducer } from "./reducer";
 import { resolveEditorCompileIntent, type WordEditRequest } from "./wordEdits";
@@ -675,14 +675,14 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
   return (
     <div className={`studio-v2-shared-editor grid min-h-0 flex-1 gap-4 overflow-hidden ${showPageSidebar ? "lg:grid-cols-[180px_minmax(0,1fr)_270px]" : "lg:grid-cols-[minmax(0,1fr)_270px]"}`} data-testid="shared-editor-v2">
       {showPageSidebar && (
-        <aside className="studio-v2-editor-page-rail min-h-0 overflow-y-auto rounded-[var(--radius-press)] border border-current/15 p-3">
+        <aside className="studio-v2-editor-page-rail min-h-0 overflow-y-auto rounded-[var(--radius-press)] border border-[var(--outline)] p-3">
           <h2 className="mb-3 text-xs font-medium">Pages</h2>
           {state.layout.pages.map((candidate, index) => (
             <button
               type="button"
               key={candidate.page_num}
               onClick={() => changePage(index)}
-              className={`studio-v2-editor-page-row mb-2 w-full rounded border p-2 text-left text-xs ${index === pageIndex ? "selected border-[var(--primary)] bg-[var(--container)]" : "border-current/15"}`}
+              className={`studio-v2-editor-page-row mb-2 w-full rounded border p-2 text-left text-xs ${index === pageIndex ? "selected border-[var(--primary)] bg-[var(--container)]" : "border-[var(--outline)]"}`}
             >
               <span className="studio-v2-editor-page-number">{String(candidate.page_num).padStart(2, "0")}</span>
               <span className="studio-v2-editor-page-copy">Page {candidate.page_num}<small>{candidate.elements.length} elements{candidate.is_ocr ? " · OCR" : ""}</small></span>
@@ -690,8 +690,8 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
           ))}
         </aside>
       )}
-      <section className="studio-v2-editor-canvas-column flex min-h-0 flex-col overflow-hidden rounded-[var(--radius-press)] border border-current/15">
-        <div className="studio-v2-editor-toolbar flex flex-wrap items-center justify-between gap-2 border-b border-current/15 p-2 text-xs">
+      <section className="studio-v2-editor-canvas-column flex min-h-0 flex-col overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)]">
+        <div className="studio-v2-editor-toolbar flex flex-wrap items-center justify-between gap-2 border-b border-[var(--outline)] p-2 text-xs">
           <div className="flex items-center gap-2">
             <IconButton aria-label="Undo" disabled={!state.undo.length} onClick={() => dispatch({ type: "UNDO" })} icon={<Undo2 size={16}/>} />
             <IconButton aria-label="Redo" disabled={!state.redo.length} onClick={() => dispatch({ type: "REDO" })} icon={<Redo2 size={16}/>} />
@@ -711,7 +711,7 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
           </div>
           <div className="flex items-center gap-2">
             <IconButton aria-label="Previous page" disabled={pageIndex === 0} onClick={() => changePage(pageIndex - 1)} icon={<ChevronLeft size={16}/>} />
-            <span className="text-[var(--dr-ink)]">Page {pageIndex + 1} of {state.layout.pages.length}</span>
+            <span className="text-[var(--foreground)]">Page {pageIndex + 1} of {state.layout.pages.length}</span>
             <IconButton aria-label="Next page" disabled={pageIndex >= state.layout.pages.length - 1} onClick={() => changePage(pageIndex + 1)} icon={<ChevronRight size={16}/>} />
           </div>
         </div>
@@ -730,7 +730,7 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
           )}
         </div>
       </section>
-      <aside className="studio-v2-editor-properties min-h-0 overflow-y-auto rounded-[var(--radius-press)] border border-current/15 p-3 text-xs" data-testid="editor-v2-properties">
+      <aside className="studio-v2-editor-properties min-h-0 overflow-y-auto rounded-[var(--radius-press)] border border-[var(--outline)] p-3 text-xs" data-testid="editor-v2-properties">
         <div className="studio-v2-editor-properties-heading"><strong>Selection</strong><small>{selected ? "Text object" : "Select text on the page"}</small></div>
         <label>
           Search
@@ -741,7 +741,7 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
             onChange={(event) => changeQuery(event.target.value)}
           />
         </label>
-        <div className="my-2 text-[var(--dr-ink)]" data-testid="editor-v2-search-count">
+        <div className="my-2 text-[var(--foreground)]" data-testid="editor-v2-search-count">
           {matches.length} matches{matches.length ? ` · ${matchIndex + 1} of ${matches.length}` : ""}
         </div>
         <div className="mb-4 flex gap-2">
@@ -758,7 +758,7 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
                 rows={4}
               />
             </label>
-            {wordEditMode === "operations" && <p className="mt-2 text-[11px] text-current/70">Selected-word changes are prepared as exact word operations. “Edit entire line” stays on the existing layout compiler; mixed edits must be resolved before export.</p>}
+            {wordEditMode === "operations" && <p className="mt-2 text-[11px] text-[var(--muted)]">Selected-word changes are prepared as exact word operations. “Edit entire line” stays on the existing layout compiler; mixed edits must be resolved before export.</p>}
             {activeWord && (
               <div className="mt-2 rounded border border-[var(--primary)] bg-[var(--container)] p-2">
                 <span className="font-semibold">Word:</span> <span data-testid="active-word-label">{activeWord.originalText}</span> → <span data-testid="active-word-draft">{activeWord.draftText}</span>
@@ -806,7 +806,7 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
             </div>
           </>
         )}
-        {compileIntentError?.revision === state.revision && <div role="alert" data-testid="editor-word-edit-error" className="mt-3 rounded border border-[var(--warning)] bg-[var(--warning-subtle)] p-2 text-[var(--foreground)]">{compileIntentError.message}</div>}
+        {compileIntentError?.revision === state.revision && <div role="alert" data-testid="editor-word-edit-error" className="mt-3 flex items-start gap-1.5 rounded-[var(--radius-press)] border border-[var(--outline)] border-l-2 border-l-[var(--warning)] bg-[var(--surface)] p-2 text-[var(--foreground)]"><AlertTriangle size={14} className="mt-px shrink-0 text-[var(--warning-text)]" aria-hidden="true"/><span>{compileIntentError.message}</span></div>}
         <button
           type="button"
           className={PRIMARY_ACTION_CLASS}

@@ -1,6 +1,6 @@
 "use client";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, CheckCircle2, Loader2, Save, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Loader2, Save, X, AlertTriangle } from "lucide-react";
 import { SharedEditor, SharedEditorHandle } from "@/components/editor-v2/SharedEditor";
 import Logo from "@/components/ui/Logo";
 import { DEFAULT_EDITOR_LANGUAGE, EditorLanguageChoice, EditorLayout } from "@/components/editor-v2/model";
@@ -154,7 +154,7 @@ export const StudioV2EditWorkspace: React.FC<Props> = ({ sessionId, baseVersionI
         <button type="button" className="studio-v2-editor-compile" onClick={() => editorRef.current?.compile()} disabled={!state || compileSubmitting || compileBusy}>{compileSubmitting || compileBusy ? <Loader2 size={14} className="animate-spin"/> : <Save size={14}/>} {compileSubmitting || compileBusy ? "Compiling…" : "Compile"}</button>
       </div>
     </header>
-    {error && <div role="alert" className="studio-v2-editor-error">{error}</div>}
+    {error && <div role="alert" className="studio-v2-editor-error"><AlertTriangle size={14} className="shrink-0 text-[var(--error)]" aria-hidden="true"/><span>{error}</span></div>}
     {!state ? <section className="studio-v2-editor-status-view">
       <div className={`studio-v2-editor-status-card ${extractionView === "failure" ? "error" : ""}`}>
         {extractionView === "failure" ? <><div className="studio-v2-editor-status-icon"><X size={19}/></div><h1>Editor extraction unavailable</h1><p>{error || editorExtractionStartError}</p><button className="studio-v2-editor-retry" data-testid="studio-editor-extraction-retry" onClick={retryExtract}>Retry extraction</button></> : <><Loader2 className="studio-v2-editor-spinner"/><h1>Preparing Editor V2</h1><p>Extracting the editable layout… {job?.progress ?? 0}%</p></>}

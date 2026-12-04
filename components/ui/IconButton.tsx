@@ -9,7 +9,7 @@ import clsx from "clsx";
  * <IconButton aria-label="Close" variant="secondary" size="sm" icon={...} />
  *
  * `aria-label` is required (the type enforces it). Sizes: sm 32px, md 36px (the spec's icon button). 2px radius.
- * States: ghost = muted icon, hover container + foreground; secondary = 1px outline-strong border (3:1), hover ink border;
+ * States: ghost = muted icon, hover container + foreground + outline-strong border (3:1, stage 5a); secondary = 1px outline-strong border (3:1), hover ink border;
  * pressed = ink fill with background-coloured icon (background on foreground 15:1 / 14:1); focus-visible = 2px ink outline,
  * 2px offset (3:1); disabled = muted on container, flat outline border, not-allowed. Tokens only.
  * `pressed` adds aria-pressed only when it is a boolean; leave it undefined for plain action buttons.
@@ -50,7 +50,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
                     ? "border-[var(--ink)] bg-[var(--foreground)] text-[var(--background)]"
                     : variant === "secondary"
                         ? "border-[var(--outline-strong)] bg-transparent text-[var(--foreground)] enabled:hover:border-[var(--ink)] enabled:hover:bg-[var(--container)]"
-                        : "border-transparent bg-transparent text-[var(--muted)] enabled:hover:bg-[var(--container)] enabled:hover:text-[var(--foreground)]",
+                        : "border-transparent bg-transparent text-[var(--muted)] enabled:hover:border-[var(--outline-strong)] enabled:hover:bg-[var(--container)] enabled:hover:text-[var(--foreground)]",
                 className,
             )}
         >
