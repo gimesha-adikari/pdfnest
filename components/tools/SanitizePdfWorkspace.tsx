@@ -13,6 +13,7 @@ import PdfToolHero from "@/components/pdf/PdfToolHero";
 import { ExecutionManager } from "@/lib/execution/ExecutionManager";
 import { inspectSanitizable, loadForSanitize, type SanitizeInventory, type SanitizeOption } from "@/lib/execution/pdftools/sanitize";
 
+import { Button } from "@/components/ui/Button";
 interface OptionRow {
     option: SanitizeOption;
     label: string;
@@ -137,23 +138,23 @@ export default function SanitizePdfWorkspace() {
                 description="Choose which metadata, comments, scripts, attachments and bookmarks to strip from the PDF file. This page shows what the file contains and what was removed."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 ">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => { setFile(null); router.push(`/${toolId}`); }} />
 
-                    <section aria-labelledby="sanitize-found" className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/50 p-5">
-                        <h3 id="sanitize-found" className="mb-3 text-lg font-semibold">What to remove</h3>
+                    <section aria-labelledby="sanitize-found" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-5">
+                        <h3 id="sanitize-found" className="mb-3 font-display text-[22px] leading-7 tracking-[-0.25px] font-medium">What to remove</h3>
                         {isReading && (
-                            <p className="flex items-center gap-2 text-sm text-[color:var(--muted)]">
-                                <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Inspecting the file…
+                            <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
+                                <Loader2 size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> Inspecting the file…
                             </p>
                         )}
-                        {readError && <p role="alert" className="text-sm text-rose-600">{readError}</p>}
+                        {readError && <p role="alert" className="text-sm text-[var(--foreground)]">{readError}</p>}
                         {inventory && (
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-sm" data-testid="sanitize-table">
                                     <thead>
-                                        <tr className="border-b border-[color:var(--border)]">
+                                        <tr className="border-b border-[var(--outline)]">
                                             <th scope="col" className="py-2 pr-3">Remove</th>
                                             <th scope="col" className="py-2 pr-3 text-right">Found</th>
                                             <th scope="col" className="py-2 text-right">After</th>
@@ -164,19 +165,18 @@ export default function SanitizePdfWorkspace() {
                                             const found = row.count(inventory);
                                             const id = `sanitize-${row.option}`;
                                             return (
-                                                <tr key={row.option} className="border-b border-[color:var(--border)]/50 align-top">
+                                                <tr key={row.option} className="border-b border-[var(--outline)]/50 align-top">
                                                     <td className="py-3 pr-3">
                                                         <label htmlFor={id} className="flex items-start gap-2">
                                                             <input
                                                                 id={id}
-                                                                type="checkbox"
-                                                                className="mt-1"
+                                                                type="checkbox" className="mt-1 accent-[var(--primary)]"
                                                                 checked={selected.has(row.option)}
                                                                 onChange={(e) => toggle(row.option, e.target.checked)}
                                                             />
                                                             <span>
                                                                 <span className="font-medium">{row.label}</span>
-                                                                <span className="block text-xs text-[color:var(--muted)]">{row.help}</span>
+                                                                <span className="block text-xs text-[var(--muted)]">{row.help}</span>
                                                             </span>
                                                         </label>
                                                     </td>
@@ -192,13 +192,13 @@ export default function SanitizePdfWorkspace() {
                             </div>
                         )}
                         {inventory && inventory.linksAndWidgets > 0 && (
-                            <p className="mt-3 text-xs text-[color:var(--muted)]">
+                            <p className="mt-3 text-xs text-[var(--muted)]">
                                 {inventory.linksAndWidgets} link or form-field annotation{inventory.linksAndWidgets === 1 ? "" : "s"} stay in the file.
                             </p>
                         )}
                     </section>
 
-                    <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-xs text-[color:var(--muted-foreground)]">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-4 text-xs text-[var(--muted)]">
                         <p className="font-semibold">What this does not do</p>
                         <ul className="mt-1 list-disc pl-5">
                             <li>It does not remove visible content, hidden text or layers. It is not redaction; to permanently remove visible text use <Link className="underline" href="/redact-pdf">Secure Redaction</Link>.</li>
@@ -217,11 +217,11 @@ export default function SanitizePdfWorkspace() {
                     />
 
                     {result && (
-                        <div role="status" className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4 text-sm">
+                        <div role="status" className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-sm">
                             <p data-testid="sanitize-done">Done. The After column shows what is still in the new file.</p>
-                            <button type="button" onClick={goDownload} className="mt-3 rounded-xl border border-[color:var(--border)] px-4 py-2 font-semibold">
+                            <Button variant="secondary" size="sm" type="button" onClick={goDownload}>
                                 Continue to download
-                            </button>
+                            </Button>
                         </div>
                     )}
                 </div>

@@ -75,24 +75,24 @@ export default function FlattenPdfWorkspace() {
                 description="Bake form fields and annotations that have a stored appearance into the page so they can no longer be edited. This page lists exactly what your file contains and what will change."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 ">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => { setFile(null); router.push(`/${toolId}`); }} />
 
-                    <section aria-labelledby="flatten-found" className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/50 p-5">
-                        <h3 id="flatten-found" className="mb-3 text-lg font-semibold">What is in this PDF</h3>
+                    <section aria-labelledby="flatten-found" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-5">
+                        <h3 id="flatten-found" className="mb-3 font-display text-[22px] leading-7 tracking-[-0.25px] font-medium">What is in this PDF</h3>
                         {isReading && (
-                            <p className="flex items-center gap-2 text-sm text-[color:var(--muted)]">
-                                <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Inspecting the file…
+                            <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
+                                <Loader2 size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> Inspecting the file…
                             </p>
                         )}
-                        {readError && <p role="alert" className="text-sm text-rose-600">{readError}</p>}
+                        {readError && <p role="alert" className="text-sm text-[var(--foreground)]">{readError}</p>}
                         {summary && (
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div data-testid="flatten-will">
-                                    <h4 className="text-sm font-semibold">Will be flattened</h4>
+                                    <h4 className="text-sm font-medium">Will be flattened</h4>
                                     {nothingToFlatten ? (
-                                        <p className="mt-2 text-sm text-[color:var(--muted)]">
+                                        <p className="mt-2 text-sm text-[var(--muted)]">
                                             Nothing. This PDF has no form fields and no annotations with a stored appearance, so flattening would not change it.
                                         </p>
                                     ) : (
@@ -107,9 +107,9 @@ export default function FlattenPdfWorkspace() {
                                     )}
                                 </div>
                                 <div data-testid="flatten-kept">
-                                    <h4 className="text-sm font-semibold">Stays as it is</h4>
+                                    <h4 className="text-sm font-medium">Stays as it is</h4>
                                     {summary.kept.length === 0 ? (
-                                        <p className="mt-2 text-sm text-[color:var(--muted)]">Nothing else.</p>
+                                        <p className="mt-2 text-sm text-[var(--muted)]">Nothing else.</p>
                                     ) : (
                                         <ul className="mt-2 list-disc pl-5 text-sm">
                                             {summary.kept.map((item) => (
@@ -124,7 +124,7 @@ export default function FlattenPdfWorkspace() {
                         )}
                     </section>
 
-                    <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-xs text-[color:var(--muted-foreground)]">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-4 text-xs text-[var(--muted)]">
                         <p className="font-semibold">Limits</p>
                         <ul className="mt-1 list-disc pl-5">
                             <li>Only annotations that carry a stored appearance can be baked in. Others are listed above and left untouched.</li>
