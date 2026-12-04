@@ -314,3 +314,179 @@ Per test:
 | studio-compatibility/studio-compatibility.spec.ts:467 | General Editor source-bound precise word edit, verified preview and both actual downloads | fail |
 | studio-v2-page-selection.dom.spec.ts:21 | downward reorder keeps Delete bound to the selected page through viewport observation | pass |
 | tools/studio/studio-tools.spec.ts:5 | loads PDF Studio interface cleanly | pass |
+
+## 5a.5 Inventory after migration
+
+Same regex and scope as 5a.3. Remaining hex/rgb literals are user-chosen content colour defaults (highlight #FFFF00, text #000000, redaction and markup presets in the colour picker), kept by owner decision. Raw buttons and native fields are counted for information: aria-pressed toggles, segmented controls and native checkbox/radio/range/file inputs stay native with tokens by owner decision.
+
+| File | studio/dr var | bridge | hard-coded colour | hex/rgb | gradient | <11px | raw button | native field | dark: | unlayered rules |
+|---|---|---|---|---|---|---|---|---|---|---|
+| app/(site)/dashboard/studio-sessions/page.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| app/studio-v2/layout.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| app/studio-v2/page.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| app/studio/layout.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| app/studio/page.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/dashboard/StudioSessions.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 3 | 0 | 0 |
+| components/editor-v2/SharedEditor.tsx | 0 | 0 | 0 | 3 | 0 | 0 | 10 | 3 | 0 | 0 |
+| components/studio-v2/StudioV2BottomSheet.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2Canvas.tsx | 0 | 0 | 0 | 4 | 0 | 0 | 9 | 2 | 0 | 0 |
+| components/studio-v2/StudioV2ColorPicker.tsx | 0 | 0 | 0 | 11 | 0 | 0 | 3 | 1 | 0 | 0 |
+| components/studio-v2/StudioV2CommandPalette.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
+| components/studio-v2/StudioV2CompressPanel.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
+| components/studio-v2/StudioV2ContextToolbar.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2Dialog.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2EditWorkspace.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2Entry.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2Header.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 49 | 13 | 0 | 0 |
+| components/studio-v2/StudioV2Inspector.tsx | 0 | 0 | 0 | 4 | 0 | 0 | 36 | 11 | 0 | 0 |
+| components/studio-v2/StudioV2InteractiveOverlay.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2MarkupPanel.tsx | 0 | 0 | 0 | 3 | 0 | 0 | 9 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2MobileNav.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2PageNavigator.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 1 | 0 | 0 |
+| components/studio-v2/StudioV2Popover.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2Shell.tsx | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2Sidebar.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2SplitSelector.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| components/studio-v2/StudioV2Workspace.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| components/studio-v2/studioV2Tokens.css | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/studio/Preview.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
+| components/studio/StudioBanner.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| components/studio/StudioHeader.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| components/studio/StudioMobileNotice.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/studio/StudioSidebar.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| components/studio/StudioWelcome.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/studio/StudioWorkspace.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/studio/ToolBar.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| components/studio/export/ExportDialog.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
+| components/studio/export/PdfExport.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| components/studio/export/WordExport.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| components/studio/recovery/RecoveryDialog.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| components/studio/recovery/RestoreCloudPreviewDialog.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| components/studio/tools/AddTextTool.tsx | 0 | 0 | 0 | 1 | 0 | 0 | 5 | 4 | 0 | 0 |
+| components/studio/tools/CompressTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| components/studio/tools/CropTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 5 | 0 | 0 |
+| components/studio/tools/DeletePagesTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
+| components/studio/tools/DuplicatePagesTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 2 | 0 | 0 |
+| components/studio/tools/EditMetadataTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 0 | 0 |
+| components/studio/tools/EditPdfTool.tsx | 0 | 0 | 0 | 2 | 0 | 0 | 2 | 1 | 0 | 0 |
+| components/studio/tools/GrayscaleTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| components/studio/tools/HighlightTool.tsx | 0 | 0 | 0 | 6 | 0 | 0 | 9 | 1 | 0 | 0 |
+| components/studio/tools/InsertBlankTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 3 | 0 | 0 |
+| components/studio/tools/MergeTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
+| components/studio/tools/PageNumbersStudioTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 0 | 0 |
+| components/studio/tools/RedactTool.tsx | 0 | 0 | 0 | 2 | 0 | 0 | 11 | 1 | 0 | 0 |
+| components/studio/tools/ReorderPagesTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
+| components/studio/tools/RepairTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| components/studio/tools/RotateTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 |
+| components/studio/tools/SignPdfTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
+| components/studio/tools/SplitTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
+| components/studio/tools/StrikeoutTool.tsx | 0 | 0 | 0 | 5 | 0 | 0 | 9 | 1 | 0 | 0 |
+| components/studio/tools/UnderlineTool.tsx | 0 | 0 | 0 | 6 | 0 | 0 | 9 | 1 | 0 | 0 |
+| components/studio/tools/WatermarkTool.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 6 | 0 | 0 |
+| components/studio/ui/HeaderDropdown.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| components/studio/ui/JobProgressCard.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/studio/ui/StructureJobCard.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| components/ui/IconButton.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| **total** | 0 | 0 | 0 | 52 | 0 | 0 | 277 | 68 | 0 | |
+
+## 5a.6 Selector changes
+
+None. Every class, `data-testid`, `aria-*` and `id` that a spec selects on is unchanged (see 5a.2), so no data attributes were added.
+
+## 5a.7 Verification on the local stack
+
+Signed-in local test user, 10-page fixture, both themes (`data-theme` from the OS preference with the stored toggle value), 390 / 1024 / 1440. Text pairs are measured from computed styles against the composited background; disabled controls are excluded (WCAG 1.4.3).
+
+| View | Theme | Width | Horizontal scroll | Console errors | Text pairs < 4.5 | Note |
+|---|---|---|---|---|---|---|
+| studio-entry | light | 390 | no | 0 | 0 |  |
+| studio-session | light | 390 | no | 0 | 0 |  |
+| studio-editor | light | 390 | no | 0 | 0 | edit entry not visible at this width |
+| studio-help | light | 390 | no | 0 | 0 | help not visible at this width |
+| legacy-studio | light | 390 | no | 0 | 0 |  |
+| studio-sessions | light | 390 | no | 0 | 0 |  |
+| studio-entry | light | 1024 | no | 0 | 0 |  |
+| studio-session | light | 1024 | no | 0 | 0 |  |
+| studio-editor | light | 1024 | no | 0 | 0 |  |
+| studio-help | light | 1024 | no | 0 | 0 |  |
+| legacy-studio | light | 1024 | no | 0 | 0 |  |
+| studio-sessions | light | 1024 | no | 0 | 0 |  |
+| studio-entry | light | 1440 | no | 0 | 0 |  |
+| studio-session | light | 1440 | no | 0 | 0 |  |
+| studio-editor | light | 1440 | no | 0 | 0 |  |
+| studio-help | light | 1440 | no | 0 | 0 |  |
+| legacy-studio | light | 1440 | no | 0 | 0 |  |
+| studio-sessions | light | 1440 | no | 0 | 0 |  |
+| studio-entry | dark | 390 | no | 0 | 0 |  |
+| studio-session | dark | 390 | no | 0 | 3 |  |
+| studio-editor | dark | 390 | no | 0 | 3 | edit entry not visible at this width |
+| studio-help | dark | 390 | no | 0 | 3 | help not visible at this width |
+| legacy-studio | dark | 390 | no | 0 | 0 |  |
+| studio-sessions | dark | 390 | no | 0 | 0 |  |
+| studio-entry | dark | 1024 | no | 0 | 0 |  |
+| studio-session | dark | 1024 | no | 0 | 4 |  |
+| studio-editor | dark | 1024 | no | 0 | 0 |  |
+| studio-help | dark | 1024 | no | 0 | 4 |  |
+| legacy-studio | dark | 1024 | no | 0 | 0 |  |
+| studio-sessions | dark | 1024 | no | 0 | 0 |  |
+| studio-entry | dark | 1440 | no | 0 | 0 |  |
+| studio-session | dark | 1440 | no | 0 | 4 |  |
+| studio-editor | dark | 1440 | no | 0 | 0 |  |
+| studio-help | dark | 1440 | no | 0 | 4 |  |
+| legacy-studio | dark | 1440 | no | 0 | 0 |  |
+| studio-sessions | dark | 1440 | no | 0 | 0 |  |
+
+The only pair flagged is the 11px mono page label above each page frame ("Page N", 3.03:1 in dark). The scanner composites it on the white page because it is a child of the page frame, but it is absolutely positioned above the frame. Measured on its real backdrop it is 4.62:1 (light, muted on container) and 5.08:1 (dark). No text under 11px was found. At 390 px the Edit PDF and Help rail entries are not shown (the mobile layout has no rail); the editor and help were checked at 1024 and 1440.
+
+### Real flows (both themes, 1440, 10-page fixture)
+
+| Flow | Light | Dark |
+|---|---|---|
+| upload | 201, Version 0 | 201, Version 0 |
+| rotate | Version 0 -> Version 1 | Version 0 -> Version 1 |
+| split | Version 1 -> Version 2, 3 pages | Version 1 -> Version 2, 3 pages |
+| merge | Version 2 -> Version 3, 8 pages | Version 2 -> Version 3, 8 pages |
+| sign-draw-place-stamp | commands 200, 2 signature overlay(s) on page | commands 200, 2 signature overlay(s) on page |
+| edit-pdf-word-and-prepare-export | edited "Edit word PDFNest" -> "Pressed"; compile POST 202 8b5cf1f7-0866-4d31-a46e-01afc7885814/jobs; after: "?" | edited "Edit word PDFNest" -> "Pressed"; compile POST 202 3bad9c23-3635-4af5-b156-0e0f0726966c/jobs; after: "?" |
+
+Console errors during the flows: light {len(f[0]['consoleErrors'])}, dark {len(f[1]['consoleErrors'])}. The Merge / Split action now lives under More document tools and Merge uses an upload queue; uploads ask for Cloud upload authorization. Several older specs predate these and the account requirement, which explains most baseline failures.
+
+### Interactive states (computed styles, 1440)
+
+| State | Light | Dark |
+|---|---|---|
+| Selected rail item: ink border vs rail | 16.51 | 13.66 |
+| Selected rail item: label visible | True | True |
+| Editor IconButton hover border vs toolbar (needs 3:1, was 2.44) | 5.56 | 5.6 |
+| Editor IconButton hover icon vs fill | 13.71 | 12.41 |
+| Editor IconButton focus ring vs toolbar | 16.51 | 13.66 |
+| Editor IconButton disabled icon vs fill (exempt, informational) | 4.62 | 5.08 |
+| Popover border vs page | 13.71 | 12.41 |
+| Popover radius / shadow | 4px / rgb(28, 26, 22) 4px 4px 0px 0px | 4px / rgb(90, 83, 72) 4px 4px 0px 0px |
+| Selected swatch ink ring vs popover | 16.51 | 13.66 |
+| Error state: icon + text | True | True |
+| Error icon vs surface | 4.99 | 6 |
+| Error text vs surface | 16.51 | 13.66 |
+
+## 5a.8 E2E comparison with baseline
+
+Same 41 Studio specs, same runner (`workers: 1`, Chrome channel, local stack, free billing mode). Baseline on f1c326e, after on 850fd03.
+
+| Run | Passed | Failed | Skipped |
+|---|---|---|---|
+| Baseline | 56 | 103 | 2 |
+| After | 56 | 103 | 2 |
+
+All 161 tests have the same outcome before and after, so there are no regressions. Of the 103 baseline failures, 36 were timeouts at baseline. They are still timeouts now, but the after run records them as `failed`, not `timedOut`. They fail for the same reasons recorded in 5a.4: the specs never sign in, and they don't handle the Cloud upload authorization dialog. By the brief, they are left unfixed.
+
+Extra specs, run after the Studio specs:
+
+| Spec | Passed | Failed |
+|---|---|---|
+| tools-category.spec.ts | 10 | 0 |
+| workspace-hero.spec.ts | 2 | 0 |
+| mobile-nav-a11y.spec.ts | 21 | 0 |
+| a11y-001-landmark-hierarchy.spec.ts | 19 | 0 |
+| a11y-002-contact-labels.spec.ts | 1 | 0 |
+
+Unit suite: 186/186 files, including the new `pressRoomStudioContrast` test. `tsc --noEmit` is clean. Lint on the touched files shows 155 problems before and 155 after, none new.
