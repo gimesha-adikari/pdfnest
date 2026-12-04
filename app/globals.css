@@ -256,6 +256,13 @@
      thumbnails only; never for text or controls. */
   --page-paper: #FFFFFF;
 
+  /* (D) Overlay UI that sits ON a rendered page (selection outlines, handles, find marks, guides) must read on white paper in
+     both themes, so it cannot use the theme primary (Darkroom #FF6A4D is 2.9:1 on white). Paper primary #C8361D is 4.99:1 on
+     white; ink #1C1A16 is 16.5:1. Theme independent, like --page-paper. */
+  --page-overlay: #C8361D;
+  --page-overlay-ink: #1C1A16;
+  --page-overlay-fill: color-mix(in srgb, var(--page-overlay) 14%, transparent);
+
   /* Legacy font aliases (Studio CSS, markdown, og image comment). Removed in stage 7. */
   --font-geist-sans: var(--font-sans);
   --font-geist-mono: var(--font-mono);

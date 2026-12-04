@@ -383,8 +383,8 @@ export default function MarkupPdfPreview({
                 continue;
             }
             child.dataset.findMatch = "true";
-            child.style.backgroundColor = occurrence === activeFindIndex ? "rgba(250, 204, 21, 0.42)" : "rgba(59, 130, 246, 0.22)";
-            child.style.outline = occurrence === activeFindIndex ? "2px solid rgba(217, 119, 6, 0.85)" : "1px solid rgba(37, 99, 235, 0.6)";
+            child.style.backgroundColor = occurrence === activeFindIndex ? "var(--page-overlay-fill)" : "color-mix(in srgb, var(--page-overlay-ink) 10%, transparent)";
+            child.style.outline = occurrence === activeFindIndex ? "2px solid var(--page-overlay)" : "1px solid var(--page-overlay-ink)";
             child.style.outlineOffset = "1px";
         }
     }, [activeFindIndex, nativeFindMatches, textLayerVersion]);
@@ -508,7 +508,7 @@ export default function MarkupPdfPreview({
 
     if (!file) {
         return (
-            <div data-testid={testId("preview")} className="flex min-h-[28rem] items-center justify-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-secondary)] p-6 text-center text-sm text-[var(--muted)]">
+            <div data-testid={testId("preview")} className="flex min-h-[28rem] items-center justify-center rounded-[var(--radius-press)] border border-dashed border-[var(--outline)] bg-[var(--container)] p-6 text-center text-sm text-[var(--muted)]">
                 <div>
                     <MousePointer2 className="mx-auto mb-3" size={28} />
                     <p className="font-semibold text-[var(--foreground)]">Your PDF preview will appear here.</p>
@@ -540,39 +540,39 @@ export default function MarkupPdfPreview({
                     <p className="text-xs text-[var(--muted)]">Select text in the page when selectable text is available.</p>
                 </div>
                 {effectivePageCount > 0 && (
-                    <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-xs text-[var(--muted)]">
-                        <button type="button" onClick={previousPage} disabled={page <= 1 || isRenderingPage || serverPreview.isLoading} aria-label="Previous PDF page" className="rounded-lg p-1.5 hover:bg-[var(--surface-hover)] disabled:opacity-40">
+                    <div className="flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-2 py-1 text-xs text-[var(--muted)]">
+                        <button type="button" onClick={previousPage} disabled={page <= 1 || isRenderingPage || serverPreview.isLoading} aria-label="Previous PDF page" className="rounded-[var(--radius-press)] p-1.5 hover:bg-[var(--container)] disabled:opacity-40">
                             <ChevronLeft size={16} />
                         </button>
                         <span data-testid={testId("page-indicator")}>Page {page} of {effectivePageCount}</span>
-                        <button type="button" onClick={nextPage} disabled={page >= effectivePageCount || isRenderingPage || serverPreview.isLoading} aria-label="Next PDF page" className="rounded-lg p-1.5 hover:bg-[var(--surface-hover)] disabled:opacity-40">
+                        <button type="button" onClick={nextPage} disabled={page >= effectivePageCount || isRenderingPage || serverPreview.isLoading} aria-label="Next PDF page" className="rounded-[var(--radius-press)] p-1.5 hover:bg-[var(--container)] disabled:opacity-40">
                             <ChevronRight size={16} />
                         </button>
                     </div>
                 )}
             </div>
 
-            <div className="relative flex min-h-[28rem] items-center justify-center overflow-auto rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)] p-3 sm:p-5">
+            <div className="relative flex min-h-[28rem] items-center justify-center overflow-auto rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-3 sm:p-5">
                 {isLoadingDocument && (
-                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--surface-secondary)]/90 text-sm text-[var(--muted)]">
-                        <span className="inline-flex items-center gap-2"><Loader2 className="animate-spin" size={18} /> Loading preview…</span>
+                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--container)]/90 text-sm text-[var(--muted)]">
+                        <span className="inline-flex items-center gap-2"><Loader2 className="animate-spin motion-reduce:animate-none" size={18} /> Loading preview…</span>
                     </div>
                 )}
                 {serverPreview.isLoading && !isLoadingDocument && !previewFailure && (
-                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--surface-secondary)]/65 text-sm text-[var(--muted)]">
-                        <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 shadow dark:bg-zinc-900/90"><Loader2 className="animate-spin" size={16} /> Preparing page preview…</span>
+                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--container)]/65 text-sm text-[var(--muted)]">
+                        <span className="inline-flex items-center gap-2 rounded-[var(--radius-press)] bg-[var(--surface)] px-3 py-1.5 shadow"><Loader2 className="animate-spin motion-reduce:animate-none" size={16} /> Preparing page preview…</span>
                     </div>
                 )}
                 {previewFailure && (
-                    <div role="alert" data-testid={testId("preview-error")} className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[var(--surface-secondary)]/95 p-6 text-center text-sm text-red-700 dark:text-red-300">
+                    <div role="alert" data-testid={testId("preview-error")} className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[var(--container)]/95 p-6 text-center text-sm text-[var(--foreground)]">
                         <FileWarning size={28} />
                         <p className="font-semibold">Preview unavailable</p>
                         <p className="max-w-sm text-xs">{previewFailure}</p>
-                        {canRetryServerPreview && <button type="button" data-testid={testId("preview-retry")} onClick={() => { setError(null); serverPreview.retry(); }} className="mt-1 rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)]">Try again</button>}
+                        {canRetryServerPreview && <button type="button" data-testid={testId("preview-retry")} onClick={() => { setError(null); serverPreview.retry(); }} className="mt-1 rounded-[var(--radius-press)] border border-[var(--outline)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)]">Try again</button>}
                     </div>
                 )}
                 {!previewFailure && pdfDocument && (
-                    <div ref={pageFrameRef} className="relative w-full max-w-[52rem] overflow-hidden rounded-lg bg-white shadow-xl" data-testid={testId("page")}>
+                    <div ref={pageFrameRef} className="relative w-full max-w-[52rem] overflow-hidden rounded-[var(--radius-press)] bg-[var(--page-paper)] " data-testid={testId("page")}>
                         {serverPreview.src && <>
                             {/* Backend returns an owner-scoped blob URL; next/image cannot optimize this response. */}
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -584,7 +584,7 @@ export default function MarkupPdfPreview({
                         )}
                         {pageHasScannedContent && ocrPreviewStatus === "loading" && (
                             <div className="pointer-events-none absolute inset-x-3 top-3 z-[4] flex justify-center">
-                                <span className="inline-flex items-center gap-2 rounded-full bg-slate-900/75 px-3 py-1.5 text-xs font-medium text-white shadow"><Loader2 className="animate-spin" size={13} /> Preparing selectable text</span>
+                                <span className="inline-flex items-center gap-2 rounded-[var(--radius-press)] bg-[var(--container)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)] shadow"><Loader2 className="animate-spin motion-reduce:animate-none" size={13} /> Preparing selectable text</span>
                             </div>
                         )}
                     </div>
@@ -592,8 +592,8 @@ export default function MarkupPdfPreview({
             </div>
 
             {!readOnly && !isLoadingDocument && !previewFailure && pdfDocument && (
-                <div role="status" aria-live="polite" className="flex items-start gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--muted)]" data-testid={testId("selection-guidance")}>
-                    {hasOcrWords || (!pageHasSelectableText && pageHasScannedContent) ? <ScanText className="mt-0.5 shrink-0 text-amber-600" size={15} /> : <MousePointer2 className="mt-0.5 shrink-0 text-[var(--primary)]" size={15} />}
+                <div role="status" aria-live="polite" className="flex items-start gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--muted)]" data-testid={testId("selection-guidance")}>
+                    {hasOcrWords || (!pageHasSelectableText && pageHasScannedContent) ? <ScanText className="mt-0.5 shrink-0 text-[var(--foreground)]" size={15} /> : <MousePointer2 className="mt-0.5 shrink-0 text-[var(--primary)]" size={15} />}
                     <p>{guidance}</p>
                 </div>
             )}
@@ -650,7 +650,7 @@ function OcrWordSelectionLayer({ layerRef, page, findMatches, activeFindOccurren
                         data-word-index={index}
                         data-find-match={isFindMatch ? "true" : undefined}
                         className="absolute block overflow-visible rounded-sm"
-                        style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%`, background: isActiveFindMatch ? "rgba(250, 204, 21, 0.42)" : isFindMatch ? "rgba(59, 130, 246, 0.22)" : "transparent", boxShadow: isActiveFindMatch ? "inset 0 0 0 2px rgba(217, 119, 6, 0.9)" : isFindMatch ? "inset 0 0 0 1px rgba(37, 99, 235, 0.65)" : undefined, color: "transparent", WebkitTextFillColor: "transparent", fontFamily: "Arial, sans-serif", fontSize: `${fontSize}px`, lineHeight: `${lineHeight}px`, whiteSpace: "pre", userSelect: "text", WebkitUserSelect: "text", cursor: "text", pointerEvents: "auto" }}
+                        style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%`, background: isActiveFindMatch ? "var(--page-overlay-fill)" : isFindMatch ? "color-mix(in srgb, var(--page-overlay-ink) 10%, transparent)" : "transparent", boxShadow: isActiveFindMatch ? "inset 0 0 0 2px var(--page-overlay)" : isFindMatch ? "inset 0 0 0 1px var(--page-overlay-ink)" : undefined, color: "transparent", WebkitTextFillColor: "transparent", fontFamily: "Arial, sans-serif", fontSize: `${fontSize}px`, lineHeight: `${lineHeight}px`, whiteSpace: "pre", userSelect: "text", WebkitUserSelect: "text", cursor: "text", pointerEvents: "auto" }}
                     >{word.text}{"\u00a0\u00a0"}</span>
                 );
             })}

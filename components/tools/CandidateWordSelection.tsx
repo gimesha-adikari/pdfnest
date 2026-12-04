@@ -30,11 +30,11 @@ export default function CandidateWordSelection({ file, artifactSha256, metadata,
     const selection = window.getSelection(); selection?.removeAllRanges(); selection?.addRange(range);
     setSelected(index);
   }
-  return <div className="flex max-h-full max-w-full flex-col items-center gap-2 text-zinc-900">
+  return <div className="flex max-h-full max-w-full flex-col items-center gap-2 text-[var(--muted)]">
     {current?.words.length ? <div className="flex flex-wrap items-center gap-3 text-sm">
       <label><input type="checkbox" checked={enabled} onChange={e => { setEnabled(e.target.checked); setSelected(null); window.getSelection()?.removeAllRanges(); }} /> Select whole words</label>
-      {enabled && <><span>Click a word or Tab to it and press Enter, then Ctrl+C. Partial and phrase selection are unavailable.</span><label>Find selectable word <input aria-label="Find selectable word" value={query} onChange={e => setQuery(e.target.value)} className="rounded border bg-white px-2" style={{ color: "inherit" }} /></label><output aria-live="polite">{query ? `${current.words.filter(w => w.text.includes(query)).length} matches` : ""}</output></>}
-    </div> : <p className="text-sm text-zinc-700">Text selection is unavailable for this page. The verified PDF can still be downloaded.</p>}
+      {enabled && <><span>Click a word or Tab to it and press Enter, then Ctrl+C. Partial and phrase selection are unavailable.</span><label>Find selectable word <input aria-label="Find selectable word" value={query} onChange={e => setQuery(e.target.value)} className="rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-[var(--surface)] px-2 text-[var(--foreground)]" style={{ color: "inherit" }} /></label><output aria-live="polite">{query ? `${current.words.filter(w => w.text.includes(query)).length} matches` : ""}</output></>}
+    </div> : <p className="text-sm text-[var(--muted)]">Text selection is unavailable for this page. The verified PDF can still be downloaded.</p>}
     <div ref={root} className="relative max-h-full max-w-full" role="group" aria-label="Verified PDF page with optional whole-word selection">
       <img src={imageSrc} alt={`Verified compiled PDF page ${page}`} className="block max-h-[54vh] max-w-full object-contain" draggable={false} />
       {enabled && current && <div className="absolute inset-0 overflow-hidden" style={{pointerEvents:"none"}} aria-label="Selectable PDF words">
@@ -50,7 +50,7 @@ export default function CandidateWordSelection({ file, artifactSha256, metadata,
               }
             }}
             style={{position:"absolute",left:`${x0/current.width*100}%`,top:`${y0/current.height*100}%`,width:`${(x1-x0)/current.width*100}%`,height:`${(y1-y0)/current.height*100}%`,color:"transparent",fontSize:1,lineHeight:1,overflow:"hidden",whiteSpace:"nowrap",cursor:"text",pointerEvents:"auto",userSelect:"all",background: selected===index ? "#6366f160" : query && word.text.includes(query) ? "#fde04770" : undefined}}
-            className="focus:outline-2 focus:outline-offset-1 focus:outline-indigo-600">{word.text}</span>;
+            className="focus:outline-2 focus:outline-offset-1 focus:outline-[var(--page-overlay)]">{word.text}</span>;
         })}
       </div>}
     </div>

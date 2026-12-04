@@ -38,32 +38,32 @@ export default function JobProgressCard({
         ) : status === "failed" || status === "cancelled" ? (
             <AlertTriangle size={20} />
         ) : (
-            <Loader2 className={active ? "animate-spin" : undefined} size={20} />
+            <Loader2 className={active ? "animate-spin motion-reduce:animate-none" : undefined} size={20} />
         );
 
     const outerClass =
         status === "succeeded"
-            ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+            ? "border-[var(--success)] bg-[var(--success-subtle)] text-[var(--foreground)]"
             : status === "failed" || status === "cancelled"
-                ? "border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-300"
-                : "border-border bg-card text-foreground";
+                ? "border-[var(--error)] bg-[var(--error-subtle)] text-[var(--foreground)]"
+                : "border-[var(--outline)] bg-[var(--surface)] text-foreground";
 
     const barClass =
         accent === "emerald"
-            ? "bg-emerald-500"
+            ? "bg-[var(--success)]"
             : accent === "rose"
-                ? "bg-rose-500"
-                : "bg-indigo-500";
+                ? "bg-[var(--primary)]"
+                : "bg-[var(--primary)]";
 
     return (
-        <div role="status" className={`mb-5 rounded-2xl border p-4 shadow-sm ${outerClass}`}>
+        <div role="status" className={`mb-5 rounded-[var(--radius-press)] border p-4  ${outerClass}`}>
             <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                    <div className="mt-0.5 flex h-11 w-11 items-center justify-center rounded-2xl bg-background/80">
+                    <div className="mt-0.5 flex h-11 w-11 items-center justify-center rounded-[var(--radius-press)] bg-background/80">
                         {icon}
                     </div>
                     <div>
-                        <h4 className="text-sm font-semibold">{title}</h4>
+                        <h4 className="text-sm font-medium">{title}</h4>
                         <p className="mt-1 text-xs opacity-90">
                             {phase === "failed" ? description : job?.message || description}
                         </p>
@@ -74,11 +74,11 @@ export default function JobProgressCard({
                     <p className="text-[11px] font-semibold uppercase tracking-wide opacity-80">
                         {statusLabel}
                     </p>
-                    {progress !== null && <p className="mt-1 text-lg font-bold">{progress}%</p>}
+                    {progress !== null && <p className="mt-1 text-lg font-semibold">{progress}%</p>}
                 </div>
             </div>
 
-            {progress !== null && <div className="mt-4 h-2 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
+            {progress !== null && <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--container)]">
                 <div className={`h-full rounded-full transition-all duration-300 ${barClass}`} style={{ width: `${progress}%` }} />
             </div>}
             {job?.id && <p className="mt-3 text-right text-[11px] opacity-80" title={job.id}>

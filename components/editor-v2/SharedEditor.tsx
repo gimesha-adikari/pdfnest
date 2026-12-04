@@ -13,6 +13,10 @@ import {
   wordEditorWidth,
 } from "./wordModel";
 
+import { Input } from "../ui/Input";
+import { Select } from "../ui/Select";
+import { Textarea } from "../ui/Textarea";
+import { IconButton } from "../ui/IconButton";
 export interface SharedEditorProps {
   baseline: EditorLayout;
   initialPageIndex?: number;
@@ -42,6 +46,12 @@ export interface EditorVisualContext {
   displayedHeightCss: number;
 }
 
+/** Primary action look (Button primitive, stamp shadow). Native button here so this module needs no next/link import. */
+const TEXT_BUTTON_CLASS =
+  "inline-flex min-h-8 items-center justify-center gap-1.5 rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-transparent px-3 py-1 text-[13px] font-semibold text-[var(--foreground)] transition-colors duration-[var(--duration-stamp)] hover:border-[var(--ink)] hover:bg-[var(--container)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)]";
+const PRIMARY_ACTION_CLASS =
+  "inline-flex min-h-9 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-press)] border border-[var(--ink)] bg-[var(--primary)] px-4 py-2 text-[14px] font-semibold leading-[18px] tracking-[0.2px] text-[var(--on-primary)] [box-shadow:var(--shadow-stamp)] transition-[transform,box-shadow] duration-[var(--duration-stamp)] hover:translate-x-px hover:translate-y-px hover:[box-shadow:var(--shadow-stamp-hover)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)] disabled:shadow-none";
+
 const presets = [.5, .75, 1, 1.25, 1.5, 2];
 
 // ---------------------------------------------------------------------------
@@ -65,7 +75,7 @@ function WordBackgroundMask({ word, zoom }: { word: EditableWord; zoom: number }
         top,
         width,
         height,
-        backgroundColor: "#ffffff",
+        backgroundColor: "var(--page-paper)",
         zIndex: 1,
       }}
     />
@@ -115,7 +125,7 @@ function WordReplacementText({
         }
       }}
       className={`absolute flex items-center cursor-pointer ${
-        isMatch ? "outline outline-1 outline-amber-500 bg-amber-200/20" : ""
+        isMatch ? "outline outline-1 outline-[var(--page-overlay)] bg-[var(--warning-subtle)]" : ""
       }`}
       style={{
         left: left * zoom,
@@ -168,8 +178,8 @@ function WordHitTarget({
       }}
       className={`absolute cursor-pointer border border-transparent ${
         isMatch
-          ? "border-amber-500 bg-amber-200/20"
-          : "hover:border-dashed hover:border-violet-300"
+          ? "border-[var(--warning)] bg-[var(--warning-subtle)]"
+          : "hover:border-dashed hover:border-[var(--ink)]"
       }`}
       style={{
         left: word.rect.x * zoom,
@@ -249,7 +259,7 @@ function WordInlineEditor({
   };
 
   return (
-    <input
+    <Input
       ref={inputRef}
       type="text"
       aria-label={`Editing word ${word.originalText}`}
@@ -288,10 +298,10 @@ function WordInlineEditor({
         margin: 0,
         padding: 0,
         border: "none",
-        outline: "2px solid #7c3aed",
+        outline: "2px solid var(--page-overlay)",
         outlineOffset: "1px",
         boxSizing: "border-box",
-        background: "#ffffff",
+        background: "var(--page-paper)",
         zIndex: 20,
         pointerEvents: "auto",
         userSelect: "text",
@@ -620,7 +630,7 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
         onFocus={() => { setSelectedId(element.id); setSelectedWordId(null); setSelection(undefined); }}
         onChange={(event) => dispatch({ type: "EDIT_TEXT", pageIndex, elementId: element.id, text: event.target.value })}
         onSelect={(event) => { const input = event.currentTarget; const start = input.selectionStart ?? 0; const end = input.selectionEnd ?? 0; setSelection(end > start ? { start, end, text: input.value.slice(start, end) } : undefined); }}
-        className={`absolute resize-none overflow-hidden border-2 px-0 outline-none ${isSelected ? "border-violet-600 bg-white/90" : currentMatch ? "border-amber-500 bg-amber-200/30" : "border-transparent bg-transparent hover:border-violet-300"}`}
+        className={`absolute resize-none overflow-hidden border-2 px-0 outline-none ${isSelected ? "border-[var(--page-overlay)] bg-[var(--page-paper)]" : currentMatch ? "border-[var(--warning)] bg-[var(--warning-subtle)]" : "border-transparent bg-transparent hover:border-[var(--ink)]"}`}
         style={{
           left: element.x * zoom,
           top: element.y * zoom,
@@ -665,14 +675,14 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
   return (
     <div className={`studio-v2-shared-editor grid min-h-0 flex-1 gap-4 overflow-hidden ${showPageSidebar ? "lg:grid-cols-[180px_minmax(0,1fr)_270px]" : "lg:grid-cols-[minmax(0,1fr)_270px]"}`} data-testid="shared-editor-v2">
       {showPageSidebar && (
-        <aside className="studio-v2-editor-page-rail min-h-0 overflow-y-auto rounded-xl border border-current/15 p-3">
-          <h2 className="mb-3 text-xs font-semibold">Pages</h2>
+        <aside className="studio-v2-editor-page-rail min-h-0 overflow-y-auto rounded-[var(--radius-press)] border border-current/15 p-3">
+          <h2 className="mb-3 text-xs font-medium">Pages</h2>
           {state.layout.pages.map((candidate, index) => (
             <button
               type="button"
               key={candidate.page_num}
               onClick={() => changePage(index)}
-              className={`studio-v2-editor-page-row mb-2 w-full rounded border p-2 text-left text-xs ${index === pageIndex ? "selected border-violet-500 bg-violet-500/15" : "border-current/15"}`}
+              className={`studio-v2-editor-page-row mb-2 w-full rounded border p-2 text-left text-xs ${index === pageIndex ? "selected border-[var(--primary)] bg-[var(--container)]" : "border-current/15"}`}
             >
               <span className="studio-v2-editor-page-number">{String(candidate.page_num).padStart(2, "0")}</span>
               <span className="studio-v2-editor-page-copy">Page {candidate.page_num}<small>{candidate.elements.length} elements{candidate.is_ocr ? " · OCR" : ""}</small></span>
@@ -680,35 +690,35 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
           ))}
         </aside>
       )}
-      <section className="studio-v2-editor-canvas-column flex min-h-0 flex-col overflow-hidden rounded-xl border border-current/15">
+      <section className="studio-v2-editor-canvas-column flex min-h-0 flex-col overflow-hidden rounded-[var(--radius-press)] border border-current/15">
         <div className="studio-v2-editor-toolbar flex flex-wrap items-center justify-between gap-2 border-b border-current/15 p-2 text-xs">
           <div className="flex items-center gap-2">
-            <button aria-label="Undo" disabled={!state.undo.length} onClick={() => dispatch({ type: "UNDO" })}><Undo2 size={16}/></button>
-            <button aria-label="Redo" disabled={!state.redo.length} onClick={() => dispatch({ type: "REDO" })}><Redo2 size={16}/></button>
-            <button aria-label="Reset editor" disabled={!dirty} onClick={() => dispatch({ type: "RESET" })}><RotateCcw size={16}/></button>
+            <IconButton aria-label="Undo" disabled={!state.undo.length} onClick={() => dispatch({ type: "UNDO" })} icon={<Undo2 size={16}/>} />
+            <IconButton aria-label="Redo" disabled={!state.redo.length} onClick={() => dispatch({ type: "REDO" })} icon={<Redo2 size={16}/>} />
+            <IconButton aria-label="Reset editor" disabled={!dirty} onClick={() => dispatch({ type: "RESET" })} icon={<RotateCcw size={16}/>} />
           </div>
           <div className="studio-v2-editor-toolbar-group studio-v2-editor-toolbar-context">
-            <button type="button" aria-label="Text style" onClick={() => document.querySelector<HTMLElement>('[data-testid="editor-v2-properties"]')?.scrollIntoView({ block: "nearest" })}><Type size={15}/>Text style</button>
-            <button type="button" aria-label="Find in editor" onClick={() => searchInputRef.current?.focus()}><Search size={15}/>Find</button>
+            <button className={TEXT_BUTTON_CLASS} type="button" aria-label="Text style" onClick={() => document.querySelector<HTMLElement>('[data-testid="editor-v2-properties"]')?.scrollIntoView({ block: "nearest" })}><Type size={15}/>Text style</button>
+            <button className={TEXT_BUTTON_CLASS} type="button" aria-label="Find in editor" onClick={() => searchInputRef.current?.focus()}><Search size={15}/>Find</button>
           </div>
           <div className="flex items-center gap-2">
-            <button aria-label="Zoom out" onClick={() => setZoom((value) => clampZoom(value - .25))}><ZoomOut size={16}/></button>
-            <select aria-label="Zoom percentage" value={zoom} onChange={(event) => setZoom(Number(event.target.value))}>
+            <IconButton aria-label="Zoom out" onClick={() => setZoom((value) => clampZoom(value - .25))} icon={<ZoomOut size={16}/>} />
+            <Select aria-label="Zoom percentage" value={zoom} onChange={(event) => setZoom(Number(event.target.value))}>
               {presets.map((value) => <option value={value} key={value}>{Math.round(value * 100)}%</option>)}
-            </select>
-            <button aria-label="Zoom in" onClick={() => setZoom((value) => clampZoom(value + .25))}><ZoomIn size={16}/></button>
-            <button aria-label="Fit width" onClick={() => setZoom(fitWidthZoom(viewportRef.current?.clientWidth ?? 0, page?.width ?? 0))}><Maximize2 size={16}/></button>
+            </Select>
+            <IconButton aria-label="Zoom in" onClick={() => setZoom((value) => clampZoom(value + .25))} icon={<ZoomIn size={16}/>} />
+            <IconButton aria-label="Fit width" onClick={() => setZoom(fitWidthZoom(viewportRef.current?.clientWidth ?? 0, page?.width ?? 0))} icon={<Maximize2 size={16}/>} />
           </div>
           <div className="flex items-center gap-2">
-            <button aria-label="Previous page" disabled={pageIndex === 0} onClick={() => changePage(pageIndex - 1)}><ChevronLeft size={16}/></button>
-            <span>Page {pageIndex + 1} of {state.layout.pages.length}</span>
-            <button aria-label="Next page" disabled={pageIndex >= state.layout.pages.length - 1} onClick={() => changePage(pageIndex + 1)}><ChevronRight size={16}/></button>
+            <IconButton aria-label="Previous page" disabled={pageIndex === 0} onClick={() => changePage(pageIndex - 1)} icon={<ChevronLeft size={16}/>} />
+            <span className="text-[var(--dr-ink)]">Page {pageIndex + 1} of {state.layout.pages.length}</span>
+            <IconButton aria-label="Next page" disabled={pageIndex >= state.layout.pages.length - 1} onClick={() => changePage(pageIndex + 1)} icon={<ChevronRight size={16}/>} />
           </div>
         </div>
         <div ref={viewportRef} className="studio-v2-editor-canvas-scroll min-h-0 flex-1 overflow-auto p-6">
           {page && (
             <div
-              className="studio-v2-editor-page-frame relative mx-auto overflow-hidden bg-white shadow-2xl"
+              className="studio-v2-editor-page-frame relative mx-auto overflow-hidden bg-[var(--page-paper)] "
               style={{ width: page.width * zoom, height: page.height * zoom }}
               onClick={handlePageClick}
             >
@@ -720,44 +730,42 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
           )}
         </div>
       </section>
-      <aside className="studio-v2-editor-properties min-h-0 overflow-y-auto rounded-xl border border-current/15 p-3 text-xs" data-testid="editor-v2-properties">
+      <aside className="studio-v2-editor-properties min-h-0 overflow-y-auto rounded-[var(--radius-press)] border border-current/15 p-3 text-xs" data-testid="editor-v2-properties">
         <div className="studio-v2-editor-properties-heading"><strong>Selection</strong><small>{selected ? "Text object" : "Select text on the page"}</small></div>
         <label>
           Search
-          <input
+          <Input
             ref={searchInputRef}
             data-testid="editor-v2-search"
             value={query}
             onChange={(event) => changeQuery(event.target.value)}
-            className="mt-1 w-full rounded border border-current/20 bg-transparent p-2"
           />
         </label>
-        <div className="my-2" data-testid="editor-v2-search-count">
+        <div className="my-2 text-[var(--dr-ink)]" data-testid="editor-v2-search-count">
           {matches.length} matches{matches.length ? ` · ${matchIndex + 1} of ${matches.length}` : ""}
         </div>
         <div className="mb-4 flex gap-2">
-          <button disabled={!matches.length} onClick={() => goMatch(-1)}>Previous match</button>
-          <button disabled={!matches.length} onClick={() => goMatch(1)}>Next match</button>
+          <button className={TEXT_BUTTON_CLASS} disabled={!matches.length} onClick={() => goMatch(-1)}>Previous match</button>
+          <button className={TEXT_BUTTON_CLASS} disabled={!matches.length} onClick={() => goMatch(1)}>Next match</button>
         </div>
         {selected && (
           <>
             <label>
               {wordEditMode === "operations" ? "Edit entire line" : "Text"}
-              <textarea
+              <Textarea
                 value={selected.text}
                 onChange={(event) => dispatch({ type: "EDIT_TEXT", pageIndex, elementId: selected.id, text: event.target.value })}
                 rows={4}
-                className="mt-1 w-full rounded border border-current/20 bg-transparent p-2"
               />
             </label>
             {wordEditMode === "operations" && <p className="mt-2 text-[11px] text-current/70">Selected-word changes are prepared as exact word operations. “Edit entire line” stays on the existing layout compiler; mixed edits must be resolved before export.</p>}
             {activeWord && (
-              <div className="mt-2 rounded border border-violet-500/30 bg-violet-500/10 p-2">
+              <div className="mt-2 rounded border border-[var(--primary)] bg-[var(--container)] p-2">
                 <span className="font-semibold">Word:</span> <span data-testid="active-word-label">{activeWord.originalText}</span> → <span data-testid="active-word-draft">{activeWord.draftText}</span>
               </div>
             )}
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <select
+              <Select
                 aria-label="Font family"
                 value={selected.style?.fontFamily ?? "original"}
                 onChange={(event) => editStyle({ fontFamily: event.target.value as EditorElementStyle["fontFamily"] })}
@@ -766,8 +774,8 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
                 <option value="helv">Helvetica</option>
                 <option value="tiro">Times</option>
                 <option value="cour">Courier</option>
-              </select>
-              <input
+              </Select>
+              <Input
                 aria-label="Font size"
                 type="number"
                 min={6}
@@ -775,10 +783,10 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
                 value={selected.style?.fontSize ?? selected.size}
                 onChange={(event) => editStyle({ fontSize: Math.min(72, Math.max(6, Number(event.target.value))) })}
               />
-              <button onClick={() => editStyle({ bold: !selected.style?.bold })}>Bold</button>
-              <button onClick={() => editStyle({ italic: !selected.style?.italic })}>Italic</button>
-              <button onClick={() => editStyle({ underline: !selected.style?.underline })}>Underline</button>
-              <button onClick={() => editStyle({ strikethrough: !selected.style?.strikethrough })}>Strikeout</button>
+              <button className={TEXT_BUTTON_CLASS} onClick={() => editStyle({ bold: !selected.style?.bold })}>Bold</button>
+              <button className={TEXT_BUTTON_CLASS} onClick={() => editStyle({ italic: !selected.style?.italic })}>Italic</button>
+              <button className={TEXT_BUTTON_CLASS} onClick={() => editStyle({ underline: !selected.style?.underline })}>Underline</button>
+              <button className={TEXT_BUTTON_CLASS} onClick={() => editStyle({ strikethrough: !selected.style?.strikethrough })}>Strikeout</button>
               <label>
                 Text color
                 <input
@@ -798,12 +806,12 @@ export const SharedEditor = React.forwardRef<SharedEditorHandle, SharedEditorPro
             </div>
           </>
         )}
-        {compileIntentError?.revision === state.revision && <div role="alert" data-testid="editor-word-edit-error" className="mt-3 rounded border border-amber-400/40 bg-amber-100/30 p-2 text-amber-900">{compileIntentError.message}</div>}
+        {compileIntentError?.revision === state.revision && <div role="alert" data-testid="editor-word-edit-error" className="mt-3 rounded border border-[var(--warning)] bg-[var(--warning-subtle)] p-2 text-[var(--foreground)]">{compileIntentError.message}</div>}
         <button
           type="button"
+          className={PRIMARY_ACTION_CLASS}
           disabled={!dirty || compiling}
           onClick={compileCurrentState}
-          className="mt-5 w-full rounded bg-violet-600 px-3 py-2 font-semibold text-white disabled:opacity-40"
         >
           {compiling ? (wordEditMode === "operations" && hasWordReplacements ? "Preparing…" : "Compiling…") : wordEditMode === "operations" && !hasWordReplacements && dirty ? "Compile whole-line edit" : compileLabel}
         </button>

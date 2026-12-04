@@ -116,7 +116,7 @@ export const StudioV2ColorPicker: React.FC<StudioV2ColorPickerProps> = ({
                   aria-label={`${preset.name}, ${presetHex}`}
                   aria-pressed={selected}
                   title={preset.name}
-                  className={`studio-v2-focus flex flex-col items-center gap-1 rounded border p-1.5 text-[10px] transition-colors ${selected ? "border-[var(--studio-border-active)] bg-[var(--studio-cta)]/15 text-white" : "border-[var(--studio-border)] text-[var(--studio-muted)] hover:border-[var(--studio-border-hover)] hover:text-white"}`}
+                  className={`studio-v2-focus flex flex-col items-center gap-1 rounded border p-1.5 text-[11px] transition-colors ${selected ? "border-[var(--studio-border-active)] bg-[var(--studio-cta)]/15 text-white" : "border-[var(--studio-border)] text-[var(--studio-muted)] hover:border-[var(--studio-border-hover)] hover:text-white"}`}
                 >
                   <span className="relative h-7 w-7 rounded border border-[var(--studio-border-hover)]" style={{ backgroundColor: presetHex }} aria-hidden="true">
                     {selected && <Check className="absolute inset-0 m-auto h-4 w-4 text-[var(--studio-text)] drop-shadow" aria-hidden="true" />}
@@ -127,7 +127,7 @@ export const StudioV2ColorPicker: React.FC<StudioV2ColorPickerProps> = ({
             })}
           </div>
           <div className="border-t border-[var(--studio-border)] pt-3">
-            <label className="block space-y-1 text-[10px] text-[var(--studio-muted)]">
+            <label className="block space-y-1 text-[11px] text-[var(--studio-muted)]">
               <span className="flex items-center gap-1"><Palette className="h-3 w-3" aria-hidden="true" /> Custom hex</span>
               <div className="flex gap-2">
                 <input
@@ -142,7 +142,7 @@ export const StudioV2ColorPicker: React.FC<StudioV2ColorPickerProps> = ({
                 <button type="button" onClick={applyCustom} className="studio-v2-focus studio-v2-primary rounded px-2.5 py-1.5 text-[11px] text-white">Apply</button>
               </div>
             </label>
-            {customError && <p className="mt-1 text-[10px] text-red-300" role="alert">{customError}</p>}
+            {customError && <p className="mt-1 text-[11px] text-[var(--dr-primary)]" role="alert">{customError}</p>}
           </div>
         </div>
       </StudioV2Popover>
