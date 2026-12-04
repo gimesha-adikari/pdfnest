@@ -490,3 +490,58 @@ Extra specs, run after the Studio specs:
 | a11y-002-contact-labels.spec.ts | 1 | 0 |
 
 Unit suite: 186/186 files, including the new `pressRoomStudioContrast` test. `tsc --noEmit` is clean. Lint on the touched files shows 155 problems before and 155 after, none new.
+
+# Stage 5b: Repository Analyzer
+
+Stage 5b moves the Repository Analyzer (`/repository-analyzer`, `/repository-analyzer/workspace`, `/repository-analyzer/download`) and the Markdown view it uses onto the Press Room design system. Studio (5a) is done; auth, pricing, legal and admin are untouched.
+
+## 5b.1 Baseline (before any Analyzer change)
+
+Branch `redesign/press-room` at `9b50d1b`, local stack (dev server, Go backend, Postgres, Redis, worker, billing mode free). Analyzer unit tests (13 files) all pass. E2E: every spec that visits an Analyzer page, plus the a11y specs.
+
+| Unit test | Result |
+|---|---|
+| analyzerArchitectureDeps, analyzerBrief, analyzerContrast, analyzerDiagramsDocs, analyzerEnvironment, analyzerErrors, analyzerIntegration, analyzerLimits, analyzerPollingBounds, analyzerUploadLocalIsolation, analyzerUploadStorageError, analyzerWarnings, analyzerFolderUpload (ESM) | pass (13/13) |
+
+E2E baseline: **86 passed, 1 failed** (87 tests, 2.5 min).
+
+| Spec file | Tests | Baseline failures |
+|---|---|---|
+| tests/e2e/repository-analyzer-phase5.spec.ts | 7 | 0 |
+| tests/repository-analyzer-e2e.spec.ts | 3 | 0 |
+| tests/repository-analyzer-errors.spec.ts | 3 | 1 (`a binary-only ZIP shows the empty state instead of "Analysis Complete"`: strict-mode violation on `getByRole('heading', { level: 1 })`; out of scope) |
+| tests/repository-analyzer-full-user-journey.spec.ts | 2 | 0 |
+| tests/landmarks-and-palette.spec.ts | 23 | 0 |
+| tests/offline-platform.spec.ts | 8 | 0 |
+| tests/a11y-001-landmark-hierarchy.spec.ts | 19 | 0 |
+| tests/a11y-002-contact-labels.spec.ts | 1 | 0 |
+| tests/mobile-nav-a11y.spec.ts | 21 | 0 |
+
+Per-test baseline results are kept per test (file, line, title, outcome) and are compared one by one in 5b.8.
+
+## 5b.2 Inventory before migration
+
+Scope: `components/tools/RepositoryAnalyzer*.tsx`, `components/tools/explorers/*.tsx`, `components/markdown/*.tsx`. Counts by regex. "bridge" = legacy bridge tokens (`accent-subtle`, `surface-secondary`, `muted-foreground`, `primary-container`, `var(--card)`, `var(--border)` ...). "palette" = Tailwind palette/white/black colour utilities. "<11px" = font sizes under 11px. "tint /N" = `bg-[var(--x)]/N` and palette `/N` opacity tints. Raw buttons and native fields are for information: aria-pressed toggles, native checkbox/radio/range and tab-like buttons stay native with tokens by owner decision. The `.md-view` rules in `app/globals.css` (31 rules) were unlayered and used `--border`, `--accent-subtle`, `--surface-secondary`, `--muted-foreground`, 0.375rem/0.75rem radii.
+
+| File | lines | bridge | palette | hex/rgb | gradient | <11px | raw button | native field | dark: | tint /N | opacity text |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| components/markdown/MarkdownPreview.tsx | 66 | 2 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| components/markdown/MarkdownView.tsx | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/tools/RepositoryAnalyzerArchitectureSummary.tsx | 225 | 20 | 35 | 0 | 1 | 15 | 0 | 0 | 8 | 10 | 0 |
+| components/tools/RepositoryAnalyzerDownload.tsx | 1152 | 68 | 35 | 0 | 0 | 49 | 13 | 0 | 8 | 13 | 0 |
+| components/tools/RepositoryAnalyzerNotes.tsx | 28 | 4 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| components/tools/RepositoryAnalyzerSourceSelector.tsx | 659 | 34 | 27 | 0 | 0 | 21 | 14 | 5 | 3 | 12 | 0 |
+| components/tools/RepositoryAnalyzerWorkspace.tsx | 727 | 68 | 67 | 0 | 0 | 40 | 19 | 3 | 13 | 22 | 0 |
+| components/tools/explorers/ArchitectureExplorer.tsx | 261 | 14 | 0 | 0 | 0 | 10 | 1 | 0 | 0 | 4 | 0 |
+| components/tools/explorers/DiagramsPanel.tsx | 119 | 10 | 3 | 0 | 0 | 6 | 6 | 0 | 1 | 0 | 0 |
+| components/tools/explorers/DocsPanel.tsx | 108 | 6 | 2 | 0 | 0 | 4 | 4 | 0 | 1 | 0 | 0 |
+| components/tools/explorers/EnvironmentTable.tsx | 142 | 13 | 6 | 0 | 0 | 5 | 1 | 1 | 2 | 2 | 0 |
+| components/tools/explorers/EvidenceExplorer.tsx | 157 | 14 | 26 | 0 | 0 | 7 | 1 | 0 | 5 | 12 | 0 |
+| components/tools/explorers/FlowExplorer.tsx | 142 | 8 | 9 | 0 | 0 | 4 | 0 | 0 | 3 | 4 | 0 |
+| components/tools/explorers/HotspotExplorer.tsx | 196 | 27 | 40 | 0 | 0 | 16 | 0 | 0 | 12 | 11 | 0 |
+| components/tools/explorers/ImpactExplorer.tsx | 181 | 13 | 26 | 0 | 0 | 10 | 0 | 1 | 8 | 8 | 0 |
+| components/tools/explorers/RepoBriefPanel.tsx | 106 | 7 | 2 | 0 | 0 | 4 | 2 | 0 | 1 | 0 | 0 |
+| components/tools/explorers/RepositoryMapExplorer.tsx | 116 | 9 | 3 | 0 | 0 | 4 | 1 | 0 | 0 | 1 | 0 |
+| **Total** | | **317** | **281** | **0** | **1** | **197** | **63** | **10** | **65** | **99** | **0** |
+
+Known leftovers confirmed: the "DEVELOPER ARCHITECTURE ENGINE" chip was `--primary` text on `--surface-secondary` (container) at 4.14:1 in Paper; chips and badges built on `bg-[var(--primary)]/10` with `text-[var(--primary)]` measure 4.31:1; the explorer panels used palette colours (emerald, amber, rose, blue, purple, violet) with `dark:` pairs, one `bg-gradient-to-br` plus `backdrop-blur`, and `rounded-3xl/2xl/xl` shapes.
