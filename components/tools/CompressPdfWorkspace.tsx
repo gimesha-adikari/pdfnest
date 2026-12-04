@@ -195,7 +195,7 @@ export default function CompressPdfWorkspace() {
                 title="Compress PDF"
                 description="Optimize and shrink PDF documents instantly with lossless structural compaction and multi-level compression."
             />
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 ">
                 <div className="mt-8 space-y-6">
                     <PdfFileInfo
                         file={file}
@@ -216,8 +216,8 @@ export default function CompressPdfWorkspace() {
 
                     {/* Compression Level Selector */}
                     <div className="space-y-3">
-                        <label className="text-sm font-semibold text-[color:var(--foreground)] flex items-center gap-2">
-                            <Sparkles className="w-4 h-4 text-indigo-500" />
+                        <label className="text-sm font-semibold text-[var(--foreground)] flex items-center gap-2">
+                            <Sparkles className="w-4 h-4 text-[var(--primary)]" />
                             Compression Level
                         </label>
                         <div className="grid gap-3 sm:grid-cols-3">
@@ -226,24 +226,24 @@ export default function CompressPdfWorkspace() {
                                 type="button"
                                 disabled={isProcessing}
                                 onClick={() => setCompressionLevel("low")}
-                                className={`flex flex-col items-start p-4 rounded-2xl border text-left transition-all ${
+                                className={`flex flex-col items-start p-4 rounded-[var(--radius-press)] border text-left transition-all ${
                                     compressionLevel === "low"
-                                        ? "border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30 ring-2 ring-indigo-500/20"
-                                        : "border-[color:var(--border)] hover:border-indigo-300 dark:hover:border-indigo-700 bg-transparent"
+                                        ? "border-[var(--primary)] bg-[var(--container)] ring-2 ring-[var(--primary)]"
+                                        : "border-[var(--outline)] hover:border-[var(--ink)] bg-transparent"
                                 }`}
                             >
                                 <div className="flex items-center justify-between w-full">
-                                    <span className="font-bold text-sm text-[color:var(--foreground)]">
+                                    <span className="font-semibold text-sm text-[var(--foreground)]">
                                         Low
                                     </span>
                                     {compressionLevel === "low" && (
-                                        <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                                        <Check className="w-4 h-4 text-[var(--primary)]" />
                                     )}
                                 </div>
-                                <p className="mt-1 text-xs text-[color:var(--muted)]">
+                                <p className="mt-1 text-xs text-[var(--muted)]">
                                     Best quality · minimal size reduction
                                 </p>
-                                <span className="mt-3 inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                                <span className="mt-3 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-[var(--radius-press)] bg-[var(--success-subtle)] text-[var(--foreground)]">
                                     100% Lossless
                                 </span>
                             </button>
@@ -253,24 +253,24 @@ export default function CompressPdfWorkspace() {
                                 type="button"
                                 disabled={isProcessing}
                                 onClick={() => setCompressionLevel("medium")}
-                                className={`flex flex-col items-start p-4 rounded-2xl border text-left transition-all ${
+                                className={`flex flex-col items-start p-4 rounded-[var(--radius-press)] border text-left transition-all ${
                                     compressionLevel === "medium"
-                                        ? "border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30 ring-2 ring-indigo-500/20"
-                                        : "border-[color:var(--border)] hover:border-indigo-300 dark:hover:border-indigo-700 bg-transparent"
+                                        ? "border-[var(--primary)] bg-[var(--container)] ring-2 ring-[var(--primary)]"
+                                        : "border-[var(--outline)] hover:border-[var(--ink)] bg-transparent"
                                 }`}
                             >
                                 <div className="flex items-center justify-between w-full">
-                                    <span className="font-bold text-sm text-[color:var(--foreground)]">
+                                    <span className="font-semibold text-sm text-[var(--foreground)]">
                                         Medium
                                     </span>
                                     {compressionLevel === "medium" && (
-                                        <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                                        <Check className="w-4 h-4 text-[var(--primary)]" />
                                     )}
                                 </div>
-                                <p className="mt-1 text-xs text-[color:var(--muted)]">
+                                <p className="mt-1 text-xs text-[var(--muted)]">
                                     Balanced quality and file size
                                 </p>
-                                <span className="mt-3 inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
+                                <span className="mt-3 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-[var(--radius-press)] bg-[var(--container)] text-[var(--foreground)]">
                                     Recommended
                                 </span>
                             </button>
@@ -280,24 +280,24 @@ export default function CompressPdfWorkspace() {
                                 type="button"
                                 disabled={isProcessing}
                                 onClick={() => setCompressionLevel("high")}
-                                className={`flex flex-col items-start p-4 rounded-2xl border text-left transition-all ${
+                                className={`flex flex-col items-start p-4 rounded-[var(--radius-press)] border text-left transition-all ${
                                     compressionLevel === "high"
-                                        ? "border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30 ring-2 ring-indigo-500/20"
-                                        : "border-[color:var(--border)] hover:border-indigo-300 dark:hover:border-indigo-700 bg-transparent"
+                                        ? "border-[var(--primary)] bg-[var(--container)] ring-2 ring-[var(--primary)]"
+                                        : "border-[var(--outline)] hover:border-[var(--ink)] bg-transparent"
                                 }`}
                             >
                                 <div className="flex items-center justify-between w-full">
-                                    <span className="font-bold text-sm text-[color:var(--foreground)]">
+                                    <span className="font-semibold text-sm text-[var(--foreground)]">
                                         High
                                     </span>
                                     {compressionLevel === "high" && (
-                                        <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                                        <Check className="w-4 h-4 text-[var(--primary)]" />
                                     )}
                                 </div>
-                                <p className="mt-1 text-xs text-[color:var(--muted)]">
+                                <p className="mt-1 text-xs text-[var(--muted)]">
                                     Smallest files · greater image quality loss
                                 </p>
-                                <span className="mt-3 inline-flex items-center text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
+                                <span className="mt-3 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-[var(--radius-press)] bg-[var(--warning-subtle)] text-[var(--foreground)]">
                                     Max Reduction
                                 </span>
                             </button>
@@ -306,11 +306,11 @@ export default function CompressPdfWorkspace() {
 
                     {/* Notice for HIGH + Device Mode */}
                     {compressionLevel === "high" && processingMode === "device" && (
-                        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-amber-900 dark:text-amber-200 flex items-start gap-3">
-                            <AlertTriangle className="text-amber-500 mt-0.5 shrink-0" size={18} />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                            <AlertTriangle className="text-[var(--foreground)] mt-0.5 shrink-0" size={18} />
                             <div className="text-xs space-y-1">
                                 <p className="font-semibold">Local Execution Limitation</p>
-                                <p className="text-amber-800/90 dark:text-amber-200/80">
+                                <p className="text-[var(--foreground)]">
                                     Device mode executes fast lossless structural optimization locally.
                                     Aggressive raster image downsampling (72 DPI) requires Cloud mode.
                                 </p>
@@ -320,7 +320,7 @@ export default function CompressPdfWorkspace() {
 
                     {/* Live Progress Tracker */}
                     {isProcessing && (
-                        <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-[var(--card)]">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-[var(--surface)]">
                             <PdfProgressTracker
                                 taskId="compress-task"
                                 progress={progress}
@@ -333,15 +333,15 @@ export default function CompressPdfWorkspace() {
 
                     {/* File Size & Status Cards */}
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                            <p className="text-sm text-[color:var(--muted)]">Original file size</p>
-                            <p className="mt-1 text-2xl font-bold text-red-500/90">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                            <p className="text-sm text-[var(--muted)]">Original file size</p>
+                            <p className="mt-1 font-display text-[32px] font-medium leading-[38px] tabular-nums text-[var(--foreground)]/90">
                                 {originalFormatted}
                             </p>
                         </div>
-                        <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                            <p className="text-sm text-[color:var(--muted)]">Status</p>
-                            <p className="mt-1 text-2xl font-bold text-indigo-500">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                            <p className="text-sm text-[var(--muted)]">Status</p>
+                            <p className="mt-1 font-display text-[32px] font-medium leading-[38px] tabular-nums text-[var(--primary)]">
                                 {success ? "Optimized" : "Ready"}
                             </p>
                         </div>
@@ -349,20 +349,20 @@ export default function CompressPdfWorkspace() {
 
                     {/* Success Notice with Real Metrics */}
                     {success && resultMetrics && (
-                        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                            <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={20} />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-5 text-[var(--foreground)] flex items-start gap-3">
+                            <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={20} />
                             <div className="space-y-1">
                                 <p className="text-sm font-semibold">Document optimization complete!</p>
                                 {resultMetrics.zeroExpansionApplied ? (
-                                    <p className="text-xs text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="text-xs text-[var(--foreground)]">
                                         This document was already fully optimized. Original file
                                         preserved without byte bloat.
                                     </p>
                                 ) : (
-                                    <p className="text-xs text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="text-xs text-[var(--foreground)]">
                                         Reduced from {formatBytes(resultMetrics.originalSize)} to{" "}
                                         {formatBytes(resultMetrics.compressedSize)} (
-                                        <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                                        <span className="font-semibold text-[var(--foreground)]">
                                             {resultMetrics.reductionPercent}% reduction
                                         </span>
                                         , saved {formatBytes(resultMetrics.bytesSaved)}).
