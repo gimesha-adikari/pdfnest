@@ -226,7 +226,9 @@ export class PdfToolHelper {
     }
 
     // Prefer the primary-styled button; fall back to a verb match on the accessible name.
-    const primary = this.page.locator('button.from-indigo-500').first();
+    // `data-primary-action` is set by PdfActionButton (Button primitive). `from-indigo-500` stays for workspaces that still build
+    // their own gradient CTA (stage 4).
+    const primary = this.page.locator('button[data-primary-action], button.from-indigo-500').first();
     const verbs =
       /\b(merge|compress|convert|process|split|rotate|delete|protect|lock|unlock|repair|watermark|extract|create|save|stamp|update|redact|apply|crop|reorder|generate|analy[sz]e|optimi[sz]e)\b/i;
     const byRole = this.page
