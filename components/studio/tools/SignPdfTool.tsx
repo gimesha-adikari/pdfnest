@@ -286,9 +286,9 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
         <div className="grid h-full min-h-0 grid-cols-1 gap-6 overflow-hidden p-4 lg:grid-cols-12">
             <div className="flex min-h-0 flex-col lg:col-span-5">
                 <div className="flex-1 space-y-4 overflow-y-auto pr-2">
-                    <div className="rounded-2xl border border-border bg-card p-6 space-y-5">
-                        <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                            <PenTool size={16} className="text-indigo-500"/>
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-5">
+                        <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
+                            <PenTool size={16} className="text-[var(--foreground)]"/>
                             Signature Settings
                         </h3>
 
@@ -298,17 +298,17 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
                             </p>
 
                             <div
-                                className="rounded-2xl border border-border bg-(--background)/40 p-4">
+                                className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-4">
                                 <div className="flex items-center justify-between">
                                     <span
-                                        className="text-sm font-semibold text-foreground">Current page</span>
+                                        className="text-sm font-semibold text-[var(--foreground)]">Current page</span>
                                     <span
-                                        className="text-sm font-bold text-indigo-500">{currentPage} / {totalPages === 999 ? "?" : totalPages}</span>
+                                        className="text-sm font-bold text-[var(--foreground)]">{currentPage} / {totalPages === 999 ? "?" : totalPages}</span>
                                 </div>
                                 <div className="mt-2 flex items-center justify-between">
                                     <span className="text-sm text-muted">Placed stamps</span>
                                     <span
-                                        className="text-sm font-semibold text-foreground">{stamps.length}</span>
+                                        className="text-sm font-semibold text-[var(--foreground)]">{stamps.length}</span>
                                 </div>
                             </div>
                         </div>
@@ -317,9 +317,9 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
                             <h2 className="text-xs font-bold uppercase tracking-wider text-muted">1.
                                 Create Signature</h2>
                             <div
-                                className="rounded-2xl border border-border bg-(--background)/40 p-2">
+                                className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-2">
                                 <div
-                                    className="rounded-xl border border-dashed border-border p-4 text-xs text-muted">
+                                    className="rounded-[var(--radius-press)] border border-dashed border-[var(--outline)] p-4 text-xs text-muted">
                                     <SignaturePad onSignatureChange={setSignatureBlob}/>
                                 </div>
                             </div>
@@ -327,20 +327,20 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
 
                         {error && (
                             <div
-                                className="rounded-2xl border border-red-500/20 bg-red-50/50 p-4 text-xs
-                                text-red-600 dark:bg-red-500/10 dark:text-red-400">
+                                className="rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] p-4 text-xs
+                                text-[var(--error)] ">
                                 {error}
                             </div>
                         )}
 
                         {success && (
                             <div
-                                className="flex items-start gap-3 rounded-2xl border border-emerald-500/30
-                                bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                                <ShieldCheck size={16} className="mt-0.5 shrink-0 text-emerald-500"/>
+                                className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)]
+                                bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                                <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[var(--success)]"/>
                                 <div className="text-xs">
                                     <p className="font-semibold">Signed successfully!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)] ">
                                         The signed PDF has been loaded back into Studio.
                                     </p>
                                 </div>
@@ -351,7 +351,7 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
                             type="button"
                             onClick={handleSignDocument}
                             disabled={isProcessing || !signatureBlob || stamps.length === 0}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {isProcessing ? <Loader2 size={16} className="animate-spin"/> : <Plus size={16}/>}
                             Stamp {stamps.length} Signature{stamps.length !== 1 ? "s" : ""}
@@ -362,23 +362,23 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
 
             <div className="flex min-h-0 flex-col lg:col-span-7">
                 <div
-                    className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border
+                    className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)]
                     bg-(--background)/30 p-4">
                     <div
-                        className="mb-4 flex items-center justify-between border-b border-border pb-3 text-sm font-bold
-                         text-foreground">
+                        className="mb-4 flex items-center justify-between border-b border-[var(--outline)] pb-3 text-sm font-bold
+                         text-[var(--foreground)]">
                         <span className="flex items-center gap-2">
-                            <PenTool size={16} className="text-indigo-500"/>
+                            <PenTool size={16} className="text-[var(--foreground)]"/>
                             Signature Preview
                         </span>
 
                         <div
-                            className="flex items-center gap-2 rounded-lg border border-border bg-card px-2 py-0.5 font-mono text-xs text-muted select-none">
+                            className="flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-2 py-0.5 font-mono text-xs text-muted select-none">
                             <button
                                 type="button"
                                 disabled={currentPage <= 1 || isPreviewLoading}
                                 onClick={() => handlePageChange(currentPage - 1)}
-                                className="transition hover:text-foreground disabled:opacity-20"
+                                className="transition hover:text-[var(--foreground)] disabled:opacity-20"
                             >
                                 <ChevronLeft size={14}/>
                             </button>
@@ -389,7 +389,7 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
                                 type="button"
                                 disabled={currentPage >= totalPages || isPreviewLoading}
                                 onClick={() => handlePageChange(currentPage + 1)}
-                                className="transition hover:text-foreground disabled:opacity-20"
+                                className="transition hover:text-[var(--foreground)] disabled:opacity-20"
                             >
                                 <ChevronRight size={14}/>
                             </button>
@@ -397,12 +397,12 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
                     </div>
 
                     <div
-                        className="relative flex-1 overflow-auto rounded-xl border border-border bg-gray-500/5 dark:bg-black/20">
+                        className="relative flex-1 overflow-auto rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] ">
                         <div className="flex min-h-full min-w-full items-start justify-center p-6">
                             {isPreviewLoading && (
                                 <div
-                                    className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 rounded-xl bg-[color:var(--background)]/40 backdrop-blur-sm">
-                                    <Loader2 className="animate-spin text-indigo-500" size={32}/>
+                                    className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 rounded-[var(--radius-press)] bg-[color:var(--background)]/40 ">
+                                    <Loader2 className="animate-spin text-[var(--foreground)]" size={32}/>
                                     <p className="text-xs font-semibold text-muted">Loading
                                         Page {currentPage}...</p>
                                 </div>
@@ -411,7 +411,7 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
                             {pagePreviewUrl && (
                                 <div
                                     ref={previewContainerRef}
-                                    className="relative inline-block shadow-2xl border border-neutral-700/50"
+                                    className="relative inline-block border border-[var(--outline)]"
                                 >
                                     <img
                                         src={pagePreviewUrl}
@@ -451,8 +451,8 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
                             type="button"
                             onClick={handleAddStamp}
                             disabled={!signatureUrl}
-                            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2
-                             text-sm font-semibold text-foreground transition hover:bg-background
+                            className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-2
+                             text-sm font-semibold text-[var(--foreground)] transition hover:bg-background
                              disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             <Plus size={14}/> Add Signature to Page {currentPage}
