@@ -14,6 +14,8 @@ import { useAsyncTask } from "@/hooks/useAsyncTask";
 import { isPublicHttpUrl } from "@/lib/safeUrl";
 import { markPdfInputPreparation } from "@/lib/security/pdfInputPreparation";
 
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 export default function UrlToPdfWorkspace() {
     const { requireAuth } = useAuth();
     const router = useRouter();
@@ -206,19 +208,19 @@ export default function UrlToPdfWorkspace() {
             <PdfToolHero
                 title="URL to PDF Converter"
                 description="Capture and convert complex webpage viewport DOM documents into high-fidelity printable vector sheets with full real-time adjustments."
-                icon={<Globe size={32} className="text-indigo-500" />}
+                icon={<Globe size={32} className="text-[var(--primary)]" />}
             />
 
             <div className="mx-auto max-w-7xl px-4 py-8 w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div className="lg:col-span-5 space-y-6">
-                        <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-lg space-y-5">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted)]">1. Webpage Address Link</h2>
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-5">
+                            <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">1. Webpage Address Link</h2>
                             <div className="space-y-2">
-                                <label className="text-xs font-medium text-[color:var(--muted)]">Target Web URL</label>
+                                <label className="text-xs font-medium text-[var(--muted)]">Target Web URL</label>
                                 <div className="relative flex items-center">
-                                    <Globe className="absolute left-4 text-[color:var(--muted)]" size={18} />
-                                    <input
+                                    <Globe className="absolute left-4 text-[var(--muted)]" size={18} />
+                                    <Input
                                         type="url"
                                         placeholder="https://example.com/portfolio"
                                         value={url}
@@ -226,53 +228,52 @@ export default function UrlToPdfWorkspace() {
                                             setUrl(e.target.value);
                                             setSuccess(false);
                                         }}
-                                        className="w-full pl-12 pr-4 py-3 text-sm border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl focus:border-indigo-500 focus:outline-none font-medium text-[color:var(--foreground)] transition-colors"
                                     />
                                 </div>
                             </div>
                         </div>
 
                         {url && url.startsWith("http") && (
-                            <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-lg space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-2">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
+                                <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                                     <Sliders size={14} />
                                     <span>2. Format Printing Boundaries</span>
                                 </h2>
 
                                 <div className="space-y-2">
-                                    <label className="text-xs font-medium text-[color:var(--muted)]">Target Sheet Dimensions</label>
-                                    <select value={paperSize} onChange={(e) => { setPaperSize(e.target.value); setSuccess(false); }} className="w-full text-xs font-semibold p-3 border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl focus:border-indigo-500 text-[color:var(--foreground)] focus:outline-none">
+                                    <label className="text-xs font-medium text-[var(--muted)]">Target Sheet Dimensions</label>
+                                    <Select value={paperSize} onChange={(e) => { setPaperSize(e.target.value); setSuccess(false); }}>
                                         <option value="A4">A4 HD Print Matrix Layout</option>
                                         <option value="letter">US Letter Format</option>
                                         <option value="legal">US Legal Scale</option>
-                                    </select>
+                                    </Select>
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-xs font-medium text-[color:var(--muted)]">Print Margins Overrides (Inches)</label>
+                                    <label className="text-xs font-medium text-[var(--muted)]">Print Margins Overrides (Inches)</label>
                                     <div className="grid grid-cols-2 gap-2">
-                                        <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                            <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">Top</span>
-                                            <input type="number" step="0.05" min="0" max="2" value={margins.top} onChange={(e) => { setMargins({ ...margins, top: parseFloat(e.target.value) || 0 }); setSuccess(false); }} className="bg-transparent text-xs font-bold focus:outline-none w-full text-right text-[color:var(--foreground)]" />
+                                        <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                            <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">Top</span>
+                                            <Input type="number" step="0.05" min="0" max="2" value={margins.top} onChange={(e) => { setMargins({ ...margins, top: parseFloat(e.target.value) || 0 }); setSuccess(false); }} />
                                         </div>
-                                        <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                            <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">Bottom</span>
-                                            <input type="number" step="0.05" min="0" max="2" value={margins.bottom} onChange={(e) => { setMargins({ ...margins, bottom: parseFloat(e.target.value) || 0 }); setSuccess(false); }} className="bg-transparent text-xs font-bold focus:outline-none w-full text-right text-[color:var(--foreground)]" />
+                                        <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                            <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">Bottom</span>
+                                            <Input type="number" step="0.05" min="0" max="2" value={margins.bottom} onChange={(e) => { setMargins({ ...margins, bottom: parseFloat(e.target.value) || 0 }); setSuccess(false); }} />
                                         </div>
-                                        <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                            <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">Left</span>
-                                            <input type="number" step="0.05" min="0" max="2" value={margins.left} onChange={(e) => { setMargins({ ...margins, left: parseFloat(e.target.value) || 0 }); setSuccess(false); }} className="bg-transparent text-xs font-bold focus:outline-none w-full text-right text-[color:var(--foreground)]" />
+                                        <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                            <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">Left</span>
+                                            <Input type="number" step="0.05" min="0" max="2" value={margins.left} onChange={(e) => { setMargins({ ...margins, left: parseFloat(e.target.value) || 0 }); setSuccess(false); }} />
                                         </div>
-                                        <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                            <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">Right</span>
-                                            <input type="number" step="0.05" min="0" max="2" value={margins.right} onChange={(e) => { setMargins({ ...margins, right: parseFloat(e.target.value) || 0 }); setSuccess(false); }} className="bg-transparent text-xs font-bold focus:outline-none w-full text-right text-[color:var(--foreground)]" />
+                                        <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                            <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">Right</span>
+                                            <Input type="number" step="0.05" min="0" max="2" value={margins.right} onChange={(e) => { setMargins({ ...margins, right: parseFloat(e.target.value) || 0 }); setSuccess(false); }} />
                                         </div>
                                     </div>
                                 </div>
 
                                 {success && (
-                                    <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                                        <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={18} />
+                                    <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                                        <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={18} />
                                         <p className="text-xs font-semibold">Web capture output extracted successfully!</p>
                                     </div>
                                 )}
@@ -288,15 +289,15 @@ export default function UrlToPdfWorkspace() {
                         )}
                     </div>
 
-                    <div className="lg:col-span-7 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-lg space-y-4 w-full">
-                        <h2 className="text-sm font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-2">
+                    <div className="lg:col-span-7 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-4 w-full">
+                        <h2 className="text-sm font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                             <Eye size={16} />
                             <span>3. Real-Time Document Layout</span>
                         </h2>
 
-                        <div className="relative w-full aspect-[3/4] rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)] overflow-hidden flex items-center justify-center p-4">
+                        <div className="relative w-full aspect-[3/4] rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] overflow-hidden flex items-center justify-center p-4">
                             {taskId || taskStatus ? (
-                                <div className="absolute inset-0 bg-[color:var(--card)]/60 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-6">
+                                <div className="absolute inset-0 bg-[var(--surface)]  z-10 flex flex-col items-center justify-center p-6">
                                     <PdfProgressTracker
                                         taskId={taskId}
                                         status={taskStatus || undefined}
@@ -314,20 +315,20 @@ export default function UrlToPdfWorkspace() {
                                     />
                                 </div>
                             ) : isPreviewLoading ? (
-                                <div className="absolute inset-0 bg-[color:var(--card)]/60 backdrop-blur-sm z-10 flex flex-col items-center justify-center gap-3">
-                                    <Loader2 className="animate-spin text-indigo-500" size={32} />
-                                    <p className="text-xs font-semibold text-[color:var(--muted)] text-center max-w-xs px-4">Contacting remote address clusters...</p>
+                                <div className="absolute inset-0 bg-[var(--surface)]  z-10 flex flex-col items-center justify-center gap-3">
+                                    <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)]" size={32} />
+                                    <p className="text-xs font-semibold text-[var(--muted)] text-center max-w-xs px-4">Contacting remote address clusters...</p>
                                 </div>
                             ) : null}
 
                             {previewUrl ? (
-                                <div className="w-full h-full flex items-center justify-center overflow-auto shadow-inner bg-neutral-900 rounded-xl p-2">
-                                    <img src={previewUrl} alt="Webpage Document Capture Preview" className="max-w-full max-h-full object-contain rounded-md border border-neutral-700/50 shadow-2xl transition-transform duration-200" />
+                                <div className="w-full h-full flex items-center justify-center overflow-auto  bg-[var(--container)] rounded-[var(--radius-press)] p-2">
+                                    <img src={previewUrl} alt="Webpage Document Capture Preview" className="max-w-full max-h-full object-contain rounded-[var(--radius-press)] border border-[var(--outline)]/50  transition-transform duration-200" />
                                 </div>
                             ) : (
                                 <div className="text-center p-8 space-y-2">
                                     <Globe size={40} className="mx-auto text-[color:var(--border)] stroke-[1.5]" />
-                                    <p className="text-xs font-medium text-[color:var(--muted)] max-w-xs mx-auto"> Staging workspace inactive. Input a valid link on the left to compile preview vectors. </p>
+                                    <p className="text-xs font-medium text-[var(--muted)] max-w-xs mx-auto"> Staging workspace inactive. Input a valid link on the left to compile preview vectors. </p>
                                 </div>
                             )}
                         </div>

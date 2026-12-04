@@ -10,7 +10,7 @@ export default function ExcelToPdfWorkspace() {
             allowedExtensions=".xls,.xlsx"
             title="Convert Excel to PDF"
             description="Flatten calculation sheets, structural tables, and grid values directly into printable documents."
-            icon={<FileSpreadsheet size={32} className="text-emerald-500" />}
+            icon={<FileSpreadsheet size={32} className="text-[var(--foreground)]" />}
         />
     );
 }
