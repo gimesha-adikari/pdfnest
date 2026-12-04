@@ -8,13 +8,14 @@
 
 import { useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
-import { Merge, PenLine, Trash2, Download } from "lucide-react";
+import { Merge, PenLine, Trash2, Download, CheckCircle2, AlertTriangle, XCircle, Info } from "lucide-react";
 import { HeaderView } from "@/components/Header";
 import { FooterView } from "@/components/Footer";
 import {
-    Badge, Button, Card, Checkbox, Field, Input, MarginNote, Radio, Select, StatusDot, Switch, Tabs, Textarea, ToolCardShell,
+    Badge, Button, Card, Checkbox, Field, Input, MarginNote, Radio, Receipt, Roller, Select, StatusDot, Switch, Tabs, Textarea, ToolCardShell,
     DIALOG_SURFACE, DIALOG_TITLE, toastSurface,
 } from "@/components/ui";
+import { PlatenBed } from "@/components/pdf/PdfUploader";
 import type { ButtonSize, ButtonVariant, TabCategory } from "@/components/ui";
 // The Markdown renderer sanitises differently on server and client, so the sample renders on the client only.
 const MarkdownView = dynamic(() => import("@/components/markdown/MarkdownView"), { ssr: false });
@@ -151,9 +152,59 @@ function Specimen({ theme }: { theme: "light" | "dark" }) {
                     <div className="mt-4 flex gap-3"><Button size="sm" variant="secondary">Keep editing</Button><Button size="sm" variant="destructive">Discard</Button></div>
                 </div>
                 <div className="grid gap-3 md:grid-cols-2">
-                    {(["success", "warning", "error", "info"] as const).map((status) => (
-                        <div key={status} className={`${toastSurface(status)} flex items-center gap-3 p-3 text-[13px]`}>
-                            <Badge variant={status}>{status}</Badge><span>Toast message text</span>
+                    {([
+                        ["success", CheckCircle2, "text-[var(--success)]", "Success"],
+                        ["warning", AlertTriangle, "text-[var(--warning)]", "Warning"],
+                        ["error", XCircle, "text-[var(--error)]", "Error"],
+                        ["info", Info, "text-[var(--info)]", "Info"],
+                    ] as const).map(([status, Icon, colour, label]) => (
+                        <div key={status} className={`${toastSurface(status)} flex items-start gap-3 p-4`}>
+                            <Icon size={18} aria-hidden="true" className={`mt-0.5 shrink-0 ${colour}`} />
+                            <div className="min-w-0">
+                                <div className="font-mono text-[11px] font-medium uppercase tracking-[0.8px]">{label}</div>
+                                <p className="mt-1 text-[13px] leading-[19px]">Toast message text for {status}.</p>
+                                <p className="mt-1 font-mono text-[11px] text-[var(--muted)]">Auto-dismisses in 5s</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </Section>
+
+            <Section title="Roller progress">
+                <div className="space-y-5 bg-[var(--surface)] p-4">
+                    <Roller value={0} label="Pressing" />
+                    <Roller value={42} label="Pressing" detail="3.2 MB" />
+                    <Roller label="Queued" detail="indeterminate" />
+                    <Roller value={100} state="complete" label="Done" />
+                    <Roller value={30} state="failed" label="Failed" />
+                </div>
+            </Section>
+
+            <Section title="Receipt result card">
+                <Receipt
+                    code="ORG-01"
+                    rows={[{ label: "File", value: "merged.pdf" }, { label: "Size", value: "1.20 MB" }, { label: "Original", value: "1.94 MB" }]}
+                    summary={{ label: "Size change", value: "−38%" }}
+                    actions={<><Button size="lg" iconLeft={<Download size={18} aria-hidden="true" />}>Download File</Button><Button size="lg" variant="secondary">Process Another</Button></>}
+                />
+                <div className="mt-4">
+                    <Receipt rows={[{ label: "File", value: "converted.docx" }]} actions={<Button size="lg">Download File</Button>} />
+                </div>
+            </Section>
+
+            <Section title="Platen bed (dropzone states)">
+                <div className="grid gap-4 lg:grid-cols-2">
+                    {(["idle", "drag", "inspecting", "error"] as const).map((state) => (
+                        <div key={state} className="space-y-1">
+                            <div className="font-mono text-[11px] uppercase text-[var(--muted)]">{state}</div>
+                            <PlatenBed
+                                state={state}
+                                title="Drop PDFs onto the platen"
+                                hint={state === "inspecting" ? "Checking PDF protection locally…" : "Drop PDF files here or click to browse"}
+                                limit="MAX 100 MB · PDF ONLY"
+                                multiple
+                                error={state === "error" ? "This file is not a PDF." : null}
+                            />
                         </div>
                     ))}
                 </div>
