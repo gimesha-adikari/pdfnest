@@ -14,7 +14,6 @@ import {
     Network,
     TestTube2,
     Rocket,
-    Loader2,
     Check,
     ArrowLeft,
     CheckSquare,
@@ -28,6 +27,29 @@ import {
     Sparkles,
     ShieldCheck,
 } from "lucide-react";
+import { Badge, StatusDot } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { Roller } from "@/components/ui/Roller";
+import { DIALOG_BACKDROP, DIALOG_SURFACE } from "@/components/ui/surfaces";
+import {
+    EMPTY_BED,
+    ERROR_NOTE,
+    EYEBROW,
+    HEADING,
+    INSET,
+    PANEL,
+    ROW_ICON_BUTTON,
+    SECTION_BAR,
+    STAT_VALUE,
+    TEXT_ACTION,
+    TEXT_ACTION_MUTED,
+    TOKEN_CHIP,
+    WARNING_NOTE,
+    optionClass,
+    tabClass,
+    TAB_STRIP,
+} from "./analyzerStyles";
 import { useSharedTool } from "@/app/(site)/[toolId]/ClientToolLayout";
 import {
     useRepositoryAnalyzer,
@@ -91,41 +113,42 @@ export default function RepositoryAnalyzerWorkspace() {
     // Empty state guard if accessed directly without source or session
     if (!source || !sessionId) {
         return (
-            <div className="mx-auto max-w-lg px-4 py-16 text-center">
-                <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-[var(--primary)]/10 text-[var(--primary)]">
-                    <GitBranch size={32} />
+            <div className="mx-auto max-w-lg px-4 py-16">
+                <div className={`${EMPTY_BED} p-8`}>
+                    <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-[var(--background)] text-[var(--foreground)]">
+                        <GitBranch size={32} aria-hidden />
+                    </div>
+                    <h3 className="mt-6 font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">
+                        No active analyzer session
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-5 text-[var(--muted)]">
+                        Please provide a Git repository URL, local project directory, or ZIP archive to begin analysis.
+                    </p>
+                    <Button
+                        className="mt-6"
+                        onClick={() => {
+                            setFile(null);
+                            reset();
+                            router.push(`/${toolId}`);
+                        }}
+                        iconLeft={<ArrowLeft size={16} aria-hidden />}
+                    >
+                        Choose Repository
+                    </Button>
                 </div>
-                <h3 className="mt-6 text-xl font-bold text-[color:var(--foreground)]">
-                    No active analyzer session
-                </h3>
-                <p className="mt-2 text-sm text-[color:var(--muted-foreground)]">
-                    Please provide a Git repository URL, local project directory, or ZIP archive to begin analysis.
-                </p>
-                <button
-                    type="button"
-                    onClick={() => {
-                        setFile(null);
-                        reset();
-                        router.push(`/${toolId}`);
-                    }}
-                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:brightness-105"
-                >
-                    <ArrowLeft size={16} />
-                    Choose Repository
-                </button>
             </div>
         );
     }
 
     const reportIcons: Record<string, React.ReactNode> = {
-        "Project Structure": <FolderTree size={20} className="text-blue-500" />,
-        "Technology Stack": <Cpu size={20} className="text-indigo-500" />,
-        "Dependencies": <Boxes size={20} className="text-emerald-500" />,
-        "Setup & Run Guide": <Terminal size={20} className="text-amber-500" />,
-        "Environment Configuration": <KeyRound size={20} className="text-purple-500" />,
-        "API Overview": <Network size={20} className="text-cyan-500" />,
-        "Testing": <TestTube2 size={20} className="text-rose-500" />,
-        "Deployment": <Rocket size={20} className="text-orange-500" />,
+        "Project Structure": <FolderTree size={20} className="text-[var(--muted)]" aria-hidden />,
+        "Technology Stack": <Cpu size={20} className="text-[var(--muted)]" aria-hidden />,
+        "Dependencies": <Boxes size={20} className="text-[var(--muted)]" aria-hidden />,
+        "Setup & Run Guide": <Terminal size={20} className="text-[var(--muted)]" aria-hidden />,
+        "Environment Configuration": <KeyRound size={20} className="text-[var(--muted)]" aria-hidden />,
+        "API Overview": <Network size={20} className="text-[var(--muted)]" aria-hidden />,
+        "Testing": <TestTube2 size={20} className="text-[var(--muted)]" aria-hidden />,
+        "Deployment": <Rocket size={20} className="text-[var(--muted)]" aria-hidden />,
     };
 
     const handleAddPattern = async (e: React.FormEvent) => {
@@ -152,52 +175,50 @@ export default function RepositoryAnalyzerWorkspace() {
         <div className="mx-auto max-w-5xl space-y-8 px-4 py-6">
             {/* 1. Step Progress Bar (1 Source -> 2 Scoping -> 3 Result) */}
             <div className="flex items-center justify-center">
-                <nav aria-label="Progress" className="flex items-center gap-2 rounded-full border border-[color:var(--border)] bg-[var(--card)] px-4 py-1.5 text-xs font-semibold">
-                    <span className="text-[color:var(--muted-foreground)]">1 Source</span>
-                    <span className="text-[color:var(--border)]">/</span>
-                    <span className="flex items-center gap-1 text-[var(--primary)] font-bold">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--primary)] text-[10px] text-white">2</span>
+                <nav aria-label="Progress" className={`flex flex-wrap items-center justify-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-1.5 ${EYEBROW}`}>
+                    <span>1 Source</span>
+                    <span aria-hidden="true">/</span>
+                    <span className="flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
+                        <span className="flex h-4 min-w-4 items-center justify-center rounded-[var(--radius-press)] bg-[var(--ink)] text-[11px] text-[var(--background)]">2</span>
                         Scoping & Analysis
                     </span>
-                    <span className="text-[color:var(--border)]">/</span>
-                    <span className="text-[color:var(--muted-foreground)]">3 Documentation</span>
+                    <span aria-hidden="true">/</span>
+                    <span>3 Documentation</span>
                 </nav>
             </div>
 
             {/* 2. Repository Identity Card */}
-            <div className="flex flex-col gap-4 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-4">
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)]">
-                        <GitBranch size={24} />
+            <div className={`${PANEL} flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between`}>
+                <div className="flex min-w-0 items-center gap-4">
+                    <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-[var(--background)] text-[var(--foreground)]">
+                        <GitBranch size={24} aria-hidden />
                     </div>
-                    <div>
-                        <div className="flex items-center gap-2">
-                            <h2 className="text-lg font-bold text-[color:var(--foreground)] sm:text-xl">
+                    <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <h2 className="font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)] [overflow-wrap:anywhere]">
                                 {displayRepositoryName(source.name)}
                             </h2>
-                            <span className="rounded-full bg-[var(--primary)]/10 px-2.5 py-0.5 text-xs font-semibold text-[var(--primary)] uppercase">
-                                {source.type}
-                            </span>
+                            <Badge variant="neutral">{source.type}</Badge>
                         </div>
-                        <p className="mt-0.5 text-xs text-[color:var(--muted-foreground)]">
+                        <p className="mt-0.5 font-mono text-[12px] text-[var(--muted)] [overflow-wrap:anywhere]">
                             {source.url || (source.type === "git" ? "Git repository" : "Uploaded archive")}
                         </p>
                     </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <button
-                        type="button"
+                    <Button
+                        variant="secondary"
+                        size="sm"
                         onClick={() => {
                             setFile(null);
                             reset();
                             router.push(`/${toolId}`);
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3.5 py-2 text-xs font-semibold text-[color:var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[color:var(--foreground)]"
+                        iconLeft={<ArrowLeft size={14} aria-hidden />}
                     >
-                        <ArrowLeft size={14} />
                         Change Source
-                    </button>
+                    </Button>
                 </div>
             </div>
 
@@ -208,28 +229,23 @@ export default function RepositoryAnalyzerWorkspace() {
                     role="alert"
                     tabIndex={-1}
                     data-testid="analyzer-workspace-error"
-                    className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 shadow-sm outline-none animate-in fade-in duration-200"
+                    className={ERROR_NOTE}
                 >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-start gap-3">
-                            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
+                            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--primary)]" aria-hidden />
                             <div className="space-y-1">
-                                <h4 className="text-sm font-bold text-rose-900 dark:text-rose-200">
+                                <h4 className="text-[14px] font-semibold text-[var(--foreground)]">
                                     Analysis Could Not Complete
                                 </h4>
-                                <p className="text-xs text-rose-700 dark:text-rose-300">
+                                <p className="text-[13px] leading-[19px] text-[var(--foreground)]">
                                     {error}
                                 </p>
                             </div>
                         </div>
-                        <button
-                            type="button"
-                            onClick={startAnalysis}
-                            disabled={isAnalyzing || selectedDomains.length === 0}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-700 disabled:opacity-50"
-                        >
+                        <Button size="sm" onClick={startAnalysis} disabled={isAnalyzing || selectedDomains.length === 0}>
                             Retry Analysis
-                        </button>
+                        </Button>
                     </div>
                 </div>
             )}
@@ -238,37 +254,34 @@ export default function RepositoryAnalyzerWorkspace() {
             {/* 3. Scoping & Analysis Grid */}
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
                 {/* Left Column: Scope & Exclusion Controls (2 cols) */}
-                <div className="space-y-6 lg:col-span-2">
+                <div className="min-w-0 space-y-6 lg:col-span-2">
                     {/* Presets & Custom Exclusions */}
-                    <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm space-y-6">
-                        <div className="flex items-center justify-between border-b border-[color:var(--border)] pb-4">
+                    <div className={`${PANEL} space-y-6`}>
+                        <div className={`flex flex-wrap items-center justify-between gap-2 ${SECTION_BAR}`}>
                             <div className="flex items-center gap-2">
-                                <Filter size={18} className="text-[var(--primary)]" />
-                                <h3 className="text-base font-bold text-[color:var(--foreground)]">
+                                <Filter size={18} className="text-[var(--muted)]" aria-hidden />
+                                <h3 className={HEADING}>
                                     Exclusion Hierarchy & Scope
                                 </h3>
                             </div>
-                            <span className="text-xs text-[color:var(--muted-foreground)]">
+                            <span className={EYEBROW}>
                                 5-Tier Deterministic Precedence
                             </span>
                         </div>
 
                         {/* Mandatory Security Rules (Tier 1) */}
-                        <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4 space-y-2">
-                            <div className="flex items-center gap-2 text-xs font-bold text-amber-600 dark:text-amber-400">
-                                <Lock size={14} />
+                        <div className={`${WARNING_NOTE} space-y-2`}>
+                            <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--foreground)]">
+                                <Lock size={14} className="text-[var(--warning)]" aria-hidden />
                                 <span>Mandatory Security Exclusions (Non-overridable)</span>
                             </div>
-                            <p className="text-[11px] text-[color:var(--muted-foreground)]">
+                            <p className="text-[13px] leading-[19px] text-[var(--muted)]">
                                 Private certificates, keys, SSH credentials, and production secret env files are permanently excluded to protect sensitive data.
                             </p>
                             <div className="flex flex-wrap gap-1.5 pt-1">
                                 {MANDATORY_SECURITY_PATTERNS.slice(0, 5).map((p) => (
-                                    <span
-                                        key={p}
-                                        className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono font-medium text-amber-700 dark:text-amber-300"
-                                    >
-                                        <Lock size={10} />
+                                    <span key={p} className={TOKEN_CHIP}>
+                                        <Lock size={11} className="text-[var(--muted)]" aria-hidden />
                                         {p}
                                     </span>
                                 ))}
@@ -277,7 +290,7 @@ export default function RepositoryAnalyzerWorkspace() {
 
                         {/* Standard Presets (Tier 5) */}
                         <div className="space-y-3">
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted-foreground)]">
+                            <h4 className={EYEBROW}>
                                 Standard Presets
                             </h4>
                             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -288,21 +301,17 @@ export default function RepositoryAnalyzerWorkspace() {
                                             key={preset.id}
                                             type="button"
                                             onClick={() => togglePreset(preset.id)}
-                                            className={`flex items-center justify-between rounded-xl border p-3 text-left transition ${
-                                                isChecked
-                                                    ? "border-[var(--primary)]/40 bg-[var(--primary)]/5 text-[color:var(--foreground)]"
-                                                    : "border-[color:var(--border)] bg-[var(--background)] text-[color:var(--muted-foreground)] hover:border-[color:var(--border)]/80"
-                                            }`}
+                                            className={`${optionClass(isChecked)} flex items-center justify-between p-3`}
                                         >
-                                            <span className="text-xs font-semibold">{preset.label}</span>
+                                            <span className="text-[13px] font-semibold">{preset.label}</span>
                                             <div
-                                                className={`flex h-4 w-4 items-center justify-center rounded ${
+                                                className={`flex h-4 w-4 items-center justify-center rounded-[var(--radius-press)] border ${
                                                     isChecked
-                                                        ? "bg-[var(--primary)] text-white"
-                                                        : "border border-[color:var(--border)]"
+                                                        ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--background)]"
+                                                        : "border-[var(--outline-strong)] bg-[var(--surface)]"
                                                 }`}
                                             >
-                                                {isChecked && <Check size={12} />}
+                                                {isChecked && <Check size={12} aria-hidden />}
                                             </div>
                                         </button>
                                     );
@@ -313,68 +322,60 @@ export default function RepositoryAnalyzerWorkspace() {
                         {/* Custom Exclusion Patterns (Tier 3) */}
                         <div className="space-y-3 pt-2">
                             <div className="flex items-center justify-between">
-                                <h4 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted-foreground)]">
+                                <h4 className={EYEBROW}>
                                     Custom Exclusion Patterns
                                 </h4>
                                 {!isAddingPattern && (
                                     <button
                                         type="button"
                                         onClick={() => setIsAddingPattern(true)}
-                                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline"
+                                        className={TEXT_ACTION}
                                     >
-                                        <Plus size={14} />
+                                        <Plus size={14} aria-hidden />
                                         Add Pattern
                                     </button>
                                 )}
                             </div>
 
                             {isAddingPattern && (
-                                <form onSubmit={handleAddPattern} className="flex gap-2">
-                                    <input
+                                <form onSubmit={handleAddPattern} className="flex flex-wrap gap-2">
+                                    <Input
                                         type="text"
                                         value={customPatternInput}
                                         onChange={(e) => setCustomPatternInput(e.target.value)}
                                         placeholder="e.g. *.log, temp/**, docs/archive/**"
-                                        className="flex-1 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3 py-2 text-xs text-[color:var(--foreground)] focus:border-[var(--primary)] focus:outline-none"
+                                        className="min-w-0 flex-1 text-[13px]"
                                         autoFocus
                                     />
-                                    <button
-                                        type="submit"
-                                        className="rounded-xl bg-[var(--primary)] px-3 py-2 text-xs font-semibold text-white hover:brightness-105"
-                                    >
-                                        Add
-                                    </button>
-                                    <button
-                                        type="button"
+                                    <Button type="submit" size="sm">Add</Button>
+                                    <Button
+                                        variant="secondary"
+                                        size="sm"
                                         onClick={() => {
                                             setIsAddingPattern(false);
                                             setCustomPatternInput("");
                                         }}
-                                        className="rounded-xl border border-[color:var(--border)] px-3 py-2 text-xs font-semibold text-[color:var(--muted-foreground)]"
                                     >
                                         Cancel
-                                    </button>
+                                    </Button>
                                 </form>
                             )}
 
                             <div className="flex flex-wrap gap-2">
                                 {customPatterns.length === 0 ? (
-                                    <p className="text-xs text-[color:var(--muted-foreground)] italic">
+                                    <p className="text-[13px] italic text-[var(--muted)]">
                                         No custom exclusion patterns configured.
                                     </p>
                                 ) : (
                                     customPatterns.map((pat) => (
-                                        <span
-                                            key={pat}
-                                            className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] bg-[var(--background)] px-2.5 py-1 text-xs font-mono font-medium text-[color:var(--foreground)]"
-                                        >
+                                        <span key={pat} className={TOKEN_CHIP}>
                                             {pat}
                                             <button
                                                 type="button"
                                                 onClick={() => removeCustomPattern(pat)}
-                                                className="text-[color:var(--muted-foreground)] hover:text-red-500"
+                                                className={`${ROW_ICON_BUTTON} h-5 w-5`}
                                             >
-                                                <X size={12} />
+                                                <X size={12} aria-hidden />
                                             </button>
                                         </span>
                                     ))
@@ -384,69 +385,61 @@ export default function RepositoryAnalyzerWorkspace() {
 
                         {/* Force Includes (Tier 2) */}
                         <div className="space-y-3 pt-2">
-                            <div className="flex items-center justify-between">
-                                <h4 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted-foreground)]">
+                            <div className="flex items-center justify-between gap-2">
+                                <h4 className={EYEBROW}>
                                     Force Includes (Overrides Presets)
                                 </h4>
                                 {!isAddingForce && (
                                     <button
                                         type="button"
                                         onClick={() => setIsAddingForce(true)}
-                                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline"
+                                        className={TEXT_ACTION}
                                     >
-                                        <Plus size={14} />
+                                        <Plus size={14} aria-hidden />
                                         Force Include File
                                     </button>
                                 )}
                             </div>
 
                             {isAddingForce && (
-                                <form onSubmit={handleAddForce} className="flex gap-2">
-                                    <input
+                                <form onSubmit={handleAddForce} className="flex flex-wrap gap-2">
+                                    <Input
                                         type="text"
                                         value={forceIncludeInput}
                                         onChange={(e) => setForceIncludeInput(e.target.value)}
                                         placeholder="e.g. dist/bundle.js, vendor/custom.go"
-                                        className="flex-1 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3 py-2 text-xs text-[color:var(--foreground)] focus:border-[var(--primary)] focus:outline-none"
+                                        className="min-w-0 flex-1 text-[13px]"
                                         autoFocus
                                     />
-                                    <button
-                                        type="submit"
-                                        className="rounded-xl bg-[var(--primary)] px-3 py-2 text-xs font-semibold text-white hover:brightness-105"
-                                    >
-                                        Include
-                                    </button>
-                                    <button
-                                        type="button"
+                                    <Button type="submit" size="sm">Include</Button>
+                                    <Button
+                                        variant="secondary"
+                                        size="sm"
                                         onClick={() => {
                                             setIsAddingForce(false);
                                             setForceIncludeInput("");
                                         }}
-                                        className="rounded-xl border border-[color:var(--border)] px-3 py-2 text-xs font-semibold text-[color:var(--muted-foreground)]"
                                     >
                                         Cancel
-                                    </button>
+                                    </Button>
                                 </form>
                             )}
 
                             <div className="flex flex-wrap gap-2">
                                 {forceIncludes.length === 0 ? (
-                                    <p className="text-xs text-[color:var(--muted-foreground)] italic">
+                                    <p className="text-[13px] italic text-[var(--muted)]">
                                         No force-included files configured.
                                     </p>
                                 ) : (
                                     forceIncludes.map((pat) => (
-                                        <span
-                                            key={pat}
-                                            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-xs font-mono font-medium text-blue-600 dark:text-blue-400"
-                                        >
+                                        <span key={pat} className={`${TOKEN_CHIP} border-[var(--info)]`}>
                                             {pat}
                                             <button
                                                 type="button"
                                                 onClick={() => removeForceInclude(pat)}
-                                                className="text-blue-500 hover:text-red-500"
+                                                className={`${ROW_ICON_BUTTON} h-5 w-5`}
                                             >
-                                                <X size={12} />
+                                                <X size={12} aria-hidden />
                                             </button>
                                         </span>
                                     ))
@@ -456,13 +449,13 @@ export default function RepositoryAnalyzerWorkspace() {
                     </div>
 
                     {/* Target Documentation Domains (8 Domains) */}
-                    <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm space-y-4">
-                        <div className="flex items-center justify-between border-b border-[color:var(--border)] pb-4">
+                    <div className={`${PANEL} space-y-4`}>
+                        <div className={`flex flex-wrap items-center justify-between gap-2 ${SECTION_BAR}`}>
                             <div>
-                                <h3 className="text-base font-bold text-[color:var(--foreground)]">
+                                <h3 className={HEADING}>
                                     Target Documentation Domains
                                 </h3>
-                                <p className="text-xs text-[color:var(--muted-foreground)]">
+                                <p className="text-[13px] text-[var(--muted)]">
                                     Select which domains to extract and document
                                 </p>
                             </div>
@@ -470,15 +463,15 @@ export default function RepositoryAnalyzerWorkspace() {
                                 <button
                                     type="button"
                                     onClick={selectAllDomains}
-                                    className="text-xs font-semibold text-[var(--primary)] hover:underline"
+                                    className={TEXT_ACTION}
                                 >
                                     Select All
                                 </button>
-                                <span className="text-[color:var(--border)]">•</span>
+                                <span className="text-[var(--muted)]" aria-hidden="true">•</span>
                                 <button
                                     type="button"
                                     onClick={clearDomains}
-                                    className="text-xs font-semibold text-[color:var(--muted-foreground)] hover:underline"
+                                    className={TEXT_ACTION_MUTED}
                                 >
                                     Clear
                                 </button>
@@ -493,23 +486,19 @@ export default function RepositoryAnalyzerWorkspace() {
                                         key={report.id}
                                         type="button"
                                         onClick={() => toggleDomain(report.id)}
-                                        className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
-                                            isSelected
-                                                ? "border-[var(--primary)]/40 bg-[var(--primary)]/5 text-[color:var(--foreground)] shadow-xs"
-                                                : "border-[color:var(--border)] bg-[var(--background)] text-[color:var(--muted-foreground)] opacity-70 hover:opacity-100"
-                                        }`}
+                                        className={`${optionClass(isSelected)} flex items-start gap-3 p-4`}
                                     >
                                         <div className="mt-0.5">{reportIcons[report.id]}</div>
                                         <div className="flex-1">
-                                            <div className="flex items-center justify-between">
-                                                <h4 className="text-xs font-bold">{report.title}</h4>
+                                            <div className="flex items-center justify-between gap-2">
+                                                <h4 className="text-[14px] font-semibold">{report.title}</h4>
                                                 {isSelected ? (
-                                                    <CheckSquare size={16} className="text-[var(--primary)]" />
+                                                    <CheckSquare size={16} className="shrink-0 text-[var(--foreground)]" aria-hidden />
                                                 ) : (
-                                                    <Square size={16} className="text-[color:var(--muted-foreground)]" />
+                                                    <Square size={16} className="shrink-0 text-[var(--muted)]" aria-hidden />
                                                 )}
                                             </div>
-                                            <p className="mt-1 text-[11px] text-[color:var(--muted-foreground)]">
+                                            <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">
                                                 {report.description}
                                             </p>
                                         </div>
@@ -521,118 +510,109 @@ export default function RepositoryAnalyzerWorkspace() {
                 </div>
 
                 {/* Right Column: Scoping Metrics & Analysis Launcher (1 col) */}
-                <div className="space-y-6">
+                <div className="min-w-0 space-y-6">
                     {/* Scoping Summary Card */}
-                    <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm space-y-5">
-                        <h3 className="text-base font-bold text-[color:var(--foreground)] border-b border-[color:var(--border)] pb-3">
+                    <div className={`${PANEL} space-y-5`}>
+                        <h3 className={`${HEADING} ${SECTION_BAR}`}>
                             Scoping Summary
                         </h3>
 
                         {totalFiles > 0 ? (
                         <div className="grid grid-cols-3 gap-2">
-                            <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-2.5 text-center">
-                                <p className="text-[9px] font-semibold uppercase tracking-wider text-[color:var(--muted-foreground)]">
+                            <div className={`${INSET} p-2.5 text-center`}>
+                                <p className={EYEBROW}>
                                     Total
                                 </p>
-                                <p className="mt-1 text-lg font-extrabold text-[color:var(--foreground)]">
+                                <p className={STAT_VALUE}>
                                     {totalFiles > 0 ? totalFiles : "—"}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-2.5 text-center">
-                                <p className="text-[9px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                            <div className={`${INSET} p-2.5 text-center`}>
+                                <p className={`flex items-center justify-center gap-1.5 ${EYEBROW}`}>
+                                    <StatusDot tone="success" />
                                     Included
                                 </p>
-                                <p className="mt-1 text-lg font-extrabold text-emerald-600 dark:text-emerald-400">
+                                <p className={STAT_VALUE}>
                                     {includedFiles > 0 ? includedFiles : "—"}
                                 </p>
                             </div>
-                            <div className="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-2.5 text-center">
-                                <p className="text-[9px] font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                            <div className={`${INSET} p-2.5 text-center`}>
+                                <p className={`flex items-center justify-center gap-1.5 ${EYEBROW}`}>
+                                    <StatusDot tone="neutral" />
                                     Excluded
                                 </p>
-                                <p className="mt-1 text-lg font-extrabold text-rose-600 dark:text-rose-400">
+                                <p className={STAT_VALUE}>
                                     {excludedFiles > 0 ? excludedFiles : "—"}
                                 </p>
                             </div>
                         </div>
                         ) : (
-                            <p className="text-xs text-[color:var(--muted-foreground)]">
+                            <p className="text-[13px] leading-[19px] text-[var(--muted)]">
                                 File counts appear after the analysis runs.
                             </p>
                         )}
 
                         {scope?.scopeHash && (
-                            <div className="rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-3 space-y-1">
-                                <p className="text-[10px] font-semibold uppercase tracking-wider text-[color:var(--muted-foreground)]">
+                            <div className={`${INSET} space-y-1 p-3`}>
+                                <p className={EYEBROW}>
                                     Scope Hash
                                 </p>
-                                <p className="font-mono text-[11px] text-[color:var(--foreground)] truncate">
+                                <p className="truncate font-mono text-[12px] text-[var(--foreground)]">
                                     {scope.scopeHash}
                                 </p>
                             </div>
                         )}
 
                         {/* AI Architecture Synthesis Consent Card */}
-                        <div className="rounded-2xl border border-violet-500/30 bg-violet-500/[0.04] p-4 space-y-3">
+                        <div className={`${INSET} space-y-3 p-4`}>
                             <div className="flex items-start justify-between gap-2">
                                 <div className="flex items-center gap-2.5">
-                                    <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400">
-                                        <Sparkles size={16} />
+                                    <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] text-[var(--foreground)]">
+                                        <Sparkles size={16} aria-hidden />
                                     </div>
                                     <div>
-                                        <p className="text-xs font-bold text-[color:var(--foreground)]">
+                                        <p className="text-[13px] font-semibold text-[var(--foreground)]">
                                             AI Architecture Synthesis
                                         </p>
-                                        <p className="text-[10px] text-[color:var(--muted-foreground)]">
+                                        <p className="text-[12px] text-[var(--muted)]">
                                             Powered by Google Gemini
                                         </p>
                                     </div>
                                 </div>
-                                <label className="relative inline-flex cursor-pointer items-center">
+                                <label className="inline-flex cursor-pointer items-center">
                                     <input
                                         type="checkbox"
                                         checked={enableAi}
                                         onChange={toggleEnableAi}
-                                        className="peer sr-only"
+                                        className="h-5 w-5 cursor-pointer accent-[var(--primary)]"
                                     />
-                                    <div className="peer h-5 w-9 rounded-full bg-gray-300 dark:bg-gray-700 after:absolute after:top-[2px] after:left-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-violet-600 peer-checked:after:translate-x-full peer-focus:outline-hidden" />
                                 </label>
                             </div>
 
-                            <p className="text-[11px] leading-relaxed text-[color:var(--muted-foreground)]">
+                            <p className="text-[13px] leading-[19px] text-[var(--muted)]">
                                 {enableAi
                                     ? "Enabled: Sends only sanitized metadata and deterministic fact projections (never raw source code or secrets) to Gemini to generate high-level architectural explanations."
                                     : "Disabled (Default): Analysis runs purely deterministically using local AST parsers and graph engines without external AI calls."}
                             </p>
 
                             {enableAi && (
-                                <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md">
-                                    <ShieldCheck size={12} />
-                                    <span>Closed-World Grounding • Fact-ID Whitelisted</span>
-                                </div>
+                                <Badge variant="info" icon={<ShieldCheck size={14} aria-hidden />} className="normal-case tracking-normal text-[12px]">
+                                    Closed-World Grounding • Fact-ID Whitelisted
+                                </Badge>
                             )}
                         </div>
 
                         <div className="space-y-3 pt-2">
-                            <button
-                                type="button"
+                            <Button
+                                size="lg"
+                                className="w-full"
                                 onClick={startAnalysis}
                                 disabled={isAnalyzing || selectedDomains.length === 0}
-                                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--primary)] py-3.5 text-sm font-bold text-white shadow-md transition hover:brightness-105 disabled:opacity-50"
+                                iconRight={isAnalyzing ? undefined : <ArrowRight size={16} aria-hidden />}
                             >
-                                {isAnalyzing ? (
-                                    <>
-                                        <Loader2 size={18} className="animate-spin" />
-                                        Analyzing Repository...
-                                    </>
-                                ) : (
-                                    <>
-                                        Start Full Analysis
-                                        <ArrowRight size={16} />
-                                    </>
-                                )}
-                            </button>
-                            <p className="text-center text-[11px] text-[color:var(--muted-foreground)]">
+                                {isAnalyzing ? "Analyzing Repository..." : "Start Full Analysis"}
+                            </Button>
+                            <p className="text-center text-[13px] leading-[19px] text-[var(--muted)]">
                                 Pure static analysis. Zero code or script execution.
                             </p>
                         </div>
@@ -642,41 +622,24 @@ export default function RepositoryAnalyzerWorkspace() {
 
             {/* 4. Live Progress Modal / Overlay during Analysis */}
             {isAnalyzing && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-                    <div className="w-full max-w-md rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-2xl space-y-6">
-                        <div className="flex items-center gap-3">
-                            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary)]/10 text-[var(--primary)]">
-                                <Loader2 size={20} className="animate-spin" />
-                            </div>
-                            <div>
-                                <h4 className="text-base font-bold text-[color:var(--foreground)]">
-                                    Analyzing Repository
-                                </h4>
-                                <p className="text-xs text-[color:var(--muted-foreground)]">
-                                    {progress?.status || "QUEUED"}
-                                </p>
-                            </div>
+                <div className={`${DIALOG_BACKDROP} z-50 flex items-center justify-center p-4`}>
+                    <div className={`${DIALOG_SURFACE} w-full max-w-md space-y-6 p-6`}>
+                        <div>
+                            <h4 className={HEADING}>
+                                Analyzing Repository
+                            </h4>
+                            <p className={`mt-1 ${EYEBROW}`}>
+                                {progress?.status || "QUEUED"}
+                            </p>
                         </div>
 
-                        {/* Progress Bar */}
-                        <div className="space-y-2">
-                            <div className="flex justify-between text-xs font-semibold">
-                                <span className="text-[color:var(--foreground)]">
-                                    {progress?.stageMessage || "Initializing analysis pipeline..."}
-                                </span>
-                                <span className="text-[var(--primary)] font-bold">
-                                    {progress?.progressPercent || 0}%
-                                </span>
-                            </div>
-                            <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--accent)]">
-                                <div
-                                    className="h-full bg-[var(--primary)] transition-all duration-300 ease-out"
-                                    style={{ width: `${progress?.progressPercent || 5}%` }}
-                                />
-                            </div>
-                        </div>
+                        {/* Progress (Roller) */}
+                        <Roller
+                            value={progress?.progressPercent || 0}
+                            label={progress?.stageMessage || "Initializing analysis pipeline..."}
+                        />
 
-                        <p className="text-[11px] text-[color:var(--muted-foreground)] text-center">
+                        <p className="text-center text-[13px] leading-[19px] text-[var(--muted)]">
                             Scanning manifests, extracting AST facts, and validating technology evidence.
                         </p>
                     </div>
@@ -685,30 +648,21 @@ export default function RepositoryAnalyzerWorkspace() {
 
             {/* 5. Deep Intelligence Explorers (Wave 2) */}
             {result && (
-                <div className="space-y-6 pt-8 border-t border-[color:var(--border)]">
+                <div className="space-y-6 border-t border-[var(--ink)] pt-8">
                     <RepositoryAnalyzerNotes warnings={result.warnings} />
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div>
-                            <h3 className="text-xl font-bold text-[color:var(--foreground)]">Intelligence Explorers</h3>
-                            <p className="text-sm text-[color:var(--muted-foreground)]">Explore architectural insights, dependencies, and hotspots.</p>
+                            <h3 className="font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">Intelligence Explorers</h3>
+                            <p className="text-[14px] text-[var(--muted)]">Explore architectural insights, dependencies, and hotspots.</p>
                         </div>
-                        <div className="flex bg-[var(--card)] border border-[color:var(--border)] rounded-lg p-1">
-                            <button
-                                onClick={() => setActiveExplorerTab("hotspot")}
-                                className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${activeExplorerTab === "hotspot" ? "bg-[var(--primary)] text-white shadow" : "text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)]"}`}
-                            >
+                        <div className={TAB_STRIP}>
+                            <button onClick={() => setActiveExplorerTab("hotspot")} className={tabClass(activeExplorerTab === "hotspot")}>
                                 Hotspots
                             </button>
-                            <button
-                                onClick={() => setActiveExplorerTab("flow")}
-                                className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${activeExplorerTab === "flow" ? "bg-[var(--primary)] text-white shadow" : "text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)]"}`}
-                            >
+                            <button onClick={() => setActiveExplorerTab("flow")} className={tabClass(activeExplorerTab === "flow")}>
                                 Execution Flow
                             </button>
-                            <button
-                                onClick={() => setActiveExplorerTab("impact")}
-                                className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${activeExplorerTab === "impact" ? "bg-[var(--primary)] text-white shadow" : "text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)]"}`}
-                            >
+                            <button onClick={() => setActiveExplorerTab("impact")} className={tabClass(activeExplorerTab === "impact")}>
                                 Blast Radius
                             </button>
                         </div>
