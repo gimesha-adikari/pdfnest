@@ -15,14 +15,14 @@ export default function RestoreCloudPreviewDialog({
 
     return (
         <>
-            <div className="fixed inset-0 z-[220] bg-black/60" />
+            <div className="fixed inset-0 z-[220] bg-[var(--ink)]/50" />
             <div className="fixed inset-0 z-[221] flex items-center justify-center p-4">
                 <section
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby="studio-restore-preview-title"
                     aria-busy={inspecting}
-                    className="w-full max-w-xl rounded-3xl bg-[var(--card)] p-7 shadow-2xl"
+                    className="w-full max-w-xl rounded-[var(--radius-press)] bg-[var(--surface)] p-7 "
                 >
                     <h2 id="studio-restore-preview-title" className="text-xl font-bold">
                         {inspecting
@@ -53,7 +53,7 @@ export default function RestoreCloudPreviewDialog({
                         <button
                             type="button"
                             onClick={onCancel}
-                            className="rounded-xl border border-[color:var(--border)] px-5 py-2 text-sm font-medium"
+                            className="rounded-[var(--radius-press)] border border-[color:var(--outline)] px-5 py-2 text-sm font-medium"
                         >
                             Cancel
                         </button>
@@ -61,7 +61,7 @@ export default function RestoreCloudPreviewDialog({
                             <button
                                 type="button"
                                 onClick={onAuthorize}
-                                className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white"
+                                className="rounded-[var(--radius-press)] bg-[var(--primary-container)] px-5 py-2 text-sm font-semibold text-[var(--accent-foreground)]"
                             >
                                 Authorize Cloud preview
                             </button>

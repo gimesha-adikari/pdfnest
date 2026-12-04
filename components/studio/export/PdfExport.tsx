@@ -57,21 +57,21 @@ export default function PdfExport({ file, onExportedFile }: StudioExportProps) {
 
     return (
         <div className="space-y-4">
-            <div className="flex items-start justify-between gap-3 rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/40 p-4">
+            <div className="flex items-start justify-between gap-3 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[color:var(--background)]/40 p-4">
                 <div>
                     <p className="text-sm font-semibold text-[color:var(--foreground)]">PDF</p>
                     <p className="mt-1 text-xs text-[color:var(--muted)]">
                         Download the edited document as a PDF.
                     </p>
                 </div>
-                <FileText size={32} className="text-indigo-500" />
+                <FileText size={32} className="text-[var(--foreground)]" />
             </div>
 
             <button
                 type="button"
                 onClick={handleExport}
                 disabled={isProcessing}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
             >
                 <Download size={16} />
                 {isProcessing ? "Exporting..." : "Export PDF"}

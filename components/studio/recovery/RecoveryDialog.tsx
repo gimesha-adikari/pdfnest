@@ -17,10 +17,10 @@ export default function RecoveryDialog({
 
     return (
         <>
-            <div className="fixed inset-0 z-[200] bg-black/60" />
+            <div className="fixed inset-0 z-[200] bg-[var(--ink)]/50" />
 
             <div className="fixed inset-0 z-[201] flex items-center justify-center">
-                <div className="w-full max-w-md rounded-3xl bg-[var(--card)] p-8 shadow-2xl">
+                <div className="w-full max-w-md rounded-[var(--radius-press)] bg-[var(--surface)] p-8 ">
 
                     <h2 className="text-xl font-bold">
                         Resume previous session?
@@ -31,7 +31,7 @@ export default function RecoveryDialog({
                     </p>
 
                     {message && (
-                        <p role="status" className="mt-3 text-sm text-amber-700 dark:text-amber-300">
+                        <p role="status" className="mt-3 text-sm text-[var(--foreground)] ">
                             {message}
                         </p>
                     )}
@@ -40,14 +40,14 @@ export default function RecoveryDialog({
 
                         <button
                             onClick={onDiscard}
-                            className="rounded-xl border px-5 py-2"
+                            className="rounded-[var(--radius-press)] border px-5 py-2"
                         >
                             Discard
                         </button>
 
                         <button
                             onClick={onResume}
-                            className="rounded-xl bg-indigo-600 px-5 py-2 font-semibold text-white"
+                            className="rounded-[var(--radius-press)] bg-[var(--primary-container)] px-5 py-2 font-semibold text-[var(--accent-foreground)]"
                         >
                             Resume
                         </button>

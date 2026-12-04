@@ -5,14 +5,14 @@ import { MonitorSmartphone } from "lucide-react";
 export default function StudioMobileNotice() {
     return (
         <div className="mb-4 lg:hidden">
-            <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4">
+            <div className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-4">
                 <div className="flex items-start gap-3">
-                    <div className="rounded-xl bg-amber-500/15 p-2 text-amber-500">
+                    <div className="rounded-[var(--radius-press)] bg-[var(--warning-subtle)] p-2 text-[var(--warning-text)]">
                         <MonitorSmartphone size={20} />
                     </div>
 
                     <div>
-                        <h3 className="font-semibold text-amber-400">
+                        <h3 className="font-semibold text-[var(--warning-text)]">
                             Desktop Recommended
                         </h3>
 

@@ -15,7 +15,7 @@ export default function StudioWelcome({
                                           errorMessage,
                                       }: StudioWelcomeProps) {
     return (
-        <div className="w-full rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm">
+        <div className="w-full rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] p-6 ">
             <PdfUploader
                 onFilesAccepted={onFilesAccepted}
                 onFilesSelected={onFilesSelected}
@@ -26,7 +26,7 @@ export default function StudioWelcome({
             />
 
             {errorMessage && (
-                <p className="mt-4 text-sm text-red-500">
+                <p className="mt-4 text-sm text-[var(--error)]">
                     {errorMessage}
                 </p>
             )}

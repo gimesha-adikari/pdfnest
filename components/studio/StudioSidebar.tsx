@@ -49,11 +49,11 @@ export default function StudioSidebar({
                 isSidebarOpen ? "w-[360px]" : "w-[72px]"
             }`}
         >
-            <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-4 shadow-sm">
+            <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] p-4 ">
 
                 {/* Header */}
 
-                <div className="flex items-center justify-between border-b border-[color:var(--border)] pb-3">
+                <div className="flex items-center justify-between border-b border-[color:var(--outline)] pb-3">
 
                     {isSidebarOpen ? (
                         <div className="min-w-0">
@@ -66,7 +66,7 @@ export default function StudioSidebar({
                             </p>
                         </div>
                     ) : (
-                        <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[color:var(--border)] bg-[var(--background)]">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)]">
                             <FileText size={16} />
                         </div>
                     )}
@@ -74,7 +74,7 @@ export default function StudioSidebar({
                     <button
                         type="button"
                         onClick={onToggleSidebar}
-                        className="rounded-xl p-2 text-[color:var(--muted)] transition hover:bg-[var(--background)] hover:text-[color:var(--foreground)]"
+                        className="rounded-[var(--radius-press)] p-2 text-[color:var(--muted)] transition hover:bg-[var(--background)] hover:text-[color:var(--foreground)]"
                     >
                         {isSidebarOpen ? (
                             <X size={16} />
@@ -90,13 +90,13 @@ export default function StudioSidebar({
                 <button
                     type="button"
                     onClick={onUploadClick}
-                    className={`mt-4 flex w-full items-center gap-3 rounded-2xl border border-[color:var(--border)] bg-[var(--background)]/50 p-3 text-left transition hover:bg-[var(--card)] ${
+                    className={`mt-4 flex w-full items-center gap-3 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)]/50 p-3 text-left transition hover:bg-[var(--surface)] ${
                         isSidebarOpen
                             ? ""
                             : "justify-center"
                     }`}
                 >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-press)] bg-[var(--accent-subtle)] text-[var(--foreground)]">
                         <Upload size={16} />
                     </div>
 
@@ -149,17 +149,17 @@ export default function StudioSidebar({
                                 type="button"
                                 onClick={() => onPageSelect(index)}
                                 title={`Page ${index + 1}`}
-                                className={`mb-2 flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition ${
+                                className={`mb-2 flex w-full items-center gap-3 rounded-[var(--radius-press)] border p-3 text-left transition ${
                                     active
-                                        ? "border-indigo-500 bg-indigo-500/5"
-                                        : "border-[color:var(--border)] bg-[var(--background)]/40 hover:bg-[var(--card)]"
+                                        ? "border-[var(--ink)] bg-[var(--container)]"
+                                        : "border-[color:var(--outline)] bg-[var(--background)]/40 hover:bg-[var(--surface)]"
                                 } ${
                                     isSidebarOpen
                                         ? ""
                                         : "justify-center"
                                 }`}
                             >
-                                <div className="flex h-11 w-9 shrink-0 items-center justify-center rounded-lg border border-[color:var(--border)] bg-[var(--card)] text-[10px] font-bold text-[color:var(--muted)]">
+                                <div className="flex h-11 w-9 shrink-0 items-center justify-center rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] text-[11px] font-bold text-[color:var(--muted)]">
                                     {page.pageNumber}
                                 </div>
 

@@ -48,7 +48,7 @@ export default function HeaderDropdown({
         >
             <button
                 type="button"
-                className="rounded-xl px-3 py-2 text-sm font-semibold hover:bg-[color:var(--border)]/30"
+                className="rounded-[var(--radius-press)] px-3 py-2 text-sm font-semibold hover:bg-[color:var(--outline)]/30"
             >
                 {title}
                 <ChevronDown
@@ -60,7 +60,7 @@ export default function HeaderDropdown({
             </button>
 
             <div
-                className={`absolute left-0 top-full mt-2 ${width} rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-2 shadow-2xl transition-all duration-150 ${
+                className={`absolute left-0 top-full mt-2 ${width} rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] p-2 transition-all duration-150 ${
                     open
                         ? "visible translate-y-0 opacity-100"
                         : "pointer-events-none invisible -translate-y-2 opacity-0"
