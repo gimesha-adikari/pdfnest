@@ -74,25 +74,25 @@ Counts BEFORE migration (same regex inventory as batch A). `document-extraction-
 
 | Tool | Category | Workspace file | indigo/violet/purple | hard-coded colour | hex/rgb | gradient | <11px | raw button | native field | dark: colour | own progress | Shared sub-components | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| pdf-to-images | convert | components/tools/PdfToImagesWorkspace.tsx | 5 | 7 | 0 | 0 | 0 | 1 | 1 | 2 | 1 | - | todo |
-| pdf-to-text | convert | components/tools/PdfToTextWorkspace.tsx | 8 | 20 | 0 | 0 | 0 | 6 | 1 | 4 | 17 | - | todo |
-| ocr-text-v2 | convert | components/tools/OcrTextV2Workspace.tsx | 32 | 21 | 0 | 0 | 1 | 12 | 0 | 3 | 15 | OcrLanguagePicker, OcrLimitsNotice | todo |
-| document-extraction-v2 | convert | components/tools/StructuredDocumentV2Workspace.tsx | 20 | 18 | 0 | 0 | 0 | 11 | 0 | 1 | 8 | MarkdownPreview, MarkdownView, OcrLanguagePicker | todo |
-| pdf-to-markdown-v2 | convert | components/tools/StructuredDocumentV2Workspace.tsx | 20 | 18 | 0 | 0 | 0 | 11 | 0 | 1 | 8 | MarkdownPreview, MarkdownView, OcrLanguagePicker | todo |
-| pdf-to-excel | convert | components/tools/PdfToExcelWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeConverter | todo |
-| pdf-to-word | convert | components/tools/PdfToWordWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeConverter | todo |
-| pdf-to-powerpoint | convert | components/tools/PdfToPowerPointWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeConverter | todo |
-| pdf-to-markdown | convert | components/tools/PdfToMarkdownWorkspace.tsx | 18 | 34 | 0 | 2 | 0 | 5 | 1 | 1 | 6 | - | todo |
-| extract-pdf-images | convert | components/tools/ExtractPdfImagesWorkspace.tsx | 0 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | - | todo |
-| images-to-pdf | create | components/tools/ImagesToPdfWorkspace.tsx | 23 | 46 | 4 | 1 | 10 | 10 | 7 | 12 | 0 | - | todo |
-| image-to-searchable-pdf | create | components/tools/ImageToTextPdfWorkspace.tsx | 16 | 21 | 0 | 0 | 5 | 10 | 3 | 3 | 22 | - | todo |
-| searchable-pdf-v2 | create | components/tools/SearchablePdfV2Workspace.tsx | 24 | 15 | 0 | 0 | 0 | 13 | 0 | 0 | 14 | OcrLanguagePicker, OcrLimitsNotice | todo |
-| word-to-pdf | create | components/tools/WordToPdfWorkspace.tsx | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | - | todo |
-| excel-to-pdf | create | components/tools/ExcelToPdfWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeToPdfConverter | todo |
-| powerpoint-to-pdf | create | components/tools/PowerPointToPdfWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeToPdfConverter | todo |
-| url-to-pdf | create | components/tools/UrlToPdfWorkspace.tsx | 4 | 7 | 0 | 0 | 4 | 0 | 6 | 1 | 6 | - | todo |
-| markdown-to-pdf | create | components/tools/MarkdownToPdfWorkspace.tsx | 1 | 6 | 2 | 0 | 4 | 0 | 5 | 0 | 0 | - | todo |
-| code-to-pdf | create | components/tools/CodeToPdfWorkspace.tsx | 2 | 3 | 0 | 0 | 4 | 0 | 5 | 0 | 0 | - | todo |
+| pdf-to-images | convert | components/tools/PdfToImagesWorkspace.tsx | 5 | 7 | 0 | 0 | 0 | 1 | 1 | 2 | 1 | - | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
+| pdf-to-text | convert | components/tools/PdfToTextWorkspace.tsx | 8 | 20 | 0 | 0 | 0 | 6 | 1 | 4 | 17 | - | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 1, native 0, dark: 0 | done |
+| ocr-text-v2 | convert | components/tools/OcrTextV2Workspace.tsx | 32 | 21 | 0 | 0 | 1 | 12 | 0 | 3 | 15 | OcrLanguagePicker, OcrLimitsNotice | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 2, native 0, dark: 0 | done (own result view; job runs on worker) |
+| document-extraction-v2 | convert | components/tools/StructuredDocumentV2Workspace.tsx | 20 | 18 | 0 | 0 | 0 | 11 | 0 | 1 | 8 | MarkdownPreview, MarkdownView, OcrLanguagePicker | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 1, native 0, dark: 0 | done (own JSON result) |
+| pdf-to-markdown-v2 | convert | components/tools/StructuredDocumentV2Workspace.tsx | 20 | 18 | 0 | 0 | 0 | 11 | 0 | 1 | 8 | MarkdownPreview, MarkdownView, OcrLanguagePicker | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 1, native 0, dark: 0 | done (own Markdown result via MarkdownView) |
+| pdf-to-excel | convert | components/tools/PdfToExcelWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeConverter | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
+| pdf-to-word | convert | components/tools/PdfToWordWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeConverter | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
+| pdf-to-powerpoint | convert | components/tools/PdfToPowerPointWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeConverter | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
+| pdf-to-markdown | convert | components/tools/PdfToMarkdownWorkspace.tsx | 18 | 34 | 0 | 2 | 0 | 5 | 1 | 1 | 6 | - | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 1, native 0, dark: 0 | done |
+| extract-pdf-images | convert | components/tools/ExtractPdfImagesWorkspace.tsx | 0 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | - | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 0, native 1, dark: 0 | done |
+| images-to-pdf | create | components/tools/ImagesToPdfWorkspace.tsx | 23 | 46 | 4 | 1 | 10 | 10 | 7 | 12 | 0 | - | **after:** bridge 3, hard-coded 0, hex 4, gradient 1, <11px 0, raw button 2, native 3, dark: 0 | done (action completes with Receipt; layout-editor dot grid and default border value kept: content data) |
+| image-to-searchable-pdf | create | components/tools/ImageToTextPdfWorkspace.tsx | 16 | 21 | 0 | 0 | 5 | 10 | 3 | 3 | 22 | - | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 3, native 1, dark: 0 | done (action ran; result stays in place) |
+| searchable-pdf-v2 | create | components/tools/SearchablePdfV2Workspace.tsx | 24 | 15 | 0 | 0 | 0 | 13 | 0 | 0 | 14 | OcrLanguagePicker, OcrLimitsNotice | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 1, native 0, dark: 0 | done (own result; 1x1 fixtures fail OCR by design, real text image completes) |
+| word-to-pdf | create | components/tools/WordToPdfWorkspace.tsx | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | - | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
+| excel-to-pdf | create | components/tools/ExcelToPdfWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeToPdfConverter | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
+| powerpoint-to-pdf | create | components/tools/PowerPointToPdfWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeToPdfConverter | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
+| url-to-pdf | create | components/tools/UrlToPdfWorkspace.tsx | 4 | 7 | 0 | 0 | 4 | 0 | 6 | 1 | 6 | - | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done (upload form only; the action fetches an external URL and was not run) |
+| markdown-to-pdf | create | components/tools/MarkdownToPdfWorkspace.tsx | 1 | 6 | 2 | 0 | 4 | 0 | 5 | 0 | 0 | - | **after:** bridge 0, hard-coded 2, hex 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
+| code-to-pdf | create | components/tools/CodeToPdfWorkspace.tsx | 2 | 3 | 0 | 0 | 4 | 0 | 5 | 0 | 0 | - | **after:** bridge 0, hard-coded 0, hex 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
 
 Shared sub-components (before):
 
@@ -104,3 +104,11 @@ Shared sub-components (before):
 | components/markdown/MarkdownView.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | document-extraction-v2, pdf-to-markdown-v2 |
 | components/pdf/OfficeConverter.tsx | 4 | 7 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | pdf-to-excel, pdf-to-word, pdf-to-powerpoint |
 | components/pdf/OfficeToPdfConverter.tsx | 2 | 9 | 0 | 0 | 0 | 0 | 0 | 2 | 10 | excel-to-pdf, powerpoint-to-pdf |
+
+### Batch B result
+
+- Bridge-dependent utilities and text under 11px: 0 in all 19 workspaces and shared sub-components, except the items listed below.
+- `RollerBar` (visual-only roller bar, new export of `components/ui/Roller.tsx`) replaces the hand-built bars in OcrTextV2, StructuredDocumentV2 and SearchablePdfV2 so their own `role="progressbar"` wrappers, labels and aria values stay unchanged; PdfToMarkdown uses `Roller`.
+- Remaining "raw button": mode, language-chip, page-list and tab toggles with `aria-pressed`/`role` semantics, kept native with tokens. Remaining "native": checkbox, radio, range, colour inputs (`accent-color`).
+- Counts that stay non-zero on purpose: ImagesToPdf `#000000` default border value and the layout-editor dot grid (`currentColor` radial gradient) are content/editor data, not UI colour; the `progress` column is state naming.
+- Shared sub-components and what else uses them: `OcrLanguagePicker` and `OcrLimitsNotice` (also OcrAware markup workspaces, batch C), `MarkdownPreview`/`MarkdownView` (also the Analyzer, stage 5), `OfficeConverter`/`OfficeToPdfConverter` (only these tools).
