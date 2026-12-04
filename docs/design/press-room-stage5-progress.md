@@ -545,3 +545,108 @@ Scope: `components/tools/RepositoryAnalyzer*.tsx`, `components/tools/explorers/*
 | **Total** | | **317** | **281** | **0** | **1** | **197** | **63** | **10** | **65** | **99** | **0** |
 
 Known leftovers confirmed: the "DEVELOPER ARCHITECTURE ENGINE" chip was `--primary` text on `--surface-secondary` (container) at 4.14:1 in Paper; chips and badges built on `bg-[var(--primary)]/10` with `text-[var(--primary)]` measure 4.31:1; the explorer panels used palette colours (emerald, amber, rose, blue, purple, violet) with `dark:` pairs, one `bg-gradient-to-br` plus `backdrop-blur`, and `rounded-3xl/2xl/xl` shapes.
+
+
+## 5b.3 Inventory after migration
+
+Same regexes and scope as 5b.2 (plus the new shared `analyzerStyles.ts`, which holds class strings only and is also guarded). The 31 unlayered `.md-view` rules moved into `@layer components` (unlayered Analyzer rules 31 to 0). Totals before to after: bridge 317 to 0, palette colours 281 to 0, gradients 1 to 0, text under 11px 0 to 0 (the earlier count included `text-xs`, which is 12px, so it is not counted), `dark:` 65 to 0, opacity tints 99 to 0, opacity text 1 to 0, raw buttons 63 to 25 (the rest are `Button`/`IconButton`), native fields 10 to 5. The remaining raw buttons are aria-pressed toggles, option cards, tab-like buttons, text actions and row icon buttons, which stay native with tokens by owner decision. The remaining native fields are the native checkbox (accent-color), the hidden file inputs and the native select.
+
+| File | lines | bridge | palette | hex/rgb | gradient | <11px | raw button | native field | dark: | tint /N | opacity text |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| components/markdown/MarkdownPreview.tsx | 63 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| components/markdown/MarkdownView.tsx | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/tools/RepositoryAnalyzerArchitectureSummary.tsx | 217 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/tools/RepositoryAnalyzerDownload.tsx | 1088 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| components/tools/RepositoryAnalyzerNotes.tsx | 29 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/tools/RepositoryAnalyzerSourceSelector.tsx | 583 | 0 | 0 | 0 | 0 | 0 | 3 | 2 | 0 | 0 | 0 |
+| components/tools/RepositoryAnalyzerWorkspace.tsx | 681 | 0 | 0 | 0 | 0 | 0 | 11 | 1 | 0 | 0 | 0 |
+| components/tools/explorers/ArchitectureExplorer.tsx | 258 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| components/tools/explorers/DiagramsPanel.tsx | 114 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/tools/explorers/DocsPanel.tsx | 102 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| components/tools/explorers/EnvironmentTable.tsx | 141 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| components/tools/explorers/EvidenceExplorer.tsx | 144 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| components/tools/explorers/FlowExplorer.tsx | 132 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/tools/explorers/HotspotExplorer.tsx | 198 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/tools/explorers/ImpactExplorer.tsx | 183 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| components/tools/explorers/RepoBriefPanel.tsx | 100 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| components/tools/explorers/RepositoryMapExplorer.tsx | 118 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| **Total** | | **0** | **0** | **0** | **0** | **0** | **25** | **5** | **0** | **0** | **0** |
+
+## 5b.4 Decisions (derived values are marked)
+
+- **Result and explorer tabs** stay native buttons (no `role=tab`), because no aria change is allowed and `Tabs` would add `role=tab`/`aria-selected`. They use the nav-tab look from spec §8: label-lg, active primary text with a 2px primary underline (primary on surface 4.99 / 6.00), idle muted to ink on hover. The Rendered/Raw switch keeps its existing `role=tab` and uses the same look.
+- **Status badges (D)**: required = warning, optional = success, unknown = neutral; confidence CONFIRMED = success, STRONGLY INFERRED = info, WEAKLY INFERRED = warning; grades A success, B info, C warning, D and below error; recommendation priority high = warning, medium = info, low = neutral; security severity CRITICAL/HIGH = error, MEDIUM = warning, other = info. Every badge has an icon and its label, and text is ink. HTTP method chips are neutral `code` badges (colour never carried meaning).
+- **Selected option cards and chips**: container fill with an ink border (stage 5a convention).
+- **AI synthesis switch**: native checkbox with `accent-color`.
+- **Progress**: the scoping overlay uses `Roller` with the existing stage message; form submission shows a `Roller` under the button. Button labels keep their existing copy.
+- **Diagram panel (D)**: the generated SVG arrives as an `<img>` data URI with fixed colours, so it always sits on a `--page-paper` sheet (white in both themes) with a 1px ink frame (ink vs page 15.1 light / 14.9 dark). Zoom and scroll stay inside the frame (`max-h-[70vh]`, `overflow-auto`); the Mermaid text is in a labelled code block beneath it using the shared code style. Backend and SVG are unchanged.
+- **Markdown**: `.md-view` is layered. Fraunces 500 headings, Plex Sans 15/24 body, Plex Mono 13/18 code, ledger tables (mono uppercase header, ink header rule, `--outline-strong` row rules 5.6:1), code block on `--surface` with an `--outline-strong` border, primary links underlined, margin-note blockquotes.
+- **Not touched**: the FAQ block under the results page is the shared `ToolFAQ` SEO component used by every tool page, so it stays as is. The Markdown sanitizer removes `<input>` elements, so task-list checkboxes already render as plain `[ ]`/`[x]` list text.
+
+## 5b.5 Verification on the local stack
+
+Local stack (dev server, Go backend, Postgres, Redis, worker), billing mode free, as a guest (no account was needed). A real analysis of a 10-file fixture (an Express, React and Postgres sample with Dockerfile, compose file, CI workflow, tests, `.env.example`) ran end to end by ZIP upload in both themes: scoping, analysis, results, all 10 result tabs (Diagrams and Docs included) and the 4 explorers. Screenshots are in /tmp/stage5b-shots only.
+
+| View | Light 390, 1024, 1440 (scroll / below 4.5 / under 11px) | Dark 390, 1024, 1440 |
+|---|---|---|
+| landing-git | no / 0 / 0 | no / 0 / 0 |
+| landing-local | no / 0 / 0 | no / 0 / 0 |
+| landing-zip-selected | no / 0 / 0 | no / 0 / 0 |
+| workspace-scoping | no / 0 / 0 | no / 0 / 0 |
+| workspace-pattern-added | no / 0 / 0 | no / 0 / 0 |
+| results-top | no / 0 / 0 | no / 0 / 0 |
+| tab-Project Structure | no / 0 / 0 | no / 0 / 0 |
+| tab-Technology Stack | no / 0 / 0 | no / 0 / 0 |
+| tab-Dependencies | no / 0 / 0 | no / 0 / 0 |
+| tab-Setup & Run Guide | no / 0 / 0 | no / 0 / 0 |
+| tab-Environment Configuration | no / 0 / 0 | no / 0 / 0 |
+| tab-API Overview | no / 0 / 0 | no / 0 / 0 |
+| tab-Testing | no / 0 / 0 | no / 0 / 0 |
+| tab-Deployment | no / 0 / 0 | no / 0 / 0 |
+| tab-Diagrams | no / 0 / 0 | no / 0 / 0 |
+| tab-Docs | no / 0 / 0 | no / 0 / 0 |
+| explorer-Topology | no / 0 / 0 | no / 0 / 0 |
+| explorer-Flows | no / 0 / 0 | no / 0 / 0 |
+| explorer-Change Impact | no / 0 / 0 | no / 0 / 0 |
+| explorer-Hotspots & Scorecard | no / 0 / 0 | no / 0 / 0 |
+| err-git-url | no / 0 / 0 | no / 0 / 0 |
+| err-submit | no / 0 / 0 | no / 0 / 0 |
+| progress-overlay | no / 0 / 0 | no / 0 / 0 |
+| err-workspace | no / 0 / 0 | no / 0 / 0 |
+
+- Console errors: 0 in all runs (expected 4xx/5xx from the injected failure were excluded).
+- Docs bundle: all 4 Markdown files render decorated (headings, lists); the `.env.example` file shows as a code block; no raw Markdown headings are visible. Diagrams: SVG image present and the Mermaid text rendered in a code block (`flowchart LR ...`).
+- Rich Markdown (renderer-shaped HTML injected into a real `.md-view`, since the generated docs have no tables): wide tables scroll inside their wrapper at 1024 and 390, long code lines scroll inside the block at all three widths, the page never overflows; nested lists, blockquote and task-list text render; syntax tokens 5.6 to 6.4:1.
+- Errors (git URL, invalid ZIP, workspace failure) each show an icon and text; the progress overlay shows a labelled `progressbar` with the primary fill.
+
+### Interactive states (computed styles, light / dark)
+
+| State | Measure | Light | Dark |
+|---|---|---|---|
+| Input rest border vs surface | 3:1 | 5.56 | 5.60 |
+| Input focus ring (ink 2px) | 3:1 | 16.51 | 13.66 |
+| Tab selected (label and underline, primary) | 4.5 / 3 | 4.99 | 6.00 |
+| Tab idle (muted) / hover (ink) | 4.5 | 5.56 / 16.51 | 5.60 / 13.66 |
+| Tab focus ring | 3:1 | 16.51 | 13.66 |
+| Selected option (ink border / text on container) | 3 / 4.5 | 16.51 / 16.26 | 13.66 / 13.51 |
+| Badge success (text / border / icon) | 4.5 / 3 / 3 | 14.42 / 5.67 / 4.95 | 11.86 / 5.60 / 4.87 |
+| IconButton idle (border / icon) | 3 / 4.5 | 5.10 / 15.14 | 6.11 / 14.92 |
+| IconButton hover (border) | 3:1 | 15.14 | 14.92 |
+| IconButton focus ring | 3:1 | 15.14 | 14.92 |
+| IconButton disabled text (exempt, still) | 4.5 | 4.62 | 5.08 |
+| Markdown link on surface | 4.5 | 4.99 | 6.00 |
+| Diagram frame (ink) vs page | 3:1 | 15.14 | 14.92 |
+
+## 5b.6 Tests
+
+- New `tests/unit/pressRoomAnalyzerContrast.test.ts`: every Analyzer colour pair in both themes (text 4.5, UI 3), including both known chips, Badge states, tabs, options, tables, code blocks, links, Roller and the diagram frame; checks that `.md-view` is layered, token-only and scrolls code and tables; grep guards over 19 Analyzer files for bridge utilities, palette colours, hex/rgb, gradients, `dark:`, opacity tints, `text-white`, solid vermilion fills, text under 11px, rounded shapes, blur and heavy weights; component contracts (neutral engine Badge, page-paper diagram sheet, Mermaid code block, error icons, Rollers). A throwaway mutation confirmed the guards fail on a violation.
+- `tests/unit/analyzerContrast.test.ts`: only stale comments about the old chip gap updated; no assertion changed or weakened.
+- `tests/unit/analyzerFolderUpload.test.mts`: module-map entries for the primitives and `analyzerStyles` that the source selector now imports.
+
+## 5b.7 Results
+
+`tsc --noEmit` clean. Unit suite 187/187 files. Lint on touched files: 18 problems at HEAD, 15 now, none new (the source selector and the test helper had been flagged mid-work and were fixed).
+
+## 5b.8 E2E comparison
+
+Same 87 tests (9 spec files): baseline 86 passed, 1 failed; after 86 passed, 1 failed. Every test has the same outcome before and after, including the baseline failure (`repository-analyzer-errors.spec.ts:53`, out of scope). No regressions.

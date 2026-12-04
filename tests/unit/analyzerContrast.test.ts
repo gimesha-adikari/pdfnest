@@ -176,9 +176,10 @@ for (const theme of ["light", "dark"] as const) {
     check("amber copy-blocked note on --background", hex(theme === "light" ? chips.amber[0] : chips.amber[1]), bg);
     check("active tab / primary button", c("primary-foreground"), c("primary"));
     check("inactive tab chip", c("muted"), surface);
-    // Language / technology chips (`bg-[var(--primary)]/10` + primary text, 15 usages in the analyzer UI).
-    // Known gap: Paper primary on its own 10% tint is 4.31:1 (spec primary #C8361D is fixed; the 10% alpha lives in the
-    // components). Stage 3 moves these chips to --accent-subtle (6%, 4.56:1), after which this branch must pass 4.5.
+    // Language / technology chips used to be `bg-[var(--primary)]/10` + primary text. Paper primary on its own 10% tint is
+    // 4.31:1 (spec primary #C8361D is fixed; the 10% alpha lived in the components). Stage 5b removed every such chip (Badge
+    // variants and TOKEN_CHIP replace them; tests/unit/pressRoomAnalyzerContrast.test.ts guards the opacity tints), so this
+    // token-level gap is kept only as documentation of why the combination must not come back.
     const chipRatio = ratio(c("primary"), over(c("primary"), 0.1, surface));
     if (theme === "light") assert.ok(chipRatio >= 4.2 && chipRatio < TEXT, `light: primary chip known gap is 4.2-4.5 (got ${chipRatio.toFixed(2)}); if >= 4.5 remove the gap and assert it`);
     else check("primary chip", c("primary"), over(c("primary"), 0.1, surface));
