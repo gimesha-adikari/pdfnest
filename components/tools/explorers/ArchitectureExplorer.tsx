@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { CanonicalAnalysisResult, ComponentDescription, Evidence } from "../../../types/analyzer";
 import { Boxes, Layers, Server, Code, Database, Cpu } from "lucide-react";
 import EvidenceExplorer from "./EvidenceExplorer";
+import { EYEBROW, HEADING, INSET, PANEL, optionClass } from "../analyzerStyles";
 
 interface ArchitectureExplorerProps {
     result: CanonicalAnalysisResult;
@@ -26,8 +27,8 @@ export function ModuleDependsOn({ items }: { items?: { name: string; imports: nu
         </li>
     );
     return (
-        <div className="px-2 text-[10px] text-[color:var(--muted-foreground)]">
-            <div className="font-semibold uppercase tracking-wider text-[9px] mb-0.5">Depends on</div>
+        <div className="px-2 text-[11px] text-[var(--muted)]">
+            <div className={`mb-0.5 ${EYEBROW}`}>Depends on</div>
             <ul className="space-y-0.5">{visible.map(row)}</ul>
             {rest.length > 0 && (
                 <details>
@@ -144,21 +145,21 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
         <div className="flex flex-col gap-6">
             <div className="flex min-w-0 flex-col xl:flex-row gap-6">
                 {/* Topology Visualization (Left/Top) */}
-                <div className="min-w-0 flex-1 rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-4 sm:p-6 space-y-8 overflow-x-auto">
-                    <div className="flex items-center gap-2 mb-4 border-b border-[color:var(--border)] pb-4">
-                        <Boxes size={20} className="text-[var(--primary)]" />
-                        <h3 className="text-base font-bold text-[color:var(--foreground)]">System Topology</h3>
+                <div className={`${INSET} min-w-0 flex-1 space-y-8 overflow-x-auto p-4 sm:p-6`}>
+                    <div className="flex items-center gap-2 mb-4 border-b border-[var(--outline)] pb-4">
+                        <Boxes size={20} className="text-[var(--muted)]" aria-hidden />
+                        <h3 className={HEADING}>System Topology</h3>
                     </div>
 
                     {tiers.length === 0 ? (
-                        <div className="text-sm text-[color:var(--muted-foreground)] py-8 text-center">
+                        <div className="py-8 text-center text-[14px] text-[var(--muted)]">
                             Could not auto-classify component tiers.
                         </div>
                     ) : (
                         <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-6">
                             {tiers.map((tier) => (
                                 <div key={tier.name} className="flex min-w-0 flex-col gap-3 relative">
-                                    <div className="flex items-center gap-2 px-1 text-xs font-bold uppercase tracking-wider text-[color:var(--muted-foreground)] mb-2">
+                                    <div className={`mb-2 flex items-center gap-2 px-1 ${EYEBROW}`}>
                                         {tier.icon}
                                         {tier.name}
                                     </div>
@@ -169,21 +170,17 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
                                             <button
                                                 type="button"
                                                 onClick={() => handleComponentClick(comp)}
-                                                className={`text-left rounded-xl border p-3 transition-all hover:shadow-md ${
-                                                    selectedComponent?.name === comp.name
-                                                        ? "border-[var(--primary)] bg-[var(--primary)]/5 shadow-sm ring-1 ring-[var(--primary)]/20"
-                                                        : "border-[color:var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50"
-                                                }`}
+                                                className={`${optionClass(selectedComponent?.name === comp.name)} p-3`}
                                             >
-                                                <div className="font-bold text-sm text-[color:var(--foreground)] truncate">
+                                                <div className="truncate text-[14px] font-semibold text-[var(--foreground)]">
                                                     {comp.name}
                                                 </div>
-                                                <div className="text-[10px] text-[color:var(--muted)] mt-1 line-clamp-2">
+                                                <div className="text-[11px] text-[var(--muted)] mt-1 line-clamp-2">
                                                     {comp.role}
                                                 </div>
                                                 {comp.factIds && comp.factIds.length > 0 && (
-                                                    <div className="mt-2 inline-flex items-center gap-1 rounded bg-[var(--accent-subtle)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--muted)]">
-                                                        <Code size={10} />
+                                                    <div className="mt-2 inline-flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-1.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.8px] text-[var(--muted)]">
+                                                        <Code size={11} aria-hidden />
                                                         {comp.factIds.length} facts
                                                     </div>
                                                 )}
@@ -200,8 +197,8 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
 
                 {/* Data Flow (Right/Bottom) */}
                 {((summary && summary.dataFlow && summary.dataFlow.length > 0) || (result.intelligence?.flow && result.intelligence.flow.length > 0)) && (
-                    <div className="min-w-0 xl:w-80 xl:shrink-0 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6 flex flex-col h-full">
-                        <h3 className="text-base font-bold text-[color:var(--foreground)] border-b border-[color:var(--border)] pb-4 mb-4">
+                    <div className={`${PANEL} flex h-full min-w-0 flex-col xl:w-80 xl:shrink-0`}>
+                        <h3 className={`${HEADING} mb-4 border-b border-[var(--outline)] pb-4`}>
                             Data & Request Flow
                         </h3>
                         <div className="flex-1 overflow-y-auto space-y-4">
@@ -209,13 +206,13 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
                                 summary.dataFlow.map((flow) => (
                                     <div key={flow.step} className="flex gap-3">
                                         <div className="flex flex-col items-center">
-                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--primary)]/10 text-[10px] font-bold text-[var(--primary)]">
+                                            <div className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-[var(--surface)] font-mono text-[11px] font-medium tabular-nums text-[var(--foreground)]">
                                                 {flow.step}
                                             </div>
-                                            <div className="w-px h-full bg-[color:var(--border)] mt-2" />
+                                            <div className="w-px h-full bg-[var(--outline-strong)] mt-2" />
                                         </div>
                                         <div className="min-w-0 pb-4 pt-0.5">
-                                            <p className="text-xs text-[color:var(--foreground)] leading-relaxed [overflow-wrap:anywhere]">
+                                            <p className="text-[13px] leading-[19px] text-[var(--foreground)] [overflow-wrap:anywhere]">
                                                 {flow.description}
                                             </p>
                                         </div>
@@ -225,16 +222,16 @@ export default function ArchitectureExplorer({ result }: ArchitectureExplorerPro
                                 (result.intelligence?.flow || []).slice(0, 5).flatMap(f => f.steps).map((step, idx) => (
                                     <div key={idx} className="flex gap-3">
                                         <div className="flex flex-col items-center">
-                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--primary)]/10 text-[10px] font-bold text-[var(--primary)]">
+                                            <div className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-[var(--surface)] font-mono text-[11px] font-medium tabular-nums text-[var(--foreground)]">
                                                 {idx + 1}
                                             </div>
-                                            <div className="w-px h-full bg-[color:var(--border)] mt-2" />
+                                            <div className="w-px h-full bg-[var(--outline-strong)] mt-2" />
                                         </div>
                                         <div className="min-w-0 pb-4 pt-0.5">
-                                            <p className="text-xs font-semibold text-[color:var(--foreground)] [overflow-wrap:anywhere]">
+                                            <p className="text-[13px] font-semibold text-[var(--foreground)] [overflow-wrap:anywhere]">
                                                 {step.action}: {step.targetId.replace(/^[^:]+:/, "")}
                                             </p>
-                                            <p className="text-[10px] text-[color:var(--muted-foreground)] [overflow-wrap:anywhere]">
+                                            <p className="text-[11px] text-[var(--muted)] [overflow-wrap:anywhere]">
                                                 From: {step.entityId.replace(/^[^:]+:/, "")} ({step.confidence})
                                             </p>
                                         </div>

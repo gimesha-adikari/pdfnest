@@ -3,16 +3,20 @@
 import React, { useMemo, useState } from "react";
 import { Download } from "lucide-react";
 import type { EnvironmentVariable } from "@/types/analyzer";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { TABLE, TABLE_WRAP, TBODY, TD, TD_MONO, TH, THEAD, TR } from "../analyzerStyles";
 
 /** Keeps every variable, or only the ones whose status is "required". */
 export function filterEnvVariables(vars: EnvironmentVariable[], requiredOnly: boolean): EnvironmentVariable[] {
     return requiredOnly ? vars.filter((v) => v.status === "required") : vars;
 }
 
-const STATUS_STYLES: Record<string, string> = {
-    required: "bg-red-500/10 text-red-700 dark:text-red-300",
-    optional: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-    unknown: "bg-[var(--accent-subtle)] text-[color:var(--muted)]",
+// Derived mapping (stage 5b): required = warning, optional = success, unknown = neutral. Each Badge keeps its icon and label.
+const STATUS_VARIANT: Record<string, "warning" | "success" | "neutral"> = {
+    required: "warning",
+    optional: "success",
+    unknown: "neutral",
 };
 
 const EXPOSURE_LABELS: Record<string, string> = {
@@ -57,12 +61,12 @@ export default function EnvironmentTable({
         <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 {hasStatus ? (
-                    <label className="flex items-center gap-2 text-xs text-[color:var(--muted-foreground)]">
+                    <label className="flex items-center gap-2 text-[13px] text-[var(--muted)]">
                         <input
                             type="checkbox"
                             checked={requiredOnly}
                             onChange={(e) => setRequiredOnly(e.target.checked)}
-                            className="h-3.5 w-3.5"
+                            className="h-4 w-4 accent-[var(--primary)]"
                         />
                         Required only
                     </label>
@@ -70,51 +74,46 @@ export default function EnvironmentTable({
                     <span />
                 )}
                 {envExample ? (
-                    <button
-                        type="button"
-                        onClick={() => downloadEnvExample(envExample)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent-subtle)]"
-                    >
-                        <Download size={14} />
+                    <Button variant="secondary" size="sm" onClick={() => downloadEnvExample(envExample)} iconLeft={<Download size={14} aria-hidden />}>
                         Download .env.example
-                    </button>
+                    </Button>
                 ) : null}
             </div>
 
             {rows.length === 0 ? (
-                <p className="text-xs italic text-[color:var(--muted-foreground)]">No required variables were identified.</p>
+                <p className="text-[13px] italic text-[var(--muted)]">No required variables were identified.</p>
             ) : (
-                <div className="overflow-x-auto rounded-2xl border border-[color:var(--border)]">
-                    <table className="w-full text-left text-xs">
-                        <thead className="border-b border-[color:var(--border)] bg-[var(--accent-subtle)] font-semibold text-[color:var(--muted)]">
+                <div className={TABLE_WRAP}>
+                    <table className={TABLE}>
+                        <thead className={THEAD}>
                             <tr>
-                                <th className="p-3">Variable</th>
-                                <th className="p-3">Status</th>
-                                <th className="p-3">Exposure</th>
-                                <th className="p-3">Default</th>
-                                <th className="p-3">Evidence</th>
+                                <th className={TH}>Variable</th>
+                                <th className={TH}>Status</th>
+                                <th className={TH}>Exposure</th>
+                                <th className={TH}>Default</th>
+                                <th className={TH}>Evidence</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[color:var(--border)]">
+                        <tbody className={TBODY}>
                             {rows.map((v) => {
                                 const total = v.sourceCount ?? v.sources?.length ?? v.references.length;
                                 const items = v.sources && v.sources.length > 0 ? v.sources.map(evidenceLabel) : v.references;
                                 const status = v.status ?? (v.required ? "required" : "unknown");
                                 return (
-                                    <tr key={v.name} className="align-top hover:bg-[var(--accent-subtle)]">
-                                        <td className="p-3 font-mono font-bold text-[color:var(--foreground)]">{v.name}</td>
-                                        <td className="p-3">
-                                            <span className={`rounded-md px-2 py-0.5 text-[10px] font-semibold ${STATUS_STYLES[status] ?? STATUS_STYLES.unknown}`}>
+                                    <tr key={v.name} className={TR}>
+                                        <td className={`${TD_MONO} font-semibold text-[var(--foreground)]`}>{v.name}</td>
+                                        <td className={TD}>
+                                            <Badge variant={STATUS_VARIANT[status] ?? "neutral"} icon={STATUS_VARIANT[status] ? undefined : null}>
                                                 {status}
-                                            </span>
+                                            </Badge>
                                         </td>
-                                        <td className="p-3 text-[color:var(--muted-foreground)]">
+                                        <td className={`${TD} text-[var(--muted)]`}>
                                             {EXPOSURE_LABELS[v.exposure ?? "server"] ?? "server"}
                                         </td>
-                                        <td className="p-3 font-mono text-[11px] text-[color:var(--muted-foreground)]">
+                                        <td className={`${TD_MONO} text-[12px] text-[var(--muted)]`}>
                                             {v.defaultValue ? v.defaultValue : v.hasDefault ? "set (hidden)" : "-"}
                                         </td>
-                                        <td className="p-3 font-mono text-[11px] text-[color:var(--muted-foreground)]">
+                                        <td className={`${TD_MONO} text-[12px] text-[var(--muted)]`}>
                                             {items.length > 0 ? (
                                                 <details>
                                                     <summary className="cursor-pointer select-none">

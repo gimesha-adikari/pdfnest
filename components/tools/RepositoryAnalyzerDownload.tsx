@@ -19,6 +19,7 @@ import {
     Eye,
     Clock,
     CheckCircle2,
+    AlertTriangle,
     Layers,
     GitFork,
     Flame,
@@ -26,6 +27,30 @@ import {
     Workflow,
     FileText,
 } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { IconButton } from "@/components/ui/IconButton";
+import {
+    EMPTY_BED,
+    EYEBROW,
+    HEADING,
+    INSET,
+    PANEL,
+    SUBHEADING,
+    STAT_VALUE,
+    TABLE,
+    TABLE_WRAP,
+    TAB_STRIP,
+    TBODY,
+    TD,
+    TD_MONO,
+    TEXT_ACTION,
+    TH,
+    THEAD,
+    TITLE,
+    TR,
+    tabClass,
+} from "./analyzerStyles";
 import { useSharedTool } from "@/app/(site)/[toolId]/ClientToolLayout";
 import {
     useRepositoryAnalyzer,
@@ -66,43 +91,44 @@ export default function RepositoryAnalyzerDownload() {
     // Empty state guard if accessed directly without result
     if (!result || !source) {
         return (
-            <div className="mx-auto max-w-lg px-4 py-16 text-center">
-                <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-[var(--primary)]/10 text-[var(--primary)]">
-                    <GitBranch size={32} />
+            <div className="mx-auto max-w-lg px-4 py-16">
+                <div className={`${EMPTY_BED} p-8`}>
+                    <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-[var(--background)] text-[var(--foreground)]">
+                        <GitBranch size={32} aria-hidden />
+                    </div>
+                    <h3 className="mt-6 font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">
+                        No analysis results available
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-5 text-[var(--muted)]">
+                        Please select a project repository and run the analysis first.
+                    </p>
+                    <Button
+                        className="mt-6"
+                        onClick={() => {
+                            setFile(null);
+                            reset();
+                            router.push(`/${toolId}`);
+                        }}
+                        iconLeft={<ArrowLeft size={16} aria-hidden />}
+                    >
+                        Start Analysis
+                    </Button>
                 </div>
-                <h3 className="mt-6 text-xl font-bold text-[color:var(--foreground)]">
-                    No analysis results available
-                </h3>
-                <p className="mt-2 text-sm text-[color:var(--muted-foreground)]">
-                    Please select a project repository and run the analysis first.
-                </p>
-                <button
-                    type="button"
-                    onClick={() => {
-                        setFile(null);
-                        reset();
-                        router.push(`/${toolId}`);
-                    }}
-                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-[color:var(--primary-foreground)] shadow-md transition hover:brightness-105"
-                >
-                    <ArrowLeft size={16} />
-                    Start Analysis
-                </button>
             </div>
         );
     }
 
     const reportIcons: Record<string, React.ReactNode> = {
-        "Project Structure": <FolderTree size={18} className="text-blue-500" />,
-        "Technology Stack": <Cpu size={18} className="text-indigo-500" />,
-        "Dependencies": <Boxes size={18} className="text-emerald-500" />,
-        "Setup & Run Guide": <Terminal size={18} className="text-amber-500" />,
-        "Environment Configuration": <KeyRound size={18} className="text-purple-500" />,
-        "API Overview": <Network size={18} className="text-cyan-500" />,
-        "Testing": <TestTube2 size={18} className="text-rose-500" />,
-        "Deployment": <Rocket size={18} className="text-orange-500" />,
-        "Diagrams": <Workflow size={18} className="text-sky-500" />,
-        "Docs": <FileText size={18} className="text-teal-500" />,
+        "Project Structure": <FolderTree size={18} className="text-[var(--muted)]" aria-hidden />,
+        "Technology Stack": <Cpu size={18} className="text-[var(--muted)]" aria-hidden />,
+        "Dependencies": <Boxes size={18} className="text-[var(--muted)]" aria-hidden />,
+        "Setup & Run Guide": <Terminal size={18} className="text-[var(--muted)]" aria-hidden />,
+        "Environment Configuration": <KeyRound size={18} className="text-[var(--muted)]" aria-hidden />,
+        "API Overview": <Network size={18} className="text-[var(--muted)]" aria-hidden />,
+        "Testing": <TestTube2 size={18} className="text-[var(--muted)]" aria-hidden />,
+        "Deployment": <Rocket size={18} className="text-[var(--muted)]" aria-hidden />,
+        "Diagrams": <Workflow size={18} className="text-[var(--muted)]" aria-hidden />,
+        "Docs": <FileText size={18} className="text-[var(--muted)]" aria-hidden />,
     };
 
     // Diagrams and Docs only exist on results that carry them (older stored results do not).
@@ -486,78 +512,92 @@ export default function RepositoryAnalyzerDownload() {
     const repoDisplayName = displayRepositoryName(result.repository.name, source.name);
     const emptyAnalysis = isEmptyAnalysis(result);
 
+    // One copy button per command row: icon-only, named by the command it copies.
+    const copyButton = (cmd: string, id: string) => (
+        <IconButton
+            variant="ghost"
+            size="sm"
+            aria-label={`Copy command: ${cmd}`}
+            onClick={() => copyText(cmd, id)}
+            icon={copiedIndex === id ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
+        />
+    );
+
+    const commandRow = (c: { cmd: string; source?: string }, id: string) => (
+        <div key={id} className={`${INSET} flex items-center justify-between gap-2 p-3 font-mono text-[13px] leading-[18px]`}>
+            <span className="min-w-0 break-all text-[var(--foreground)]">
+                {c.cmd}
+                {c.source && (
+                    <span className="block text-[12px] text-[var(--muted)]">from {c.source}</span>
+                )}
+            </span>
+            {copyButton(c.cmd, id)}
+        </div>
+    );
+
     return (
         <div className="mx-auto w-full min-w-0 max-w-[1760px] space-y-8 px-4 py-6 sm:px-6 lg:px-10">
             {/* Step Progress Bar */}
             <div className="flex items-center justify-center">
-                <nav aria-label="Progress" className="flex items-center gap-2 rounded-full border border-[color:var(--border)] bg-[var(--card)] px-4 py-1.5 text-xs font-semibold">
-                    <span className="text-[color:var(--muted-foreground)]">1 Source</span>
-                    <span className="text-[color:var(--border)]">/</span>
-                    <span className="text-[color:var(--muted-foreground)]">2 Scoping</span>
-                    <span className="text-[color:var(--border)]">/</span>
-                    <span className="flex items-center gap-1 text-[var(--primary)] font-bold">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--primary)] text-[10px] text-[color:var(--primary-foreground)]">3</span>
+                <nav aria-label="Progress" className={`flex flex-wrap items-center justify-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-1.5 ${EYEBROW}`}>
+                    <span>1 Source</span>
+                    <span aria-hidden="true">/</span>
+                    <span>2 Scoping</span>
+                    <span aria-hidden="true">/</span>
+                    <span className="flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
+                        <span className="flex h-4 min-w-4 items-center justify-center rounded-[var(--radius-press)] bg-[var(--ink)] text-[11px] text-[var(--background)]">3</span>
                         Documentation
                     </span>
                 </nav>
             </div>
 
             {/* Header & Provenance Card */}
-            <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm space-y-4">
+            <div className={`${PANEL} space-y-4`}>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-4">
-                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
-                            <CheckCircle2 size={24} />
+                    <div className="flex min-w-0 items-center gap-4">
+                        <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] text-[var(--success)]">
+                            <CheckCircle2 size={24} aria-hidden />
                         </div>
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-xl font-bold text-[color:var(--foreground)] sm:text-2xl">
+                        <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h1 className={`${TITLE} [overflow-wrap:anywhere]`}>
                                     {repoDisplayName}
                                 </h1>
                                 {emptyAnalysis ? (
-                                    <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
-                                        Nothing to analyze
-                                    </span>
+                                    <Badge variant="warning">Nothing to analyze</Badge>
                                 ) : (
-                                    <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                                        Analysis Complete
-                                    </span>
+                                    <Badge variant="success">Analysis Complete</Badge>
                                 )}
                             </div>
-                            <p className="mt-1 text-xs text-[color:var(--muted-foreground)] flex items-center gap-2">
+                            <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[12px] text-[var(--muted)]">
                                 <span>Tier: {result.provenance.complexityTier}</span>
-                                <span>•</span>
+                                <span aria-hidden="true">•</span>
                                 <span className="flex items-center gap-1">
-                                    <Clock size={12} />
+                                    <Clock size={12} aria-hidden />
                                     {result.provenance.durationMs}ms
                                 </span>
-                                <span>•</span>
+                                <span aria-hidden="true">•</span>
                                 <span>{result.metrics.totalFiles} files</span>
                             </p>
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-3">
-                        <button
-                            type="button"
-                            onClick={downloadMarkdown}
-                            className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-xs font-semibold text-[color:var(--primary-foreground)] shadow-sm transition hover:brightness-105"
-                        >
-                            <Download size={14} />
+                    <div className="flex flex-wrap items-center gap-3">
+                        <Button size="sm" onClick={downloadMarkdown} iconLeft={<Download size={14} aria-hidden />}>
                             Export Markdown
-                        </button>
-                        <button
-                            type="button"
+                        </Button>
+                        <Button
+                            variant="secondary"
+                            size="sm"
                             onClick={() => {
                                 setFile(null);
                                 reset();
                                 router.push(`/${toolId}`);
                             }}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3.5 py-2.5 text-xs font-semibold text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)]"
+                            iconLeft={<ArrowLeft size={14} aria-hidden />}
                         >
-                            <ArrowLeft size={14} />
                             New Analysis
-                        </button>
+                        </Button>
                     </div>
                 </div>
             </div>
@@ -566,10 +606,11 @@ export default function RepositoryAnalyzerDownload() {
                 <div
                     role="status"
                     data-testid="analyzer-empty-state"
-                    className="rounded-3xl border border-amber-500/30 bg-amber-500/5 p-6 text-center shadow-sm"
+                    className={`${EMPTY_BED} p-6`}
                 >
-                    <h2 className="text-base font-bold text-[color:var(--foreground)]">{NO_ANALYZABLE_MESSAGE}</h2>
-                    <p className="mx-auto mt-2 max-w-xl text-xs text-[color:var(--muted-foreground)]">
+                    <AlertTriangle size={20} className="mx-auto mb-2 text-[var(--warning)]" aria-hidden />
+                    <h2 className="font-display text-[18px] font-medium leading-6 text-[var(--foreground)]">{NO_ANALYZABLE_MESSAGE}</h2>
+                    <p className="mx-auto mt-2 max-w-xl text-[13px] leading-[19px] text-[var(--muted)]">
                         The repository contained {result.metrics.includedFiles} file{result.metrics.includedFiles === 1 ? "" : "s"}, but none
                         were source, configuration or manifest files the analyzer can describe (for example, only images or binaries).
                         Check your exclusions or choose a different repository.
@@ -591,63 +632,31 @@ export default function RepositoryAnalyzerDownload() {
             />
 
             {/* Interactive Relationship & Intelligence Explorers */}
-            <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[color:var(--border)] pb-4">
+            <div className={`${PANEL} space-y-6`}>
+                <div className="flex flex-col justify-between gap-4 border-b border-[var(--outline)] pb-4 lg:flex-row lg:items-end">
                     <div>
-                        <h2 className="text-base font-bold text-[color:var(--foreground)]">
+                        <h2 className={HEADING}>
                             Interactive Architecture Explorers
                         </h2>
-                        <p className="text-xs text-[color:var(--muted-foreground)]">
+                        <p className="text-[13px] text-[var(--muted)]">
                             Explore semantic relationship graphs, blast radius, execution flows, and engineering hotspots.
                         </p>
                     </div>
-                    <div className="flex max-w-full min-w-0 items-center gap-1.5 p-1 rounded-xl bg-[var(--background)] border border-[color:var(--border)] overflow-x-auto">
-                        <button
-                            type="button"
-                            onClick={() => setActiveExplorerTab("topology")}
-                            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
-                                activeExplorerTab === "topology"
-                                    ? "bg-[var(--primary)] text-[color:var(--primary-foreground)] shadow-xs"
-                                    : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
-                            }`}
-                        >
-                            <Layers size={14} />
+                    <div className={`${TAB_STRIP} max-w-full border-b-0`}>
+                        <button type="button" onClick={() => setActiveExplorerTab("topology")} className={tabClass(activeExplorerTab === "topology")}>
+                            <Layers size={14} aria-hidden />
                             Topology
                         </button>
-                        <button
-                            type="button"
-                            onClick={() => setActiveExplorerTab("flow")}
-                            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
-                                activeExplorerTab === "flow"
-                                    ? "bg-[var(--primary)] text-[color:var(--primary-foreground)] shadow-xs"
-                                    : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
-                            }`}
-                        >
-                            <Activity size={14} />
+                        <button type="button" onClick={() => setActiveExplorerTab("flow")} className={tabClass(activeExplorerTab === "flow")}>
+                            <Activity size={14} aria-hidden />
                             Flows
                         </button>
-                        <button
-                            type="button"
-                            onClick={() => setActiveExplorerTab("impact")}
-                            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
-                                activeExplorerTab === "impact"
-                                    ? "bg-[var(--primary)] text-[color:var(--primary-foreground)] shadow-xs"
-                                    : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
-                            }`}
-                        >
-                            <GitFork size={14} />
+                        <button type="button" onClick={() => setActiveExplorerTab("impact")} className={tabClass(activeExplorerTab === "impact")}>
+                            <GitFork size={14} aria-hidden />
                             Change Impact
                         </button>
-                        <button
-                            type="button"
-                            onClick={() => setActiveExplorerTab("hotspot")}
-                            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
-                                activeExplorerTab === "hotspot"
-                                    ? "bg-[var(--primary)] text-[color:var(--primary-foreground)] shadow-xs"
-                                    : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
-                            }`}
-                        >
-                            <Flame size={14} />
+                        <button type="button" onClick={() => setActiveExplorerTab("hotspot")} className={tabClass(activeExplorerTab === "hotspot")}>
+                            <Flame size={14} aria-hidden />
                             Hotspots & Scorecard
                         </button>
                     </div>
@@ -660,42 +669,35 @@ export default function RepositoryAnalyzerDownload() {
             </div>
 
             {/* 8 Documentation Domain Tabs */}
-            <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm space-y-6">
+            <div className={`${PANEL} min-w-0 space-y-6`}>
                 {/* Tab Navigation */}
-                <div className="flex min-w-0 overflow-x-auto border-b border-[color:var(--border)] p-1 pb-3 gap-2">
-                    {resultTabs.map((r) => {
-                        const isActive = activeTab === r.id;
-                        return (
-                            <button
-                                key={r.id}
-                                type="button"
-                                onClick={() => setActiveTab(r.id)}
-                                className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition ${
-                                    isActive
-                                        ? "bg-[var(--primary)] text-[color:var(--primary-foreground)] shadow-xs"
-                                        : "text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)]"
-                                }`}
-                            >
-                                {reportIcons[r.id]}
-                                {r.title}
-                            </button>
-                        );
-                    })}
+                <div className={TAB_STRIP}>
+                    {resultTabs.map((r) => (
+                        <button
+                            key={r.id}
+                            type="button"
+                            onClick={() => setActiveTab(r.id)}
+                            className={tabClass(activeTab === r.id)}
+                        >
+                            {reportIcons[r.id]}
+                            {r.title}
+                        </button>
+                    ))}
                 </div>
 
                 {/* Tab Content 1: Project Structure */}
                 {activeTab === "Project Structure" && (
                     <div className="space-y-6">
-                        <div className="flex items-center justify-between">
-                            <h3 className="text-sm font-bold text-[color:var(--foreground)]">
+                        <div className="flex items-center justify-between gap-2">
+                            <h3 className={SUBHEADING}>
                                 Directory Hierarchy & Filesystem Layout
                             </h3>
                             <button
                                 type="button"
                                 onClick={() => copyText(result.structureTree, "tree")}
-                                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline"
+                                className={TEXT_ACTION}
                             >
-                                {copiedIndex === "tree" ? <Check size={14} /> : <Copy size={14} />}
+                                {copiedIndex === "tree" ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
                                 {copiedIndex === "tree" ? "Copied" : "Copy Tree"}
                             </button>
                         </div>
@@ -707,20 +709,20 @@ export default function RepositoryAnalyzerDownload() {
                         {/* Language Distribution Breakdown */}
                         {result.metrics.languages.length > 0 && (
                             <div className="space-y-3 pt-2">
-                                <h4 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted-foreground)]">
+                                <h4 className={EYEBROW}>
                                     Language Distribution
                                 </h4>
                                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                                     {result.metrics.languages.map((l) => (
                                         <div
                                             key={l.name}
-                                            className="rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-3 text-center"
+                                            className={`${INSET} p-3 text-center`}
                                         >
-                                            <p className="text-xs font-bold text-[color:var(--foreground)]">{l.name}</p>
-                                            <p className="mt-1 text-lg font-extrabold text-[var(--primary)]">
+                                            <p className="text-[13px] font-semibold text-[var(--foreground)]">{l.name}</p>
+                                            <p className={STAT_VALUE}>
                                                 {l.percentage.toFixed(1)}%
                                             </p>
-                                            <p className="text-[10px] text-[color:var(--muted-foreground)]">
+                                            <p className="font-mono text-[12px] tabular-nums text-[var(--muted)]">
                                                 {l.fileCount} files ({Math.round(l.bytes / 1024)} KB)
                                             </p>
                                         </div>
@@ -734,12 +736,12 @@ export default function RepositoryAnalyzerDownload() {
                 {/* Tab Content 2: Technology Stack */}
                 {activeTab === "Technology Stack" && (
                     <div className="space-y-4">
-                        <h3 className="text-sm font-bold text-[color:var(--foreground)]">
+                        <h3 className={SUBHEADING}>
                             Evidence-Based Technology Detection ({result.technologies.length})
                         </h3>
 
                         {result.technologies.length === 0 ? (
-                            <p className="text-xs text-[color:var(--muted-foreground)] italic">
+                            <p className="text-[13px] italic text-[var(--muted)]">
                                 No specific technologies or frameworks detected.
                             </p>
                         ) : (
@@ -747,36 +749,31 @@ export default function RepositoryAnalyzerDownload() {
                                 {result.technologies.map((tech) => (
                                     <div
                                         key={tech.id}
-                                        className="flex flex-col justify-between rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-4 space-y-3"
+                                        className={`${INSET} flex flex-col justify-between space-y-3 p-4`}
                                     >
                                         <div>
-                                            <div className="flex items-center justify-between">
-                                                <h4 className="text-sm font-bold text-[color:var(--foreground)]">
+                                            <div className="flex items-center justify-between gap-2">
+                                                <h4 className="text-[15px] font-semibold text-[var(--foreground)]">
                                                     {tech.name}
                                                 </h4>
-                                                <span className="rounded-full bg-[var(--primary)]/10 px-2 py-0.5 text-[10px] font-bold text-[var(--primary)] uppercase">
+                                                <Badge variant={tech.confidence === "confirmed" ? "success" : "info"}>
                                                     {tech.confidence}
-                                                </span>
+                                                </Badge>
                                             </div>
-                                            <p className="text-[11px] text-[color:var(--muted-foreground)] capitalize mt-0.5">
+                                            <p className="mt-0.5 text-[12px] capitalize text-[var(--muted)]">
                                                 {tech.category} {tech.version ? `• v${tech.version}` : ""}
                                             </p>
                                         </div>
 
                                         {tech.negativeAssertionsPassed && tech.negativeAssertionsPassed.length > 0 && (
-                                            <div className="text-[10px] text-emerald-700 dark:text-emerald-300">
+                                            <div className="text-[12px] text-[var(--foreground)]">
                                                 ✓ Negated: {tech.negativeAssertionsPassed.join(", ")}
                                             </div>
                                         )}
 
-                                        <button
-                                            type="button"
-                                            onClick={() => openEvidenceModal(tech)}
-                                            className="inline-flex items-center justify-center gap-1 rounded-xl border border-[color:var(--border)] bg-[var(--card)] py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent-subtle)]"
-                                        >
-                                            <Eye size={12} />
+                                        <Button variant="secondary" size="sm" onClick={() => openEvidenceModal(tech)} iconLeft={<Eye size={12} aria-hidden />} className="w-full">
                                             Inspect Proof ({tech.evidence.length})
-                                        </button>
+                                        </Button>
                                     </div>
                                 ))}
                             </div>
@@ -789,11 +786,11 @@ export default function RepositoryAnalyzerDownload() {
                     <div className="space-y-6">
                         {/* Runtime Dependencies */}
                         <div className="space-y-3">
-                            <h3 className="text-sm font-bold text-[color:var(--foreground)]">
+                            <h3 className={SUBHEADING}>
                                 Runtime Dependencies ({result.dependencies.runtime.length})
                             </h3>
                             {result.dependencies.runtime.length === 0 ? (
-                                <p className="text-xs text-[color:var(--muted-foreground)] italic">
+                                <p className="text-[13px] italic text-[var(--muted)]">
                                     No runtime dependencies declared.
                                 </p>
                             ) : (
@@ -801,14 +798,14 @@ export default function RepositoryAnalyzerDownload() {
                                     {result.dependencies.runtime.map((d, i) => (
                                         <div
                                             key={`${d.name}-${i}`}
-                                            className="flex items-center justify-between rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-2.5"
+                                            className={`${INSET} flex items-center justify-between gap-2 p-2.5`}
                                         >
-                                            <span className="font-mono text-xs font-semibold text-[color:var(--foreground)] truncate max-w-[160px]">
+                                            <span className="max-w-[160px] truncate font-mono text-[13px] font-medium text-[var(--foreground)]">
                                                 {d.name}
                                             </span>
-                                            <span className="rounded-md bg-[var(--accent-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[color:var(--muted)]">
+                                            <Badge variant="neutral" className="normal-case tracking-normal">
                                                 {d.version || "latest"}
-                                            </span>
+                                            </Badge>
                                         </div>
                                     ))}
                                 </div>
@@ -817,11 +814,11 @@ export default function RepositoryAnalyzerDownload() {
 
                         {/* Dev Dependencies */}
                         <div className="space-y-3 pt-2">
-                            <h3 className="text-sm font-bold text-[color:var(--foreground)]">
+                            <h3 className={SUBHEADING}>
                                 Development, Optional &amp; Indirect ({result.dependencies.development.length})
                             </h3>
                             {result.dependencies.development.length === 0 ? (
-                                <p className="text-xs text-[color:var(--muted-foreground)] italic">
+                                <p className="text-[13px] italic text-[var(--muted)]">
                                     No development, optional or indirect dependencies declared.
                                 </p>
                             ) : (
@@ -829,20 +826,20 @@ export default function RepositoryAnalyzerDownload() {
                                     {result.dependencies.development.map((d, i) => (
                                         <div
                                             key={`${d.name}-${i}`}
-                                            className="flex items-center justify-between rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-2.5"
+                                            className={`${INSET} flex items-center justify-between gap-2 p-2.5`}
                                         >
-                                            <span className="font-mono text-xs font-semibold text-[color:var(--foreground)] truncate max-w-[160px]">
+                                            <span className="max-w-[160px] truncate font-mono text-[13px] font-medium text-[var(--foreground)]">
                                                 {d.name}
                                             </span>
                                             <span className="flex items-center gap-1.5">
                                                 {d.scope && (
-                                                    <span className="rounded-md bg-[var(--primary)]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--primary)]">
+                                                    <Badge variant="neutral" className="normal-case tracking-normal">
                                                         {d.scope}
-                                                    </span>
+                                                    </Badge>
                                                 )}
-                                                <span className="rounded-md bg-[var(--accent-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[color:var(--muted)]">
+                                                <Badge variant="neutral" className="normal-case tracking-normal">
                                                     {d.version || "not pinned"}
-                                                </span>
+                                                </Badge>
                                             </span>
                                         </div>
                                     ))}
@@ -858,12 +855,12 @@ export default function RepositoryAnalyzerDownload() {
                         {result.setup.prerequisites.length === 0 &&
                             result.setup.installCommands.length === 0 &&
                             result.setup.runCommands.length === 0 && (
-                                <div className="space-y-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-4 text-xs">
-                                    <p className="font-semibold text-[color:var(--foreground)]">
+                                <div className={`${INSET} space-y-2 p-4 text-[13px]`}>
+                                    <p className="font-semibold text-[var(--foreground)]">
                                         {result.setup.message || "No setup commands detected"}
                                     </p>
                                     {result.setup.searchedFor && result.setup.searchedFor.length > 0 && (
-                                        <p className="text-[color:var(--muted-foreground)]">
+                                        <p className="text-[var(--muted)]">
                                             Looked for: {result.setup.searchedFor.join(", ")}
                                         </p>
                                     )}
@@ -873,10 +870,10 @@ export default function RepositoryAnalyzerDownload() {
                         {/* Prerequisites */}
                         {result.setup.prerequisites.length > 0 && (
                             <div className="space-y-2">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted-foreground)]">
+                                <h3 className={EYEBROW}>
                                     Prerequisites
                                 </h3>
-                                <ul className="list-disc pl-5 text-xs text-[color:var(--foreground)] space-y-1">
+                                <ul className="list-disc space-y-1 pl-5 text-[14px] text-[var(--foreground)] marker:text-[var(--muted)]">
                                     {result.setup.prerequisites.map((p, i) => (
                                         <li key={i}>{p}</li>
                                     ))}
@@ -887,60 +884,20 @@ export default function RepositoryAnalyzerDownload() {
                         {/* Install Commands */}
                         {result.setup.installCommands.length > 0 && (
                             <div className="space-y-2">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted-foreground)]">
+                                <h3 className={EYEBROW}>
                                     Installation Commands
                                 </h3>
-                                {result.setup.installCommands.map((c, i) => (
-                                    <div
-                                        key={i}
-                                        className="flex items-center justify-between rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-3 font-mono text-xs"
-                                    >
-                                        <span className="min-w-0 break-all text-[color:var(--foreground)]">
-                                            {c.cmd}
-                                            {c.source && (
-                                                <span className="block text-[10px] text-[color:var(--muted-foreground)]">from {c.source}</span>
-                                            )}
-                                        </span>
-                                        <button
-                                            type="button"
-                                            aria-label={`Copy command: ${c.cmd}`}
-                                            onClick={() => copyText(c.cmd, `install-${i}`)}
-                                            className="text-[color:var(--muted-foreground)] hover:text-[var(--primary)]"
-                                        >
-                                            {copiedIndex === `install-${i}` ? <Check size={14} /> : <Copy size={14} />}
-                                        </button>
-                                    </div>
-                                ))}
+                                {result.setup.installCommands.map((c, i) => commandRow(c, `install-${i}`))}
                             </div>
                         )}
 
                         {/* Run Commands */}
                         {result.setup.runCommands.length > 0 && (
                             <div className="space-y-2">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted-foreground)]">
+                                <h3 className={EYEBROW}>
                                     Execution Commands
                                 </h3>
-                                {result.setup.runCommands.map((c, i) => (
-                                    <div
-                                        key={i}
-                                        className="flex items-center justify-between rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-3 font-mono text-xs"
-                                    >
-                                        <span className="min-w-0 break-all text-[color:var(--foreground)]">
-                                            {c.cmd}
-                                            {c.source && (
-                                                <span className="block text-[10px] text-[color:var(--muted-foreground)]">from {c.source}</span>
-                                            )}
-                                        </span>
-                                        <button
-                                            type="button"
-                                            aria-label={`Copy command: ${c.cmd}`}
-                                            onClick={() => copyText(c.cmd, `run-${i}`)}
-                                            className="text-[color:var(--muted-foreground)] hover:text-[var(--primary)]"
-                                        >
-                                            {copiedIndex === `run-${i}` ? <Check size={14} /> : <Copy size={14} />}
-                                        </button>
-                                    </div>
-                                ))}
+                                {result.setup.runCommands.map((c, i) => commandRow(c, `run-${i}`))}
                             </div>
                         )}
                     </div>
@@ -949,12 +906,12 @@ export default function RepositoryAnalyzerDownload() {
                 {/* Tab Content 5: Environment Configuration */}
                 {activeTab === "Environment Configuration" && (
                     <div className="space-y-4">
-                        <h3 className="text-sm font-bold text-[color:var(--foreground)]">
+                        <h3 className={SUBHEADING}>
                             Inferred Environment Variables ({result.environment.variables.length})
                         </h3>
 
                         {result.environment.variables.length === 0 ? (
-                            <p className="text-xs text-[color:var(--muted-foreground)] italic">
+                            <p className="text-[13px] italic text-[var(--muted)]">
                                 No environment variables detected in templates, source reads or deployment files.
                             </p>
                         ) : (
@@ -969,51 +926,39 @@ export default function RepositoryAnalyzerDownload() {
                 {/* Tab Content 6: API Overview */}
                 {activeTab === "API Overview" && (
                     <div className="space-y-4">
-                        <h3 className="text-sm font-bold text-[color:var(--foreground)]">
+                        <h3 className={SUBHEADING}>
                             Detected API Endpoints & Routes ({result.routes.length})
                         </h3>
 
                         {result.routes.length === 0 ? (
-                            <p className="text-xs text-[color:var(--muted-foreground)] italic">
+                            <p className="text-[13px] italic text-[var(--muted)]">
                                 No static REST or RPC endpoints detected.
                             </p>
                         ) : (
-                            <div className="overflow-x-auto rounded-2xl border border-[color:var(--border)]">
-                                <table className="w-full text-left text-xs">
-                                    <thead className="bg-[var(--accent-subtle)] text-[color:var(--muted)] font-semibold border-b border-[color:var(--border)]">
+                            <div className={TABLE_WRAP}>
+                                <table className={TABLE}>
+                                    <thead className={THEAD}>
                                         <tr>
-                                            <th className="p-3">Method</th>
-                                            <th className="p-3">Endpoint Path</th>
-                                            <th className="p-3">Source File</th>
-                                            <th className="p-3">Handler</th>
+                                            <th className={TH}>Method</th>
+                                            <th className={TH}>Endpoint Path</th>
+                                            <th className={TH}>Source File</th>
+                                            <th className={TH}>Handler</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-[color:var(--border)]">
+                                    <tbody className={TBODY}>
                                         {result.routes.map((r, i) => (
-                                            <tr key={i} className="hover:bg-[var(--accent-subtle)]">
-                                                <td className="p-3">
-                                                    <span
-                                                        className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-bold ${
-                                                            r.method === "GET"
-                                                                ? "bg-blue-500/10 text-blue-700 dark:text-blue-300"
-                                                                : r.method === "POST"
-                                                                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                                                                : r.method === "DELETE"
-                                                                ? "bg-red-500/10 text-red-700 dark:text-red-300"
-                                                                : "bg-amber-500/10 text-amber-800 dark:text-amber-300"
-                                                        }`}
-                                                    >
-                                                        {r.method}
-                                                    </span>
+                                            <tr key={i} className={TR}>
+                                                <td className={TD}>
+                                                    <Badge variant="code">{r.method}</Badge>
                                                 </td>
-                                                <td className="p-3 font-mono font-bold text-[color:var(--foreground)]">
+                                                <td className={`${TD_MONO} font-semibold text-[var(--foreground)]`}>
                                                     {r.path}
                                                 </td>
-                                                <td className="p-3 font-mono text-[11px] text-[color:var(--muted-foreground)]">
+                                                <td className={`${TD_MONO} text-[12px] text-[var(--muted)]`}>
                                                     {r.sourceFile}
                                                     {r.lineNumber ? `:${r.lineNumber}` : ""}
                                                 </td>
-                                                <td className="p-3 font-mono text-[11px] text-[color:var(--muted-foreground)]">
+                                                <td className={`${TD_MONO} text-[12px] text-[var(--muted)]`}>
                                                     {r.inferredHandler || "inline"}
                                                 </td>
                                             </tr>
@@ -1028,26 +973,23 @@ export default function RepositoryAnalyzerDownload() {
                 {/* Tab Content 7: Testing */}
                 {activeTab === "Testing" && (
                     <div className="space-y-4">
-                        <h3 className="text-sm font-bold text-[color:var(--foreground)]">
+                        <h3 className={SUBHEADING}>
                             Testing Frameworks & Test Commands
                         </h3>
 
-                        <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-4 space-y-3">
+                        <div className={`${INSET} space-y-3 p-4`}>
                             <div>
-                                <p className="text-xs font-semibold text-[color:var(--muted-foreground)]">
+                                <p className="text-[13px] font-semibold text-[var(--muted)]">
                                     Detected Test Frameworks:
                                 </p>
                                 <div className="flex flex-wrap gap-2 pt-1">
                                     {result.testing.frameworks.length === 0 ? (
-                                        <span className="text-xs text-[color:var(--muted-foreground)] italic">None detected</span>
+                                        <span className="text-[13px] italic text-[var(--muted)]">None detected</span>
                                     ) : (
                                         result.testing.frameworks.map((f, i) => (
-                                            <span
-                                                key={i}
-                                                className="rounded-lg bg-[var(--primary)]/10 px-2.5 py-1 text-xs font-bold text-[var(--primary)]"
-                                            >
+                                            <Badge key={i} variant="neutral" className="normal-case tracking-normal text-[12px]">
                                                 {f}
-                                            </span>
+                                            </Badge>
                                         ))
                                     )}
                                 </div>
@@ -1055,23 +997,17 @@ export default function RepositoryAnalyzerDownload() {
 
                             {result.testing.testCommands.length > 0 && (
                                 <div className="pt-2">
-                                    <p className="text-xs font-semibold text-[color:var(--muted-foreground)]">
+                                    <p className="text-[13px] font-semibold text-[var(--muted)]">
                                         Test Commands:
                                     </p>
                                     <div className="space-y-2 pt-1">
                                         {result.testing.testCommands.map((cmd, i) => (
                                             <div
                                                 key={i}
-                                                className="flex items-center justify-between rounded-xl border border-[color:var(--border)] bg-[var(--card)] p-2.5 font-mono text-xs"
+                                                className="flex items-center justify-between gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2.5 font-mono text-[13px]"
                                             >
-                                                <span>{cmd}</span>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => copyText(cmd, `test-${i}`)}
-                                                    className="text-[color:var(--muted-foreground)] hover:text-[var(--primary)]"
-                                                >
-                                                    {copiedIndex === `test-${i}` ? <Check size={14} /> : <Copy size={14} />}
-                                                </button>
+                                                <span className="min-w-0 break-all">{cmd}</span>
+                                                {copyButton(cmd, `test-${i}`)}
                                             </div>
                                         ))}
                                     </div>
@@ -1087,36 +1023,36 @@ export default function RepositoryAnalyzerDownload() {
                 {/* Tab Content 8: Deployment */}
                 {activeTab === "Deployment" && (
                     <div className="space-y-4">
-                        <h3 className="text-sm font-bold text-[color:var(--foreground)]">
+                        <h3 className={SUBHEADING}>
                             Containerization & CI/CD Pipelines
                         </h3>
 
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-4 space-y-2">
-                                <p className="text-xs font-bold text-[color:var(--foreground)]">
+                            <div className={`${INSET} space-y-2 p-4`}>
+                                <p className="text-[14px] font-semibold text-[var(--foreground)]">
                                     Docker Available
                                 </p>
-                                <p className="text-lg font-extrabold text-[var(--primary)]">
+                                <p className={STAT_VALUE.replace("mt-1 ", "")}>
                                     {result.deployment.dockerAvailable ? "Yes" : "No"}
                                 </p>
                                 {result.deployment.dockerfilePaths.length > 0 && (
-                                    <p className="text-[11px] font-mono text-[color:var(--muted-foreground)]">
+                                    <p className="font-mono text-[12px] text-[var(--muted)] [overflow-wrap:anywhere]">
                                         {result.deployment.dockerfilePaths.join(", ")}
                                     </p>
                                 )}
                             </div>
 
-                            <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-4 space-y-2">
-                                <p className="text-xs font-bold text-[color:var(--foreground)]">
+                            <div className={`${INSET} space-y-2 p-4`}>
+                                <p className="text-[14px] font-semibold text-[var(--foreground)]">
                                     CI/CD Workflows
                                 </p>
-                                <p className="text-lg font-extrabold text-[var(--primary)]">
+                                <p className={STAT_VALUE.replace("mt-1 ", "")}>
                                     {result.deployment.ciWorkflows.length} Workflows
                                 </p>
                                 {result.deployment.ciWorkflows.length > 0 && (
-                                    <ul className="text-[11px] font-mono text-[color:var(--muted-foreground)] space-y-0.5">
+                                    <ul className="space-y-0.5 font-mono text-[12px] text-[var(--muted)]">
                                         {result.deployment.ciWorkflows.map((w, i) => (
-                                            <li key={i}>{w.name || w.path}</li>
+                                            <li key={i} className="[overflow-wrap:anywhere]">{w.name || w.path}</li>
                                         ))}
                                     </ul>
                                 )}
