@@ -20,6 +20,8 @@ export { Radio } from "./Radio";
 export type { RadioProps } from "./Radio";
 export { Switch } from "./Switch";
 export { Tile } from "./Tile";
+export { IconButton } from "./IconButton";
+export type { IconButtonProps, IconButtonVariant, IconButtonSize } from "./IconButton";
 export type { TileProps } from "./Tile";
 export type { SwitchProps } from "./Switch";
 export { Roller, RollerBar, clampPercent } from "./Roller";
