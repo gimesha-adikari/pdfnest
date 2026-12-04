@@ -119,10 +119,10 @@ export default function ReorderPagesWorkspace() {
                 description="Drag, drop, and shuffle pages visually to reorder your document structures flawlessly."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
                 {isLoadingElements ? (
-                    <div className="flex flex-col items-center justify-center py-20 text-[color:var(--muted)]">
-                        <Loader2 className="animate-spin mb-3 text-indigo-500" size={32} />
+                    <div className="flex flex-col items-center justify-center py-20 text-[var(--muted)]">
+                        <Loader2 className="animate-spin motion-reduce:animate-none mb-3 text-[var(--primary)]" size={32} />
                         <p className="text-sm font-medium">Deconstructing document into visual page layouts...</p>
                     </div>
                 ) : (
@@ -141,12 +141,12 @@ export default function ReorderPagesWorkspace() {
 
 
                         {pageCount > 0 && (
-                            <div className="border border-[color:var(--border)] bg-[color:var(--background)]/30 rounded-2xl p-6">
-                                <div className="flex items-center justify-between mb-6 border-b border-[color:var(--border)] pb-3">
-                                    <h3 className="text-sm font-bold flex items-center gap-2 text-[color:var(--foreground)]">
-                                        <Layers size={16} className="text-indigo-500" /> Interactive Sorting Grid
+                            <div className="border border-[var(--outline)] bg-[var(--background)] rounded-[var(--radius-press)] p-6">
+                                <div className="flex items-center justify-between mb-6 border-b border-[var(--outline)] pb-3">
+                                    <h3 className="text-sm font-medium flex items-center gap-2 text-[var(--foreground)]">
+                                        <Layers size={16} className="text-[var(--primary)]" /> Interactive Sorting Grid
                                     </h3>
-                                    <span className="text-xs bg-indigo-500/10 text-indigo-500 px-2.5 py-1 rounded-full font-semibold">
+                                    <span className="text-xs bg-[var(--container)] text-[var(--foreground)] px-2.5 py-1 rounded-full font-semibold">
                                         {pageCount} Total Pages
                                     </span>
                                 </div>
@@ -160,11 +160,11 @@ export default function ReorderPagesWorkspace() {
                         )}
 
                         {success && (
-                            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                                <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={16} />
+                            <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                                <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={16} />
                                 <div className="text-xs">
                                     <p className="font-semibold">Document Reordered Successfully!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)]">
                                         Your modified page layout matrix has been recompiled and updated.
                                     </p>
                                 </div>

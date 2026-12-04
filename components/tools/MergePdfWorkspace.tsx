@@ -31,6 +31,7 @@ import {
     revokeCloudProcessingAuthorization,
 } from "@/lib/security/pdfInputPreparation";
 
+import { Input } from "@/components/ui";
 type MergeOutputPolicy = "protected" | "unprotected" | null;
 
 const MERGE_CLOUD_SCOPE = "merge-pdf";
@@ -380,7 +381,7 @@ export default function MergePdfWorkspace() {
                 title="Merge PDF"
                 description="Combine multiple PDF files into a single document."
             />
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
                 <PdfUploader
                     onFilesAccepted={addFiles}
                     onFilesSelected={handleFilesSelected}
@@ -409,14 +410,14 @@ export default function MergePdfWorkspace() {
                         role="group"
                         aria-label="Merged output protection"
                         disabled={isMerging}
-                        className="mb-6 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5"
+                        className="mb-6 rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-5"
                     >
                         <legend className="px-2 text-sm font-semibold">Choose protection for the merged PDF</legend>
-                        <p className="mb-4 text-sm text-[color:var(--muted)]">
+                        <p className="mb-4 text-sm text-[var(--muted)]">
                             Source passwords are used only to prepare their individual PDFs. They will not be sent with the Merge request or reused for the output.
                         </p>
                         <label className="flex items-start gap-3 py-2 text-sm">
-                            <input
+                            <input className="accent-[var(--primary)]"
                                 type="radio"
                                 name="merge-output-policy"
                                 value="protected"
@@ -425,11 +426,11 @@ export default function MergePdfWorkspace() {
                             />
                             <span>
                                 <span className="block font-medium">Protect merged output with a new password</span>
-                                <span className="block text-[color:var(--muted)]">The final file is published only after password protection is independently verified.</span>
+                                <span className="block text-[var(--muted)]">The final file is published only after password protection is independently verified.</span>
                             </span>
                         </label>
                         <label className="flex items-start gap-3 py-2 text-sm">
-                            <input
+                            <input className="accent-[var(--primary)]"
                                 type="radio"
                                 name="merge-output-policy"
                                 value="unprotected"
@@ -438,7 +439,7 @@ export default function MergePdfWorkspace() {
                             />
                             <span>
                                 <span className="block font-medium">Create an unprotected merged PDF</span>
-                                <span className="block text-[color:var(--muted)]">Choose this only if the merged document should not require a password.</span>
+                                <span className="block text-[var(--muted)]">Choose this only if the merged document should not require a password.</span>
                             </span>
                         </label>
 
@@ -446,7 +447,7 @@ export default function MergePdfWorkspace() {
                             <div className="mt-3 grid gap-3 sm:grid-cols-2">
                                 <label className="text-sm font-medium">
                                     New output password
-                                    <input
+                                    <Input
                                         aria-label="New output password"
                                         type="password"
                                         autoComplete="new-password"
@@ -456,12 +457,11 @@ export default function MergePdfWorkspace() {
                                             invalidateOperation(false);
                                             setNewOutputPassword(event.target.value);
                                         }}
-                                        className="mt-1 w-full rounded-lg border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-2"
                                     />
                                 </label>
                                 <label className="text-sm font-medium">
                                     Confirm output password
-                                    <input
+                                    <Input
                                         aria-label="Confirm output password"
                                         type="password"
                                         autoComplete="new-password"
@@ -471,15 +471,14 @@ export default function MergePdfWorkspace() {
                                             invalidateOperation(false);
                                             setConfirmOutputPassword(event.target.value);
                                         }}
-                                        className="mt-1 w-full rounded-lg border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-2"
                                     />
                                 </label>
                             </div>
                         )}
 
                         {outputPolicy === "unprotected" && (
-                            <label className="mt-3 flex items-start gap-3 rounded-xl border border-amber-500/30 p-3 text-sm">
-                                <input
+                            <label className="mt-3 flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--warning)] p-3 text-sm">
+                                <input className="accent-[var(--primary)]"
                                     type="checkbox"
                                     checked={confirmUnprotectedOutput}
                                     disabled={isMerging}
@@ -495,12 +494,12 @@ export default function MergePdfWorkspace() {
                 )}
 
                 {cloudInputConsentRequired && (
-                    <div role="group" aria-label="Cloud Merge authorization" className="mb-4 rounded-xl border border-sky-500/30 bg-sky-500/5 p-4">
-                        <p className="text-sm text-[color:var(--muted-foreground)]">
+                    <div role="group" aria-label="Cloud Merge authorization" className="mb-4 rounded-[var(--radius-press)] border border-[var(--info)] bg-[var(--info-subtle)] p-4">
+                        <p className="text-sm text-[var(--muted)]">
                             Auto may send these prepared protected or unverified inputs to Platen Cloud if local Merge cannot complete. Cloud mode sends them directly. Choosing Device keeps the Merge attempt local.
                         </p>
                         <label className="mt-3 flex items-start gap-3 text-sm">
-                            <input
+                            <input className="accent-[var(--primary)]"
                                 type="checkbox"
                                 aria-label="Authorize Cloud Merge"
                                 checked={authorizeCloudMerge}
@@ -516,12 +515,12 @@ export default function MergePdfWorkspace() {
                 )}
 
                 {cloudOutputLockConsentRequired && (
-                    <div role="group" aria-label="Cloud output protection authorization" className="mb-4 rounded-xl border border-sky-500/30 bg-sky-500/5 p-4">
-                        <p className="text-sm text-[color:var(--muted-foreground)]">
+                    <div role="group" aria-label="Cloud output protection authorization" className="mb-4 rounded-[var(--radius-press)] border border-[var(--info)] bg-[var(--info-subtle)] p-4">
+                        <p className="text-sm text-[var(--muted)]">
                             Protecting this output may send the merged PDF and the new output password to Platen Cloud if Cloud is selected or Auto cannot lock it locally.
                         </p>
                         <label className="mt-3 flex items-start gap-3 text-sm">
-                            <input
+                            <input className="accent-[var(--primary)]"
                                 type="checkbox"
                                 aria-label="Authorize Cloud output protection request"
                                 checked={authorizeCloudOutputLock}
@@ -537,33 +536,33 @@ export default function MergePdfWorkspace() {
                 )}
 
                 <div className="mt-8">
-                    <h3 className="text-md font-semibold text-[color:var(--muted)] mb-4">Document Queue Layout Sequence</h3>
+                    <h3 className="text-md font-medium text-[var(--muted)] mb-4">Document Queue Layout Sequence</h3>
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-6">
                         {files.map((item, idx) => {
                             const fileKey = `${item.name}-${item.size}-${item.lastModified}`;
 
                             return (
-                                <div key={fileKey} className="relative group border border-[color:var(--border)] bg-[color:var(--background)] p-2 rounded-2xl flex flex-col items-center justify-between aspect-[1/1.3] overflow-hidden shadow-sm">
-                                    <div className="w-full flex-1 flex items-center justify-center overflow-hidden rounded-lg bg-[color:var(--card)] relative">
+                                <div key={fileKey} className="relative group border border-[var(--outline)] bg-[var(--background)] p-2 rounded-[var(--radius-press)] flex flex-col items-center justify-between aspect-[1/1.3] overflow-hidden ">
+                                    <div className="w-full flex-1 flex items-center justify-center overflow-hidden rounded-[var(--radius-press)] bg-[var(--surface)] relative">
                                         <LazyPdfThumbnail file={item} page={1} scale={0.2} className="w-full h-full">
                                             {({ src, isLoading }) =>
                                                 src ? (
                                                     <img src={src} alt={item.name} className="w-full h-full object-cover" />
                                                 ) : (
-                                                    <div className="flex flex-col items-center justify-center text-[color:var(--muted)] opacity-50">
+                                                    <div className="flex flex-col items-center justify-center text-[var(--muted)] opacity-50">
                                                         <FileText size={28} className="mb-1" />
-                                                        {isLoading && <Loader2 size={14} className="animate-spin" />}
+                                                        {isLoading && <Loader2 size={14} className="animate-spin motion-reduce:animate-none" />}
                                                     </div>
                                                 )
                                             }
                                         </LazyPdfThumbnail>
-                                        <div className="absolute top-2 left-2 bg-indigo-500 text-white rounded-lg text-[10px] font-bold px-2 py-0.5 shadow">
+                                        <div className="absolute top-2 left-2 bg-[var(--primary)] text-[var(--on-primary)] rounded-[var(--radius-press)] font-mono text-[11px] font-medium tabular-nums px-2 py-0.5">
                                             #{idx + 1}
                                         </div>
                                     </div>
                                     <div className="w-full mt-2 text-center">
-                                        <p data-testid="merge-queue-file" className="text-xs font-semibold truncate max-w-full px-1 text-[color:var(--foreground)]">{item.name}</p>
-                                        <p className="text-[10px] text-[color:var(--muted)]">{(item.size / 1024 / 1024).toFixed(2)} MB</p>
+                                        <p data-testid="merge-queue-file" className="text-xs font-semibold truncate max-w-full px-1 text-[var(--foreground)]">{item.name}</p>
+                                        <p className="text-[11px] text-[var(--muted)]">{(item.size / 1024 / 1024).toFixed(2)} MB</p>
                                     </div>
                                 </div>
                             );

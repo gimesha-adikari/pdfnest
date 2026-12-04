@@ -19,6 +19,7 @@ import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 
 import LazyPdfThumbnail from "@/components/pdf/LazyPdfThumbnail";
 
+import { Button } from "@/components/ui/Button";
 function formatMB(bytes: number) {
     return (bytes / 1024 / 1024).toFixed(2);
 }
@@ -176,7 +177,7 @@ export default function SplitPdfWorkspace() {
                 description="Select specific pages visually from your document and extract them into a clean, unified file instantly."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => {
                         setFile(null);
@@ -190,24 +191,24 @@ export default function SplitPdfWorkspace() {
                         disabled={isProcessing}
                     />
 
-                    <div className="rounded-2xl border border-[color:var(--border)] p-5 bg-[color:var(--background)]/50">
-                        <div className="flex items-center justify-between mb-4">
-                            <h3 className="text-lg font-semibold flex items-center gap-2">
-                                <Scissors size={18} className="text-indigo-500" />
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5 bg-[var(--background)]">
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                            <h3 className="font-display text-[22px] leading-7 tracking-[-0.25px] font-medium flex items-center gap-2">
+                                <Scissors size={18} className="text-[var(--primary)]" />
                                 Visual Page Selector
                             </h3>
 
                             {pageCount > 0 && !isReadingTotal && (
                                 <div className="flex gap-3 text-sm">
-                                    <button onClick={selectAll} className="text-indigo-500 hover:text-indigo-600 font-medium transition">Select All</button>
-                                    <button onClick={clearSelection} className="text-[color:var(--muted)] hover:text-red-500 font-medium transition">Clear</button>
+                                    <Button variant="ghost" size="sm" onClick={selectAll}>Select All</Button>
+                                    <Button variant="ghost" size="sm" onClick={clearSelection}>Clear</Button>
                                 </div>
                             )}
                         </div>
 
                         {isReadingTotal ? (
-                            <div className="flex flex-col justify-center items-center py-12 text-[color:var(--muted)]">
-                                <Loader2 size={32} className="animate-spin mb-4 text-indigo-500" />
+                            <div className="flex flex-col justify-center items-center py-12 text-[var(--muted)]">
+                                <Loader2 size={32} className="animate-spin motion-reduce:animate-none mb-4 text-[var(--primary)]" />
                                 <p>Scanning document layout matrices...</p>
                             </div>
                         ) : (
@@ -223,10 +224,10 @@ export default function SplitPdfWorkspace() {
                                                 key={pageNum}
                                                 onClick={(e) => togglePageSelection(pageNum, e)}
                                                 className={`
-                                                    relative flex flex-col items-center justify-center p-2 rounded-xl border-2 transition-all aspect-[1/1.4] overflow-hidden group select-none
+                                                    relative flex flex-col items-center justify-center p-2 rounded-[var(--radius-press)] border-2 transition-all aspect-[1/1.4] overflow-hidden group select-none
                                                     ${isSelected
-                                                    ? "border-indigo-500 bg-indigo-500/10 shadow-md"
-                                                    : "border-[color:var(--border)] hover:border-indigo-400/50 bg-[color:var(--card)]"}
+                                                    ? "border-[var(--primary)] bg-[var(--container)] "
+                                                    : "border-[var(--outline)] hover:border-[var(--ink)] bg-[var(--surface)]"}
                                                 `}
                                             >
                                                 <LazyPdfThumbnail file={file} page={pageNum} scale={0.3} className="w-full h-full pointer-events-none">
@@ -235,24 +236,24 @@ export default function SplitPdfWorkspace() {
                                                             <img
                                                                 src={src}
                                                                 alt={`Page ${pageNum}`}
-                                                                className={`w-full h-full object-cover rounded-md transition-opacity pointer-events-none ${isSelected ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`}
+                                                                className={`w-full h-full object-cover rounded-[var(--radius-press)] transition-opacity pointer-events-none ${isSelected ? 'opacity-100' : 'opacity-80 group-hover:opacity-100'}`}
                                                             />
                                                         ) : (
-                                                            <div className="flex flex-col items-center justify-center w-full h-full text-[color:var(--muted)] opacity-50">
+                                                            <div className="flex flex-col items-center justify-center w-full h-full text-[var(--muted)] opacity-50">
                                                                 <FileText size={24} className="mb-2" />
-                                                                {isLoading && <Loader2 size={14} className="animate-spin mt-1" />}
+                                                                {isLoading && <Loader2 size={14} className="animate-spin motion-reduce:animate-none mt-1" />}
                                                             </div>
                                                         )
                                                     }
                                                 </LazyPdfThumbnail>
 
-                                                <div className="absolute bottom-0 w-full py-1 text-center text-[10px] font-bold backdrop-blur-md bg-black/40 text-white">
+                                                <div className="absolute bottom-0 w-full py-1 text-center text-[11px] font-semibold  bg-[var(--container)] text-[var(--foreground)]">
                                                     Pg {pageNum}
                                                 </div>
 
                                                 {isSelected && (
-                                                    <div className="absolute top-2 right-2 bg-indigo-500 rounded-full text-white shadow-lg scale-110 z-10">
-                                                        <CheckCircle2 size={20} className="fill-indigo-500 stroke-white" />
+                                                    <div className="absolute top-2 right-2 bg-[var(--primary)] rounded-full text-[var(--on-primary)]  scale-110 z-10">
+                                                        <CheckCircle2 size={20} className="fill-[var(--primary)] stroke-[var(--on-primary)]" />
                                                     </div>
                                                 )}
                                             </button>
@@ -260,9 +261,9 @@ export default function SplitPdfWorkspace() {
                                     })}
                                 </div>
 
-                                <div className="mt-6 flex items-center justify-between border-t border-[color:var(--border)] pt-4">
-                                    <p className="text-sm text-[color:var(--muted)]">Target Extraction Array:</p>
-                                    <p className="font-mono text-sm font-semibold text-indigo-500 bg-indigo-500/10 px-3 py-1 rounded-lg">
+                                <div className="mt-6 flex items-center justify-between border-t border-[var(--outline)] pt-4">
+                                    <p className="text-sm text-[var(--muted)]">Target Extraction Array:</p>
+                                    <p className="font-mono text-sm font-medium text-[var(--foreground)] bg-[var(--container)] px-3 py-1 rounded-[var(--radius-press)]">
                                         {compiledPageString || "No pages selected"}
                                     </p>
                                 </div>
@@ -271,22 +272,22 @@ export default function SplitPdfWorkspace() {
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                            <p className="text-sm text-[color:var(--muted)]">Source document size</p>
-                            <p className="mt-1 text-2xl font-bold text-[color:var(--foreground)]">{fileExtractedSize} MB</p>
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                            <p className="text-sm text-[var(--muted)]">Source document size</p>
+                            <p className="mt-1 font-display text-[32px] font-medium leading-[38px] tabular-nums text-[var(--foreground)]">{fileExtractedSize} MB</p>
                         </div>
-                        <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                            <p className="text-sm text-[color:var(--muted)]">Selected Pages</p>
-                            <p className="mt-1 text-2xl font-bold text-indigo-500">{selectedPages.size} / {pageCount}</p>
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                            <p className="text-sm text-[var(--muted)]">Selected Pages</p>
+                            <p className="mt-1 font-display text-[32px] font-medium leading-[38px] tabular-nums text-[var(--primary)]">{selectedPages.size} / {pageCount}</p>
                         </div>
                     </div>
 
                     {success && (
-                        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                            <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={18} />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-5 text-[var(--foreground)] flex items-start gap-3">
+                            <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={18} />
                             <div>
                                 <p className="text-sm font-semibold">Document sub-page split successful!</p>
-                                <p className="text-xs mt-1 text-emerald-800/80 dark:text-emerald-200/70">
+                                <p className="text-xs mt-1 text-[var(--foreground)]">
                                     The targeted page matrices were extracted on the backend and updated.
                                 </p>
                             </div>
