@@ -368,7 +368,7 @@ export function HeaderView({
         </header>
 
         {/* METADATA STRIP: the masthead's ink rule above, a 4px gap, then a 1px outline rule (double rule), then mono-sm text. Not sticky. */}
-        <div className="mx-auto mt-1 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mt-1 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between gap-4 border-t border-[var(--outline)] py-1.5 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px]">
                 <span className="min-w-0 truncate text-[var(--muted)]">{mastheadLeft(tools.length, billingMode)}</span>
                 <span className="hidden shrink-0 text-[var(--secondary)] sm:block">{mastheadRight(pathname, tools)}</span>
