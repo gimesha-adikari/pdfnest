@@ -198,8 +198,9 @@
   --cat-optimize: #8FA0B8;
   --cat-studio: #D18258;
 
-  /* (D) Spec shadow #0A0907 is 1.07:1 on the background (invisible); owner decision: derive from outline. */
-  --shadow-ink: #3A352C;
+  /* (D) Spec shadow #0A0907 is 1.07:1 on the background (invisible). Owner decision (stage 3): lighter derived value
+     #5A5348 (outline #3A352C lightened toward muted #9C9384), about 2.4:1 against the dark page #15130F. */
+  --shadow-ink: #5A5348;
 
   --header-bg: #15130F;
   --header-border: #3A352C;
@@ -247,9 +248,19 @@
   --ease-stamp: ease-out;
   --ease-sheet: cubic-bezier(0.2, 0, 0, 1);
 
+  /* Height of the sticky masthead bar including its 1px bottom rule (components/Header.tsx sets its inner height from
+     this). Overlays that hang below the header (toast stack, admin side drawer) offset from it. (D) 56px+1 / 64px+1. */
+  --header-h: 57px;
+
   /* Legacy font aliases (Studio CSS, markdown, og image comment). Removed in stage 7. */
   --font-geist-sans: var(--font-sans);
   --font-geist-mono: var(--font-mono);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-h: 65px;
+  }
 }
 
 @theme {

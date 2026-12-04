@@ -115,9 +115,9 @@ for (const theme of ["light", "dark"] as const) {
     check("mobile bar item (muted on surface)", c("muted"), surface);
     check("mobile bar active item (primary on surface)", c("primary"), surface);
 
-    // Stamp shadow: the ink border carries the edge in both themes; the offset shadow is strong in Paper and
-    // outline-derived in Darkroom (owner decision; the spec's #0A0907 was 1.07:1).
-    check("stamp shadow on background", c("shadow-ink") ?? hex("#000000"), bg, theme === "light" ? 3 : 1.4);
+    // Stamp shadow: the ink border carries the edge in both themes; the offset shadow is strong in Paper (3:1) and
+    // the derived lighter #5A5348 in Darkroom (owner decision, stage 3; the spec's #0A0907 was 1.07:1, 2.2:1 floor).
+    check("stamp shadow on background", c("shadow-ink") ?? hex("#000000"), bg, theme === "light" ? 3 : 2.2);
 }
 
 console.log("press room primitive colour pairs pass in both themes");

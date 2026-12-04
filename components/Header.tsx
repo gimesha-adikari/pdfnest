@@ -210,9 +210,11 @@ export function HeaderView({
     const chipLabel = billingMode === "free" ? "Account" : (tier ?? "Account");
 
     return (
-        <header className={clsx(sticky ? "sticky top-0 z-50" : "relative", "w-full border-b border-[var(--header-border)] bg-[var(--header-bg)]/90 backdrop-blur-md")}>
+        <>
+        {/* Only the masthead bar is sticky (its height is --header-h, see globals.css); the strip below scrolls away. */}
+        <header className={clsx(sticky ? "sticky top-0 z-50" : "relative", "w-full border-b border-[var(--ink)] bg-[var(--header-bg)]/90 backdrop-blur-md")}>
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="flex h-14 items-center justify-between gap-4 sm:h-16">
+                <div className="flex h-[calc(var(--header-h)-1px)] items-center justify-between gap-4">
                     {/* BRAND */}
                     <Link href="/" className="group flex shrink-0 items-center rounded-[var(--radius-press)]">
                         <Wordmark textClassName="transition-colors duration-[var(--duration-stamp)] group-hover:text-[var(--primary)]"/>
@@ -362,15 +364,17 @@ export function HeaderView({
                     </div>
                 </div>
 
-                {/* METADATA STRIP: double rule (1px ink, 4px gap, 1px outline), then mono-sm text. */}
-                <div className="border-t border-[var(--ink)] pt-1">
-                    <div className="flex items-center justify-between gap-4 border-t border-[var(--outline)] py-1.5 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px]">
-                        <span className="min-w-0 truncate text-[var(--muted)]">{mastheadLeft(tools.length, billingMode)}</span>
-                        <span className="hidden shrink-0 text-[var(--secondary)] sm:block">{mastheadRight(pathname, tools)}</span>
-                    </div>
-                </div>
             </div>
         </header>
+
+        {/* METADATA STRIP: the masthead's ink rule above, a 4px gap, then a 1px outline rule (double rule), then mono-sm text. Not sticky. */}
+        <div className="mx-auto mt-1 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between gap-4 border-t border-[var(--outline)] py-1.5 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px]">
+                <span className="min-w-0 truncate text-[var(--muted)]">{mastheadLeft(tools.length, billingMode)}</span>
+                <span className="hidden shrink-0 text-[var(--secondary)] sm:block">{mastheadRight(pathname, tools)}</span>
+            </div>
+        </div>
+        </>
     );
 }
 

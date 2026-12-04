@@ -599,7 +599,7 @@ export default function AdminPage() {
             {/* Inspect User Animated Side Panel Drawer (No Portal Required) */}
             {selectedUserDetail && (
                 <div
-                    className="fixed top-[72px] inset-x-0 bottom-0 z-[40] flex justify-end bg-black/60 backdrop-blur-sm"
+                    className="fixed top-[var(--header-h)] inset-x-0 bottom-0 z-[40] flex justify-end bg-black/60 backdrop-blur-sm"
                     style={{animation: 'fadeIn 0.2s ease-out'}}
                     onClick={() => setSelectedUserDetail(null)}
                 >
