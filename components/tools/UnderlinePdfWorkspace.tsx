@@ -30,6 +30,8 @@ import type { MarkupPageAnalysis, MarkupPageKind } from "@/lib/markup/pageAnalys
 import { ExecutionManager } from "@/lib/execution/ExecutionManager";
 import { assertCloudProcessingAuthorized, markCloudSubmissionInitiated } from "@/lib/security/pdfInputPreparation";
 
+import { Select } from "@/components/ui/Select";
+import { Button } from "@/components/ui/Button";
 interface CustomPdfFile extends File {
     originalPassword?: string;
 }
@@ -831,7 +833,7 @@ export default function UnderlinePdfWorkspace() {
                 description="Select text-like regions, choose Smart / Manual / OCR, and bake the underline into the PDF."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
                     <div className="lg:col-span-5 space-y-6">
                         <PdfFileInfo
@@ -842,52 +844,49 @@ export default function UnderlinePdfWorkspace() {
                             }}
                         />
 
-                        <div className="rounded-2xl border border-[color:var(--border)] p-5 bg-[color:var(--background)]/50 space-y-4">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5 bg-[var(--background)] space-y-4">
                             <div className="flex items-center justify-between gap-3">
-                                <h3 className="text-sm font-semibold flex items-center gap-2">
-                                    <Underline size={16} className="text-indigo-500" />
+                                <h3 className="text-sm font-medium flex items-center gap-2">
+                                    <Underline size={16} className="text-[var(--primary)]" />
                                     Underline Configuration
                                 </h3>
 
-                                <div className="flex items-center gap-1 bg-[color:var(--card)] border border-[color:var(--border)] p-1 rounded-xl">
-                                    <button
+                                <div className="flex items-center gap-1 bg-[var(--surface)] border border-[var(--outline)] p-1 rounded-[var(--radius-press)]">
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         disabled={historyPast.length === 0}
                                         onClick={handleUndoAction}
                                         title="Undo (Ctrl+Z)"
-                                        className="p-1.5 rounded-lg text-[color:var(--foreground)] hover:bg-[color:var(--background)] disabled:opacity-30 transition"
                                     >
                                         <Undo2 size={14} />
-                                    </button>
-                                    <button
+                                    </Button>
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         disabled={historyFuture.length === 0}
                                         onClick={handleRedoAction}
                                         title="Redo (Ctrl+Y)"
-                                        className="p-1.5 rounded-lg text-[color:var(--foreground)] hover:bg-[color:var(--background)] disabled:opacity-30 transition"
                                     >
                                         <Redo2 size={14} />
-                                    </button>
+                                    </Button>
                                 </div>
                             </div>
 
                             <div className="grid gap-3">
                                 <div className="flex flex-col gap-1.5">
-                                    <label className="text-[10px] text-[color:var(--muted)] font-bold uppercase">Mode</label>
-                                    <select
+                                    <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">Mode</label>
+                                    <Select
                                         value={underlineMode}
                                         onChange={(e) => setUnderlineMode(e.target.value as UnderlineMode)}
-                                        className="w-full px-4 py-2 text-sm border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl text-[color:var(--foreground)] outline-none font-medium transition focus:border-indigo-500"
                                     >
                                         <option value="smart" disabled={!canUseSmartMode}>
                                             Smart (text first, OCR fallback)
                                         </option>
                                         <option value="manual">Manual line</option>
                                         <option value="ocr">OCR page</option>
-                                    </select>
+                                    </Select>
                                     {underlineMode === "ocr" && (
-                                        <div className="mt-1 rounded-lg border border-indigo-500/30 bg-indigo-500/10 p-2.5 text-[11px] text-indigo-900 dark:text-indigo-200 flex items-start gap-2">
-                                            <ScanText className="text-indigo-500 mt-0.5 shrink-0" size={14} />
+                                        <div className="mt-1 rounded-[var(--radius-press)] border border-[var(--primary)] bg-[var(--container)] p-2.5 text-[11px] text-[var(--foreground)] flex items-start gap-2">
+                                            <ScanText className="text-[var(--primary)] mt-0.5 shrink-0" size={14} />
                                             <div>
                                                 <p className="font-semibold">OCR Target Area Mode</p>
                                                 <p className="opacity-80">
@@ -899,7 +898,7 @@ export default function UnderlinePdfWorkspace() {
                                 </div>
 
                                 <div className="flex flex-col gap-1.5">
-                                    <label className="text-[10px] text-[color:var(--muted)] font-bold uppercase">
+                                    <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">
                                         Active Line Color
                                     </label>
                                     <div className="flex items-center gap-2 flex-wrap">
@@ -911,7 +910,7 @@ export default function UnderlinePdfWorkspace() {
                                                 style={{ backgroundColor: c.hex }}
                                                 className={`h-8 w-8 rounded-full border-2 transition ${
                                                     selectedColor === c.hex
-                                                        ? "border-indigo-600 scale-110 shadow-md"
+                                                        ? "border-[var(--primary)] scale-110 "
                                                         : "border-transparent hover:scale-105"
                                                 }`}
                                                 title={c.name}
@@ -922,11 +921,11 @@ export default function UnderlinePdfWorkspace() {
                             </div>
 
                             {isAnalyzing && (
-                                <div className="rounded-xl border border-indigo-500/20 bg-indigo-500/10 p-4 flex items-start gap-3">
-                                    <Loader2 className="animate-spin text-indigo-500 mt-0.5" size={16} />
-                                    <div className="text-xs text-[color:var(--foreground)]/90">
+                                <div className="rounded-[var(--radius-press)] border border-[var(--primary)] bg-[var(--container)] p-4 flex items-start gap-3">
+                                    <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)] mt-0.5" size={16} />
+                                    <div className="text-xs text-[var(--foreground)]/90">
                                         <p className="font-semibold">Analyzing page structure...</p>
-                                        <p className="mt-0.5 text-[color:var(--muted)]">
+                                        <p className="mt-0.5 text-[var(--muted)]">
                                             Detecting text pages before underline processing.
                                         </p>
                                     </div>
@@ -934,7 +933,7 @@ export default function UnderlinePdfWorkspace() {
                             )}
 
                             {analysisError && (
-                                <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-4 text-xs text-amber-900 dark:text-amber-200">
+                                <div className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-4 text-xs text-[var(--foreground)]">
                                     <p className="font-semibold">Analysis unavailable</p>
                                     <p className="mt-0.5 opacity-80">{analysisError}</p>
                                 </div>
@@ -942,18 +941,18 @@ export default function UnderlinePdfWorkspace() {
 
                             {analysisLoaded && currentPageAnalysis && (
                                 <div
-                                    className={`rounded-xl border p-4 ${
+                                    className={`rounded-[var(--radius-press)] border p-4 ${
                                         isScannedPage
-                                            ? "border-amber-500/20 bg-amber-500/10"
-                                            : "border-emerald-500/20 bg-emerald-500/10"
+                                            ? "border-[var(--warning)] bg-[var(--warning-subtle)]"
+                                            : "border-[var(--success)] bg-[var(--success-subtle)]"
                                     }`}
                                 >
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="flex items-start gap-3">
                                             {isScannedPage ? (
-                                                <ScanText className="text-amber-600 mt-0.5" size={18} />
+                                                <ScanText className="text-[var(--foreground)] mt-0.5" size={18} />
                                             ) : (
-                                                <Sparkles className="text-emerald-500 mt-0.5" size={18} />
+                                                <Sparkles className="text-[var(--foreground)] mt-0.5" size={18} />
                                             )}
                                             <div className="text-xs">
                                                 <p className="font-semibold">
@@ -970,7 +969,7 @@ export default function UnderlinePdfWorkspace() {
                                                 </p>
                                             </div>
                                         </div>
-                                        <div className="text-[10px] uppercase tracking-wider font-bold text-[color:var(--muted)]">
+                                        <div className="text-[11px] uppercase tracking-wider font-semibold text-[var(--foreground)]">
                                             {currentPageAnalysis.wordCount} words
                                         </div>
                                     </div>
@@ -980,10 +979,10 @@ export default function UnderlinePdfWorkspace() {
                                             <button
                                                 type="button"
                                                 onClick={() => setUnderlineMode("manual")}
-                                                className={`rounded-lg px-3 py-2 text-xs font-semibold border transition flex items-center justify-center gap-1.5 ${
+                                                className={`rounded-[var(--radius-press)] px-3 py-2 text-xs font-semibold border transition flex items-center justify-center gap-1.5 ${
                                                     underlineMode === "manual"
-                                                        ? "bg-indigo-500 text-white border-indigo-500"
-                                                        : "bg-white/60 dark:bg-black/10 border-[color:var(--border)] hover:border-indigo-500"
+                                                        ? "bg-[var(--primary)] text-[var(--on-primary)] border-[var(--primary)]"
+                                                        : "bg-[var(--surface)] border-[var(--outline-strong)] hover:border-[var(--ink)]"
                                                 }`}
                                             >
                                                 <MousePointer2 size={14} />
@@ -992,10 +991,10 @@ export default function UnderlinePdfWorkspace() {
                                             <button
                                                 type="button"
                                                 onClick={() => setUnderlineMode("ocr")}
-                                                className={`rounded-lg px-3 py-2 text-xs font-semibold border transition flex items-center justify-center gap-1.5 ${
+                                                className={`rounded-[var(--radius-press)] px-3 py-2 text-xs font-semibold border transition flex items-center justify-center gap-1.5 ${
                                                     underlineMode === "ocr"
-                                                        ? "bg-indigo-500 text-white border-indigo-500"
-                                                        : "bg-white/60 dark:bg-black/10 border-[color:var(--border)] hover:border-indigo-500"
+                                                        ? "bg-[var(--primary)] text-[var(--on-primary)] border-[var(--primary)]"
+                                                        : "bg-[var(--surface)] border-[var(--outline-strong)] hover:border-[var(--ink)]"
                                                 }`}
                                             >
                                                 <ScanText size={14} />
@@ -1005,7 +1004,7 @@ export default function UnderlinePdfWorkspace() {
                                     )}
 
                                     {isTextPage && (
-                                        <div className="mt-3 text-[10px] text-[color:var(--muted)]">
+                                        <div className="mt-3 text-[11px] text-[var(--foreground)]">
                                             Smart mode will use native text before any fallback behavior.
                                         </div>
                                     )}
@@ -1013,37 +1012,36 @@ export default function UnderlinePdfWorkspace() {
                             )}
 
                             {activeId && (
-                                <div className="pt-3 border-t border-[color:var(--border)] flex justify-between items-center animate-fadeIn">
-                                    <span className="text-xs font-semibold text-[color:var(--muted)]">Underline selected</span>
-                                    <button
+                                <div className="pt-3 border-t border-[var(--outline)] flex justify-between items-center animate-fadeIn">
+                                    <span className="text-xs font-semibold text-[var(--muted)]">Underline selected</span>
+                                    <Button variant="ghost" size="sm"
                                         onClick={deleteActiveBox}
-                                        className="text-xs flex items-center gap-1.5 text-red-500 hover:text-red-600 font-semibold transition bg-red-500/10 hover:bg-red-500/20 px-3 py-1.5 rounded-lg"
                                     >
                                         <Trash2 size={14} /> Remove Box
-                                    </button>
+                                    </Button>
                                 </div>
                             )}
 
                             <div className="grid gap-4 sm:grid-cols-2">
-                                <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                                    <p className="text-sm text-[color:var(--muted)]">Source document size</p>
-                                    <p className="mt-1 text-xl font-bold text-[color:var(--foreground)]">{fileExtractedSize} MB</p>
+                                <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                                    <p className="text-sm text-[var(--muted)]">Source document size</p>
+                                    <p className="mt-1 text-xl font-semibold text-[var(--foreground)]">{fileExtractedSize} MB</p>
                                 </div>
-                                <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                                    <p className="text-sm text-[color:var(--muted)]">Total Sheets</p>
-                                    <p className="mt-1 text-xl font-bold text-indigo-500">{totalPages} Pages</p>
+                                <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                                    <p className="text-sm text-[var(--muted)]">Total Sheets</p>
+                                    <p className="mt-1 text-xl font-semibold text-[var(--primary)]">{totalPages} Pages</p>
                                 </div>
                             </div>
 
                             {!success && (job || jobError || jobId || isProcessing) && (
-                                <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/40 p-4">
-                                    <div className="flex items-center justify-between text-xs text-[color:var(--muted)]">
+                                <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4">
+                                    <div className="flex items-center justify-between text-xs text-[var(--muted)]">
                                         <span className="inline-flex items-center gap-2">
                                             {isProcessing ||
                                             job?.status === "running" ||
                                             job?.status === "queued" ||
                                             (jobId && !job) ? (
-                                                <Loader2 size={14} className="animate-spin text-foreground" />
+                                                <Loader2 size={14} className="animate-spin motion-reduce:animate-none text-foreground" />
                                             ) : null}
                                             {jobError ? "Failed" : job?.status || (isProcessing ? "Uploading" : "Idle")}
                                         </span>
@@ -1054,23 +1052,23 @@ export default function UnderlinePdfWorkspace() {
                                         <div
                                             className={`h-full rounded-full transition-all ${
                                                 jobError || job?.status === "failed"
-                                                    ? "bg-red-500"
+                                                    ? "bg-[var(--primary)]"
                                                     : job?.status === "succeeded"
-                                                        ? "bg-emerald-500"
+                                                        ? "bg-[var(--success)]"
                                                         : "bg-foreground"
                                             }`}
                                             style={{ width: `${progress}%` }}
                                         />
                                     </div>
 
-                                    <p className="mt-2 text-[11px] text-[color:var(--muted)]">
+                                    <p className="mt-2 text-[11px] text-[var(--muted)]">
                                         {jobError ||
                                             job?.message ||
                                             (isProcessing ? "Uploading file to worker..." : "Waiting for job update...")}
                                     </p>
 
                                     {jobId ? (
-                                        <p className="mt-2 text-[11px] text-[color:var(--muted)]">
+                                        <p className="mt-2 text-[11px] text-[var(--muted)]">
                                             Job ID: <span className="font-mono">{jobId}</span>
                                         </p>
                                     ) : null}
@@ -1087,64 +1085,62 @@ export default function UnderlinePdfWorkspace() {
                         </div>
                     </div>
 
-                    <div className="lg:col-span-7 flex flex-col bg-[color:var(--background)]/30 border border-[color:var(--border)] rounded-2xl p-6 relative w-full">
+                    <div className="lg:col-span-7 flex flex-col bg-[var(--background)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 relative w-full">
                         {isRenderingCanvas && (
-                            <div className="absolute inset-0 bg-[color:var(--background)]/40 backdrop-blur-sm rounded-2xl z-20 flex flex-col items-center justify-center text-xs font-medium text-[color:var(--muted)]">
-                                <Loader2 className="animate-spin text-indigo-500 mb-2" size={24} />
+                            <div className="absolute inset-0 bg-[var(--background)]  rounded-[var(--radius-press)] z-20 flex flex-col items-center justify-center text-xs font-medium text-[var(--muted)]">
+                                <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)] mb-2" size={24} />
                                 Synchronizing view matrix framework...
                             </div>
                         )}
 
-                        <div className="w-full flex items-center justify-between border-b border-[color:var(--border)] pb-3 text-[color:var(--foreground)] text-sm font-bold mb-4">
+                        <div className="w-full flex items-center justify-between border-b border-[var(--outline)] pb-3 text-[var(--foreground)] text-sm font-semibold mb-4">
                             <span className="flex items-center gap-2">
-                                <Eye size={16} className="text-indigo-500" /> Underline Canvas
+                                <Eye size={16} className="text-[var(--primary)]" /> Underline Canvas
                             </span>
 
                             {totalPages > 0 && (
-                                <div className="flex items-center gap-2 border border-[color:var(--border)] px-2 py-0.5 rounded-lg bg-[var(--card)] text-xs text-[color:var(--muted)] font-mono select-none">
-                                    <button
+                                <div className="flex items-center gap-2 border border-[var(--outline)] px-2 py-0.5 rounded-[var(--radius-press)] bg-[var(--surface)] text-xs text-[var(--muted)] font-mono select-none">
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         disabled={currentPage <= 1}
                                         onClick={() => {
                                             setCurrentPage((p) => p - 1);
                                             setActiveId(null);
                                         }}
-                                        className="hover:text-[color:var(--foreground)] disabled:opacity-20 transition"
                                     >
                                         <ChevronLeft size={14} />
-                                    </button>
+                                    </Button>
                                     <span>
                                         Page {currentPage} of {totalPages}
                                     </span>
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         disabled={currentPage >= totalPages}
                                         onClick={() => {
                                             setCurrentPage((p) => p + 1);
                                             setActiveId(null);
                                         }}
-                                        className="hover:text-[color:var(--foreground)] disabled:opacity-20 transition"
                                     >
                                         <ChevronRight size={14} />
-                                    </button>
+                                    </Button>
                                 </div>
                             )}
                         </div>
 
                         <div
-                            className="w-full flex flex-col items-center justify-center bg-gray-500/5 dark:bg-black/20 rounded-xl border border-[color:var(--border)] p-4 relative overflow-hidden min-h-[420px]"
+                            className="w-full flex flex-col items-center justify-center bg-[var(--container)] rounded-[var(--radius-press)] border border-[var(--outline)] p-4 relative overflow-hidden min-h-[420px]"
                             onClick={() => setActiveId(null)}
                         >
                             {pdfLoadError && (
-                                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-red-500 bg-red-500/5 rounded-xl z-20">
+                                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-[var(--foreground)] bg-[var(--error-subtle)] rounded-[var(--radius-press)] z-20">
                                     <p className="font-semibold text-sm">{pdfLoadError}</p>
-                                    <p className="text-xs text-[color:var(--muted)] mt-1">Please try uploading a valid, unlocked PDF file.</p>
+                                    <p className="text-xs text-[var(--muted)] mt-1">Please try uploading a valid, unlocked PDF file.</p>
                                 </div>
                             )}
 
                             <div
                                 ref={containerRef}
-                                className="relative shadow-xl rounded border border-gray-400/20 bg-white max-w-full h-auto cursor-crosshair select-none touch-none overflow-hidden"
+                                className="relative  rounded border border-[var(--outline)] bg-[var(--page-paper)] max-w-full h-auto cursor-crosshair select-none touch-none overflow-hidden"
                                 onPointerDown={handleContainerPointerDown}
                                 onPointerMove={handleContainerPointerMove}
                                 onPointerUp={handleContainerPointerUp}
@@ -1175,20 +1171,20 @@ export default function UnderlinePdfWorkspace() {
                                             }}
                                             className={`transition-all ${
                                                 isOcrBox
-                                                    ? "border-2 border-dashed border-indigo-500 bg-indigo-500/10 z-20"
+                                                    ? "border-2 border-dashed border-[var(--page-overlay)] bg-[var(--page-overlay-fill)] z-20"
                                                     : "opacity-40"
                                             } ${
                                                 isActive
                                                     ? isOcrBox
-                                                        ? "ring-2 ring-indigo-600 shadow-md"
-                                                        : "ring-2 ring-indigo-600 opacity-60 z-20 shadow-md"
+                                                        ? "ring-2 ring-[var(--page-overlay)] "
+                                                        : "ring-2 ring-[var(--page-overlay)] opacity-60 z-20 "
                                                     : isOcrBox
-                                                        ? "hover:bg-indigo-500/20"
+                                                        ? "hover:bg-[var(--container)]"
                                                         : "hover:opacity-50 z-10"
                                             }`}
                                         >
                                             {isOcrBox && (
-                                                <span className="absolute -top-5 left-0 bg-indigo-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow whitespace-nowrap">
+                                                <span className="absolute -top-5 left-0 bg-[var(--page-overlay)] text-[var(--page-paper)] text-[11px] font-semibold px-1.5 py-0.5 rounded shadow whitespace-nowrap">
                                                     OCR Target Area
                                                 </span>
                                             )}
@@ -1199,11 +1195,11 @@ export default function UnderlinePdfWorkspace() {
                         </div>
 
                         {success && (
-                            <div className="w-full mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                                <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={16} />
+                            <div className="w-full mt-6 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                                <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={16} />
                                 <div className="text-xs">
                                     <p className="font-semibold">Underlines baked successfully!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)]">
                                         The underline marks have been permanently applied to your PDF.
                                     </p>
                                 </div>
