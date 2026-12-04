@@ -67,3 +67,40 @@ Edit, Convert and Create workspaces (batches B and C), Studio, Analyzer, auth, p
 ## Next batches
 
 Batch B: Edit (14) tools. Batch C: Convert (10) and Create (9) tools.
+
+## Batch B: Convert (10), Create (9)
+
+Counts BEFORE migration (same regex inventory as batch A). `document-extraction-v2` and `pdf-to-markdown-v2` share one workspace file.
+
+| Tool | Category | Workspace file | indigo/violet/purple | hard-coded colour | hex/rgb | gradient | <11px | raw button | native field | dark: colour | own progress | Shared sub-components | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pdf-to-images | convert | components/tools/PdfToImagesWorkspace.tsx | 5 | 7 | 0 | 0 | 0 | 1 | 1 | 2 | 1 | - | todo |
+| pdf-to-text | convert | components/tools/PdfToTextWorkspace.tsx | 8 | 20 | 0 | 0 | 0 | 6 | 1 | 4 | 17 | - | todo |
+| ocr-text-v2 | convert | components/tools/OcrTextV2Workspace.tsx | 32 | 21 | 0 | 0 | 1 | 12 | 0 | 3 | 15 | OcrLanguagePicker, OcrLimitsNotice | todo |
+| document-extraction-v2 | convert | components/tools/StructuredDocumentV2Workspace.tsx | 20 | 18 | 0 | 0 | 0 | 11 | 0 | 1 | 8 | MarkdownPreview, MarkdownView, OcrLanguagePicker | todo |
+| pdf-to-markdown-v2 | convert | components/tools/StructuredDocumentV2Workspace.tsx | 20 | 18 | 0 | 0 | 0 | 11 | 0 | 1 | 8 | MarkdownPreview, MarkdownView, OcrLanguagePicker | todo |
+| pdf-to-excel | convert | components/tools/PdfToExcelWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeConverter | todo |
+| pdf-to-word | convert | components/tools/PdfToWordWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeConverter | todo |
+| pdf-to-powerpoint | convert | components/tools/PdfToPowerPointWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeConverter | todo |
+| pdf-to-markdown | convert | components/tools/PdfToMarkdownWorkspace.tsx | 18 | 34 | 0 | 2 | 0 | 5 | 1 | 1 | 6 | - | todo |
+| extract-pdf-images | convert | components/tools/ExtractPdfImagesWorkspace.tsx | 0 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | - | todo |
+| images-to-pdf | create | components/tools/ImagesToPdfWorkspace.tsx | 23 | 46 | 4 | 1 | 10 | 10 | 7 | 12 | 0 | - | todo |
+| image-to-searchable-pdf | create | components/tools/ImageToTextPdfWorkspace.tsx | 16 | 21 | 0 | 0 | 5 | 10 | 3 | 3 | 22 | - | todo |
+| searchable-pdf-v2 | create | components/tools/SearchablePdfV2Workspace.tsx | 24 | 15 | 0 | 0 | 0 | 13 | 0 | 0 | 14 | OcrLanguagePicker, OcrLimitsNotice | todo |
+| word-to-pdf | create | components/tools/WordToPdfWorkspace.tsx | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | - | todo |
+| excel-to-pdf | create | components/tools/ExcelToPdfWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeToPdfConverter | todo |
+| powerpoint-to-pdf | create | components/tools/PowerPointToPdfWorkspace.tsx | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | OfficeToPdfConverter | todo |
+| url-to-pdf | create | components/tools/UrlToPdfWorkspace.tsx | 4 | 7 | 0 | 0 | 4 | 0 | 6 | 1 | 6 | - | todo |
+| markdown-to-pdf | create | components/tools/MarkdownToPdfWorkspace.tsx | 1 | 6 | 2 | 0 | 4 | 0 | 5 | 0 | 0 | - | todo |
+| code-to-pdf | create | components/tools/CodeToPdfWorkspace.tsx | 2 | 3 | 0 | 0 | 4 | 0 | 5 | 0 | 0 | - | todo |
+
+Shared sub-components (before):
+
+| File | indigo/violet/purple | hard-coded colour | hex/rgb | gradient | <11px | raw button | native field | dark: colour | own progress | Serves (batch B) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| components/tools/OcrLanguagePicker.tsx | 11 | 1 | 0 | 0 | 2 | 4 | 1 | 1 | 0 | ocr-text-v2, document-extraction-v2, pdf-to-markdown-v2, searchable-pdf-v2 |
+| components/tools/OcrLimitsNotice.tsx | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | ocr-text-v2, searchable-pdf-v2 |
+| components/markdown/MarkdownPreview.tsx | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | document-extraction-v2, pdf-to-markdown-v2 |
+| components/markdown/MarkdownView.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | document-extraction-v2, pdf-to-markdown-v2 |
+| components/pdf/OfficeConverter.tsx | 4 | 7 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | pdf-to-excel, pdf-to-word, pdf-to-powerpoint |
+| components/pdf/OfficeToPdfConverter.tsx | 2 | 9 | 0 | 0 | 0 | 0 | 0 | 2 | 10 | excel-to-pdf, powerpoint-to-pdf |
