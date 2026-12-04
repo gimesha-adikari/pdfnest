@@ -27,6 +27,12 @@ import {fetchJson} from "@/lib/api";
 import {fallbackHomeContent, HomeContent} from "@/lib/contentHome";
 import { TOTAL_TOOL_COUNT } from "@/lib/toolsData";
 import {canStartPurchase} from "@/lib/billingPolicyUi";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Card, ToolCardShell } from "@/components/ui/Card";
+import { CATEGORY_ICON_CLASS, categoryIconClass } from "@/components/ui/categoryStyle";
+import { getToolCode, TOOL_CATEGORY_LABEL } from "@/lib/toolCodes";
+import { buildHomeStats, countCategories } from "@/lib/homeStats";
 
 const HOME_CATEGORIES = [
     {
@@ -108,6 +114,32 @@ const HOME_CATEGORIES = [
     },
 ] as const;
 
+/** The three featured tools. Titles and descriptions are the existing home copy; code and category come from the catalog. */
+const FEATURED_TOOLS = [
+    { href: "/merge-pdf", icon: Layers, title: "Merge PDF", description: "Combine multiple PDF files into a single document with lossless precision." },
+    { href: "/edit-pdf", icon: FileText, title: "PDF Editor", description: "Edit text, signatures, annotations, and elements. Edits are compiled on our servers." },
+    { href: "/pdf-to-word", icon: Cpu, title: "PDF to Word", description: "Transform PDF documents into formatted, editable Word (.docx) files." },
+] as const;
+
+const SECTION = "border-t border-[var(--outline)] py-14";
+const H2 = "font-display text-[32px] font-medium leading-[38px] tracking-[-0.5px] text-[var(--foreground)]";
+const MONO_LINK = "font-mono text-[13px] font-medium uppercase leading-[18px] tracking-[0.4px] text-[var(--primary)] transition-colors duration-[var(--duration-stamp)] hover:text-[var(--foreground)]";
+const MONO_SM = "font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px]";
+
+/** Halftone dot accent for the hero corner (spec §4: 256px, cell 10, dot r 1.2, 15% muted). Decorative. */
+function Halftone() {
+    return (
+        <svg aria-hidden="true" width="256" height="256" className="pointer-events-none absolute right-0 top-0 text-[var(--muted)] opacity-15">
+            <defs>
+                <pattern id="home-halftone" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <circle cx="5" cy="5" r="1.2" fill="currentColor" />
+                </pattern>
+            </defs>
+            <rect width="256" height="256" fill="url(#home-halftone)" />
+        </svg>
+    );
+}
+
 export default function Home() {
     const {
         isLoggedIn,
@@ -134,6 +166,15 @@ export default function Home() {
     const isBillingPolicyUnknown = !billingPolicy;
     const purchasesEnabled = canStartPurchase(billingPolicy);
 
+    // Ledger stats: tool and category counts from the catalog, "$0 cloud processing" only in free mode. No global per-sheet limit
+    // exists in config, so none is passed and that stat is omitted (see lib/homeStats.ts).
+    const stats = buildHomeStats({
+        toolCount: resolvedToolCount,
+        categoryCount: countCategories(toolsList) || HOME_CATEGORIES.length,
+        billingMode: billingPolicy?.mode,
+    });
+    const categoryOfHref = (href: string) => toolsList.find((tool) => tool.href === href)?.category;
+
     useEffect(() => {
         fetchJson("/site-content/home")
             .then((data: any) => {
@@ -144,266 +185,231 @@ export default function Home() {
             .catch((err) => console.error("Error loading home settings:", err));
     }, []);
 
+    const heroBadgeText = !isLoading && isLoggedIn
+        ? isProUser
+            ? content.heroBadgePro || "PRO PLAN"
+            : isPlusUser
+                ? content.heroBadgePlus || "PLUS PLAN"
+                : content.heroBadgeFree || "FREE PLAN"
+        : content.heroBadgeGuest || "PDF TOOLS";
+
     return (
         <div className="flex h-full min-h-0 w-full flex-col bg-[var(--background)] text-[var(--foreground)] transition-colors">
             <main className="relative min-h-screen overflow-hidden pb-24">
-                {/* Subtle Ambient Background */}
-                <div className="pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden">
-                    <div className="absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[size:24px_24px] opacity-40" />
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[32rem] w-[50rem] rounded-full bg-[var(--accent)]/5 blur-[160px]" />
-                </div>
-
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     {/* Hero Section */}
-                    <section className="py-20 sm:py-28 flex flex-col items-center text-center">
-                        {/* Status / Telemetry Badge */}
-                        <div className="inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--surface-card)] px-3.5 py-1 rounded-full mb-8 shadow-sm">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                            <span className="font-mono text-xs text-[var(--muted-foreground)] font-medium">
-                                {isFreeOperatingMode
-                                    ? "FREE PDF PROCESSING"
-                                    : !isLoading && isLoggedIn
-                                    ? isProUser
-                                        ? content.heroBadgePro || "PRO PLAN"
-                                        : isPlusUser
-                                            ? content.heroBadgePlus || "PLUS PLAN"
-                                            : content.heroBadgeFree || "FREE PLAN"
-                                    : content.heroBadgeGuest || "PDF TOOLS"}
-                            </span>
-                        </div>
+                    <section className="relative mt-8 overflow-hidden border border-[var(--outline)] bg-[var(--surface)] px-6 py-14 text-center sm:mt-14 sm:px-14 sm:py-16">
+                        <Halftone />
 
-                        {/* Hero Headline */}
-                        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[var(--foreground)] max-w-4xl leading-[1.1]">
-                            {!isLoading && isLoggedIn && content.heroWelcomeBack ? (
-                                <>
-                                    {content.heroWelcomeBack},{" "}
-                                    <span className="text-[var(--accent-muted)]">
-                                        {isFreeOperatingMode
-                                            ? "Your Workspace"
-                                            : isProUser
-                                                ? content.heroTitlePro || "Pro Workspace"
-                                            : isPlusUser
-                                                ? content.heroTitlePlus || "Plus Workspace"
-                                                : content.heroTitleGuest || "Document Platform"}
-                                    </span>
-                                </>
-                            ) : (
-                                <>
-                                    The modern document platform for{" "}
-                                    <span className="text-[var(--accent-muted)]">everyone.</span>
-                                </>
-                            )}
-                        </h1>
-
-                        {/* Hero Subtitle */}
-                        <p className="mt-6 text-base sm:text-lg text-[var(--muted)] max-w-2xl leading-relaxed">
-                            {isFreeOperatingMode ? (
-                                "Cloud processing is currently free for everyone. Technical file and safety limits still apply."
-                            ) : isBillingPolicyUnknown && !isLoading ? (
-                                "Explore document tools and account features. Purchase availability is currently unknown."
-                            ) : !isLoading && isLoggedIn ? (
-                                isProUser || isPlusUser
-                                    ? "High-capacity processing allowance for demanding document workflows and multi-page batch operations."
-                                    : "Access baseline document utilities and local tools with 20 daily units. Upgrade for higher capacity."
-                            ) : (
-                                content.heroSubtitleGuest ||
-                                    "Edit, convert, organize, and secure your documents with professional-grade tools. Start for free today."
-                            )}
-                        </p>
-
-                        {/* Hero Actions (Dynamic User-Tier CTAs) */}
-                        <div className="mt-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-                            {/* Guest CTA */}
-                            {(!isLoggedIn || isGuest) && (
-                                <Link
-                                    href="/register"
-                                    className="w-full sm:w-auto bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] px-8 py-3 rounded-lg text-sm font-medium transition-colors shadow-sm text-center"
-                                >
-                                    {isFreeOperatingMode ? "Create an account" : "Start for Free"}
-                                </Link>
-                            )}
-
-                            {/* Logged-in Free user CTA */}
-                            {isLoggedIn && isFreeUser && purchasesEnabled && (
-                                <Link
-                                    href="/subscribe"
-                                    className="w-full sm:w-auto bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] px-8 py-3 rounded-lg text-sm font-medium transition-colors shadow-sm text-center"
-                                >
-                                    Upgrade to Plus
-                                </Link>
-                            )}
-
-                            {/* Logged-in Plus or Pro user CTA */}
-                            {isLoggedIn && ((isPlusUser || isProUser) || (isFreeUser && !purchasesEnabled)) && (
-                                <Link
-                                    href="/dashboard"
-                                    className="w-full sm:w-auto bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] px-8 py-3 rounded-lg text-sm font-medium transition-colors shadow-sm text-center"
-                                >
-                                    Open Dashboard
-                                </Link>
-                            )}
-
-                            {/* Secondary CTA for all users */}
-                            <Link
-                                href="/tools"
-                                className="w-full sm:w-auto border border-[var(--border)] bg-[var(--surface-card)] text-[var(--foreground)] hover:bg-[var(--surface-hover)] hover:border-[var(--muted)] px-8 py-3 rounded-lg text-sm font-medium transition-colors text-center shadow-sm"
-                            >
-                                Explore all tools
-                            </Link>
-                        </div>
-
-                        {/* Logged in User Usage / Access Banner */}
-                        {!isLoading && isLoggedIn && (
-                            <div className="mt-8 w-full max-w-lg rounded-lg border border-[var(--border)] bg-[var(--surface-card)] p-3.5 text-xs text-[var(--muted)] flex items-center justify-between shadow-sm">
-                                <div className="flex items-center gap-2">
-                                    {isProUser || isPlusUser ? (
-                                        <CheckCircle2 className="text-emerald-500" size={16} />
-                                    ) : (
-                                        <Zap className="text-[var(--primary)]" size={16} />
-                                    )}
-                                    <span>
-                                        {isFreeOperatingMode
-                                            ? "Cloud processing is currently free for everyone"
-                                            : isBillingPolicyUnknown
-                                                ? `${isProUser ? "Pro membership" : isPlusUser ? "Plus membership" : "Account"} · billing policy is currently unavailable`
-                                                : isProUser || isPlusUser
-                                                    ? content.authBannerProAccess || "Capacity: High-allowance unit allocation for intensive processing"
-                                                    : content.authBannerFreeUsage || "Usage: 20 daily units • 8 per 3-hour window • 80 per month"}
-                                    </span>
-                                </div>
-                                {isFreeUser && purchasesEnabled && (
-                                    <Link
-                                        href="/subscribe"
-                                        className="font-mono text-[var(--accent-muted)] hover:underline flex items-center gap-1 font-semibold"
-                                    >
-                                        {content.authBannerFreeAction || "Upgrade"} <ArrowUpRight size={12} />
-                                    </Link>
+                        <div className="relative mx-auto flex max-w-3xl flex-col items-center">
+                            {/* FREE stamp only in free billing mode; otherwise a neutral badge with no price claim. */}
+                            <div className="mb-8">
+                                {isFreeOperatingMode ? (
+                                    <Badge variant="stamp" tone="primary" data-free-stamp>Free</Badge>
+                                ) : (
+                                    <Badge variant="neutral" data-hero-badge>{heroBadgeText}</Badge>
                                 )}
                             </div>
-                        )}
+
+                            {/* Hero Headline */}
+                            <h1 className="font-display text-[32px] font-medium leading-9 tracking-[-0.5px] text-[var(--foreground)] [text-wrap:balance] md:text-[64px] md:leading-[68px] md:tracking-[-1.5px]">
+                                {!isLoading && isLoggedIn && content.heroWelcomeBack ? (
+                                    <>
+                                        {content.heroWelcomeBack},{" "}
+                                        <span className="text-[var(--primary)]">
+                                            {isFreeOperatingMode
+                                                ? "Your Workspace"
+                                                : isProUser
+                                                    ? content.heroTitlePro || "Pro Workspace"
+                                                : isPlusUser
+                                                    ? content.heroTitlePlus || "Plus Workspace"
+                                                    : content.heroTitleGuest || "Document Platform"}
+                                        </span>
+                                    </>
+                                ) : (
+                                    <>
+                                        The modern document platform for{" "}
+                                        <span className="text-[var(--primary)]">everyone.</span>
+                                    </>
+                                )}
+                            </h1>
+
+                            {/* Hero Subtitle */}
+                            <p className="mt-6 max-w-2xl text-[15px] leading-[22px] text-[var(--muted)] [text-wrap:pretty] sm:text-[17px] sm:leading-[26px]">
+                                {isFreeOperatingMode ? (
+                                    "Cloud processing is currently free for everyone. Technical file and safety limits still apply."
+                                ) : isBillingPolicyUnknown && !isLoading ? (
+                                    "Explore document tools and account features. Purchase availability is currently unknown."
+                                ) : !isLoading && isLoggedIn ? (
+                                    isProUser || isPlusUser
+                                        ? "High-capacity processing allowance for demanding document workflows and multi-page batch operations."
+                                        : "Access baseline document utilities and local tools with 20 daily units. Upgrade for higher capacity."
+                                ) : (
+                                    content.heroSubtitleGuest ||
+                                        "Edit, convert, organize, and secure your documents with professional-grade tools. Start for free today."
+                                )}
+                            </p>
+
+                            {/* Hero Actions (Dynamic User-Tier CTAs) */}
+                            <div className="mt-10 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
+                                {/* Guest CTA */}
+                                {(!isLoggedIn || isGuest) && (
+                                    <Button href="/register" size="lg" className="w-full sm:w-auto">
+                                        {isFreeOperatingMode ? "Create an account" : "Start for Free"}
+                                    </Button>
+                                )}
+
+                                {/* Logged-in Free user CTA */}
+                                {isLoggedIn && isFreeUser && purchasesEnabled && (
+                                    <Button href="/subscribe" size="lg" className="w-full sm:w-auto">
+                                        Upgrade to Plus
+                                    </Button>
+                                )}
+
+                                {/* Logged-in Plus or Pro user CTA */}
+                                {isLoggedIn && ((isPlusUser || isProUser) || (isFreeUser && !purchasesEnabled)) && (
+                                    <Button href="/dashboard" size="lg" className="w-full sm:w-auto">
+                                        Open Dashboard
+                                    </Button>
+                                )}
+
+                                {/* Secondary CTA for all users */}
+                                <Button href="/tools" variant="secondary" size="lg" className="w-full sm:w-auto">
+                                    Explore all tools
+                                </Button>
+                            </div>
+
+                            {/* Logged in User Usage / Access Banner */}
+                            {!isLoading && isLoggedIn && (
+                                <Card className="mt-8 flex w-full max-w-lg items-center justify-between gap-3 p-3.5 text-left text-[13px] leading-[19px] text-[var(--muted)]">
+                                    <div className="flex items-center gap-2">
+                                        {isProUser || isPlusUser ? (
+                                            <CheckCircle2 aria-hidden="true" className="shrink-0 text-[var(--success)]" size={16} />
+                                        ) : (
+                                            <Zap aria-hidden="true" className="shrink-0 text-[var(--primary)]" size={16} />
+                                        )}
+                                        <span>
+                                            {isFreeOperatingMode
+                                                ? "Cloud processing is currently free for everyone"
+                                                : isBillingPolicyUnknown
+                                                    ? `${isProUser ? "Pro membership" : isPlusUser ? "Plus membership" : "Account"} · billing policy is currently unavailable`
+                                                    : isProUser || isPlusUser
+                                                        ? content.authBannerProAccess || "Capacity: High-allowance unit allocation for intensive processing"
+                                                        : content.authBannerFreeUsage || "Usage: 20 daily units • 8 per 3-hour window • 80 per month"}
+                                        </span>
+                                    </div>
+                                    {isFreeUser && purchasesEnabled && (
+                                        <Link
+                                            href="/subscribe"
+                                            className={`${MONO_LINK} flex shrink-0 items-center gap-1`}
+                                        >
+                                            {content.authBannerFreeAction || "Upgrade"} <ArrowUpRight aria-hidden="true" size={12} />
+                                        </Link>
+                                    )}
+                                </Card>
+                            )}
+                        </div>
                     </section>
 
+                    {/* Ledger stats: every number is live (see lib/homeStats.ts) */}
+                    <dl
+                        data-home-stats
+                        className={`mt-8 grid grid-cols-2 divide-x divide-[var(--outline)] border-y border-[var(--outline)] ${stats.length >= 4 ? "md:grid-cols-4" : stats.length === 3 ? "md:grid-cols-3" : ""}`}
+                    >
+                        {stats.map((stat) => (
+                            <div key={stat.id} data-stat={stat.id} className="flex flex-col-reverse px-4 py-6 text-center">
+                                <dt className={`mt-1 ${MONO_SM} text-[var(--muted)]`}>{stat.label}</dt>
+                                <dd
+                                    className={`font-display text-[44px] font-medium leading-[48px] tracking-[-0.75px] tabular-nums ${
+                                        stat.tone === "primary" ? "text-[var(--primary)]" : stat.tone === "secondary" ? "text-[var(--secondary)]" : "text-[var(--foreground)]"
+                                    }`}
+                                >
+                                    {stat.value}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+
                     {/* Popular Workflows / "Engineered for Efficiency" */}
-                    <section className="py-14 border-t border-[var(--border)]">
-                        <div className="text-center mb-12">
-                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
-                                Engineered for Efficiency
-                            </h2>
-                            <p className="text-sm text-[var(--muted)] mt-2">
-                                Powerful tools to manage your documents with ease.
-                            </p>
+                    <section className={SECTION}>
+                        <div className="mb-8 flex flex-col gap-2 border-b border-[var(--outline)] pb-4 sm:flex-row sm:items-end sm:justify-between">
+                            <div>
+                                <h2 className={H2}>
+                                    Engineered for Efficiency
+                                </h2>
+                                <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">
+                                    Powerful tools to manage your documents with ease.
+                                </p>
+                            </div>
+                            <Link href="/tools" className={MONO_LINK}>
+                                View all {resolvedToolCount} →
+                            </Link>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                            {/* Card 1 */}
-                            <Link
-                                href="/merge-pdf"
-                                className="group bg-[var(--surface-card)] border border-[var(--border)] rounded-lg p-6 hover:border-[var(--accent)]/40 hover:bg-[var(--surface-hover)] transition-all flex flex-col justify-between shadow-sm"
-                            >
-                                <div>
-                                    <div className="w-10 h-10 rounded-md bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center mb-4 group-hover:border-[var(--accent)]/30 group-hover:bg-[var(--accent-subtle)] transition-colors">
-                                        <Layers className="text-[var(--primary)]" size={18} />
-                                    </div>
-                                    <h3 className="font-semibold text-base text-[var(--foreground)] mb-2 group-hover:text-[var(--primary)] transition-colors">
-                                        Merge PDF
-                                    </h3>
-                                    <p className="text-xs text-[var(--muted)] leading-relaxed mb-6">
-                                        Combine multiple PDF files into a single document with lossless precision.
-                                    </p>
-                                </div>
-                                <div className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-muted)] group-hover:text-[var(--foreground)] transition-colors">
-                                    Open <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
-                                </div>
-                            </Link>
-
-                            {/* Card 2 */}
-                            <Link
-                                href="/edit-pdf"
-                                className="group bg-[var(--surface-card)] border border-[var(--border)] rounded-lg p-6 hover:border-[var(--accent)]/40 hover:bg-[var(--surface-hover)] transition-all flex flex-col justify-between shadow-sm"
-                            >
-                                <div>
-                                    <div className="w-10 h-10 rounded-md bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center mb-4 group-hover:border-[var(--accent)]/30 group-hover:bg-[var(--accent-subtle)] transition-colors">
-                                        <FileText className="text-[var(--primary)]" size={18} />
-                                    </div>
-                                    <h3 className="font-semibold text-base text-[var(--foreground)] mb-2 group-hover:text-[var(--primary)] transition-colors">
-                                        PDF Editor
-                                    </h3>
-                                    <p className="text-xs text-[var(--muted)] leading-relaxed mb-6">
-                                        Edit text, signatures, annotations, and elements. Edits are compiled on our servers.
-                                    </p>
-                                </div>
-                                <div className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-muted)] group-hover:text-[var(--foreground)] transition-colors">
-                                    Open <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
-                                </div>
-                            </Link>
-
-                            {/* Card 3 */}
-                            <Link
-                                href="/pdf-to-word"
-                                className="group bg-[var(--surface-card)] border border-[var(--border)] rounded-lg p-6 hover:border-[var(--accent)]/40 hover:bg-[var(--surface-hover)] transition-all flex flex-col justify-between shadow-sm"
-                            >
-                                <div>
-                                    <div className="w-10 h-10 rounded-md bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center mb-4 group-hover:border-[var(--accent)]/30 group-hover:bg-[var(--accent-subtle)] transition-colors">
-                                        <Cpu className="text-[var(--primary)]" size={18} />
-                                    </div>
-                                    <h3 className="font-semibold text-base text-[var(--foreground)] mb-2 group-hover:text-[var(--primary)] transition-colors">
-                                        PDF to Word
-                                    </h3>
-                                    <p className="text-xs text-[var(--muted)] leading-relaxed mb-6">
-                                        Transform PDF documents into formatted, editable Word (.docx) files.
-                                    </p>
-                                </div>
-                                <div className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-muted)] group-hover:text-[var(--foreground)] transition-colors">
-                                    Open <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
-                                </div>
-                            </Link>
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                            {FEATURED_TOOLS.map((tool) => {
+                                const category = categoryOfHref(tool.href);
+                                const Icon = tool.icon;
+                                return (
+                                    <ToolCardShell
+                                        key={tool.href}
+                                        href={tool.href}
+                                        code={getToolCode(tool.href)}
+                                        icon={<Icon size={22} className={categoryIconClass(category)} />}
+                                        title={tool.title}
+                                        description={tool.description}
+                                        category={category ? TOOL_CATEGORY_LABEL[category] : undefined}
+                                    />
+                                );
+                            })}
                         </div>
                     </section>
 
                     {/* Category navigation */}
-                    <section className="py-14 border-t border-[var(--border)]">
-                        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                    <section className={SECTION}>
+                        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[var(--outline)] pb-4 sm:flex-row sm:items-end">
                             <div>
-                                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+                                <h2 className={H2}>
                                     All tools by category
                                 </h2>
-                                <p className="text-sm text-[var(--muted)] mt-1">
+                                <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">
                                     Comprehensive suite of document utilities.
                                 </p>
                             </div>
                             <Link
                                 href="/tools"
-                                className="text-xs font-mono text-[var(--accent-muted)] hover:text-[var(--foreground)] flex items-center gap-1.5 transition-colors self-start sm:self-auto font-semibold"
+                                className={`${MONO_LINK} flex items-center gap-1.5 self-start sm:self-auto`}
                             >
-                                Browse all {resolvedToolCount} tools <ArrowRight size={13} />
+                                Browse all {resolvedToolCount} tools <ArrowRight aria-hidden="true" size={13} />
                             </Link>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             {HOME_CATEGORIES.map((category) => {
                                 const CategoryIcon = category.icon;
                                 const count = toolsList.filter((tool) => tool.category === category.slug).length;
                                 return (
-                                    <div
+                                    <Card
                                         key={category.slug}
-                                        className="bg-[var(--surface-card)] border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)]/30 transition-colors shadow-sm"
+                                        interactive
+                                        className="p-5"
                                     >
-                                        <div className="flex items-center gap-2 mb-3.5 pb-2 border-b border-[var(--border-subtle)]">
-                                            <CategoryIcon size={16} className="text-[var(--primary)]" />
+                                        <div className="mb-3.5 flex items-center gap-2 border-b border-[var(--outline)] pb-2">
+                                            <CategoryIcon size={16} aria-hidden="true" className={CATEGORY_ICON_CLASS[category.slug]} />
                                             <Link
                                                 href={`/tools?category=${category.slug}`}
-                                                className="font-semibold text-sm text-[var(--foreground)] hover:text-[var(--primary)] transition-colors"
+                                                className="text-[14px] font-semibold leading-[18px] tracking-[0.2px] text-[var(--foreground)] transition-colors hover:text-[var(--primary)]"
                                             >
                                                 {category.label}
                                             </Link>
                                             {count > 0 && (
-                                                <span className="ml-auto font-mono text-[10px] text-[var(--muted-foreground)]">{count}</span>
+                                                <span className={`ml-auto ${MONO_SM} tabular-nums text-[var(--muted)]`}>{count}</span>
                                             )}
                                         </div>
-                                        <ul className="space-y-2 text-xs text-[var(--muted)]">
+                                        <ul className="space-y-2 text-[13px] leading-[19px] text-[var(--muted)]">
                                             {category.links.map((link) => (
                                                 <li key={link.href}>
-                                                    <Link href={link.href} prefetch={false} className="hover:text-[var(--foreground)] transition-colors">
+                                                    <Link href={link.href} prefetch={false} className="transition-colors hover:text-[var(--foreground)] hover:underline">
                                                         {link.title}
                                                     </Link>
                                                 </li>
@@ -411,112 +417,102 @@ export default function Home() {
                                         </ul>
                                         <Link
                                             href={`/tools?category=${category.slug}`}
-                                            className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent-muted)] hover:text-[var(--foreground)] transition-colors"
+                                            className={`mt-4 inline-flex items-center gap-1 ${MONO_SM} text-[var(--primary)] transition-colors hover:text-[var(--foreground)]`}
                                         >
-                                            All {category.label.toLowerCase()} tools <ArrowRight size={11} />
+                                            All {category.label.toLowerCase()} tools <ArrowRight aria-hidden="true" size={11} />
                                         </Link>
-                                    </div>
+                                    </Card>
                                 );
                             })}
                         </div>
                     </section>
 
                     {/* Advanced Ecosystem: PDF Studio & Repository Analyzer */}
-                    <section className="py-16 border-t border-[var(--border)]">
-                        <div className="text-center mb-12">
-                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+                    <section className={SECTION}>
+                        <div className="mb-8 border-b border-[var(--outline)] pb-4">
+                            <h2 className={H2}>
                                 Advanced Ecosystem
                             </h2>
-                            <p className="text-sm text-[var(--muted)] mt-2">
+                            <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">
                                 Workspaces for complete document management and repository analysis.
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                             {/* Studio Card */}
-                            <div className="bg-[var(--surface-card)] border border-[var(--border)] rounded-xl p-7 hover:border-[var(--accent)]/40 transition-colors group flex flex-col justify-between shadow-sm">
+                            <Card interactive className="flex flex-col justify-between p-7">
                                 <div>
-                                    <div className="flex justify-between items-start mb-5">
-                                        <div className="h-10 w-10 rounded-lg bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center">
-                                            <Wand2 className="text-[var(--primary)]" size={20} />
+                                    <div className="mb-5 flex items-start justify-between">
+                                        <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)]">
+                                            <Wand2 className={CATEGORY_ICON_CLASS.studio} size={20} aria-hidden="true" />
                                         </div>
-                                        <span className="bg-[var(--surface-secondary)] text-[var(--muted)] border border-[var(--border)] font-mono text-[10px] uppercase px-2.5 py-1 rounded">
-                                            WORKSPACE
-                                        </span>
+                                        <Badge variant="neutral">WORKSPACE</Badge>
                                     </div>
-                                    <h3 className="text-lg font-bold text-[var(--foreground)] mb-2">
+                                    <h3 className="mb-2 font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">
                                         PDF Studio
                                     </h3>
-                                    <p className="text-xs text-[var(--muted)] leading-relaxed mb-6">
+                                    <p className="mb-6 text-[13px] leading-[19px] text-[var(--muted)]">
                                         An advanced interactive environment for complete PDF editing, multi-layer annotation, and document manipulation.
                                     </p>
                                 </div>
                                 <div className="space-y-4">
-                                    <div className="border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--muted-foreground)]">
+                                    <div className="border-t border-[var(--outline)] pt-3 text-[13px] leading-[19px] text-[var(--muted)]">
                                         Edit, organize and export in one workspace.
                                     </div>
-                                    <Link
-                                        href="/studio-v2"
-                                        className="inline-flex items-center gap-2 bg-[var(--surface-secondary)] text-[var(--foreground)] border border-[var(--border)] px-4 py-2 rounded-lg text-xs font-medium hover:bg-[var(--surface-hover)] transition-colors"
-                                    >
-                                        Launch Studio <ExternalLink size={13} />
-                                    </Link>
+                                    <Button href="/studio-v2" variant="secondary" size="sm" iconRight={<ExternalLink size={13} aria-hidden="true" />}>
+                                        Launch Studio
+                                    </Button>
                                 </div>
-                            </div>
+                            </Card>
 
                             {/* Analyzer Card */}
-                            <div className="bg-[var(--surface-card)] border border-[var(--border)] rounded-xl p-7 hover:border-[var(--accent)]/40 transition-colors group flex flex-col justify-between shadow-sm">
+                            <Card interactive className="flex flex-col justify-between p-7">
                                 <div>
-                                    <div className="flex justify-between items-start mb-5">
-                                        <div className="h-10 w-10 rounded-lg bg-[var(--surface-secondary)] border border-[var(--border)] flex items-center justify-center">
-                                            <Code className="text-[var(--primary)]" size={20} />
+                                    <div className="mb-5 flex items-start justify-between">
+                                        <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)]">
+                                            <Code className={CATEGORY_ICON_CLASS.studio} size={20} aria-hidden="true" />
                                         </div>
-                                        <span className="bg-[var(--accent)] text-white font-mono text-[10px] uppercase px-2.5 py-1 rounded font-bold">
-                                            NEW
-                                        </span>
+                                        <Badge variant="accent">NEW</Badge>
                                     </div>
-                                    <h3 className="text-lg font-bold text-[var(--foreground)] mb-2">
+                                    <h3 className="mb-2 font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">
                                         Repository Analyzer
                                     </h3>
-                                    <p className="text-xs text-[var(--muted)] leading-relaxed mb-6">
+                                    <p className="mb-6 text-[13px] leading-[19px] text-[var(--muted)]">
                                         Analyze software repositories and generate architectural diagrams, project documentation, and compile direct to PDF.
                                     </p>
                                 </div>
                                 <div className="space-y-4">
-                                    <div className="border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--muted-foreground)]">
+                                    <div className="border-t border-[var(--outline)] pt-3 text-[13px] leading-[19px] text-[var(--muted)]">
                                         Turn a code repository into an architecture report.
                                     </div>
-                                    <Link
-                                        href="/repository-analyzer"
-                                        className="inline-flex items-center gap-2 bg-[var(--surface-secondary)] text-[var(--foreground)] border border-[var(--border)] px-4 py-2 rounded-lg text-xs font-medium hover:bg-[var(--surface-hover)] transition-colors"
-                                    >
-                                        Analyze Repo <ExternalLink size={13} />
-                                    </Link>
+                                    <Button href="/repository-analyzer" variant="secondary" size="sm" iconRight={<ExternalLink size={13} aria-hidden="true" />}>
+                                        Analyze Repo
+                                    </Button>
                                 </div>
-                            </div>
+                            </Card>
                         </div>
                     </section>
 
                     {/* File handling and workflow-specific retention */}
-                    <section className="py-16 border-t border-[var(--border)]">
-                        <div className="bg-[var(--surface-card)] border border-[var(--border)] rounded-xl p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
-                            <div className="md:w-1/2 space-y-4">
+                    <section className={SECTION}>
+                        <Card className="flex flex-col items-center justify-between gap-8 p-6 sm:p-10 md:flex-row">
+                            <div className="space-y-4 md:w-1/2">
                                 <div className="inline-flex items-center gap-2">
-                                    <Shield className="text-[var(--primary)]" size={16} />
-                                    <span className="font-mono text-xs uppercase tracking-wider text-[var(--primary)] font-semibold">
+                                    <Shield className="text-[var(--primary)]" size={16} aria-hidden="true" />
+                                    <span className={`${MONO_SM} text-[var(--primary)]`}>
                                         File Handling
                                     </span>
                                 </div>
-                                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+                                <h2 className={H2}>
                                     Processing and File Retention.
                                 </h2>
-                                <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+                                <p className="text-[13px] leading-[19px] text-[var(--muted)] sm:text-[15px] sm:leading-[22px]">
                                     {FILE_RETENTION_COPY.summary}
                                 </p>
                                 <div>
                                     <Link
                                         href="/security"
-                                        className="text-xs font-mono text-[var(--foreground)] border-b border-[var(--foreground)] hover:text-[var(--primary)] hover:border-[var(--accent)] transition-colors pb-0.5"
+                                        className="border-b border-[var(--foreground)] pb-0.5 font-mono text-[13px] leading-[18px] text-[var(--foreground)] transition-colors hover:text-[var(--primary)] hover:border-[var(--primary)]"
                                     >
                                         Read File Handling Details →
                                     </Link>
@@ -524,11 +520,11 @@ export default function Home() {
                             </div>
 
                             {/* Terminal Mockup */}
-                            <div className="md:w-1/2 w-full bg-[var(--terminal-bg)] text-[var(--terminal-foreground)] border border-[var(--terminal-border)] rounded-lg p-5 font-mono text-xs leading-relaxed shadow-inner">
-                                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[var(--terminal-border)] text-[11px] text-[color:var(--terminal-foreground)]/70">
-                                    <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                                    <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                            <div className="w-full rounded-[var(--radius-press)] border border-[var(--terminal-border)] bg-[var(--terminal-bg)] p-5 font-mono text-xs leading-relaxed text-[var(--terminal-foreground)] md:w-1/2">
+                                <div className="mb-3 flex items-center gap-2 border-b border-[var(--terminal-border)] pb-2 text-[11px] text-[color:var(--terminal-foreground)]/70">
+                                    <div className="h-2.5 w-2.5 rounded-full bg-[var(--terminal-foreground)]/30" />
+                                    <div className="h-2.5 w-2.5 rounded-full bg-[var(--terminal-foreground)]/30" />
+                                    <div className="h-2.5 w-2.5 rounded-full bg-[var(--terminal-foreground)]/30" />
                                     <span className="ml-2">Studio file lifecycle (illustration)</span>
                                 </div>
                                 <div className="space-y-1">
@@ -538,17 +534,17 @@ export default function Home() {
                                     <div>4. Handle cleanup separately; retry when needed</div>
                                 </div>
                             </div>
-                        </div>
+                        </Card>
                     </section>
 
                     {/* Pricing comparisons are only displayed in normal mode. */}
                     {billingPolicy?.mode === "normal" && (
-                    <section className="py-16 border-t border-[var(--border)]">
-                        <div className="text-center mb-12">
-                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+                    <section className={SECTION}>
+                        <div className="mb-8 border-b border-[var(--outline)] pb-4 text-center">
+                            <h2 className={H2}>
                                 {isFreeOperatingMode ? "Processing is currently free for everyone." : isBillingPolicyUnknown ? "Explore Platen PDF" : "Built for everyone. Scaled for power users."}
                             </h2>
-                            <p className="text-sm text-[var(--muted)] mt-2">
+                            <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">
                                 {isFreeOperatingMode
                                     ? "Membership and billing records remain separate. Technical and safety limits still apply."
                                     : isBillingPolicyUnknown
@@ -557,27 +553,27 @@ export default function Home() {
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
                             {/* Free */}
-                            <div className="bg-[var(--surface-card)] border border-[var(--border)] rounded-xl p-7 flex flex-col justify-between shadow-sm">
+                            <Card className="flex flex-col justify-between p-7">
                                 <div>
-                                    <h3 className="text-base font-bold text-[var(--foreground)] mb-1">
+                                    <h3 className="mb-1 text-[15px] font-semibold leading-[22px] text-[var(--foreground)]">
                                         Free Plan Included
                                     </h3>
-                                    <p className="text-xs text-[var(--muted)] mb-6">
+                                    <p className="mb-6 text-[13px] leading-[19px] text-[var(--muted)]">
                                         {isFreeOperatingMode
                                             ? `Access all ${resolvedToolCount}+ PDF tools and Studio workspace. Cloud processing is currently free for everyone.`
                                             : isBillingPolicyUnknown
                                                 ? `Access all ${resolvedToolCount}+ PDF tools and Studio workspace. Processing allowance details are unavailable until policy is confirmed.`
                                                 : `Access all ${resolvedToolCount}+ PDF tools and Studio workspace with a daily processing allowance at zero cost.`}
                                     </p>
-                                    <ul className="space-y-3 text-xs text-[var(--muted)] mb-8">
+                                    <ul className="mb-8 space-y-3 text-[13px] leading-[19px] text-[var(--muted)]">
                                         <li className="flex items-center gap-2.5">
-                                            <Check size={14} className="text-[var(--foreground)]" /> Access to all {resolvedToolCount}+ PDF tools & Studio
+                                            <Check size={14} aria-hidden="true" className="text-[var(--foreground)]" /> Access to all {resolvedToolCount}+ PDF tools & Studio
                                         </li>
                                         {isFreeOperatingMode ? (
                                             <li className="flex items-center gap-2.5">
-                                                <Check size={14} className="text-[var(--foreground)]" /> Technical file and safety limits still apply
+                                                <Check size={14} aria-hidden="true" className="text-[var(--foreground)]" /> Technical file and safety limits still apply
                                             </li>
                                         ) : isBillingPolicyUnknown ? (
                                             <li className="flex items-center gap-2.5" role="status">
@@ -586,48 +582,45 @@ export default function Home() {
                                         ) : (
                                             <>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--foreground)]" /> 20 processing units per day allowance
+                                                    <Check size={14} aria-hidden="true" className="text-[var(--foreground)]" /> 20 processing units per day allowance
                                                 </li>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--foreground)]" /> 8 units / 3-hour window • 80 units / month
+                                                    <Check size={14} aria-hidden="true" className="text-[var(--foreground)]" /> 8 units / 3-hour window • 80 units / month
                                                 </li>
                                             </>
                                         )}
                                     </ul>
                                 </div>
-                                <Link
-                                    href="/tools"
-                                    className="block w-full text-center border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--foreground)] py-2.5 rounded-lg text-xs font-medium hover:bg-[var(--surface-hover)] transition-colors"
-                                >
+                                <Button href="/tools" variant="secondary" className="w-full">
                                     {!isLoggedIn || isGuest ? "Start Free" : "Explore Baseline Tools"}
-                                </Link>
-                            </div>
+                                </Button>
+                            </Card>
 
                             {/* Pro */}
-                            <div className="bg-[var(--surface-card)] border-2 border-[var(--accent)] rounded-xl p-7 relative flex flex-col justify-between shadow-lg">
-                                <div className="absolute top-0 right-0 bg-[var(--accent)] text-white font-mono text-[10px] uppercase tracking-wider px-3 py-1 rounded-bl-lg rounded-tr-lg font-bold">
+                            <Card className="relative flex flex-col justify-between border-[var(--ink)] p-7 [box-shadow:var(--shadow-stamp)]">
+                                <Badge variant="accent" className="absolute right-4 top-4">
                                     {isFreeOperatingMode ? "PRO SUBSCRIPTION" : isBillingPolicyUnknown ? "PLAN DETAILS" : "HIGH CAPACITY"}
-                                </div>
+                                </Badge>
                                 <div>
-                                    <h3 className="text-base font-bold text-[var(--foreground)] mb-1 flex items-center gap-2">
+                                    <h3 className="mb-1 flex items-center gap-2 pt-6 text-[15px] font-semibold leading-[22px] text-[var(--foreground)]">
                                         {isFreeOperatingMode ? "Pro subscription" : isBillingPolicyUnknown ? "Pro plan" : "Pro High-Capacity"}
-                                        {!isFreeOperatingMode && !isBillingPolicyUnknown && <Zap size={15} className="text-[var(--primary)] fill-[var(--primary)]" />}
+                                        {!isFreeOperatingMode && !isBillingPolicyUnknown && <Zap size={15} aria-hidden="true" className="fill-[var(--primary)] text-[var(--primary)]" />}
                                     </h3>
-                                    <p className="text-xs text-[var(--muted)] mb-6">
+                                    <p className="mb-6 text-[13px] leading-[19px] text-[var(--muted)]">
                                         {isFreeOperatingMode
                                             ? "Existing Pro subscriptions remain active and manageable. Processing is currently free for everyone."
                                             : isBillingPolicyUnknown
                                                 ? "Pro membership details remain separate from the current processing policy."
                                                 : "Maximum unit allowance for high-volume document workflows, multi-page batch conversions, and heavy OCR."}
                                     </p>
-                                    <ul className="space-y-3 text-xs text-[var(--muted)] mb-8">
+                                    <ul className="mb-8 space-y-3 text-[13px] leading-[19px] text-[var(--muted)]">
                                         {isFreeOperatingMode ? (
                                             <>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--primary)]" /> Processing-unit billing limits are not enforced
+                                                    <Check size={14} aria-hidden="true" className="text-[var(--primary)]" /> Processing-unit billing limits are not enforced
                                                 </li>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--primary)]" /> Technical and safety limits still apply
+                                                    <Check size={14} aria-hidden="true" className="text-[var(--primary)]" /> Technical and safety limits still apply
                                                 </li>
                                             </>
                                         ) : isBillingPolicyUnknown ? (
@@ -637,32 +630,32 @@ export default function Home() {
                                         ) : (
                                             <>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--primary)]" /> 400 processing units per day allowance
+                                                    <Check size={14} aria-hidden="true" className="text-[var(--primary)]" /> 400 processing units per day allowance
                                                 </li>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--primary)]" /> 150 units / 3-hour window • 2,000 units / month
+                                                    <Check size={14} aria-hidden="true" className="text-[var(--primary)]" /> 150 units / 3-hour window • 2,000 units / month
                                                 </li>
                                                 <li className="flex items-center gap-2.5">
-                                                    <Check size={14} className="text-[var(--primary)]" /> Extended page duplication batch limits
+                                                    <Check size={14} aria-hidden="true" className="text-[var(--primary)]" /> Extended page duplication batch limits
                                                 </li>
                                             </>
                                         )}
                                     </ul>
                                 </div>
                                 {isProUser ? (
-                                    <Link href="/dashboard" className="block w-full text-center bg-[var(--accent)] text-white py-2.5 rounded-lg text-xs font-medium hover:bg-[var(--accent-hover)] transition-colors shadow-sm">
+                                    <Button href="/dashboard" className="w-full">
                                         Current Plan (Dashboard)
-                                    </Link>
+                                    </Button>
                                 ) : purchasesEnabled ? (
-                                    <Link href="/subscribe" className="block w-full text-center bg-[var(--accent)] text-white py-2.5 rounded-lg text-xs font-medium hover:bg-[var(--accent-hover)] transition-colors shadow-sm">
+                                    <Button href="/subscribe" className="w-full">
                                         Upgrade Anytime
-                                    </Link>
+                                    </Button>
                                 ) : (
-                                    <p role="status" className="text-center text-xs text-[var(--muted)]">
+                                    <p role="status" className="text-center text-[13px] leading-[19px] text-[var(--muted)]">
                                         {isFreeOperatingMode ? "Processing is currently free for everyone." : "Purchase availability is being checked."}
                                     </p>
                                 )}
-                            </div>
+                            </Card>
                         </div>
                     </section>
 
