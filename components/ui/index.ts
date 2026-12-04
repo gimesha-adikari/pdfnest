@@ -1,4 +1,4 @@
-export { Button } from "./Button";
+export { Button, buttonClassName } from "./Button";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./Button";
 export { Badge, StatusDot } from "./Badge";
 export type { BadgeProps, BadgeVariant, StampTone } from "./Badge";
@@ -20,6 +20,10 @@ export { Radio } from "./Radio";
 export type { RadioProps } from "./Radio";
 export { Switch } from "./Switch";
 export type { SwitchProps } from "./Switch";
+export { Roller, clampPercent } from "./Roller";
+export type { RollerProps, RollerState } from "./Roller";
+export { Receipt, visibleReceiptRows } from "./Receipt";
+export type { ReceiptProps, ReceiptRow } from "./Receipt";
 export { Wordmark, WordmarkMark } from "./Wordmark";
 export { DIALOG_BACKDROP, DIALOG_SURFACE, DIALOG_TITLE, toastSurface } from "./surfaces";
 export type { ToastStatus } from "./surfaces";

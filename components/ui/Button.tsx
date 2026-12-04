@@ -93,6 +93,14 @@ function buildClass(variant: ButtonVariant, size: ButtonSize, disabled: boolean,
     );
 }
 
+/**
+ * Class string of a Button for a non-interactive visual (for example the "Select files" stamp inside the dropzone, where the
+ * whole bed is one native file input). Render it on an aria-hidden element so no second control is exposed.
+ */
+export function buttonClassName(variant: ButtonVariant = "primary", size: ButtonSize = "md", className?: string): string {
+    return buildClass(variant, size, false, false, className);
+}
+
 function Content({ props }: { props: Pick<Common, "loading" | "loadingLabel" | "iconLeft" | "iconRight" | "children"> }) {
     const { loading, loadingLabel = "PRESSING…", iconLeft, iconRight, children } = props;
     if (loading) {

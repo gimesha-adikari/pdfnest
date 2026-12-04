@@ -65,6 +65,13 @@ async function main() {
         "lucide-react": new Proxy({}, { get: () => empty }),
         "@/context/ToolContext": { useTools: () => tools },
     };
+    // Real Press Room primitives (stage 3 shell/toast restyle): they only need react, clsx and lucide-react.
+    const linkStub = { default: empty };
+    const button = loadComponent("components/ui/Button.tsx", { "next/link": linkStub });
+    const ui = {
+        "@/components/ui/Button": button,
+        "@/components/ui/surfaces": loadComponent("components/ui/surfaces.ts", {}),
+    };
     const layout = loadComponent("app/(site)/[toolId]/ClientToolLayout.tsx", {
         ...framework,
         "@/context/AuthContext": { useAuth: () => ({ cancelPendingAction: empty }) },
@@ -76,7 +83,7 @@ async function main() {
         "@/lib/editPdfEngine": { resolveEditPdfEditorEngine: () => "legacy" },
     });
     const sharedImport = { "@/app/(site)/[toolId]/ClientToolLayout": layout };
-    const notifications = loadComponent("components/ui/GlobalNotifications.tsx", framework).default;
+    const notifications = loadComponent("components/ui/GlobalNotifications.tsx", { ...framework, ...ui }).default;
     let shared: Shared;
     let modeChange: (mode: "auto" | "device" | "cloud") => void;
     let delayAuth = false;
@@ -87,7 +94,7 @@ async function main() {
     const previewRequests: Array<ReturnType<typeof deferred<PreviewResource>>> = [];
     let delayPreview = false;
     let previewSequence = 0;
-    const actionButton = loadComponent("components/pdf/PdfActionButton.tsx", {}).default;
+    const actionButton = loadComponent("components/pdf/PdfActionButton.tsx", ui).default;
     const workspace = loadComponent("components/tools/MarkdownToPdfWorkspace.tsx", {
         ...framework, ...sharedImport,
         "@/lib/execution/types": { ExecutionError },
@@ -117,6 +124,12 @@ async function main() {
         "@/components/pdf/PdfToolLayout": { default: wrapper },
         "@/lib/toolSuggestions": { getSuggestedNextTools: () => [] },
         "@/components/tools/RepositoryAnalyzerDownload": { default: empty },
+        ...ui,
+        "@/components/ui/Card": loadComponent("components/ui/Card.tsx", { "next/link": linkStub }),
+        "@/components/ui/Badge": loadComponent("components/ui/Badge.tsx", {}),
+        "@/components/ui/Receipt": loadComponent("components/ui/Receipt.tsx", { "@/components/ui/Badge": loadComponent("components/ui/Badge.tsx", {}) }),
+        "@/lib/toolCodes": { getToolCode: () => undefined },
+        "@/lib/receiptData": loadComponent("lib/receiptData.ts", {}),
     }).default;
     const blobs: Blob[] = [];
     const downloadedNames: string[] = [];
