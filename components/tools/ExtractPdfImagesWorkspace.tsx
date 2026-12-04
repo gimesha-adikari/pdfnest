@@ -14,6 +14,7 @@ import PdfToolHero from "@/components/pdf/PdfToolHero";
 import { ExecutionManager } from "@/lib/execution/ExecutionManager";
 import { extractEmbeddedImages, passesSizeFilter, type ImageExtraction } from "@/lib/execution/pdftools/imageExtract";
 
+import { Input } from "@/components/ui/Input";
 const DEFAULT_MIN_SIDE = 64;
 
 export default function ExtractPdfImagesWorkspace() {
@@ -94,33 +95,33 @@ export default function ExtractPdfImagesWorkspace() {
                 description="Pull out the pictures stored inside your PDF at their original quality. JPEGs stay JPEGs; other images are saved as PNG. This is different from turning pages into images."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 ">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => { setFile(null); router.push(`/${toolId}`); }} />
 
-                    <section aria-labelledby="images-found" className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/50 p-5">
-                        <h3 id="images-found" className="mb-3 flex items-center gap-2 text-lg font-semibold">
+                    <section aria-labelledby="images-found" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-5">
+                        <h3 id="images-found" className="mb-3 flex items-center gap-2 font-display text-[22px] leading-7 tracking-[-0.25px] font-medium">
                             <ImageDown size={18} className="text-[var(--primary)]" aria-hidden="true" />
                             Images in this PDF
                         </h3>
 
                         {isReading && (
-                            <p role="status" className="flex items-center gap-2 text-sm text-[color:var(--muted)]">
-                                <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Reading images…
+                            <p role="status" className="flex items-center gap-2 text-sm text-[var(--muted)]">
+                                <Loader2 size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> Reading images…
                             </p>
                         )}
-                        {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}
+                        {error && <p role="alert" className="text-sm text-[var(--foreground)]">{error}</p>}
 
                         {extraction && (
                             <>
                                 <div className="mb-4 flex flex-col gap-3 text-sm sm:flex-row sm:items-center">
                                     <label className="flex items-center gap-2">
-                                        <input type="checkbox" checked={skipSmall} onChange={(event) => setSkipSmall(event.target.checked)} />
+                                        <input className="accent-[var(--primary)]" type="checkbox" checked={skipSmall} onChange={(event) => setSkipSmall(event.target.checked)} />
                                         Skip small images
                                     </label>
                                     <label className="flex flex-wrap items-center gap-2">
                                         <span>smaller than</span>
-                                        <input
+                                        <Input
                                             type="number"
                                             min={1}
                                             max={4096}
@@ -128,7 +129,6 @@ export default function ExtractPdfImagesWorkspace() {
                                             disabled={!skipSmall}
                                             onChange={(event) => setMinSide(Math.max(1, Number(event.target.value) || 1))}
                                             aria-label="Minimum image size in pixels"
-                                            className="w-20 rounded-lg border border-[color:var(--border)] bg-transparent px-2 py-1"
                                         />
                                         <span>px on either side</span>
                                     </label>
@@ -141,7 +141,7 @@ export default function ExtractPdfImagesWorkspace() {
                                 </p>
 
                                 {extraction.images.length === 0 && (
-                                    <p className="text-sm text-[color:var(--muted)]">
+                                    <p className="text-sm text-[var(--muted)]">
                                         This PDF stores no extractable pictures; its pages are made of text and vector graphics, or its images use a format
                                         listed below. To save whole pages as pictures instead, use{" "}
                                         <Link href="/pdf-to-images" className="font-medium text-[var(--primary)] underline">PDF to Images</Link>.
@@ -151,14 +151,14 @@ export default function ExtractPdfImagesWorkspace() {
                                 {visible.length > 0 && (
                                     <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4" aria-label="Extracted images">
                                         {visible.map((image, index) => (
-                                            <li key={image.id} className="rounded-xl border border-[color:var(--border)] p-2" data-testid="image-item">
+                                            <li key={image.id} className="rounded-[var(--radius-press)] border border-[var(--outline)] p-2" data-testid="image-item">
                                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                                 <img
                                                     src={urls[index]}
                                                     alt={`Image ${image.index} from page ${image.page}, ${image.width} by ${image.height} pixels`}
-                                                    className="h-28 w-full rounded-md bg-[color:var(--background)] object-contain"
+                                                    className="h-28 w-full rounded-[var(--radius-press)] bg-[var(--background)] object-contain"
                                                 />
-                                                <p className="mt-2 text-xs text-[color:var(--muted)]">
+                                                <p className="mt-2 text-xs text-[var(--muted)]">
                                                     Page {image.page} · {image.width}×{image.height} · {image.format.toUpperCase()}
                                                 </p>
                                                 <a
@@ -175,7 +175,7 @@ export default function ExtractPdfImagesWorkspace() {
                                 )}
 
                                 {extraction.skipped.length > 0 && (
-                                    <div data-testid="image-skipped" className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-xs">
+                                    <div data-testid="image-skipped" className="mt-4 rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-3 text-xs">
                                         <p className="font-semibold">{extraction.skipped.length} {extraction.skipped.length === 1 ? "image" : "images"} could not be extracted</p>
                                         <ul className="mt-1 list-disc pl-5">
                                             {extraction.skipped.map((item, index) => (
@@ -185,7 +185,7 @@ export default function ExtractPdfImagesWorkspace() {
                                     </div>
                                 )}
                                 {extraction.maskIgnored > 0 && (
-                                    <p className="mt-3 text-xs text-[color:var(--muted)]">
+                                    <p className="mt-3 text-xs text-[var(--muted)]">
                                         {extraction.maskIgnored} {extraction.maskIgnored === 1 ? "image has" : "images have"} a transparency mask that could not be
                                         applied, so {extraction.maskIgnored === 1 ? "it is" : "they are"} saved without transparency.
                                     </p>
@@ -194,7 +194,7 @@ export default function ExtractPdfImagesWorkspace() {
                         )}
                     </section>
 
-                    <p className="text-xs text-[color:var(--muted)]">
+                    <p className="text-xs text-[var(--muted)]">
                         Images are read from the file&apos;s image objects. Pictures drawn inline in a page&apos;s content, and formats such as JPEG 2000,
                         JBIG2 and CCITT fax, are not extracted. Images used on several pages are exported once.
                     </p>

@@ -9,7 +9,7 @@ export default function PdfToExcelWorkspace() {
             targetFormat="xlsx"
             title="Convert PDF to Excel"
             description="Extract embedded data columns and calculation tabular maps out of document pages into structured sheets."
-            icon={<FileSpreadsheet size={32} className="text-emerald-500" />}
+            icon={<FileSpreadsheet size={32} className="text-[var(--foreground)]" />}
         />
     );
 }

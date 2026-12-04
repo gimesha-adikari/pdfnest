@@ -38,6 +38,8 @@ import {
     requiresCloudProcessingAuthorization,
 } from "@/lib/security/pdfInputPreparation";
 
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
 const AUTO_LANGUAGE: OCRLanguage = { code: "auto", name: "Auto detect" };
 
 export default function PdfToTextWorkspace() {
@@ -442,17 +444,17 @@ export default function PdfToTextWorkspace() {
             />
 
             {cloudConsentFile === file && (
-                <section role="dialog" aria-labelledby="cloud-ocr-consent-title" className="mx-auto mt-6 max-w-xl rounded-2xl border border-amber-500/40 bg-amber-500/5 p-6 text-center">
-                    <h2 id="cloud-ocr-consent-title" className="text-lg font-semibold text-[color:var(--foreground)]">Authorize Cloud text extraction</h2>
-                    <p className="mt-3 text-sm text-[color:var(--muted-foreground)]">This text extraction request will send the current PDF and any associated password to Platen Cloud. Permission to unlock the PDF in Cloud does not authorize this separate OCR request.</p>
+                <section role="dialog" aria-labelledby="cloud-ocr-consent-title" className="mx-auto mt-6 max-w-xl rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-6 text-center">
+                    <h2 id="cloud-ocr-consent-title" className="font-display text-[22px] leading-7 tracking-[-0.25px] font-medium text-[var(--foreground)]">Authorize Cloud text extraction</h2>
+                    <p className="mt-3 text-sm text-[var(--muted)]">This text extraction request will send the current PDF and any associated password to Platen Cloud. Permission to unlock the PDF in Cloud does not authorize this separate OCR request.</p>
                     <div className="mt-5 flex justify-center gap-3">
-                        <button type="button" onClick={() => setCloudConsentFile(null)} className="rounded-xl border border-[color:var(--border)] px-4 py-2 text-sm font-semibold">Cancel</button>
-                        <button type="button" onClick={authorizeCloudTextExtraction} disabled={!canUseCloudOcr} className="rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">Authorize and extract text</button>
+                        <Button variant="ghost" size="sm" type="button" onClick={() => setCloudConsentFile(null)}>Cancel</Button>
+                        <Button variant="ghost" size="sm" type="button" onClick={authorizeCloudTextExtraction} disabled={!canUseCloudOcr}>Authorize and extract text</Button>
                     </div>
                 </section>
             )}
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
                 <div className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <div className="lg:col-span-5 space-y-6">
                         <PdfFileInfo
@@ -473,26 +475,25 @@ export default function PdfToTextWorkspace() {
                                 disabled={isProcessing}
                             />
                             {((processingMode === "cloud" && !canUseCloudOcr) || (cloudOcrUnavailable && !canUseCloudOcr)) && (
-                                <div role="status" aria-live="polite" className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-[color:var(--muted)]">
+                                <div role="status" aria-live="polite" className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-3 text-xs text-[var(--muted)]">
                                     <p>{isCheckingCloudOcr
                                         ? "Checking Cloud OCR availability…"
                                         : "Cloud OCR is temporarily unavailable or could not be confirmed. Device text extraction remains available."}</p>
-                                    <button
+                                    <Button variant="secondary" size="sm"
                                         type="button"
                                         onClick={async () => {
                                             await checkHealth(true);
                                             await checkWorkerHealth(true);
                                         }}
                                         disabled={isCheckingCloudOcr}
-                                        className="mt-2 rounded-lg border border-[color:var(--border)] px-3 py-1.5 font-semibold disabled:opacity-50"
                                     >
                                         {isCheckingCloudOcr ? "Checking…" : "Check Cloud OCR availability"}
-                                    </button>
+                                    </Button>
                                 </div>
                             )}
 
-                            <div className="flex items-center gap-2 text-xs text-[color:var(--muted)] px-1">
-                                <Lock size={12} className="text-emerald-500 shrink-0" />
+                            <div className="flex items-center gap-2 text-xs text-[var(--muted)] px-1">
+                                <Lock size={12} className="text-[var(--foreground)] shrink-0" />
                                 <span>
                                     {cloudSubmissionInitiated
                                         ? "A Cloud request was started for this input. File delivery may have occurred, and changing modes cannot recall the request."
@@ -506,20 +507,19 @@ export default function PdfToTextWorkspace() {
                         </div>
 
                         {/* OCR Language Selector (Relevant for Cloud / Scanned Fallback) */}
-                        <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-4">
-                            <div className="flex items-center gap-2 mb-3 text-[color:var(--foreground)]">
-                                <Languages size={14} className="text-indigo-500" />
-                                <h4 className="text-sm font-bold">OCR language (for scanned pages)</h4>
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4">
+                            <div className="flex items-center gap-2 mb-3 text-[var(--foreground)]">
+                                <Languages size={14} className="text-[var(--primary)]" />
+                                <h4 className="text-sm font-medium">OCR language (for scanned pages)</h4>
                             </div>
 
                             <div ref={languagePickerRef} className="relative">
-                                <button
+                                <Button variant="secondary" size="sm"
                                     type="button"
                                     onClick={() => {
                                         setIsLanguageOpen((prev) => !prev);
                                         setLanguageSearch("");
                                     }}
-                                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3 py-2.5 text-left text-sm font-medium text-[color:var(--foreground)] outline-none transition hover:border-indigo-500 focus:border-indigo-500"
                                     aria-expanded={isLanguageOpen}
                                     aria-haspopup="listbox"
                                 >
@@ -527,7 +527,7 @@ export default function PdfToTextWorkspace() {
                                         <div className="truncate font-semibold">
                                             {selectedLanguage.name}
                                         </div>
-                                        <div className="truncate text-[11px] text-[color:var(--muted)]">
+                                        <div className="truncate text-[11px] text-[var(--muted)]">
                                             {selectedLanguage.code}
                                         </div>
                                     </div>
@@ -535,17 +535,16 @@ export default function PdfToTextWorkspace() {
                                         size={16}
                                         className={`shrink-0 transition ${isLanguageOpen ? "rotate-180" : ""}`}
                                     />
-                                </button>
+                                </Button>
 
                                 {isLanguageOpen && (
-                                    <div className="absolute left-0 top-[calc(100%+8px)] z-50 w-full rounded-2xl border border-[color:var(--border)] bg-[var(--card)] shadow-2xl">
-                                        <div className="border-b border-[color:var(--border)] p-3">
+                                    <div className="absolute left-0 top-[calc(100%+8px)] z-50 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] ">
+                                        <div className="border-b border-[var(--outline)] p-3">
                                             <div className="relative">
-                                                <input
+                                                <Input
                                                     value={languageSearch}
                                                     onChange={(e) => setLanguageSearch(e.target.value)}
                                                     placeholder="Search language..."
-                                                    className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--background)] py-2 pl-3 pr-3 text-sm outline-none focus:border-indigo-500"
                                                     autoComplete="off"
                                                 />
                                             </div>
@@ -553,11 +552,11 @@ export default function PdfToTextWorkspace() {
 
                                         <div className="max-h-72 overflow-y-auto p-2">
                                             {isLoadingLanguages ? (
-                                                <div className="px-3 py-4 text-sm text-[color:var(--muted)]">
+                                                <div className="px-3 py-4 text-sm text-[var(--muted)]">
                                                     Loading languages...
                                                 </div>
                                             ) : filteredLanguages.length === 0 ? (
-                                                <div className="px-3 py-4 text-sm text-[color:var(--muted)]">
+                                                <div className="px-3 py-4 text-sm text-[var(--muted)]">
                                                     No languages match your search.
                                                 </div>
                                             ) : (
@@ -573,22 +572,22 @@ export default function PdfToTextWorkspace() {
                                                                 setIsLanguageOpen(false);
                                                                 setLanguageSearch("");
                                                             }}
-                                                            className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition ${
+                                                            className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-press)] px-3 py-2 text-left transition ${
                                                                 active
-                                                                    ? "bg-indigo-500/10 text-[color:var(--foreground)]"
-                                                                    : "hover:bg-[color:var(--background)]"
+                                                                    ? "bg-[var(--container)] text-[var(--foreground)]"
+                                                                    : "hover:bg-[var(--background)]"
                                                             }`}
                                                         >
                                                             <div className="min-w-0">
                                                                 <div className="truncate text-sm font-medium">
                                                                     {item.name}
                                                                 </div>
-                                                                <div className="truncate text-[11px] text-[color:var(--muted)]">
+                                                                <div className="truncate text-[11px] text-[var(--muted)]">
                                                                     {item.code}
                                                                 </div>
                                                             </div>
                                                             {active && (
-                                                                <Check size={14} className="shrink-0 text-indigo-500" />
+                                                                <Check size={14} className="shrink-0 text-[var(--primary)]" />
                                                             )}
                                                         </button>
                                                     );
@@ -599,17 +598,17 @@ export default function PdfToTextWorkspace() {
                                 )}
                             </div>
 
-                            <p className="mt-2 text-[11px] leading-5 text-[color:var(--muted)]">
+                            <p className="mt-2 text-[11px] leading-5 text-[var(--muted)]">
                                 Used when server-side OCR is needed for image-only pages.
                             </p>
                         </div>
 
                         {deviceOcrWarning && (
-                            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-amber-900 dark:text-amber-200 flex items-start gap-3">
-                                <AlertTriangle className="text-amber-500 mt-0.5 shrink-0" size={16} />
+                            <div className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                                <AlertTriangle className="text-[var(--foreground)] mt-0.5 shrink-0" size={16} />
                                 <div className="text-xs">
                                     <p className="font-semibold">Partial Text Extracted</p>
-                                    <p className="mt-0.5 text-amber-800/80 dark:text-amber-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)]">
                                         {deviceOcrWarning}
                                     </p>
                                 </div>
@@ -617,11 +616,11 @@ export default function PdfToTextWorkspace() {
                         )}
 
                         {success && (
-                            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                                <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={16} />
+                            <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                                <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={16} />
                                 <div className="text-xs">
                                     <p className="font-semibold">Text extracted successfully!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)]">
                                         The document text layer was parsed successfully and your plaintext file is ready.
                                     </p>
                                 </div>
@@ -638,18 +637,17 @@ export default function PdfToTextWorkspace() {
                             />
 
                             {!isProcessing && (
-                                <button
+                                <Button variant="secondary" size="sm"
                                     type="button"
                                     onClick={handleClearOrReset}
-                                    className="w-full py-2.5 rounded-xl border border-[color:var(--border)] bg-[var(--card)] text-xs font-bold text-[color:var(--muted)] hover:text-[color:var(--foreground)] hover:border-[color:var(--muted)] transition flex items-center justify-center gap-1.5"
                                 >
                                     <RefreshCw size={12} /> Reset and Upload Another Document
-                                </button>
+                                </Button>
                             )}
                         </div>
                     </div>
 
-                    <div className="lg:col-span-7 flex flex-col items-center justify-center bg-[color:var(--background)]/30 border border-dashed border-[color:var(--border)] rounded-2xl p-8 text-center min-h-[260px] relative overflow-hidden">
+                    <div className="lg:col-span-7 flex flex-col items-center justify-center bg-[var(--background)] border border-dashed border-[var(--outline)] rounded-[var(--radius-press)] p-8 text-center min-h-[260px] relative overflow-hidden">
                         {taskId || taskStatus ? (
                             <div className="w-full flex flex-col items-center justify-center space-y-4">
                                 <PdfProgressTracker
@@ -692,12 +690,12 @@ export default function PdfToTextWorkspace() {
                                 />
                             </div>
                         ) : (
-                            <div className="space-y-4 text-[color:var(--muted)] flex flex-col items-center">
-                                <div className="p-4 rounded-full bg-indigo-500/10 text-indigo-500">
+                            <div className="space-y-4 text-[var(--muted)] flex flex-col items-center">
+                                <div className="p-4 rounded-[var(--radius-press)] bg-[var(--container)] text-[var(--foreground)]">
                                     <Cpu size={32} />
                                 </div>
                                 <div>
-                                    <h4 className="text-md font-bold text-[color:var(--foreground)]">
+                                    <h4 className="text-md font-medium text-[var(--foreground)]">
                                         Ready for Text Extraction
                                     </h4>
                                     <p className="text-xs mt-1 max-w-sm">
