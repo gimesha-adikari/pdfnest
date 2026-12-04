@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FileMinus, Loader2 } from "lucide-react";
+import { FileMinus } from "lucide-react";
+import { Roller } from "@/components/ui/Roller";
 import { handleClientError } from "@/lib/errorHandler";
 import { useAuth } from "@/context/AuthContext";
 import { useSharedTool } from "@/app/(site)/[toolId]/ClientToolLayout";
@@ -17,6 +18,7 @@ import {
 } from "@/lib/execution/pdftools/blankPages";
 import { formatPageSelection } from "@/lib/execution/pdftools/pageRange";
 
+import { Button } from "@/components/ui/Button";
 export default function RemoveBlankPagesWorkspace() {
     const { requireAuth } = useAuth();
     const router = useRouter();
@@ -106,23 +108,26 @@ export default function RemoveBlankPagesWorkspace() {
                 description="Your pages are scanned in your browser and blank or nearly blank ones are proposed. Review them, untick any you want to keep, then remove."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 ">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => { setFile(null); router.push(`/${toolId}`); }} />
 
-                    <section aria-labelledby="blank-review" className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/50 p-5">
-                        <h3 id="blank-review" className="mb-4 flex items-center gap-2 text-lg font-semibold">
+                    <section aria-labelledby="blank-review" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-5">
+                        <h3 id="blank-review" className="mb-4 flex items-center gap-2 font-display text-[22px] leading-7 tracking-[-0.25px] font-medium">
                             <FileMinus size={18} className="text-[var(--primary)]" aria-hidden="true" />
                             Review detected pages
                         </h3>
 
                         {progress && (
-                            <div role="status" className="flex flex-col items-center py-12 text-[color:var(--muted)]">
-                                <Loader2 size={32} className="mb-4 animate-spin text-[var(--primary)]" aria-hidden="true" />
-                                <p>Scanning pages{progress.total ? ` (${progress.done} of ${progress.total})` : ""}…</p>
+                            <div role="status" className="py-8">
+                                <p className="mb-3 text-[13px] leading-[19px] text-[var(--muted)]">Scanning pages{progress.total ? ` (${progress.done} of ${progress.total})` : ""}…</p>
+                                <Roller
+                                    label="Scanning"
+                                    value={progress.total ? Math.round((progress.done / progress.total) * 100) : undefined}
+                                />
                             </div>
                         )}
-                        {scanError && <p role="alert" className="text-sm text-rose-600">{scanError}</p>}
+                        {scanError && <p role="alert" className="text-sm text-[var(--foreground)]">{scanError}</p>}
 
                         {coverage && (
                             <>
@@ -135,10 +140,9 @@ export default function RemoveBlankPagesWorkspace() {
                                         max={SENSITIVITY_MAX}
                                         value={sensitivity}
                                         onChange={(event) => setSensitivity(Number(event.target.value))}
-                                        aria-describedby="blank-sensitivity-help"
-                                        className="mt-2 w-full"
+                                        aria-describedby="blank-sensitivity-help" className="mt-2 w-full accent-[var(--primary)]"
                                     />
-                                    <p id="blank-sensitivity-help" className="mt-1 text-xs text-[color:var(--muted)]">
+                                    <p id="blank-sensitivity-help" className="mt-1 text-xs text-[var(--muted)]">
                                         Pages with less than {formatPercent(sensitivityToThreshold(sensitivity))} ink are proposed as blank. Move right to
                                         also catch pages that only hold a small footer or page number; move left to propose only truly empty pages.
                                     </p>
@@ -161,22 +165,21 @@ export default function RemoveBlankPagesWorkspace() {
                                 />
 
                                 {overrides.size > 0 && (
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         onClick={() => setOverrides(new Map())}
-                                        className="mt-3 text-sm font-medium text-[var(--primary)] underline"
                                     >
                                         Reset to detected pages
-                                    </button>
+                                    </Button>
                                 )}
                                 {removesEverything && (
-                                    <p role="alert" className="mt-3 text-sm text-rose-600">Every page is marked. Keep at least one page.</p>
+                                    <p role="alert" className="mt-3 text-sm text-[var(--foreground)]">Every page is marked. Keep at least one page.</p>
                                 )}
                             </>
                         )}
                     </section>
 
-                    <p className="text-xs text-[color:var(--muted)]">
+                    <p className="text-xs text-[var(--muted)]">
                         Detection compares each page with its own paper colour at low resolution and ignores isolated specks and scanner edges.
                         It can misjudge very faint content, so check the marked pages before you remove them. Other content in the file, such as
                         bookmarks and form data, is left as it is.

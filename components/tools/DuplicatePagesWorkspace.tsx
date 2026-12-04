@@ -17,6 +17,8 @@ import { ProcessingModeSelector } from "@/components/shared/ProcessingModeSelect
 import { ProcessingMode } from "@/lib/execution/types";
 import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 
+import { Input } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
 interface CustomPdfFile extends File {
     originalPassword?: string;
 }
@@ -211,7 +213,7 @@ export default function DuplicatePagesWorkspace() {
                 description="Clone specific pages or custom range layouts multiple times within your document sequence instantly."
             />
 
-            <div className="mt-12 rounded-3xl border border-border bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
 
                     {/* Controls Sidebar */}
@@ -228,57 +230,56 @@ export default function DuplicatePagesWorkspace() {
                             disabled={isProcessing}
                         />
 
-                        <div className="rounded-2xl border border-border p-5 bg-[color:var(--background)]/50 space-y-4">
-                            <h3 className="text-sm font-semibold flex items-center gap-2">
-                                <CopyPlus size={16} className="text-indigo-500" />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5 bg-[var(--background)] space-y-4">
+                            <h3 className="text-sm font-medium flex items-center gap-2">
+                                <CopyPlus size={16} className="text-[var(--primary)]" />
                                 Duplication Configurations
                             </h3>
 
 
                             {/* Preset Selection Buttons Wrapper */}
                             <div className="flex flex-wrap gap-1.5 pb-1">
-                                <button type="button" onClick={() => applyPreset("current")} className="text-[10px] px-2.5 py-1 font-bold rounded-lg bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 hover:bg-indigo-500/20 transition flex items-center gap-1">
+                                <Button variant="secondary" size="sm" type="button" onClick={() => applyPreset("current")}>
                                     <Sparkles size={10} /> Current Page
-                                </button>
-                                <button type="button" onClick={() => applyPreset("all")} className="text-[10px] px-2.5 py-1 font-semibold rounded-lg border border-[color:var(--border)] text-[color:var(--muted)] hover:bg-[color:var(--background)] transition">
+                                </Button>
+                                <Button variant="secondary" size="sm" type="button" onClick={() => applyPreset("all")}>
                                     All Pages
-                                </button>
-                                <button type="button" onClick={() => applyPreset("even")} className="text-[10px] px-2.5 py-1 font-semibold rounded-lg border border-[color:var(--border)] text-[color:var(--muted)] hover:bg-[color:var(--background)] transition">
+                                </Button>
+                                <Button variant="secondary" size="sm" type="button" onClick={() => applyPreset("even")}>
                                     Evens
-                                </button>
-                                <button type="button" onClick={() => applyPreset("odd")} className="text-[10px] px-2.5 py-1 font-semibold rounded-lg border border-[color:var(--border)] text-[color:var(--muted)] hover:bg-[color:var(--background)] transition">
+                                </Button>
+                                <Button variant="secondary" size="sm" type="button" onClick={() => applyPreset("odd")}>
                                     Odds
-                                </button>
+                                </Button>
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[10px] text-muted font-bold uppercase">
+                                <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">
                                     Target Page Numbers
                                 </label>
-                                <input
+                                <Input
                                     type="text"
                                     value={pageSelection}
                                     onChange={(e) => setPageSelection(e.target.value)}
                                     placeholder="e.g. 1, 3, 5-7"
-                                    className={`w-full px-4 py-2.5 text-sm border bg-[color:var(--background)] rounded-xl text-[color:var(--foreground)] outline-none font-medium transition focus:border-indigo-500 ${validationError ? 'border-red-500/50' : 'border-[color:var(--border)]'}`}
                                 />
 
                                 {validationError ? (
-                                    <span className="text-[10px] text-red-500 font-medium flex items-center gap-1 mt-0.5 animate-pulse">
+                                    <span className="text-[11px] text-[var(--foreground)] font-medium flex items-center gap-1 mt-0.5 motion-safe:animate-pulse">
                                         <AlertCircle size={12} /> {validationError}
                                     </span>
                                 ) : (
-                                    <span className="text-[10px] text-[color:var(--muted)]">
+                                    <span className="text-[11px] text-[var(--muted)]">
                                         Specify discrete numbers or intervals using commas or hyphens. Maximum 5 selected pages.
                                     </span>
                                 )}
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[10px] text-[color:var(--muted)] font-bold uppercase">
+                                <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">
                                     Number of Clones / Copies per Page (Max 2)
                                 </label>
-                                <input
+                                <Input
                                     type="number"
                                     min={1}
                                     max={50}
@@ -288,19 +289,18 @@ export default function DuplicatePagesWorkspace() {
                                             Math.min(2, Math.max(1, parseInt(e.target.value, 10) || 1))
                                         )
                                     }
-                                    className="w-full px-4 py-2.5 text-sm border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl text-[color:var(--foreground)] outline-none font-medium transition focus:border-indigo-500"
                                 />
                             </div>
                         </div>
 
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                                <p className="text-sm text-[color:var(--muted)]">Document size</p>
-                                <p className="mt-1 text-xl font-bold text-[color:var(--foreground)]">{fileExtractedSize} MB</p>
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                                <p className="text-sm text-[var(--muted)]">Document size</p>
+                                <p className="mt-1 text-xl font-semibold text-[var(--foreground)]">{fileExtractedSize} MB</p>
                             </div>
-                            <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                                <p className="text-sm text-[color:var(--muted)]">Total Sheets</p>
-                                <p className="mt-1 text-xl font-bold text-indigo-500">{totalPages} Pages</p>
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                                <p className="text-sm text-[var(--muted)]">Total Sheets</p>
+                                <p className="mt-1 text-xl font-semibold text-[var(--primary)]">{totalPages} Pages</p>
                             </div>
                         </div>
 
@@ -314,32 +314,32 @@ export default function DuplicatePagesWorkspace() {
                     </div>
 
                     {/* Simulator Preview Area */}
-                    <div className="lg:col-span-7 flex flex-col bg-[color:var(--background)]/30 border border-[color:var(--border)] rounded-2xl p-6 relative w-full">
+                    <div className="lg:col-span-7 flex flex-col bg-[var(--background)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 relative w-full">
                         {preview.isLoading && (
-                            <div className="absolute inset-0 bg-[color:var(--background)]/40 backdrop-blur-sm rounded-2xl z-20 flex flex-col items-center justify-center text-xs font-medium text-[color:var(--muted)]">
-                                <Loader2 className="animate-spin text-indigo-500 mb-2" size={24} />
+                            <div className="absolute inset-0 bg-[var(--background)]  rounded-[var(--radius-press)] z-20 flex flex-col items-center justify-center text-xs font-medium text-[var(--muted)]">
+                                <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)] mb-2" size={24} />
                                 Rendering Document Preview Matrix...
                             </div>
                         )}
 
-                        <div className="w-full flex items-center justify-between border-b border-[color:var(--border)] pb-3 text-[color:var(--foreground)] text-sm font-bold mb-4">
-                            <span className="flex items-center gap-2"><Eye size={16} className="text-indigo-500" /> Document Reference Viewport</span>
+                        <div className="w-full flex items-center justify-between border-b border-[var(--outline)] pb-3 text-[var(--foreground)] text-sm font-semibold mb-4">
+                            <span className="flex items-center gap-2"><Eye size={16} className="text-[var(--primary)]" /> Document Reference Viewport</span>
                             {totalPages > 0 && (
-                                <div className="flex items-center gap-2 border border-[color:var(--border)] px-2 py-0.5 rounded-lg bg-[var(--card)] text-xs text-[color:var(--muted)] font-mono select-none">
-                                    <button type="button" disabled={currentPage <= 1} onClick={() => setCurrentPage(p => p - 1)} className="hover:text-[color:var(--foreground)] disabled:opacity-20 transition"><ChevronLeft size={14} /></button>
+                                <div className="flex items-center gap-2 border border-[var(--outline)] px-2 py-0.5 rounded-[var(--radius-press)] bg-[var(--surface)] text-xs text-[var(--muted)] font-mono select-none">
+                                    <Button variant="ghost" size="sm" type="button" disabled={currentPage <= 1} onClick={() => setCurrentPage(p => p - 1)}><ChevronLeft size={14} /></Button>
                                     <span>Page {currentPage} of {totalPages}</span>
-                                    <button type="button" disabled={currentPage >= totalPages} onClick={() => setCurrentPage(p => p + 1)} className="hover:text-[color:var(--foreground)] disabled:opacity-20 transition"><ChevronRight size={14} /></button>
+                                    <Button variant="ghost" size="sm" type="button" disabled={currentPage >= totalPages} onClick={() => setCurrentPage(p => p + 1)}><ChevronRight size={14} /></Button>
                                 </div>
                             )}
                         </div>
 
-                        <div className="w-full flex flex-col items-center justify-center bg-gray-500/5 dark:bg-black/20 rounded-xl border border-[color:var(--border)] p-4 relative overflow-hidden min-h-[420px] group">
-                            <div className="relative shadow-xl rounded border border-gray-400/20 bg-white max-w-full h-auto">
+                        <div className="w-full flex flex-col items-center justify-center bg-[var(--container)] rounded-[var(--radius-press)] border border-[var(--outline)] p-4 relative overflow-hidden min-h-[420px] group">
+                            <div className="relative  rounded border border-[var(--outline)]/20 bg-[var(--page-paper)] max-w-full h-auto">
                                 {preview.src ? (
                                     <img src={preview.src} alt={`Page ${currentPage}`} className="max-w-full h-auto block rounded" />
                                 ) : (
-                                    <div className="flex flex-col items-center justify-center p-12 text-[color:var(--muted)] opacity-50">
-                                        <Loader2 size={24} className="animate-spin mb-2 text-indigo-500" />
+                                    <div className="flex flex-col items-center justify-center p-12 text-[var(--muted)] opacity-50">
+                                        <Loader2 size={24} className="animate-spin motion-reduce:animate-none mb-2 text-[var(--primary)]" />
                                     </div>
                                 )}
                             </div>
@@ -348,18 +348,18 @@ export default function DuplicatePagesWorkspace() {
                             <button
                                 type="button"
                                 onClick={() => setPageSelection(String(currentPage))}
-                                className="absolute bottom-4 bg-slate-900/90 text-white font-medium text-xs px-3 py-1.5 rounded-xl shadow-md opacity-0 group-hover:opacity-100 backdrop-blur-sm hover:bg-indigo-600 transition duration-200"
+                                className="absolute bottom-4 bg-[var(--foreground)] text-[var(--background)] font-medium text-xs px-3 py-1.5 rounded-[var(--radius-press)]  opacity-0 group-hover:opacity-100  hover:bg-[var(--container)] transition duration-200"
                             >
                                 Duplicate This Page ({currentPage})
                             </button>
                         </div>
 
                         {success && (
-                            <div className="w-full mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                                <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={16} />
+                            <div className="w-full mt-6 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                                <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={16} />
                                 <div className="text-xs">
                                     <p className="font-semibold">Duplication successful!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)]">
                                         The document matrix copies were added successfully.
                                     </p>
                                 </div>
