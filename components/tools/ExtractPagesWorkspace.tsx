@@ -14,7 +14,7 @@ import PageThumbGrid from "@/components/tools/PageThumbGrid";
 import { ExecutionManager } from "@/lib/execution/ExecutionManager";
 import { formatPageSelection, parsePageSelection } from "@/lib/execution/pdftools/pageRange";
 
-import { Input } from "@/components/ui";
+import { Input } from "@/components/ui/Input";
 export default function ExtractPagesWorkspace() {
     const { requireAuth } = useAuth();
     const router = useRouter();

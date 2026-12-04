@@ -23,7 +23,8 @@ import {
     type Unit,
 } from "@/lib/execution/pdftools/resizePages";
 
-import { Input, Select } from "@/components/ui";
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 export default function ResizePagesWorkspace() {
     const { requireAuth } = useAuth();
     const router = useRouter();

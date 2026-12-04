@@ -31,7 +31,7 @@ import {
     revokeCloudProcessingAuthorization,
 } from "@/lib/security/pdfInputPreparation";
 
-import { Input } from "@/components/ui";
+import { Input } from "@/components/ui/Input";
 type MergeOutputPolicy = "protected" | "unprotected" | null;
 
 const MERGE_CLOUD_SCOPE = "merge-pdf";

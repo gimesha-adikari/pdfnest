@@ -13,7 +13,7 @@ import PdfToolHero from "@/components/pdf/PdfToolHero";
 import { notify } from "@/lib/notify";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 
-import { Textarea } from "@/components/ui";
+import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
 import { Tile } from "@/components/ui/Tile";
 interface DrawnBox {
