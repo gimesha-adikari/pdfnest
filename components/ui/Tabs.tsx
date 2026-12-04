@@ -14,6 +14,9 @@ import clsx from "clsx";
  * only the selected tab is in the tab order; ArrowLeft/Right, Home and End move and select. The project has no other
  * roving-tabindex tabs, so this one sets the pattern. Labels are always visible; the per-category top rule is
  * decoration (3:1 against container checked in tests), never the only cue.
+ * `kind="filter"` keeps the same look but exposes the tabs as a group of toggle buttons (aria-pressed, normal tab order, no
+ * tabpanel): the semantics the /tools directory already shipped and tools-category.spec.ts asserts. `count` renders a
+ * tabular-nums count after the label as an aria-hidden hint, so the accessible name stays the label.
  * Pairs: muted on container (inactive), foreground on surface (active).
  */
 export type TabCategory = "organize" | "edit" | "convert" | "create" | "security" | "optimize" | "studio";
@@ -24,6 +27,8 @@ export interface TabItem {
     /** Per-category top rule colour (--cat-*). Omit for the "All" tab (ink). */
     category?: TabCategory;
     disabled?: boolean;
+    /** Optional count shown after the label (aria-hidden; the accessible name stays the label). */
+    count?: number;
 }
 
 export interface TabsProps {
@@ -34,6 +39,8 @@ export interface TabsProps {
     /** Prefix for ids: tab = `${idBase}-tab-${id}`, panel = `${idBase}-panel`. */
     idBase?: string;
     className?: string;
+    /** "tablist" (default): role=tablist with roving tabindex. "filter": toggle-button group (aria-pressed). */
+    kind?: "tablist" | "filter";
 }
 
 const rule: Record<TabCategory, string> = {
@@ -46,7 +53,8 @@ const rule: Record<TabCategory, string> = {
     studio: "border-t-[var(--cat-studio)]",
 };
 
-export function Tabs({ tabs, value, onValueChange, ariaLabel, idBase = "tabs", className }: TabsProps) {
+export function Tabs({ tabs, value, onValueChange, ariaLabel, idBase = "tabs", className, kind = "tablist" }: TabsProps) {
+    const isFilter = kind === "filter";
     const refs = React.useRef<Record<string, HTMLButtonElement | null>>({});
     const enabled = tabs.filter((t) => !t.disabled);
     const selectedId = tabs.some((t) => t.id === value && !t.disabled) ? value : enabled[0]?.id;
@@ -65,7 +73,7 @@ export function Tabs({ tabs, value, onValueChange, ariaLabel, idBase = "tabs", c
 
     return (
         <div
-            role="tablist"
+            role={isFilter ? "group" : "tablist"}
             aria-label={ariaLabel}
             className={clsx("flex flex-wrap items-end justify-center gap-1 border-b border-[var(--ink)]", className)}
         >
@@ -78,11 +86,12 @@ export function Tabs({ tabs, value, onValueChange, ariaLabel, idBase = "tabs", c
                             refs.current[tab.id] = node;
                         }}
                         type="button"
-                        role="tab"
+                        role={isFilter ? undefined : "tab"}
                         id={`${idBase}-tab-${tab.id}`}
-                        aria-selected={selected}
-                        aria-controls={`${idBase}-panel`}
-                        tabIndex={selected ? 0 : -1}
+                        aria-selected={isFilter ? undefined : selected}
+                        aria-pressed={isFilter ? selected : undefined}
+                        aria-controls={isFilter ? undefined : `${idBase}-panel`}
+                        tabIndex={isFilter ? undefined : selected ? 0 : -1}
                         disabled={tab.disabled}
                         onClick={() => onValueChange(tab.id)}
                         onKeyDown={(event) => {
@@ -101,6 +110,7 @@ export function Tabs({ tabs, value, onValueChange, ariaLabel, idBase = "tabs", c
                         )}
                     >
                         {tab.label}
+                        {typeof tab.count === "number" ? <span aria-hidden="true" className="ml-2 tabular-nums opacity-80">{tab.count}</span> : null}
                     </button>
                 );
             })}

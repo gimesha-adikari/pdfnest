@@ -67,13 +67,19 @@ export interface ToolCardShellProps extends Omit<React.HTMLAttributes<HTMLElemen
     actionLabel?: string;
     /** Optional extra row (for example a Badge) between the description and the footer. */
     meta?: React.ReactNode;
+    /** With `href`: the whole card is the anchor (the anchor contains the h3) instead of a stretched title link. */
+    wrap?: boolean;
 }
 
 /** Folded-corner shell: 24px fold top-right (outline colour), mono code slot, footer row with category · OPEN →. */
-export function ToolCardShell({ code, icon, title, description, category, href, prefetch, actionLabel = "OPEN →", meta, className, ...rest }: ToolCardShellProps) {
+export function ToolCardShell({ code, icon, title, description, category, href, prefetch, actionLabel = "OPEN →", meta, wrap, className, ...rest }: ToolCardShellProps) {
+    const asAnchor = Boolean(href && wrap);
+    const Root = (asAnchor ? Link : "article") as React.ElementType;
+    const rootProps = asAnchor ? { href, prefetch } : {};
     return (
-        <article
-            {...rest}
+        <Root
+            {...(rest as object)}
+            {...rootProps}
             className={clsx(
                 "group relative flex flex-col rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6",
                 "transition-colors duration-[var(--duration-sheet)] hover:border-[var(--ink)] focus-within:border-[var(--ink)]",
@@ -93,7 +99,7 @@ export function ToolCardShell({ code, icon, title, description, category, href, 
             </div>
 
             <h3 className="font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)] transition-colors group-hover:text-[var(--primary)]">
-                {href ? (
+                {href && !asAnchor ? (
                     <Link href={href} prefetch={prefetch} className="after:absolute after:inset-0 after:content-['']">
                         {title}
                     </Link>
@@ -106,9 +112,9 @@ export function ToolCardShell({ code, icon, title, description, category, href, 
             {meta ? <div className="mt-3">{meta}</div> : null}
 
             <div className="mt-6 flex items-center justify-between border-t border-[var(--outline)] pt-3 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px]">
-                <span className="text-[var(--muted)]">{category}</span>
-                <span className="text-[var(--primary)]" aria-hidden={href ? "true" : undefined}>{actionLabel}</span>
+                <span className="font-mono text-[var(--muted)]">{category}</span>
+                <span className="font-mono text-[var(--primary)]" aria-hidden={href ? "true" : undefined}>{actionLabel}</span>
             </div>
-        </article>
+        </Root>
     );
 }

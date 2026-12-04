@@ -1,12 +1,16 @@
 "use client";
 
 import { Suspense, useCallback, useMemo, useState } from "react";
-import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { useTools } from "@/context/ToolContext";
 import Stat from "./Stat";
+import { Badge } from "./Badge";
+import { Tabs, type TabCategory } from "./Tabs";
+import { ToolCardShell } from "./Card";
+import { categoryIconClass } from "./categoryStyle";
 import { renderToolIcon } from "@/lib/iconResolver";
+import { getToolCode } from "@/lib/toolCodes";
 
 const CATEGORY_PILLS = [
     { id: "all", label: "All" },
@@ -60,7 +64,7 @@ function ToolsDirectoryFromUrl() {
     return <ToolsDirectoryView category={category} onCategoryChange={handleCategoryChange} />;
 }
 
-function ToolsDirectoryView({
+export function ToolsDirectoryView({
     category,
     onCategoryChange,
     isFallback = false,
@@ -76,9 +80,11 @@ function ToolsDirectoryView({
 
     const filteredTools = useMemo(() => {
         return toolsList.filter((tool) => {
-            const toolCategory = tool.category || (tool as any).Category;
-            const toolTitle = tool.title || (tool as any).Title || "";
-            const toolDescription = tool.description || (tool as any).Description || "";
+            // Backend rows can still arrive with PascalCase keys.
+            const legacy = tool as { Category?: string; Title?: string; Description?: string };
+            const toolCategory = tool.category || legacy.Category;
+            const toolTitle = tool.title || legacy.Title || "";
+            const toolDescription = tool.description || legacy.Description || "";
 
             const matchesCategory =
                 category === "all" || toolCategory === category;
@@ -91,49 +97,41 @@ function ToolsDirectoryView({
         });
     }, [toolsList, search, category]);
 
-    const editingCount = toolsList.filter((t) => (t.category || (t as any).Category) === "edit").length;
-    const organizeCount = toolsList.filter((t) => (t.category || (t as any).Category) === "organize").length;
-    const convertCount = toolsList.filter((t) => (t.category || (t as any).Category) === "convert").length;
-    const createCount = toolsList.filter((t) => (t.category || (t as any).Category) === "create").length;
-    const securityCount = toolsList.filter((t) => (t.category || (t as any).Category) === "security").length;
-    const optimizeCount = toolsList.filter((t) => (t.category || (t as any).Category) === "optimize").length;
-    const studioCount = toolsList.filter((t) => (t.category || (t as any).Category) === "studio").length;
+    // Counts per category come straight from the catalog; the ledger and the index tabs share them.
+    const countOf = (slug: string) => toolsList.filter((t) => (t.category || (t as { Category?: string }).Category) === slug).length;
+    const counts = Object.fromEntries(CATEGORY_PILLS.filter((pill) => pill.id !== "all").map((pill) => [pill.id, countOf(pill.id)])) as Record<string, number>;
 
     return (
-        <Root className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 transition-colors">
-            {/* Hero */}
-            <section className="text-center max-w-3xl mx-auto">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-card)] px-3.5 py-1 text-xs font-mono text-[var(--muted)] shadow-sm">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                    <span>{toolsList.length} Document Utilities</span>
+        <Root className="mx-auto max-w-7xl px-4 py-8 transition-colors sm:px-6 sm:py-12 lg:px-8">
+            {/* Title block */}
+            <section className="max-w-3xl">
+                <div className="font-mono text-[11px] font-medium uppercase leading-[15px] tracking-widest text-[var(--secondary)]">
+                    {toolsList.length} Document Utilities
                 </div>
 
-                <h1 className="mt-6 text-3xl sm:text-5xl font-bold tracking-tight text-[var(--foreground)]">
+                <h1 className="mt-4 font-display text-[30px] font-medium leading-[34px] tracking-[-0.5px] text-[var(--foreground)] [text-wrap:balance] sm:text-[44px] sm:leading-[48px] sm:tracking-[-0.75px]">
                     PDF Tools Directory
                 </h1>
 
-                <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                <p className="mt-4 max-w-2xl text-[15px] leading-[22px] text-[var(--muted)] [text-wrap:pretty] sm:text-[17px] sm:leading-[26px]">
                     Comprehensive suite of precision document manipulation, conversion, and security tools.
                 </p>
             </section>
 
-            {/* Stats */}
-            <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-                <Stat title="organize" value={organizeCount} />
-                <Stat title="edit" value={editingCount} />
-                <Stat title="convert" value={convertCount} />
-                <Stat title="create" value={createCount} />
-                <Stat title="security" value={securityCount} />
-                <Stat title="optimize" value={optimizeCount} />
-                <Stat title="studio" value={studioCount} />
-            </div>
+            {/* Ledger stats */}
+            <dl className="mt-8 grid grid-cols-2 border-y border-[var(--outline)] sm:grid-cols-4 lg:grid-cols-7">
+                {CATEGORY_PILLS.filter((pill) => pill.id !== "all").map((pill) => (
+                    <Stat key={pill.id} title={pill.id} value={counts[pill.id]} />
+                ))}
+            </dl>
 
             {/* Search */}
-            <div className="mx-auto mt-10 max-w-xl">
+            <div className="mt-8 max-w-xl">
                 <div className="relative">
                     <Search
                         size={16}
-                        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
+                        aria-hidden="true"
+                        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
                     />
 
                     <input
@@ -141,84 +139,68 @@ function ToolsDirectoryView({
                         placeholder="Search tools by name, action or category..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-card)] py-2.5 pl-10 pr-4 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] outline-none transition-colors focus:border-[var(--accent)] focus:bg-[var(--surface)] shadow-sm"
+                        className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] py-2.5 pl-10 pr-4 text-[15px] leading-[22px] text-[var(--foreground)] placeholder:text-[var(--muted)] transition-colors hover:border-[var(--ink)] focus:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
                     />
                 </div>
             </div>
 
-            {/* Filters */}
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-                {CATEGORY_PILLS.map((pill) => (
-                    <CategoryButton
-                        key={pill.id}
-                        active={category === pill.id}
-                        onClick={() => onCategoryChange(pill.id)}
-                    >
-                        {pill.label}
-                    </CategoryButton>
-                ))}
-            </div>
+            {/* Filters: index tabs with the category rule and count. Exposed as toggle buttons (aria-pressed), see Tabs kind="filter". */}
+            <Tabs
+                kind="filter"
+                ariaLabel="Tool categories"
+                className="mt-8 !justify-start"
+                value={category}
+                onValueChange={(id) => onCategoryChange(parseCategory(id))}
+                tabs={CATEGORY_PILLS.map((pill) => ({
+                    id: pill.id,
+                    label: pill.label,
+                    category: pill.id === "all" ? undefined : (pill.id as TabCategory),
+                    count: pill.id === "all" ? toolsList.length : counts[pill.id],
+                }))}
+            />
 
             {/* Results counter */}
-            <div className="mt-6 text-center font-mono text-xs text-[var(--muted-foreground)]">
+            <div className="mt-4 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px] text-[var(--muted)]">
                 Showing {filteredTools.length} tools
             </div>
 
             {/* Grid */}
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredTools.map((tool) => (
-                    <Link
+                    <ToolCardShell
                         key={tool.href}
+                        wrap
                         href={tool.href}
                         prefetch={false}
-                        className="group flex flex-col justify-between rounded-lg border border-[var(--border)] bg-[var(--surface-card)] p-5 transition-all duration-200 hover:border-[var(--accent)]/40 hover:bg-[var(--surface-hover)] shadow-sm"
-                    >
-                        <div>
-                            <div className="flex items-start justify-between gap-2">
-                                <div className="flex min-w-0 items-center gap-2">
-                                    <ToolIcon iconName={tool.iconName} category={tool.category} />
-                                    <h3 className="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
-                                        {tool.title}
-                                    </h3>
+                        code={getToolCode(tool.href)}
+                        icon={<ToolIcon iconName={tool.iconName} category={tool.category} />}
+                        title={tool.title}
+                        description={<span className="line-clamp-2">{tool.description}</span>}
+                        category={tool.category}
+                        meta={
+                            tool.badge || tool.isNew ? (
+                                <div className="flex flex-wrap gap-2">
+                                    {tool.badge && (
+                                        <Badge variant="accent" data-testid="tool-badge" className="shrink-0">
+                                            {tool.badge}
+                                        </Badge>
+                                    )}
+                                    {tool.isNew && <Badge variant="accent">NEW</Badge>}
                                 </div>
-
-                                {tool.badge && (
-                                    <span
-                                        data-testid="tool-badge"
-                                        className="shrink-0 rounded border border-[var(--accent)]/40 bg-[var(--accent-subtle)] px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-[var(--accent-muted)]"
-                                    >
-                                        {tool.badge}
-                                    </span>
-                                )}
-                                {tool.isNew && (
-                                    <span className="rounded bg-[var(--accent)] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-white">
-                                        NEW
-                                    </span>
-                                )}
-                            </div>
-
-                            <p className="mt-2 line-clamp-2 text-xs text-[var(--muted)] leading-relaxed">
-                                {tool.description}
-                            </p>
-                        </div>
-
-                        <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3">
-                            <span className="font-mono text-[10px] uppercase text-[var(--muted-foreground)] tracking-wider">
-                                {tool.category}
-                            </span>
-
-                            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-muted)] group-hover:text-[var(--foreground)] transition-colors font-semibold">
-                                Open →
-                            </span>
-                        </div>
-                    </Link>
+                            ) : undefined
+                        }
+                    />
                 ))}
             </div>
 
             {filteredTools.length === 0 && (
-                <div className="mt-16 text-center py-12 rounded-lg border border-dashed border-[var(--border)] max-w-md mx-auto bg-[var(--surface-card)]">
-                    <h3 className="text-sm font-semibold text-[var(--foreground)]">No tools found</h3>
-                    <p className="mt-1 text-xs text-[var(--muted-foreground)]">
+                <div className="mx-auto mt-16 flex max-w-md flex-col items-center rounded-[var(--radius-press)] border border-dashed border-[var(--outline-strong)] bg-[var(--surface)] px-6 py-12 text-center">
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 16 16" className="mb-4 text-[var(--muted)]">
+                        <circle cx="8" cy="8" r="4.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                        <path d="M8 1V15M1 8H15" stroke="currentColor" strokeWidth="1.2" />
+                    </svg>
+                    <h3 className="font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">No tools found</h3>
+                    <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">
                         Try searching for a different keyword.
                     </p>
                 </div>
@@ -228,38 +210,5 @@ function ToolsDirectoryView({
 }
 
 function ToolIcon({ iconName, category }: { iconName?: string; category?: string }) {
-    return renderToolIcon(iconName, category, { size: 16, "aria-hidden": true, className: "shrink-0 text-[var(--primary)]" });
-}
-
-function CategoryButton({
-                            active,
-                            children,
-                            onClick,
-                        }: {
-    active: boolean;
-    children: React.ReactNode;
-    onClick: () => void;
-}) {
-    return (
-        <button
-            type="button"
-            aria-pressed={active}
-            onClick={onClick}
-            className={`
-                rounded-md
-                px-3 py-1.5
-                font-mono
-                text-xs
-                transition-colors
-                border
-                ${
-                active
-                    ? "bg-[var(--accent)] text-white border-[var(--accent)]"
-                    : "border-[var(--border)] bg-[var(--surface-card)] text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-hover)] hover:border-[var(--muted)]"
-            }
-            `}
-        >
-            {children}
-        </button>
-    );
+    return renderToolIcon(iconName, category, { size: 22, "aria-hidden": true, className: `shrink-0 ${categoryIconClass(category)}` });
 }
