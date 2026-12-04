@@ -140,6 +140,8 @@ async function main() {
     },
     "@/lib/editPdfEngine": { resolveEditPdfEditorEngine: () => "v2" },
     "@/components/pdf/PdfToolHero": { default: empty },
+        // Press Room Button primitive (stage 4 batch C): a passthrough button is enough for these behaviour tests.
+        "@/components/ui/Button": { Button: ({ children, variant: _v, size: _s, loading: _l, loadingLabel: _ll, iconLeft, iconRight, ...rest }: any) => React.createElement("button", rest, iconLeft, children, iconRight) },
     "@/components/studio/ui/JobProgressCard": { default: empty },
     "@/components/editor-v2/SharedEditor": {
       SharedEditor: (props: typeof editorProps) => {

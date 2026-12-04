@@ -119,20 +119,20 @@ Counts BEFORE migration. `highlight/underline/strikeout-pdf-v2` share one worksp
 
 | Tool | Workspace file | indigo/violet/purple | hard-coded colour | hex/rgb | gradient | <11px | raw button | native field | dark: colour | own progress | Kept: content | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| watermark-pdf | components/tools/WatermarkPdfWorkspace.tsx | 19 | 15 | 0 | 0 | 4 | 6 | 6 | 3 | 0 | watermark colour choices | todo |
-| add-page-numbers | components/tools/PageNumbersWorkspace.tsx | 0 | 55 | 0 | 0 | 1 | 1 | 2 | 20 | 1 | - | todo |
-| edit-metadata | components/tools/EditMetadataWorkspace.tsx | 6 | 7 | 0 | 0 | 0 | 0 | 4 | 2 | 0 | - | todo |
-| highlight-pdf-v2 | components/tools/OcrAwareMarkupV2Workspace.tsx | 9 | 20 | 3 | 0 | 0 | 11 | 4 | 8 | 5 | mode colours #FFFF00 / #2563EB / #DC2626 | todo |
-| underline-pdf-v2 | components/tools/OcrAwareMarkupV2Workspace.tsx | 9 | 20 | 3 | 0 | 0 | 11 | 4 | 8 | 5 | mode colours (shared file) | todo |
-| strikeout-pdf-v2 | components/tools/OcrAwareMarkupV2Workspace.tsx | 9 | 20 | 3 | 0 | 0 | 11 | 4 | 8 | 5 | mode colours (shared file) | todo |
-| edit-pdf | components/tools/EditPdfWorkspace.tsx | 2 | 15 | 0 | 0 | 0 | 7 | 0 | 0 | 4 | text/background defaults in SharedEditor (#000000, #fef08a), page white | todo |
-| sign-pdf | components/tools/SignPdfWorkspace.tsx | 4 | 11 | 0 | 0 | 0 | 3 | 0 | 1 | 0 | signature pen palette (in SignaturePad) | todo |
-| add-text | components/tools/AddTextWorkspace.tsx | 8 | 8 | 1 | 0 | 3 | 4 | 3 | 0 | 0 | default text colour #000000 | todo |
-| highlight-pdf | components/tools/HighlightPdfWorkspace.tsx | 26 | 36 | 6 | 0 | 5 | 8 | 1 | 7 | 14 | highlight palette (Yellow #FFFF00, Green, Blue, Pink, Orange) and default #FFFF00 | todo |
-| underline-pdf | components/tools/UnderlinePdfWorkspace.tsx | 26 | 36 | 6 | 0 | 5 | 8 | 1 | 7 | 15 | underline palette (#FF4D4D, #4D7CFF, #22C55E, #F97316, #A855F7) | todo |
-| strikeout-pdf | components/tools/StrikeoutPdfWorkspace.tsx | 26 | 36 | 5 | 0 | 5 | 8 | 1 | 7 | 15 | strikeout palette (#FF0000, #000000, #0066FF, #00AA00) | todo |
-| compare-pdf | components/tools/ComparePdfWorkspace.tsx | 0 | 5 | 0 | 0 | 0 | 3 | 3 | 0 | 9 | - | todo |
-| add-header-footer | components/tools/HeaderFooterWorkspace.tsx | 0 | 5 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | - | todo |
+| watermark-pdf | components/tools/WatermarkPdfWorkspace.tsx | 19 | 15 | 0 | 0 | 4 | 6 | 6 | 3 | 0 | watermark colour choices | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 0, gradient 0, <11px 0, raw button 3, native 4, dark: 0 | done |
+| add-page-numbers | components/tools/PageNumbersWorkspace.tsx | 0 | 55 | 0 | 0 | 1 | 1 | 2 | 20 | 1 | - | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 0, gradient 0, <11px 0, raw button 1, native 0, dark: 0 | done |
+| edit-metadata | components/tools/EditMetadataWorkspace.tsx | 6 | 7 | 0 | 0 | 0 | 0 | 4 | 2 | 0 | - | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
+| highlight-pdf-v2 | components/tools/OcrAwareMarkupV2Workspace.tsx | 9 | 20 | 3 | 0 | 0 | 11 | 4 | 8 | 5 | mode colours #FFFF00 / #2563EB / #DC2626 | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 3, gradient 0, <11px 0, raw button 10, native 1, dark: 0 | done |
+| underline-pdf-v2 | components/tools/OcrAwareMarkupV2Workspace.tsx | 9 | 20 | 3 | 0 | 0 | 11 | 4 | 8 | 5 | mode colours (shared file) | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 3, gradient 0, <11px 0, raw button 10, native 1, dark: 0 | done |
+| strikeout-pdf-v2 | components/tools/OcrAwareMarkupV2Workspace.tsx | 9 | 20 | 3 | 0 | 0 | 11 | 4 | 8 | 5 | mode colours (shared file) | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 3, gradient 0, <11px 0, raw button 10, native 1, dark: 0 | done |
+| edit-pdf | components/tools/EditPdfWorkspace.tsx | 2 | 15 | 0 | 0 | 0 | 7 | 0 | 0 | 4 | text/background defaults in SharedEditor (#000000, #fef08a), page white | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
+| sign-pdf | components/tools/SignPdfWorkspace.tsx | 4 | 11 | 0 | 0 | 0 | 3 | 0 | 1 | 0 | signature pen palette (in SignaturePad) | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 0, gradient 0, <11px 0, raw button 0, native 0, dark: 0 | done |
+| add-text | components/tools/AddTextWorkspace.tsx | 8 | 8 | 1 | 0 | 3 | 4 | 3 | 0 | 0 | default text colour #000000 | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 1, gradient 0, <11px 0, raw button 0, native 1, dark: 0 | done |
+| highlight-pdf | components/tools/HighlightPdfWorkspace.tsx | 26 | 36 | 6 | 0 | 5 | 8 | 1 | 7 | 14 | highlight palette (Yellow #FFFF00, Green, Blue, Pink, Orange) and default #FFFF00 | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 6, gradient 0, <11px 0, raw button 3, native 0, dark: 0 | done |
+| underline-pdf | components/tools/UnderlinePdfWorkspace.tsx | 26 | 36 | 6 | 0 | 5 | 8 | 1 | 7 | 15 | underline palette (#FF4D4D, #4D7CFF, #22C55E, #F97316, #A855F7) | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 6, gradient 0, <11px 0, raw button 3, native 0, dark: 0 | done |
+| strikeout-pdf | components/tools/StrikeoutPdfWorkspace.tsx | 26 | 36 | 5 | 0 | 5 | 8 | 1 | 7 | 15 | strikeout palette (#FF0000, #000000, #0066FF, #00AA00) | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 5, gradient 0, <11px 0, raw button 3, native 0, dark: 0 | done |
+| compare-pdf | components/tools/ComparePdfWorkspace.tsx | 0 | 5 | 0 | 0 | 0 | 3 | 3 | 0 | 9 | - | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 0, gradient 0, <11px 0, raw button 0, native 3, dark: 0 | done |
+| add-header-footer | components/tools/HeaderFooterWorkspace.tsx | 0 | 5 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | - | **after:** bridge 0, hard-coded 0, hex/rgb (content palettes) 0, gradient 0, <11px 0, raw button 0, native 9, dark: 0 | done |
 
 Shared editor sub-components (before):
 
@@ -148,3 +148,13 @@ Shared editor sub-components (before):
 | components/pdf/DraggableSignaturePlaceholder.tsx | 1 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | sign-pdf |
 | components/studio-v2/StudioV2Popover.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | sign-pdf (Studio component, left unchanged) |
 | components/studio-v2/StudioV2ColorPicker.tsx | 0 | 4 | 11 | 0 | 3 | 3 | 1 | 0 | 0 | sign-pdf (Studio component, left unchanged) |
+
+### Batch C result
+
+- UI colours: 0 bridge-dependent utilities and 0 hard-coded semantic colours in the 14 workspaces and shared editor components; 0 text under 11px (the Studio-owned `StudioV2ColorPicker` also moved its 10px labels to 11px).
+- Content colours kept unchanged ("hex/rgb" after-counts are these): highlight, underline and strikeout palettes and defaults, the V2 markup mode colours (`#FFFF00`, `#2563EB`, `#DC2626`), the signature pen palette, the add-text default `#000000`, the editor's text and highlight colour defaults, the redaction-style black fills and PDF font lists.
+- New theme-independent tokens for overlay UI on rendered pages (derived): `--page-overlay` (#C8361D, 5.25:1 on white), `--page-overlay-ink` (#1C1A16, 17.4:1) and `--page-overlay-fill`. Used for selection rings and outlines, drag boxes, OCR target boxes, find-match marks, the signature placeholder and the page-number preview mark. Darkroom primary (#FF6A4D) is not used on page content.
+- `IconButton` (new primitive) replaces the editor toolbar's icon-only buttons. The editor chrome (`.studio-v2-editor-*` rules in `studioV2Tokens.css`, Studio-owned) is unlayered and keeps its Darkroom look in both themes, so its text uses `--dr-ink`. Re-skinning that chrome belongs to stage 5.
+- Raw buttons that remain are labelled toggles with `aria-pressed`/role semantics, per-page and per-word buttons, and tool-specific controls inside Studio-styled chrome.
+- Shared components and what else uses them: `SharedEditor`, `EditorLanguageControl`, `SignaturePad`, `DraggableSignaturePlaceholder`, `JobProgressCard`, `StudioV2ColorPicker` and `StudioV2Popover` also serve Studio (stage 5); `OcrLanguagePicker` and `OcrLimitsNotice` also serve Convert/Create OCR tools (done in batch B); `MarkupPdfPreview` serves only the V2 markup tools.
+- Files kept free of new imports on purpose: `CandidateWordSelection`, `MarkupPdfPreview` and `SignaturePad` (and `SharedEditor`'s Button use) because loader- and bundle-based unit tests load them without a `next/link` or alias resolver; they use tokens with native elements.
