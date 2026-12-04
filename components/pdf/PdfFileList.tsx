@@ -1,4 +1,5 @@
 import PdfFileItem from "./PdfFileItem";
+import { Button } from "@/components/ui/Button";
 
 interface PdfFileListProps {
     files: File[];
@@ -20,27 +21,16 @@ export default function PdfFileList({
     return (
         <div className="mt-8">
             <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold">
+                <h3 className="font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">
                     Selected Files ({files.length})
                 </h3>
 
-                <button
-                    onClick={onClear}
-                    className="
-            rounded-lg
-            bg-red-500
-            px-4
-            py-2
-            text-sm
-            text-white
-            hover:bg-red-600
-          "
-                >
+                <Button variant="destructive" size="sm" onClick={onClear}>
                     Clear All
-                </button>
+                </Button>
             </div>
 
-            <p className="mt-2 text-sm text-[color:var(--muted)]">
+            <p className="mt-2 font-mono text-[13px] tabular-nums text-[var(--muted)]">
                 Total Size: {totalSizeMB} MB
             </p>
 

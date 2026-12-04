@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/Button";
+
 interface PdfFileItemProps {
     file: File;
     index: number;
@@ -18,73 +20,29 @@ export default function PdfFileItem({
                                         onRemove,
                                     }: PdfFileItemProps) {
     return (
-        <div
-            className="
-        flex
-        items-center
-        justify-between
-        rounded-xl
-        border
-        border-[color:var(--border)]
-        p-4
-      "
-        >
-            <div>
-                <p className="font-semibold">
-                    #{index + 1} • {file.name}
+        <div className="flex items-center justify-between gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4">
+            <div className="min-w-0">
+                <p className="truncate text-[15px] font-semibold leading-[22px] text-[var(--foreground)]">
+                    <span className="font-mono tabular-nums">#{index + 1}</span> • {file.name}
                 </p>
 
-                <p className="text-sm text-[color:var(--muted)]">
+                <p className="font-mono text-[13px] tabular-nums text-[var(--muted)]">
                     {(file.size / 1024 / 1024).toFixed(2)} MB
                 </p>
             </div>
 
-            <div className="flex gap-2">
-                <button
-                    onClick={onMoveUp}
-                    aria-label="Move file up"
-                    disabled={isFirst}
-                    className="
-            rounded-lg
-            border
-            border-[color:var(--border)]
-            px-3
-            py-2
-            disabled:opacity-30
-          "
-                >
+            <div className="flex shrink-0 gap-2">
+                <Button variant="secondary" size="sm" onClick={onMoveUp} aria-label="Move file up" disabled={isFirst}>
                     ↑
-                </button>
+                </Button>
 
-                <button
-                    onClick={onMoveDown}
-                    aria-label="Move file down"
-                    disabled={isLast}
-                    className="
-            rounded-lg
-            border
-            border-[color:var(--border)]
-            px-3
-            py-2
-            disabled:opacity-30
-          "
-                >
+                <Button variant="secondary" size="sm" onClick={onMoveDown} aria-label="Move file down" disabled={isLast}>
                     ↓
-                </button>
+                </Button>
 
-                <button
-                    onClick={onRemove}
-                    className="
-            rounded-lg
-            bg-red-500
-            px-3
-            py-2
-            text-white
-            hover:bg-red-600
-          "
-                >
+                <Button variant="destructive" size="sm" onClick={onRemove}>
                     Remove
-                </button>
+                </Button>
             </div>
         </div>
     );

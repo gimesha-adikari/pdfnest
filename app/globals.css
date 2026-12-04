@@ -252,6 +252,10 @@
      this). Overlays that hang below the header (toast stack, admin side drawer) offset from it. (D) 56px+1 / 64px+1. */
   --header-h: 57px;
 
+  /* (D) Rendered PDF pages and page canvases are white in both themes (the document, not the UI). Used behind canvases and
+     thumbnails only; never for text or controls. */
+  --page-paper: #FFFFFF;
+
   /* Legacy font aliases (Studio CSS, markdown, og image comment). Removed in stage 7. */
   --font-geist-sans: var(--font-sans);
   --font-geist-mono: var(--font-mono);

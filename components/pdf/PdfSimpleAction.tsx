@@ -80,11 +80,11 @@ export default function PdfSimpleAction({
             }} />
 
             {success && (
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                    <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={18} />
+                <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-l-4 border-[var(--outline)] border-l-[var(--success)] bg-[var(--surface)] p-5 text-[var(--foreground)]">
+                    <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={18} aria-hidden="true" />
                     <div>
-                        <p className="text-sm font-semibold">Processing Complete!</p>
-                        <p className="text-xs mt-1 text-emerald-800/80 dark:text-emerald-200/70">
+                        <p className="text-[15px] font-semibold leading-[22px]">Processing Complete!</p>
+                        <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">
                             {successMessage}
                         </p>
                     </div>

@@ -68,9 +68,9 @@ export default function LazyPdfThumbnail({
             ) : (
                 <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
                     {src ? (
-                        <img src={src} alt={`Page ${page}`} className="w-full h-full object-cover rounded-md" />
+                        <img src={src} alt={`Page ${page}`} className="w-full h-full object-cover rounded-[var(--radius-press)]" />
                     ) : (
-                        <div className="flex items-center justify-center w-full h-full bg-[color:var(--background)]/50 text-[color:var(--muted)] text-xs">
+                        <div className="flex items-center justify-center w-full h-full bg-[var(--container)] font-mono text-[11px] uppercase tracking-[0.8px] text-[var(--muted)]">
                             {isLoading ? "Loading..." : `Page ${page}`}
                         </div>
                     )}

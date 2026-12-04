@@ -42,19 +42,19 @@ export default function PageThumbGrid({
                             aria-pressed={isSelected}
                             aria-label={`${actionLabel} page ${pageNum}${extra ? `, ${extra}` : ""}`}
                             onClick={(event) => onToggle(pageNum, event)}
-                            className={`group relative flex aspect-[1/1.4] w-full select-none flex-col items-center justify-center overflow-hidden rounded-xl border-2 p-2 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] ${
+                            className={`group relative flex aspect-[1/1.4] w-full select-none flex-col items-center justify-center overflow-hidden rounded-[var(--radius-press)] border-2 p-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] ${
                                 isSelected
-                                    ? "border-[var(--primary)] bg-[var(--primary)]/10 shadow-md"
-                                    : "border-gray-200 bg-[color:var(--card)] hover:border-[var(--primary)]/50 dark:border-zinc-800"
+                                    ? "border-[var(--primary)] bg-[var(--surface)]"
+                                    : "border-[var(--outline-strong)] bg-[var(--surface)] hover:border-[var(--ink)]"
                             }`}
                         >
                             <LazyPdfThumbnail file={file} page={pageNum} scale={0.3} className="h-full w-full pointer-events-none">
                                 {({ src, isLoading }) =>
                                     src ? (
                                         // eslint-disable-next-line @next/next/no-img-element
-                                        <img src={src} alt="" className="pointer-events-none h-full w-full rounded-md object-cover" />
+                                        <img src={src} alt="" className="pointer-events-none h-full w-full rounded-[var(--radius-press)] object-cover" />
                                     ) : (
-                                        <div className="flex h-full w-full flex-col items-center justify-center text-[color:var(--muted)] opacity-50">
+                                        <div className="flex h-full w-full flex-col items-center justify-center text-[var(--muted)]">
                                             <FileText size={24} className="mb-2" />
                                             {isLoading && <Loader2 size={14} className="mt-1 animate-spin" />}
                                         </div>
@@ -62,8 +62,8 @@ export default function PageThumbGrid({
                                 }
                             </LazyPdfThumbnail>
                             <div
-                                className={`absolute bottom-0 w-full py-1 text-center text-xs font-bold backdrop-blur-md ${
-                                    isSelected ? "bg-[var(--primary)]/90 text-white" : "bg-black/40 text-white"
+                                className={`absolute bottom-0 w-full border-t py-1 text-center font-mono text-[11px] font-medium uppercase tabular-nums tracking-[0.8px] ${
+                                    isSelected ? "border-[var(--ink)] bg-[var(--primary)] text-[var(--on-primary)]" : "border-[var(--outline)] bg-[var(--container)] text-[var(--foreground)]"
                                 }`}
                             >
                                 {isSelected ? `${selectedLabel} ${pageNum}` : `Page ${pageNum}`}
