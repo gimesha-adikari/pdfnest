@@ -94,6 +94,8 @@ mocks["@/app/(site)/[toolId]/ClientToolLayout"] = layout;
 mocks["@/components/shared/ProcessingModeSelector"] = load("components/shared/ProcessingModeSelector.tsx");
 const operations = load<{ usePdfOutputOperation: (file: File | null, tool: string, clear: () => void) => (() => { signal: AbortSignal } | null) }>("lib/security/usePdfOutputOperation.ts");
 mocks["@/lib/security/usePdfOutputOperation"] = operations;
+// Press Room primitives used by the restyled workspaces, loaded for real (react, clsx, lucide-react and next/link only).
+for (const name of ["Button", "Field", "Input", "Select", "Roller", "Tile"]) mocks[`@/components/ui/${name}`] = load(`components/ui/${name}.tsx`);
 const Workspace = load<{ default: React.ComponentType }>("components/tools/CompressPdfWorkspace.tsx").default;
 const ImagesWorkspace = load<{ default: React.ComponentType }>("components/tools/ImagesToPdfWorkspace.tsx").default;
 mocks["@/components/ui/PasswordField"] = interop(load("components/ui/PasswordField.tsx"));

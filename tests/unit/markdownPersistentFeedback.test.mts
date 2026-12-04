@@ -68,8 +68,14 @@ async function main() {
     // Real Press Room primitives (stage 3 shell/toast restyle): they only need react, clsx and lucide-react.
     const linkStub = { default: empty };
     const button = loadModule("components/ui/Button.tsx", { "next/link": linkStub });
+    const field = loadModule("components/ui/Field.tsx", {});
     const ui = {
         "@/components/ui/Button": button,
+        "@/components/ui/Field": field,
+        "@/components/ui/Input": loadModule("components/ui/Input.tsx", { "@/components/ui/Field": field }),
+        "@/components/ui/Select": loadModule("components/ui/Select.tsx", { "@/components/ui/Field": field }),
+        "@/components/ui/Roller": loadModule("components/ui/Roller.tsx", {}),
+        "@/components/ui/Tile": loadModule("components/ui/Tile.tsx", {}),
         "@/components/ui/surfaces": loadModule("components/ui/surfaces.ts", {}),
     };
     const layout = loadModule<LayoutModule>("app/(site)/[toolId]/ClientToolLayout.tsx", {
@@ -151,7 +157,7 @@ async function main() {
     }
     const actionButton = loadModule<ComponentModule>("components/pdf/PdfActionButton.tsx", ui).default;
     const workspace = loadModule<ComponentModule>("components/tools/MarkdownToPdfWorkspace.tsx", {
-        ...framework,
+        ...framework, ...ui,
         "@/lib/execution/types": { ExecutionError },
         "@/app/(site)/[toolId]/ClientToolLayout": layout,
         "@/lib/errorHandler": { handleClientError: (error: unknown) => { errors.push(error); return handleClientError(error); } },

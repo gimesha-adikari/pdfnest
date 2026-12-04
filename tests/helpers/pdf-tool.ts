@@ -239,6 +239,18 @@ export class PdfToolHelper {
   }
 
   /**
+   * The shell's primary action (`data-primary-action`) wins when the page has one. The verb fallback in actionButton() can
+   * match a page tile such as "Delete Pg 1" earlier in the DOM and click that instead of the real action.
+   */
+  async resolveActionButton(customName?: string | RegExp): Promise<Locator> {
+    if (!customName) {
+      const primary = this.page.locator('button[data-primary-action]').first();
+      if (await primary.count()) return primary;
+    }
+    return this.actionButton(customName);
+  }
+
+  /**
    * Clicks the primary action button to start processing.
    */
   async clickAction(customButtonText?: string): Promise<void> {
@@ -249,7 +261,7 @@ export class PdfToolHelper {
       await dismissAdBtn.click();
     }
 
-    const actionBtn = this.actionButton(customButtonText);
+    const actionBtn = await this.resolveActionButton(customButtonText);
 
     await actionBtn.waitFor({ state: 'visible', timeout: 15000 });
     await expect(actionBtn).toBeEnabled({ timeout: 20000 });
@@ -272,7 +284,7 @@ export class PdfToolHelper {
         this.retryAttemptCount++;
         console.log(`[PdfToolHelper] Navigation timeout (attempt 1/1), checking for rate limit retry...`);
         await this.page.waitForTimeout(3000);
-        const actionBtn = this.actionButton();
+        const actionBtn = await this.resolveActionButton();
         if (await actionBtn.isVisible()) {
           console.log(`[PdfToolHelper] Retrying action click after backoff...`);
           await actionBtn.click();
