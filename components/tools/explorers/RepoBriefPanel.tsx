@@ -3,6 +3,9 @@
 import React, { useState } from "react";
 import { Check, Copy, Download } from "lucide-react";
 import MarkdownPreview from "@/components/markdown/MarkdownPreview";
+import { Button } from "@/components/ui/Button";
+import { HEADING, PANEL, WARNING_NOTE } from "../analyzerStyles";
+import { AlertTriangle } from "lucide-react";
 
 /** Copies text with the Clipboard API and falls back to a hidden textarea when it is blocked. */
 export async function copyText(text: string): Promise<boolean> {
@@ -66,36 +69,27 @@ export default function RepoBriefPanel({
     };
 
     return (
-        <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm space-y-4">
+        <div className={`${PANEL} space-y-4`}>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h2 className="text-base font-bold text-[color:var(--foreground)]">Repo brief</h2>
-                    <p className="text-xs text-[color:var(--muted-foreground)]">
+                    <h2 className={HEADING}>Repo brief</h2>
+                    <p className="text-[13px] leading-[19px] text-[var(--muted)]">
                         A compact summary to paste into an AI assistant. No secrets, no source code
                         {approxTokens ? ` · about ${approxTokens.toLocaleString()} tokens (approximate)` : ""}.
                     </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                    <button
-                        type="button"
-                        onClick={onCopy}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent-subtle)]"
-                    >
-                        {state === "copied" ? <Check size={14} /> : <Copy size={14} />}
+                    <Button variant="secondary" size="sm" onClick={onCopy} iconLeft={state === "copied" ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}>
                         {state === "copied" ? "Copied" : "Copy brief"}
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => downloadBrief(brief, repoName ?? "repo")}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent-subtle)]"
-                    >
-                        <Download size={14} />
+                    </Button>
+                    <Button variant="secondary" size="sm" onClick={() => downloadBrief(brief, repoName ?? "repo")} iconLeft={<Download size={14} aria-hidden />}>
                         Download brief (.md)
-                    </button>
+                    </Button>
                 </div>
             </div>
             {state === "failed" ? (
-                <p role="status" className="text-xs text-amber-800 dark:text-amber-300">
+                <p role="status" className={`${WARNING_NOTE} flex items-start gap-2 p-3 text-[13px]`}>
+                    <AlertTriangle size={14} className="mt-0.5 shrink-0 text-[var(--warning)]" aria-hidden />
                     Copying was blocked by the browser. Select the text below and copy it manually.
                 </p>
             ) : null}
