@@ -1,6 +1,6 @@
 import * as React from "react";
 import clsx from "clsx";
-import { controlClass } from "./Field";
+import { controlClass } from "@/components/ui/Field";
 
 /** Multi-line text control in the Press Room control look. Pair with <Field>. */
 export type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement>;

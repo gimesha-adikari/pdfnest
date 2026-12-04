@@ -102,13 +102,13 @@ export default function OfficeConverter({targetFormat, title, description, icon}
                 }}/>
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-border p-4 bg-transparent">
-                        <p className="text-sm text-muted">Source document weight</p>
-                        <p className="mt-1 text-2xl font-bold">{fileExtractedSize} MB</p>
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                        <p className="text-sm text-[var(--muted)]">Source document weight</p>
+                        <p className="mt-1 font-display text-[32px] font-medium leading-[38px] tabular-nums">{fileExtractedSize} MB</p>
                     </div>
-                    <div className="rounded-2xl border border-border p-4 bg-transparent">
-                        <p className="text-sm text-muted">Target office syntax</p>
-                        <p className="mt-1 text-md font-bold text-indigo-500">{formatLabel}</p>
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                        <p className="text-sm text-[var(--muted)]">Target office syntax</p>
+                        <p className="mt-1 text-md font-semibold text-[var(--primary)]">{formatLabel}</p>
                     </div>
                 </div>
 
@@ -118,11 +118,11 @@ export default function OfficeConverter({targetFormat, title, description, icon}
 
                 {success && (
                     <div
-                        className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-emerald-900 dark:text-emerald-200 flex items-start gap-3 animate-in fade-in duration-200">
-                        <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={18}/>
+                        className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-5 text-[var(--foreground)] flex items-start gap-3 animate-in fade-in duration-200">
+                        <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={18}/>
                         <div>
                             <p className="text-sm font-semibold">Conversion pipeline success!</p>
-                            <p className="text-xs mt-1 text-emerald-800/80 dark:text-emerald-200/70">
+                            <p className="text-xs mt-1 text-[var(--foreground)]">
                                 The typography coordinate grids were mapped safely and transformed to native elements.
                             </p>
                         </div>
@@ -140,23 +140,23 @@ export default function OfficeConverter({targetFormat, title, description, icon}
 
             <div
                 className="lg:col-span-7 flex flex-col items-center justify-center bg-(--background)/30 border
-                border-border rounded-2xl p-8 text-center min-h-65 relative overflow-hidden">
+                border-[var(--outline)] rounded-[var(--radius-press)] p-8 text-center min-h-65 relative overflow-hidden">
                 {isProcessing ? (
                     <div
-                        className="space-y-3 flex flex-col items-center justify-center text-muted animate-pulse">
-                        <Loader2 className="animate-spin text-indigo-500 mb-1" size={32}/>
-                        <p className="text-sm font-bold text-foreground">Invoking Formatting
+                        className="space-y-3 flex flex-col items-center justify-center text-[var(--muted)] motion-safe:animate-pulse">
+                        <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)] mb-1" size={32}/>
+                        <p className="text-sm font-semibold text-foreground">Invoking Formatting
                             Subprocesses...</p>
                         <p className="text-xs max-w-xs mx-auto">Rebuilding paragraphs, calculating grid bounds, and
                             compiling structural object tracks.</p>
                     </div>
                 ) : (
-                    <div className="space-y-4 text-muted flex flex-col items-center">
-                        <div className="p-4 rounded-full bg-indigo-500/10 text-indigo-500">
+                    <div className="space-y-4 text-[var(--muted)] flex flex-col items-center">
+                        <div className="p-4 rounded-[var(--radius-press)] bg-[var(--container)] text-[var(--foreground)]">
                             <FileText size={32}/>
                         </div>
                         <div>
-                            <h4 className="text-md font-bold text-foreground">Ready for Extraction
+                            <h4 className="text-md font-medium text-foreground">Ready for Extraction
                                 Pipeline</h4>
                             <p className="text-xs mt-1 max-w-sm mx-auto">
                                 Executing this module maps visual tables and multi-font flow channels safely into native

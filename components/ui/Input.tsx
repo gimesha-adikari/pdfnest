@@ -1,6 +1,6 @@
 import * as React from "react";
 import clsx from "clsx";
-import { controlClass } from "./Field";
+import { controlClass } from "@/components/ui/Field";
 
 /** Text input in the Press Room control look. Pair with <Field> for label, hint and error wiring. */
 export type InputProps = React.InputHTMLAttributes<HTMLInputElement>;

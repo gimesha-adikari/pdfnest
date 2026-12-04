@@ -1,7 +1,7 @@
 import * as React from "react";
 import clsx from "clsx";
 import { ChevronDown } from "lucide-react";
-import { controlClass } from "./Field";
+import { controlClass } from "@/components/ui/Field";
 
 /** Native select in the Press Room control look with a lucide chevron. Pair with <Field>. */
 export type SelectProps = React.SelectHTMLAttributes<HTMLSelectElement>;

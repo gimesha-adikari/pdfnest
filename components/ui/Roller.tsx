@@ -73,3 +73,30 @@ export function Roller({ value, label = "Pressing", detail, state = "active", cl
         </div>
     );
 }
+
+/**
+ * Visual-only roller bar (no role, no label): for call sites that already expose their own progressbar wrapper, label and
+ * aria-value attributes and must keep them unchanged. Same track, fill, edge and hatch as <Roller>.
+ */
+export function RollerBar({ value, state = "active" }: { value?: number; state?: RollerState }) {
+    const determinate = typeof value === "number";
+    const percent = determinate ? clampPercent(value) : undefined;
+    return (
+        <div aria-hidden="true" className="relative h-4 w-full overflow-hidden rounded-[var(--radius-press)] border border-[var(--ink)] bg-[var(--container)]">
+            <div
+                data-roller-fill
+                className="relative h-full overflow-hidden border-r-2 border-[var(--ink)] bg-[var(--primary)] motion-safe:transition-[width] motion-safe:duration-150 motion-safe:ease-linear"
+                style={{ width: determinate ? `${percent}%` : "100%" }}
+            >
+                {state !== "failed" ? (
+                    <span
+                        className={clsx(
+                            "absolute inset-y-0 -left-3 -right-3 [background-image:repeating-linear-gradient(45deg,color-mix(in_srgb,var(--ink)_15%,transparent)_0_2px,transparent_2px_6px)]",
+                            !determinate && "motion-safe:animate-[roller_1s_linear_infinite]",
+                        )}
+                    />
+                ) : null}
+            </div>
+        </div>
+    );
+}

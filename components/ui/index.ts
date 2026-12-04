@@ -22,7 +22,7 @@ export { Switch } from "./Switch";
 export { Tile } from "./Tile";
 export type { TileProps } from "./Tile";
 export type { SwitchProps } from "./Switch";
-export { Roller, clampPercent } from "./Roller";
+export { Roller, RollerBar, clampPercent } from "./Roller";
 export type { RollerProps, RollerState } from "./Roller";
 export { Receipt, visibleReceiptRows } from "./Receipt";
 export type { ReceiptProps, ReceiptRow } from "./Receipt";
