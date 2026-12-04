@@ -22,6 +22,7 @@ import {
 } from "@/lib/execution/pdftools/headerFooter";
 import { parsePageSelection } from "@/lib/execution/pdftools/pageRange";
 
+import { AlertCircle } from "lucide-react";
 const DEFAULT_BATES: BatesOptions = { enabled: false, prefix: "", start: 1, digits: 6, suffix: "" };
 
 export default function HeaderFooterWorkspace() {
@@ -142,7 +143,7 @@ export default function HeaderFooterWorkspace() {
 
     if (!file) return null;
 
-    const inputClass = "mt-1 w-full rounded-xl border border-[color:var(--border)] bg-transparent px-3 py-2 text-sm";
+    const inputClass = "mt-1 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-transparent px-3 py-2 text-sm";
 
     return (
         <>
@@ -151,15 +152,15 @@ export default function HeaderFooterWorkspace() {
                 description="Put text at the top and bottom of your pages, with page numbers, the date and optional Bates numbering. Latin text only."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 ">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => { setFile(null); router.push(`/${toolId}`); }} />
 
                     <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,340px)]">
                         <div className="space-y-6">
-                            <fieldset className="rounded-2xl border border-[color:var(--border)] p-5">
+                            <fieldset className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5">
                                 <legend className="px-2 text-lg font-semibold">Text</legend>
-                                <p className="mb-3 text-xs text-[color:var(--muted)]">
+                                <p className="mb-3 text-xs text-[var(--muted)]">
                                     Tokens: <code>{"{page}"}</code> page number, <code>{"{total}"}</code> page count, <code>{"{date}"}</code> today&apos;s date ({date}), <code>{"{bates}"}</code> Bates number.
                                 </p>
                                 <div className="grid gap-3 sm:grid-cols-3">
@@ -179,7 +180,7 @@ export default function HeaderFooterWorkspace() {
                                 </div>
                             </fieldset>
 
-                            <fieldset className="rounded-2xl border border-[color:var(--border)] p-5">
+                            <fieldset className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5">
                                 <legend className="px-2 text-lg font-semibold">Layout</legend>
                                 <div className="grid gap-3 sm:grid-cols-3">
                                     <div>
@@ -195,16 +196,16 @@ export default function HeaderFooterWorkspace() {
                                         <input id="hf-pages" type="text" placeholder="1,3-5" value={pagesText} onChange={(e) => setPagesText(e.target.value)} className={`${inputClass} font-mono`} />
                                     </div>
                                 </div>
-                                <p className="mt-2 text-xs text-[color:var(--muted)]">
+                                <p className="mt-2 text-xs text-[var(--muted)]">
                                     {pageCount > 0 ? `This document has ${pageCount} ${pageCount === 1 ? "page" : "pages"}. ` : ""}
                                     Margin is measured to the baseline at the bottom and to the top of capital letters at the top. Text is black Helvetica.
                                 </p>
                             </fieldset>
 
-                            <fieldset className="rounded-2xl border border-[color:var(--border)] p-5">
+                            <fieldset className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5">
                                 <legend className="px-2 text-lg font-semibold">Bates numbering</legend>
                                 <label className="flex items-center gap-2 text-sm">
-                                    <input type="checkbox" checked={bates.enabled} onChange={(e) => setBatesEnabled(e.target.checked)} />
+                                    <input className="accent-[var(--primary)]" type="checkbox" checked={bates.enabled} onChange={(e) => setBatesEnabled(e.target.checked)} />
                                     Number the stamped pages with <code>{"{bates}"}</code>
                                 </label>
                                 {bates.enabled && (
@@ -229,25 +230,25 @@ export default function HeaderFooterWorkspace() {
                                 )}
                             </fieldset>
 
-                            <div role="alert" data-testid="hf-problems" className="min-h-[1.25rem] space-y-1 text-sm text-rose-600">
-                                {allProblems.map((message) => <p key={message}>{message}</p>)}
+                            <div role="alert" data-testid="hf-problems" className="min-h-[1.25rem] space-y-1 text-sm text-[var(--foreground)]">
+                                {allProblems.map((message) => <p key={message} className="flex items-start gap-2 border-l-2 border-[var(--error)] pl-2"><AlertCircle size={14} aria-hidden="true" className="mt-1 shrink-0 text-[var(--error)]" /><span>{message}</span></p>)}
                             </div>
                         </div>
 
                         <section aria-labelledby="hf-preview-title">
-                            <h3 id="hf-preview-title" className="mb-2 text-sm font-semibold">Preview (page {firstTarget})</h3>
-                            <div className="overflow-hidden rounded-xl border border-[color:var(--border)] bg-white">
+                            <h3 id="hf-preview-title" className="mb-2 text-sm font-medium">Preview (page {firstTarget})</h3>
+                            <div className="overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--page-paper)]">
                                 {allProblems.length > 0 ? (
-                                    <p className="p-6 text-sm text-[color:var(--muted)]">Fix the problems on the left to see the preview.</p>
+                                    <p className="p-6 text-sm text-[var(--muted)]">Fix the problems on the left to see the preview.</p>
                                 ) : (
                                     <canvas ref={canvasRef} aria-label={`Preview of page ${firstTarget} with the header and footer`} role="img" className="h-auto w-full" data-testid="hf-preview" />
                                 )}
                             </div>
-                            {previewError && <p className="mt-2 text-xs text-rose-600">{previewError}</p>}
+                            {previewError && <p className="mt-2 text-xs text-[var(--foreground)]">{previewError}</p>}
                         </section>
                     </div>
 
-                    <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-xs text-[color:var(--muted-foreground)]">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-4 text-xs text-[var(--muted)]">
                         <p className="font-semibold">Limits</p>
                         <ul className="mt-1 list-disc pl-5">
                             <li>Latin text only: letters, digits, punctuation and Western European accents. Other scripts such as Sinhala or Tamil are rejected, not drawn, because this tool has no Unicode font.</li>
