@@ -203,6 +203,7 @@ function Specimen({ theme }: { theme: "light" | "dark" }) {
                                 hint={state === "inspecting" ? "Checking PDF protection locally…" : "Drop PDF files here or click to browse"}
                                 limit="MAX 100 MB · PDF ONLY"
                                 multiple
+                                paper
                                 error={state === "error" ? "This file is not a PDF." : null}
                             />
                         </div>

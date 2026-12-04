@@ -700,6 +700,7 @@ export default function PdfUploader({
             hint={isInspecting ? "Checking PDF protection locally…" : description ?? defaultUploadDescription(accept)}
             limit={bedLimitLabel(accept, maxSize)}
             multiple={multiple}
+            paper={acceptedTypeLabel(accept) === "PDF ONLY"}
             error={error}
             input={fileInput}
             rootProps={{ onDrop: handleDrop, onDragOver: handleDragOver, onDragLeave: handleDragLeave }}
@@ -716,6 +717,8 @@ interface PlatenBedProps {
     /** Corner label such as "MAX 100 MB · PDF ONLY"; omitted when nothing real is known. */
     limit?: string;
     multiple?: boolean;
+    /** Show the paper size ("8.5×11 / A4") in the corner label: only for tools whose accepted type is PDF only. */
+    paper?: boolean;
     error?: string | null;
     /** The native file input (absolute, covers the bed). Omitted in the /design review. */
     input?: React.ReactNode;
@@ -728,7 +731,7 @@ interface PlatenBedProps {
  * container), inspecting (solid ink, spinner) and error (error dashed border plus an icon + "Error" label line).
  * Presentational, so /design can show every state; PdfUploader owns the behaviour.
  */
-export function PlatenBed({ state, title, hint, limit, multiple, error, input, rootProps }: PlatenBedProps) {
+export function PlatenBed({ state, title, hint, limit, multiple, paper, error, input, rootProps }: PlatenBedProps) {
     return (
         <div
             {...rootProps}
@@ -745,7 +748,7 @@ export function PlatenBed({ state, title, hint, limit, multiple, error, input, r
             <div aria-hidden="true" className="pointer-events-none mb-4 flex items-center justify-between gap-4 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px]">
                 <span className="flex min-w-0 items-center gap-2 text-[var(--secondary)]">
                     <RegistrationTarget className="shrink-0 text-[var(--secondary)]" />
-                    <span className="truncate">Platen bed · 8.5×11 / A4</span>
+                    <span className="truncate">{paper ? "Platen bed · 8.5×11 / A4" : "Platen bed"}</span>
                 </span>
                 {limit ? (
                     <span className="flex min-w-0 items-center gap-2 text-[var(--muted)]">

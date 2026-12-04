@@ -162,7 +162,7 @@ async function interaction() {
     assert.equal(zone.querySelector("input[type=file]")!.getAttribute("aria-label"), "Select or Drop Files Here", "the input keeps its original accessible name");
     assert.match(zone.textContent!, /Drop PDFs onto the platen/);
     assert.match(zone.textContent!, /MAX 100 MB · PDF ONLY/);
-    assert.match(zone.textContent!, /Platen bed · 8\.5×11 \/ A4/);
+    assert.match(zone.textContent!, /Platen bed · 8\.5×11 \/ A4/, "PDF-only tools show the paper size");
     assert.equal(zone.querySelectorAll("svg[width='16']").length >= 6, true, "four crop marks and two registration targets");
     assert.ok(zone.querySelector(".border-dashed"), "inner bed keeps the dashed border");
     assert.equal(zone.querySelectorAll("button").length, 0, "the select-files stamp is not a second control");
@@ -190,6 +190,8 @@ async function interaction() {
     assert.match(container.textContent!, /PDF ONLY/);
     await act(async () => root.render(h(PdfUploader, { onFilesAccepted: () => {}, accept: "*/*", multiple: true })));
     assert.match(container.textContent!, /Drop files onto the platen/);
+    assert.doesNotMatch(container.textContent!, /8\.5×11/, "non-PDF tools show only PLATEN BED");
+    assert.match(container.textContent!, /Platen bed/);
     assert.doesNotMatch(container.textContent!, /ONLY/, "unknown type: no claim");
     assert.match(container.textContent!, /Select files/);
     await act(async () => root.render(h("div")));
