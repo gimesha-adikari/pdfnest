@@ -112,3 +112,39 @@ Shared sub-components (before):
 - Remaining "raw button": mode, language-chip, page-list and tab toggles with `aria-pressed`/`role` semantics, kept native with tokens. Remaining "native": checkbox, radio, range, colour inputs (`accent-color`).
 - Counts that stay non-zero on purpose: ImagesToPdf `#000000` default border value and the layout-editor dot grid (`currentColor` radial gradient) are content/editor data, not UI colour; the `progress` column is state naming.
 - Shared sub-components and what else uses them: `OcrLanguagePicker` and `OcrLimitsNotice` (also OcrAware markup workspaces, batch C), `MarkdownPreview`/`MarkdownView` (also the Analyzer, stage 5), `OfficeConverter`/`OfficeToPdfConverter` (only these tools).
+
+## Batch C: Edit (14)
+
+Counts BEFORE migration. `highlight/underline/strikeout-pdf-v2` share one workspace file. Colours are split into UI (migrated) and content (annotation, ink, highlight, watermark, stamp, text colours and PDF font lists: **kept: content**). Overlay UI that sits on a rendered page (selection outlines, handles, find highlights) uses theme-independent colours that reach 3:1 on white paper.
+
+| Tool | Workspace file | indigo/violet/purple | hard-coded colour | hex/rgb | gradient | <11px | raw button | native field | dark: colour | own progress | Kept: content | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| watermark-pdf | components/tools/WatermarkPdfWorkspace.tsx | 19 | 15 | 0 | 0 | 4 | 6 | 6 | 3 | 0 | watermark colour choices | todo |
+| add-page-numbers | components/tools/PageNumbersWorkspace.tsx | 0 | 55 | 0 | 0 | 1 | 1 | 2 | 20 | 1 | - | todo |
+| edit-metadata | components/tools/EditMetadataWorkspace.tsx | 6 | 7 | 0 | 0 | 0 | 0 | 4 | 2 | 0 | - | todo |
+| highlight-pdf-v2 | components/tools/OcrAwareMarkupV2Workspace.tsx | 9 | 20 | 3 | 0 | 0 | 11 | 4 | 8 | 5 | mode colours #FFFF00 / #2563EB / #DC2626 | todo |
+| underline-pdf-v2 | components/tools/OcrAwareMarkupV2Workspace.tsx | 9 | 20 | 3 | 0 | 0 | 11 | 4 | 8 | 5 | mode colours (shared file) | todo |
+| strikeout-pdf-v2 | components/tools/OcrAwareMarkupV2Workspace.tsx | 9 | 20 | 3 | 0 | 0 | 11 | 4 | 8 | 5 | mode colours (shared file) | todo |
+| edit-pdf | components/tools/EditPdfWorkspace.tsx | 2 | 15 | 0 | 0 | 0 | 7 | 0 | 0 | 4 | text/background defaults in SharedEditor (#000000, #fef08a), page white | todo |
+| sign-pdf | components/tools/SignPdfWorkspace.tsx | 4 | 11 | 0 | 0 | 0 | 3 | 0 | 1 | 0 | signature pen palette (in SignaturePad) | todo |
+| add-text | components/tools/AddTextWorkspace.tsx | 8 | 8 | 1 | 0 | 3 | 4 | 3 | 0 | 0 | default text colour #000000 | todo |
+| highlight-pdf | components/tools/HighlightPdfWorkspace.tsx | 26 | 36 | 6 | 0 | 5 | 8 | 1 | 7 | 14 | highlight palette (Yellow #FFFF00, Green, Blue, Pink, Orange) and default #FFFF00 | todo |
+| underline-pdf | components/tools/UnderlinePdfWorkspace.tsx | 26 | 36 | 6 | 0 | 5 | 8 | 1 | 7 | 15 | underline palette (#FF4D4D, #4D7CFF, #22C55E, #F97316, #A855F7) | todo |
+| strikeout-pdf | components/tools/StrikeoutPdfWorkspace.tsx | 26 | 36 | 5 | 0 | 5 | 8 | 1 | 7 | 15 | strikeout palette (#FF0000, #000000, #0066FF, #00AA00) | todo |
+| compare-pdf | components/tools/ComparePdfWorkspace.tsx | 0 | 5 | 0 | 0 | 0 | 3 | 3 | 0 | 9 | - | todo |
+| add-header-footer | components/tools/HeaderFooterWorkspace.tsx | 0 | 5 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | - | todo |
+
+Shared editor sub-components (before):
+
+| File | indigo/violet/purple | hard-coded colour | hex/rgb | gradient | <11px | raw button | native field | dark: colour | own progress | Serves (batch C) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| components/tools/MarkupPdfPreview.tsx | 0 | 8 | 8 | 0 | 0 | 3 | 0 | 2 | 0 | highlight/underline/strikeout V2 |
+| components/tools/OcrLanguagePicker.tsx | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | V2 markup (already on tokens from batch B) |
+| components/editor-v2/SharedEditor.tsx | 8 | 12 | 6 | 0 | 0 | 18 | 9 | 0 | 0 | edit-pdf |
+| components/editor-v2/EditorLanguageControl.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | edit-pdf |
+| components/studio/ui/JobProgressCard.tsx | 1 | 12 | 0 | 0 | 0 | 0 | 0 | 3 | 9 | edit-pdf (also Studio) |
+| components/tools/CandidateWordSelection.tsx | 1 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | edit-pdf |
+| components/pdf/SignaturePad.tsx | 5 | 14 | 6 | 0 | 0 | 8 | 3 | 0 | 0 | sign-pdf |
+| components/pdf/DraggableSignaturePlaceholder.tsx | 1 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | sign-pdf |
+| components/studio-v2/StudioV2Popover.tsx | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | sign-pdf (Studio component, left unchanged) |
+| components/studio-v2/StudioV2ColorPicker.tsx | 0 | 4 | 11 | 0 | 3 | 3 | 1 | 0 | 0 | sign-pdf (Studio component, left unchanged) |
