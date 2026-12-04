@@ -117,13 +117,13 @@ function PageCard({
     return (
         <div
             className={[
-                "relative flex flex-col overflow-hidden rounded-2xl border p-2 transition",
+                "relative flex flex-col overflow-hidden rounded-[var(--radius-press)] border p-2 transition",
                 selected
-                    ? "border-indigo-500 bg-indigo-500/10 shadow-sm"
-                    : "border-[color:var(--border)] bg-[color:var(--card)]",
+                    ? "border-[var(--ink)] bg-[var(--container)] "
+                    : "border-[color:var(--outline)] bg-[color:var(--surface)]",
             ].join(" ")}
         >
-            <div className="relative aspect-[1/1.28] overflow-hidden rounded-xl border border-[color:var(--border)] bg-[var(--background)]">
+            <div className="relative aspect-[1/1.28] overflow-hidden rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)]">
                 <LazyPdfThumbnail file={file} page={pageNum} scale={0.3} className="h-full w-full">
                     {({ src, isLoading }) =>
                         src ? (
@@ -142,12 +142,12 @@ function PageCard({
                     }
                 </LazyPdfThumbnail>
 
-                <div className="absolute left-2 top-2 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
+                <div className="absolute left-2 top-2 rounded-[var(--radius-press)] bg-[var(--page-overlay-ink)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--page-paper)] ">
                     Pg {pageNum}
                 </div>
 
                 {rotation > 0 && (
-                    <div className="absolute bottom-2 left-2 rounded-md bg-indigo-500/90 px-2 py-0.5 text-[10px] font-bold text-white">
+                    <div className="absolute bottom-2 left-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-foreground)]">
                         +{rotation}°
                     </div>
                 )}
@@ -158,7 +158,7 @@ function PageCard({
                     <p className="truncate text-xs font-semibold text-[color:var(--foreground)]">
                         Page {pageNum}
                     </p>
-                    <p className="text-[10px] text-[color:var(--muted)]">
+                    <p className="text-[11px] text-[color:var(--muted)]">
                         Rotate this page
                     </p>
                 </div>
@@ -167,7 +167,7 @@ function PageCard({
                     <button
                         type="button"
                         onClick={onRotateLeft}
-                        className="rounded-lg border border-[color:var(--border)] bg-[var(--background)] p-1.5 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)]"
+                        className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] p-1.5 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)]"
                         title="Rotate left"
                     >
                         <ArrowLeft size={14} />
@@ -176,7 +176,7 @@ function PageCard({
                     <button
                         type="button"
                         onClick={onRotateRight}
-                        className="rounded-lg border border-[color:var(--border)] bg-[var(--background)] p-1.5 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)]"
+                        className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] p-1.5 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)]"
                         title="Rotate right"
                     >
                         <ArrowRight size={14} />
@@ -185,7 +185,7 @@ function PageCard({
                     <button
                         type="button"
                         onClick={onReset}
-                        className="rounded-lg border border-[color:var(--border)] bg-[var(--background)] p-1.5 text-[color:var(--muted)] transition hover:text-red-500"
+                        className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] p-1.5 text-[color:var(--muted)] transition hover:text-[var(--error)]"
                         title="Reset"
                     >
                         <RotateCcw size={14} />
@@ -321,10 +321,10 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
     if (!baseFile) return null;
 
     return (
-        <section className="flex h-full w-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+        <section className="flex h-full w-full flex-col overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] ">
+            <div className="flex items-center justify-between border-b border-[var(--outline)] px-4 py-3">
                 <div className="min-w-0">
-                    <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
+                    <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--foreground)]">
                         <RotateCw size={16} />
                         Rotate PDF
                     </h3>
@@ -337,8 +337,8 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
                     type="button"
                     onClick={clearAllRotations}
                     disabled={isProcessing}
-                    className="rounded-xl border border-border bg-background p-2 text-muted transition hover:bg-card
-                    hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-background p-2 text-muted transition hover:bg-[var(--surface)]
+                    hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
                     title="Reset rotations"
                 >
                     <X size={16} />
@@ -346,10 +346,10 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
             </div>
 
             <div className="flex flex-1 min-h-0 flex-col gap-4 overflow-y-auto p-4">
-                <div className="rounded-2xl border border-border bg-(--background)/40 p-3">
+                <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-3">
                     <div className="flex items-center justify-between gap-3">
                         <div>
-                            <p className="text-sm font-semibold text-foreground">
+                            <p className="text-sm font-semibold text-[var(--foreground)]">
                                 Current document
                             </p>
                             <p className="text-xs text-muted">
@@ -357,13 +357,13 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
                             </p>
                         </div>
 
-                        <span className="rounded-full border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-500">
+                        <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
                             Base
                         </span>
                     </div>
 
-                    <div className="mt-3 flex items-center gap-3 rounded-2xl border border-border bg-card p-2.5">
-                        <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-xl border border-border
+                    <div className="mt-3 flex items-center gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2.5">
+                        <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)]
                         bg-background">
                             {metadata[getFileKey(baseFile)]?.thumbnail ? (
                                 <img
@@ -379,7 +379,7 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
                         </div>
 
                         <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-semibold text-foreground">
+                            <p className="truncate text-sm font-semibold text-[var(--foreground)]">
                                 {baseFile.name}
                             </p>
                             <p className="text-xs text-muted">
@@ -390,42 +390,42 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-border p-4">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                         <p className="text-xs uppercase tracking-wider text-muted">
                             Source document size
                         </p>
-                        <p className="mt-1 text-2xl font-bold text-foreground">
+                        <p className="mt-1 text-2xl font-bold text-[var(--foreground)]">
                             {totalSizeMB} MB
                         </p>
                     </div>
 
-                    <div className="rounded-2xl border border-border p-4">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                         <p className="text-xs uppercase tracking-wider text-muted">
                             Rotated pages
                         </p>
-                        <p className="mt-1 text-2xl font-bold text-indigo-500">
+                        <p className="mt-1 text-2xl font-bold text-[var(--foreground)]">
                             {Object.values(pageRotations).filter((deg) => deg > 0).length} / {pageCount}
                         </p>
                     </div>
                 </div>
 
                 {success && (
-                    <div className="flex items-start gap-3 rounded-2xl border border-emerald-500/30
-                    bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                        <ShieldCheck className="mt-0.5 shrink-0 text-emerald-500" size={18} />
+                    <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)]
+                    bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                        <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={18} />
                         <div>
                             <p className="text-sm font-semibold">Rotation loaded into Studio.</p>
-                            <p className="mt-1 text-xs text-emerald-800/80 dark:text-emerald-200/70">
+                            <p className="mt-1 text-xs text-[var(--foreground)] ">
                                 The rotated PDF replaced the current document and is now part of the Studio history.
                             </p>
                         </div>
                     </div>
                 )}
 
-                <div className="rounded-2xl border border-border bg-(--background)/40 p-3">
+                <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-3">
                     <div className="mb-3 flex items-center justify-between gap-3">
                         <div>
-                            <p className="text-sm font-semibold text-foreground">
+                            <p className="text-sm font-semibold text-[var(--foreground)]">
                                 Page rotation grid
                             </p>
                             <p className="text-xs text-muted">
@@ -438,14 +438,14 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
                                 <button
                                     type="button"
                                     onClick={rotateAllClockwise}
-                                    className="font-medium text-indigo-500 transition hover:text-indigo-600"
+                                    className="font-medium text-[var(--foreground)] transition hover:text-[var(--foreground)]"
                                 >
                                     Rotate all 90°
                                 </button>
                                 <button
                                     type="button"
                                     onClick={clearAllRotations}
-                                    className="font-medium text-[color:var(--muted)] transition hover:text-red-500"
+                                    className="font-medium text-[color:var(--muted)] transition hover:text-[var(--error)]"
                                 >
                                     Reset
                                 </button>
@@ -455,7 +455,7 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
 
                     {isReadingTotal ? (
                         <div className="flex flex-col items-center justify-center py-12 text-muted">
-                            <Loader2 size={32} className="mb-4 animate-spin text-indigo-500" />
+                            <Loader2 size={32} className="mb-4 animate-spin text-[var(--foreground)]" />
                             <p>Parsing document geometry grids...</p>
                         </div>
                     ) : (
@@ -491,7 +491,7 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
                     type="button"
                     onClick={handleRotateProcessing}
                     disabled={isProcessing}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {isProcessing ? (
                         <>

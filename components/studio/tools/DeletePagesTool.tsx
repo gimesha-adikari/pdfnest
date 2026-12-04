@@ -108,10 +108,10 @@ function PageCard({
             type="button"
             onClick={onToggle}
             className={[
-                "relative flex flex-col overflow-hidden rounded-2xl border-2 p-2 text-left transition-all aspect-[1/1.35]",
+                "relative flex flex-col overflow-hidden rounded-[var(--radius-press)] border-2 p-2 text-left transition-all aspect-[1/1.35]",
                 selected
-                    ? "border-red-500 bg-red-500/10 shadow-md"
-                    : "border-border bg-card hover:border-red-400/50",
+                    ? "border-[var(--error)] bg-[var(--error-subtle)] "
+                    : "border-[var(--outline)] bg-[var(--surface)] hover:border-[var(--error)]",
             ].join(" ")}
         >
             <LazyPdfThumbnail file={file} page={pageNum} scale={0.3} className="h-full w-full pointer-events-none">
@@ -121,7 +121,7 @@ function PageCard({
                             src={src}
                             alt={`Page ${pageNum}`}
                             className={[
-                                "pointer-events-none h-full w-full rounded-md object-cover transition-opacity",
+                                "pointer-events-none h-full w-full rounded-[var(--radius-press)] object-cover transition-opacity",
                                 selected ? "opacity-100 grayscale" : "opacity-85 group-hover:opacity-100",
                             ].join(" ")}
                         />
@@ -136,15 +136,15 @@ function PageCard({
 
             <div
                 className={[
-                    "absolute bottom-0 w-full py-1 text-center text-[10px] font-bold backdrop-blur-md",
-                    selected ? "bg-red-600/80 text-white" : "bg-black/40 text-white",
+                    "absolute bottom-0 w-full py-1 text-center text-[11px] font-bold ",
+                    selected ? "bg-[var(--primary-container)] text-[var(--accent-foreground)]" : "bg-[var(--page-overlay-ink)] text-[var(--page-paper)]",
                 ].join(" ")}
             >
                 {selected ? `Delete Pg ${pageNum}` : `Pg ${pageNum}`}
             </div>
 
             {selected && (
-                <div className="absolute right-2 top-2 rounded-full bg-red-500 p-1 text-white shadow-lg">
+                <div className="absolute right-2 top-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] p-1 text-[var(--accent-foreground)] ">
                     <Trash2 size={14} />
                 </div>
             )}
@@ -300,10 +300,10 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
     if (!baseFile) return null;
 
     return (
-        <section className="flex h-full w-85 flex-col overflow-hidden rounded-3xl border border-border bg-[var(--card)] shadow-sm">
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+        <section className="flex h-full w-85 flex-col overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] ">
+            <div className="flex items-center justify-between border-b border-[var(--outline)] px-4 py-3">
                 <div className="min-w-0">
-                    <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
+                    <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--foreground)]">
                         <Trash2 size={16} />
                         Delete PDF Pages
                     </h3>
@@ -316,7 +316,7 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
                     type="button"
                     onClick={clearSelection}
                     disabled={pagesToDelete.size === 0 || isProcessing}
-                    className="rounded-xl border border-border bg-background p-2 text-muted transition hover:bg-card hover:text-[color:var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-background p-2 text-muted transition hover:bg-[var(--surface)] hover:text-[color:var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
                     title="Clear selection"
                 >
                     <X size={16} />
@@ -325,10 +325,10 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
 
             <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
                 <div className="space-y-4">
-                    <div className="rounded-2xl border border-border bg-(--background)/40 p-3">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-3">
                         <div className="flex items-center justify-between gap-3">
                             <div>
-                                <p className="text-sm font-semibold text-foreground">
+                                <p className="text-sm font-semibold text-[var(--foreground)]">
                                     Current document
                                 </p>
                                 <p className="text-xs text-muted">
@@ -336,13 +336,13 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
                                 </p>
                             </div>
 
-                            <span className="rounded-full border border-red-500/20 bg-red-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-500">
+                            <span className="rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--error)]">
                                 Base
                             </span>
                         </div>
 
-                        <div className="mt-3 flex items-center gap-3 rounded-2xl border border-border bg-card p-2.5">
-                            <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-xl border border-border bg-[var(--background)]">
+                        <div className="mt-3 flex items-center gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2.5">
+                            <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)]">
                                 {metadata[getFileKey(baseFile)]?.thumbnail ? (
                                     <img
                                         src={metadata[getFileKey(baseFile)]?.thumbnail}
@@ -357,7 +357,7 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
                             </div>
 
                             <div className="min-w-0 flex-1">
-                                <p className="truncate text-sm font-semibold text-foreground">
+                                <p className="truncate text-sm font-semibold text-[var(--foreground)]">
                                     {baseFile.name}
                                 </p>
                                 <p className="text-xs text-muted">
@@ -368,13 +368,13 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
                     </div>
 
                     {success && (
-                        <div className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-emerald-900 dark:text-emerald-200">
-                            <ShieldCheck className="mt-0.5 shrink-0 text-emerald-500" size={18} />
+                        <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-5 text-[var(--foreground)] ">
+                            <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={18} />
                             <div>
                                 <p className="text-sm font-semibold">
                                     Page deletion loaded into Studio.
                                 </p>
-                                <p className="mt-1 text-xs text-emerald-800/80 dark:text-emerald-200/70">
+                                <p className="mt-1 text-xs text-[var(--foreground)] ">
                                     The pruned PDF replaced the current document and is now part of the Studio history.
                                 </p>
                             </div>
@@ -383,10 +383,10 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
                 </div>
 
                 <div className="space-y-4">
-                    <div className="rounded-2xl border border-border bg-(--background)/40 p-3">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-3">
                         <div className="mb-3 flex items-center justify-between">
                             <div>
-                                <p className="text-sm font-semibold text-foreground">
+                                <p className="text-sm font-semibold text-[var(--foreground)]">
                                     Page removal grid
                                 </p>
                                 <p className="text-xs text-muted">
@@ -398,13 +398,13 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
                                 <div className="flex gap-3 text-sm">
                                     <button
                                         onClick={selectAll}
-                                        className="font-medium text-red-500 transition hover:text-red-600"
+                                        className="font-medium text-[var(--error)] transition hover:text-[var(--error)]"
                                     >
                                         Select all
                                     </button>
                                     <button
                                         onClick={clearSelection}
-                                        className="font-medium text-muted transition hover:text-red-500"
+                                        className="font-medium text-muted transition hover:text-[var(--error)]"
                                     >
                                         Clear
                                     </button>
@@ -414,7 +414,7 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
 
                         {isReadingTotal ? (
                             <div className="flex flex-col items-center justify-center py-12 text-muted">
-                                <Loader2 size={32} className="mb-4 animate-spin text-indigo-500" />
+                                <Loader2 size={32} className="mb-4 animate-spin text-[var(--foreground)]" />
                                 <p>Scanning document page indices...</p>
                             </div>
                         ) : (
@@ -437,12 +437,12 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
                         )}
                     </div>
 
-                    <div className="rounded-xl border border-border p-3">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-3">
                         <p className="text-xs text-muted">
                             Selected pages
                         </p>
 
-                        <p className="mt-2 text-sm font-semibold text-red-500">
+                        <p className="mt-2 text-sm font-semibold text-[var(--error)]">
                             {compiledPageString || "No pages selected"}
                         </p>
                     </div>
@@ -451,7 +451,7 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
                         type="button"
                         onClick={handleDeleteProcessing}
                         disabled={pagesToDelete.size === 0 || isProcessing}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-red-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isProcessing ? (
                             <>

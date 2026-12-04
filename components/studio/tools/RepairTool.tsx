@@ -77,9 +77,9 @@ export default function RepairTool({
 
     return (
         <div className="flex h-full min-h-0 w-full flex-col overflow-y-auto p-4">
-            <div className="space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm">
+            <div className="space-y-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4 ">
                 <div className="space-y-1">
-                    <h3 className="text-sm font-semibold text-foreground">
+                    <h3 className="text-sm font-semibold text-[var(--foreground)]">
                         Repair Corrupt PDF
                     </h3>
                     <p className="text-xs text-muted">
@@ -88,30 +88,30 @@ export default function RepairTool({
                 </div>
 
                 <div
-                    className="flex items-start justify-between gap-3 rounded-2xl border border-border
+                    className="flex items-start justify-between gap-3 rounded-[var(--radius-press)] border border-[var(--outline)]
                      bg-(--background)/40 p-4">
                     <div>
-                        <p className="text-sm font-semibold text-foreground">Current document</p>
+                        <p className="text-sm font-semibold text-[var(--foreground)]">Current document</p>
                         <p className="mt-1 max-w-55 truncate text-xs text-muted">
                             {baseFile.name}
                         </p>
                     </div>
                     <div
-                        className="shrink-0 rounded-full border border-border bg-card p-3 text-muted">
-                        <Wrench size={32} className="text-blue-500"/>
+                        className="shrink-0 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-3 text-muted">
+                        <Wrench size={32} className="text-[var(--info)]"/>
                     </div>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
                     <div
-                        className="rounded-2xl border border-border p-4 bg-(--background)/40">
+                        className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-(--background)/40">
                         <p className="text-sm text-muted">Original file size</p>
-                        <p className="mt-1 text-2xl font-bold text-red-500/90">{originalSizeMB} MB</p>
+                        <p className="mt-1 text-2xl font-bold text-[var(--error)]">{originalSizeMB} MB</p>
                     </div>
                     <div
-                        className="rounded-2xl border border-border p-4 bg-(--background)/40">
+                        className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-(--background)/40">
                         <p className="text-sm text-muted">Status</p>
-                        <p className="mt-1 text-2xl font-bold text-indigo-500">
+                        <p className="mt-1 text-2xl font-bold text-[var(--foreground)]">
                             {success ? "Repaired" : "Ready"}
                         </p>
                     </div>
@@ -119,12 +119,12 @@ export default function RepairTool({
 
                 {success && (
                     <div
-                        className="flex items-start gap-3 rounded-2xl border border-emerald-500/30
-                        bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                        <ShieldCheck className="mt-0.5 shrink-0 text-emerald-500" size={18}/>
+                        className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)]
+                        bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                        <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={18}/>
                         <div>
                             <p className="text-sm font-semibold">Document repair complete!</p>
-                            <p className="mt-1 text-xs text-emerald-800/80 dark:text-emerald-200/70">
+                            <p className="mt-1 text-xs text-[var(--foreground)] ">
                                 The repaired file has been loaded back into Studio.
                             </p>
                         </div>
@@ -135,12 +135,12 @@ export default function RepairTool({
                     type="button"
                     onClick={handleProcess}
                     disabled={isProcessing}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4
-                    py-3 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4
+                    py-3 text-sm font-bold text-[var(--foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed
                     disabled:opacity-50"
                 >
                     {isProcessing ? (
-                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"/>
+                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--outline)] border-t-[var(--foreground)]"/>
                     ) : null}
                     Repair PDF Document
                 </button>

@@ -212,9 +212,9 @@ export default function DuplicatePagesTool({
         <div className="grid h-full min-h-0 grid-cols-1 gap-6 overflow-hidden p-4 lg:grid-cols-12">
             <div className="flex min-h-0 flex-col col-span-full">
                 <div className="flex-1 space-y-4 overflow-y-auto pr-2">
-                    <div className="rounded-2xl border border-border bg-card p-6">
-                        <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                            <CopyPlus size={16} className="text-indigo-500"/>
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6">
+                        <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
+                            <CopyPlus size={16} className="text-[var(--foreground)]"/>
                             Duplicate Pages
                         </h3>
 
@@ -222,7 +222,7 @@ export default function DuplicatePagesTool({
                             <button
                                 type="button"
                                 onClick={() => applyPreset("current")}
-                                className="flex items-center gap-1 rounded-lg border border-indigo-500/20 bg-indigo-500/10 px-2.5 py-1 text-[10px] font-bold text-indigo-500 transition hover:bg-indigo-500/20"
+                                className="flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] px-2.5 py-1 text-[11px] font-bold text-[var(--foreground)] transition hover:bg-[var(--container)]"
                             >
                                 <Sparkles size={10}/>
                                 Current Page ({currentPageNumber})
@@ -231,7 +231,7 @@ export default function DuplicatePagesTool({
                                 type="button"
                                 onClick={() => applyPreset("all")}
                                 disabled={totalPages === 0}
-                                className="rounded-lg border border-border px-2.5 py-1 text-[10px] font-semibold text-muted transition hover:bg-background disabled:cursor-not-allowed disabled:opacity-40"
+                                className="rounded-[var(--radius-press)] border border-[var(--outline)] px-2.5 py-1 text-[11px] font-semibold text-muted transition hover:bg-background disabled:cursor-not-allowed disabled:opacity-40"
                             >
                                 All Pages
                             </button>
@@ -240,11 +240,11 @@ export default function DuplicatePagesTool({
                                 onClick={() => applyPreset("even")}
                                 disabled={totalPages === 0}
                                 className="
-                                rounded-lg
+                                rounded-[var(--radius-press)]
                                 border
-                                border-border
+                                border-[var(--outline)]
                                 px-2.5 py-1
-                                text-[10px]
+                                text-[11px]
                                 font-semibold
                                 text-muted
                                 transition
@@ -259,12 +259,12 @@ export default function DuplicatePagesTool({
                                 onClick={() => applyPreset("odd")}
                                 disabled={totalPages === 0}
                                 className="
-                                rounded-lg
+                                rounded-[var(--radius-press)]
                                 border
-                                border-border
+                                border-[var(--outline)]
                                 px-2.5
                                 py-1
-                                text-[10px]
+                                text-[11px]
                                 font-semibold
                                 text-muted
                                 transition
@@ -277,7 +277,7 @@ export default function DuplicatePagesTool({
                         </div>
 
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-[10px] font-bold uppercase text-muted">
+                            <label className="text-[11px] font-bold uppercase text-muted">
                                 Target Page Numbers
                             </label>
                             <input
@@ -287,36 +287,36 @@ export default function DuplicatePagesTool({
                                 placeholder="e.g. 1, 3, 5-7"
                                 className={`
                                 w-full 
-                                rounded-xl 
+                                rounded-[var(--radius-press)] 
                                 border 
                                 bg-background 
                                 px-4 py-2.5 
                                 text-sm 
                                 font-medium 
-                                text-foreground 
+                                text-[var(--foreground)] 
                                 outline-none 
                                 transition 
-                                focus:border-indigo-500 
+                                focus:border-[var(--ink)] 
                                 ${validationError 
-                                    ? "border-red-500/50" 
-                                    : "border-border" +
+                                    ? "border-[var(--error)]" 
+                                    : "border-[var(--outline)]" +
                                     ""}`}
                             />
                             {validationError ? (
                                 <span
-                                    className="mt-0.5 flex items-center gap-1 text-[10px] font-medium text-red-500 animate-pulse">
+                                    className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-[var(--error)] animate-pulse">
                                     <AlertCircle size={12}/>
                                     {validationError}
                                 </span>
                             ) : (
-                                <span className="text-[10px] text-muted">
+                                <span className="text-[11px] text-muted">
                                     Use commas for separate pages and hyphens for ranges. Maximum 50 selected pages.
                                 </span>
                             )}
                         </div>
 
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-[10px] font-bold uppercase text-muted">
+                            <label className="text-[11px] font-bold uppercase text-muted">
                                 Number of Copies per Page (Max 10)
                             </label>
                             <input
@@ -329,19 +329,19 @@ export default function DuplicatePagesTool({
                                         Math.min(10, Math.max(1, parseInt(e.target.value, 10) || 1))
                                     )
                                 }
-                                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground outline-none transition focus:border-indigo-500"
+                                className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-2.5 text-sm font-medium text-[var(--foreground)] outline-none transition focus:border-[var(--ink)]"
                             />
                         </div>
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-2xl border border-border p-4">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                             <p className="text-sm text-muted">Document size</p>
-                            <p className="mt-1 text-xl font-bold text-foreground">{fileSizeMB} MB</p>
+                            <p className="mt-1 text-xl font-bold text-[var(--foreground)]">{fileSizeMB} MB</p>
                         </div>
-                        <div className="rounded-2xl border border-border p-4">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                             <p className="text-sm text-muted">Pages</p>
-                            <p className="mt-1 text-xl font-bold text-indigo-500">{totalPages}</p>
+                            <p className="mt-1 text-xl font-bold text-[var(--foreground)]">{totalPages}</p>
                         </div>
                     </div>
 
@@ -349,7 +349,7 @@ export default function DuplicatePagesTool({
                         type="button"
                         onClick={handleDuplicateProcessing}
                         disabled={isProcessing || !!validationError}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isProcessing ? <Layers3 size={16} className="animate-spin"/> : <CopyPlus size={16}/>}
                         Duplicate pages into current document
@@ -357,11 +357,11 @@ export default function DuplicatePagesTool({
 
                     {success && (
                         <div
-                            className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                            <ShieldCheck size={16} className="mt-0.5 shrink-0 text-emerald-500"/>
+                            className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                            <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[var(--success)]"/>
                             <div className="text-xs">
                                 <p className="font-semibold">Duplication successful!</p>
-                                <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                <p className="mt-0.5 text-[var(--foreground)] ">
                                     The duplicated document has been loaded back into Studio.
                                 </p>
                             </div>

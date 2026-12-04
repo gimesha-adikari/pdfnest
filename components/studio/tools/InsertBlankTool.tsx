@@ -116,24 +116,24 @@ export default function InsertBlankTool({
         <div className="grid h-full min-h-0 grid-cols-1 gap-6 overflow-hidden p-4 lg:grid-cols-12">
             <div className="flex min-h-0 flex-col col-span-full">
                 <div className="flex-1 space-y-4 overflow-y-auto pr-2">
-                    <div className="rounded-2xl border border-border bg-card p-6">
-                        <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                            <PlusSquare size={16} className="text-indigo-500" />
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6">
+                        <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
+                            <PlusSquare size={16} className="text-[var(--foreground)]" />
                             Insert Blank Pages
                         </h3>
 
                         <div className="mt-5 grid gap-4 lg:grid-cols-2">
                             <div className="space-y-4">
                                 <div className="flex flex-col gap-1.5">
-                                    <label className="text-[10px] font-bold uppercase text-muted">
+                                    <label className="text-[11px] font-bold uppercase text-muted">
                                         Insert Strategy
                                     </label>
                                     <select
                                         value={insertAt}
                                         onChange={(e) => setInsertAt(e.target.value as "start" | "end" | "after")}
-                                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5
-                                        text-sm font-medium text-foreground outline-none transition
-                                        focus:border-indigo-500"
+                                        className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-2.5
+                                        text-sm font-medium text-[var(--foreground)] outline-none transition
+                                        focus:border-[var(--ink)]"
                                     >
                                         <option value="start">At the absolute beginning</option>
                                         <option value="end">At the absolute end</option>
@@ -143,7 +143,7 @@ export default function InsertBlankTool({
 
                                 {insertAt === "after" && (
                                     <div className="flex flex-col gap-1.5">
-                                        <label className="text-[10px] font-bold uppercase text-muted">
+                                        <label className="text-[11px] font-bold uppercase text-muted">
                                             Insert After Page Number
                                         </label>
                                         <input
@@ -162,9 +162,9 @@ export default function InsertBlankTool({
                                                     )
                                                 )
                                             }
-                                            className="w-full rounded-xl border border-border bg-background px-4 py-2.5
-                                            text-sm font-medium text-foreground outline-none transition
-                                            focus:border-indigo-500"
+                                            className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-2.5
+                                            text-sm font-medium text-[var(--foreground)] outline-none transition
+                                            focus:border-[var(--ink)]"
                                         />
                                         <button
                                             type="button"
@@ -178,7 +178,7 @@ export default function InsertBlankTool({
                                                     )
                                                 )
                                             }
-                                            className="w-fit rounded-xl border border-indigo-500/30 bg-indigo-500/5 px-3 py-2 text-xs font-semibold text-indigo-500 transition hover:bg-indigo-500/10"
+                                            className="w-fit rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] transition hover:bg-[var(--container)]"
                                         >
                                             Use Current ({Number.isFinite(currentPageIndex) ? currentPageIndex + 1 : 1})
                                         </button>
@@ -186,7 +186,7 @@ export default function InsertBlankTool({
                                 )}
 
                                 <div className="flex flex-col gap-1.5">
-                                    <label className="text-[10px] font-bold uppercase text-muted">
+                                    <label className="text-[11px] font-bold uppercase text-muted">
                                         Number of Blank Sheets to Add (Max 10)
                                     </label>
                                     <input
@@ -199,43 +199,43 @@ export default function InsertBlankTool({
                                                 Math.min(10, Math.max(1, parseInt(e.target.value, 10) || 1))
                                             )
                                         }
-                                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5
-                                        text-sm font-medium text-foreground outline-none transition
-                                        focus:border-indigo-500"
+                                        className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-2.5
+                                        text-sm font-medium text-[var(--foreground)] outline-none transition
+                                        focus:border-[var(--ink)]"
                                     />
                                 </div>
                             </div>
 
                             <div className="space-y-4">
                                 <div className="grid gap-4 sm:grid-cols-2">
-                                    <div className="rounded-2xl border border-border p-4">
+                                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                         <p className="text-sm text-muted">Current page</p>
-                                        <p className="mt-1 text-xl font-bold text-foreground">
+                                        <p className="mt-1 text-xl font-bold text-[var(--foreground)]">
                                             {Number.isFinite(currentPageIndex) ? currentPageIndex + 1 : 1}
                                         </p>
                                     </div>
-                                    <div className="rounded-2xl border border-border p-4">
+                                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                         <p className="text-sm text-muted">Total pages</p>
-                                        <p className="mt-1 text-xl font-bold text-indigo-500">{totalPages}</p>
+                                        <p className="mt-1 text-xl font-bold text-[var(--foreground)]">{totalPages}</p>
                                     </div>
-                                    <div className="rounded-2xl border border-border p-4">
+                                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                         <p className="text-sm text-muted">Blank pages</p>
-                                        <p className="mt-1 text-xl font-bold text-foreground">{numPages}</p>
+                                        <p className="mt-1 text-xl font-bold text-[var(--foreground)]">{numPages}</p>
                                     </div>
-                                    <div className="rounded-2xl border border-border p-4">
+                                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                         <p className="text-sm text-muted">Source size</p>
-                                        <p className="mt-1 text-xl font-bold text-foreground">
+                                        <p className="mt-1 text-xl font-bold text-[var(--foreground)]">
                                             {fileExtractedSize} MB
                                         </p>
                                     </div>
                                 </div>
 
                                 {success && (
-                                    <div className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                                        <ShieldCheck className="mt-0.5 shrink-0 text-emerald-500" size={16} />
+                                    <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                                        <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={16} />
                                         <div className="text-xs">
                                             <p className="font-semibold">Blank pages inserted successfully!</p>
-                                            <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                            <p className="mt-0.5 text-[var(--foreground)] ">
                                                 The updated document has been loaded back into Studio.
                                             </p>
                                         </div>
@@ -246,9 +246,9 @@ export default function InsertBlankTool({
                                     type="button"
                                     onClick={handleInsertProcessing}
                                     disabled={isProcessing}
-                                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl
-                                    bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition
-                                    hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)]
+                                    bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition
+                                    hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {isProcessing
                                         ? <Loader2 size={16} className="animate-spin" />
