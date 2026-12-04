@@ -73,13 +73,13 @@ test.describe('Images to PDF Custom Layout & Interaction Suite', () => {
       const item2 = canvasItems.nth(1);
 
       await item1.click();
-      await expect(item1).toHaveClass(/ring-2 ring-indigo-500/);
+      await expect(item1).toHaveAttribute('data-selected', 'true');
       await expect(page.getByText('Target Canvas Page')).toBeVisible();
       await expect(page.getByText('X Position')).toBeVisible();
 
       // 9. Reallocate item 2 to Page 2
       await item2.click();
-      await expect(item2).toHaveClass(/ring-2 ring-indigo-500/);
+      await expect(item2).toHaveAttribute('data-selected', 'true');
 
       const pageSelect = page.locator('select').filter({ hasText: /Page #1/ });
       await expect(pageSelect).toBeVisible();

@@ -37,6 +37,9 @@ import {
     uploadFilesToR2,
 } from "@/lib/r2";
 
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
+import { Button } from "@/components/ui/Button";
 interface ExtendedFile extends File {
     initialBatch?: File[];
     targetUrl?: string;
@@ -706,33 +709,32 @@ export default function ImageToTextPdfWorkspace() {
                 description="Convert one or more scanned images into a searchable PDF while preserving the original layout, colors, logos, and design."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <div className="lg:col-span-5 space-y-6">
-                        <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/40 p-4 space-y-3">
-                            <div className="flex items-center gap-2 text-[color:var(--foreground)]">
-                                <ImageIcon size={16} className="text-indigo-500" />
-                                <h4 className="text-sm font-bold">Add more images</h4>
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4 space-y-3">
+                            <div className="flex items-center gap-2 text-[var(--foreground)]">
+                                <ImageIcon size={16} className="text-[var(--primary)]" />
+                                <h4 className="text-sm font-medium">Add more images</h4>
                             </div>
 
                             <div
                                 onDragOver={(e) => e.preventDefault()}
                                 onDrop={handleCompactDrop}
-                                className="rounded-xl border border-dashed border-[color:var(--border)] bg-[var(--card)]/70 p-4"
+                                className="rounded-[var(--radius-press)] border border-dashed border-[var(--outline)] bg-[var(--surface)] p-4"
                             >
-                                <p className="text-xs text-[color:var(--muted)]">
+                                <p className="text-xs text-[var(--muted)]">
                                     Drop extra JPG, PNG, or WebP files here, or choose them from your device.
                                 </p>
 
                                 <div className="mt-3 flex items-center gap-3">
-                                    <button
+                                    <Button variant="primary" size="sm"
                                         type="button"
                                         onClick={() => addMoreInputRef.current?.click()}
-                                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-xs font-bold text-white shadow-md transition hover:brightness-105"
                                     >
                                         <UploadCloud size={14} />
                                         Add images
-                                    </button>
+                                    </Button>
 
                                     <input
                                         ref={addMoreInputRef}
@@ -743,49 +745,47 @@ export default function ImageToTextPdfWorkspace() {
                                         onChange={handleCompactInput}
                                     />
 
-                                    <span className="text-[11px] text-[color:var(--muted)]">
+                                    <span className="text-[11px] text-[var(--muted)]">
                                         You can keep adding files after the main upload.
                                     </span>
                                 </div>
                             </div>
 
-                            <div className="rounded-xl border border-[color:var(--border)] bg-[var(--card)] p-3">
-                                <div className="flex items-center gap-2 mb-3 text-[color:var(--foreground)]">
-                                    <SlidersHorizontal size={14} className="text-indigo-500" />
-                                    <h4 className="text-sm font-bold">Sort images</h4>
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-3">
+                                <div className="flex items-center gap-2 mb-3 text-[var(--foreground)]">
+                                    <SlidersHorizontal size={14} className="text-[var(--primary)]" />
+                                    <h4 className="text-sm font-medium">Sort images</h4>
                                 </div>
 
-                                <select
+                                <Select
                                     value={sortMode}
                                     onChange={(e) => applySort(e.target.value as SortMode)}
-                                    className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3 py-2 text-sm font-medium text-[color:var(--foreground)] outline-none transition focus:border-indigo-500"
                                 >
                                     <option value="none">No sorting</option>
                                     <option value="name-asc">Name A → Z</option>
                                     <option value="name-desc">Name Z → A</option>
                                     <option value="size-asc">Size small → large</option>
                                     <option value="size-desc">Size large → small</option>
-                                </select>
+                                </Select>
 
-                                <p className="mt-2 text-[11px] leading-5 text-[color:var(--muted)]">
+                                <p className="mt-2 text-[11px] leading-5 text-[var(--muted)]">
                                     Sorting changes the order used to build the searchable PDF.
                                 </p>
                             </div>
 
-                            <div className="rounded-xl border border-[color:var(--border)] bg-[var(--card)] p-3">
-                                <div className="flex items-center gap-2 mb-3 text-[color:var(--foreground)]">
-                                    <Languages size={14} className="text-indigo-500" />
-                                    <h4 className="text-sm font-bold">OCR language</h4>
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-3">
+                                <div className="flex items-center gap-2 mb-3 text-[var(--foreground)]">
+                                    <Languages size={14} className="text-[var(--primary)]" />
+                                    <h4 className="text-sm font-medium">OCR language</h4>
                                 </div>
 
                                 <div ref={languagePickerRef} className="relative">
-                                    <button
+                                    <Button variant="secondary" size="sm"
                                         type="button"
                                         onClick={() => {
                                             setIsLanguageOpen((prev) => !prev);
                                             setLanguageSearch("");
                                         }}
-                                        className="flex w-full items-center justify-between gap-3 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3 py-2.5 text-left text-sm font-medium text-[color:var(--foreground)] outline-none transition hover:border-indigo-500 focus:border-indigo-500"
                                         aria-expanded={isLanguageOpen}
                                         aria-haspopup="listbox"
                                     >
@@ -793,7 +793,7 @@ export default function ImageToTextPdfWorkspace() {
                                             <div className="truncate font-semibold">
                                                 {selectedLanguage.name}
                                             </div>
-                                            <div className="truncate text-[11px] text-[color:var(--muted)]">
+                                            <div className="truncate text-[11px] text-[var(--muted)]">
                                                 {selectedLanguage.code}
                                             </div>
                                         </div>
@@ -801,21 +801,20 @@ export default function ImageToTextPdfWorkspace() {
                                             size={16}
                                             className={`shrink-0 transition ${isLanguageOpen ? "rotate-180" : ""}`}
                                         />
-                                    </button>
+                                    </Button>
 
                                     {isLanguageOpen && (
-                                        <div className="absolute left-0 top-[calc(100%+8px)] z-50 w-full rounded-2xl border border-[color:var(--border)] bg-[var(--card)] shadow-2xl">
-                                            <div className="border-b border-[color:var(--border)] p-3">
+                                        <div className="absolute left-0 top-[calc(100%+8px)] z-50 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] ">
+                                            <div className="border-b border-[var(--outline)] p-3">
                                                 <div className="relative">
                                                     <Search
                                                         size={14}
-                                                        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--muted)]"
+                                                        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"
                                                     />
-                                                    <input
+                                                    <Input
                                                         value={languageSearch}
                                                         onChange={(e) => setLanguageSearch(e.target.value)}
                                                         placeholder="Search language..."
-                                                        className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--background)] py-2 pl-9 pr-3 text-sm outline-none focus:border-indigo-500"
                                                         autoComplete="off"
                                                     />
                                                 </div>
@@ -824,7 +823,7 @@ export default function ImageToTextPdfWorkspace() {
                                             <div className="max-h-72 overflow-y-auto p-2">
                                                 {!languageSearch.trim() && filteredRecommended.length > 0 && (
                                                     <div className="mb-2">
-                                                        <div className="px-2 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[color:var(--muted)]">
+                                                        <div className="px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                                                             Recommended
                                                         </div>
                                                         <div className="space-y-1">
@@ -835,22 +834,22 @@ export default function ImageToTextPdfWorkspace() {
                                                                         key={item.code}
                                                                         type="button"
                                                                         onClick={() => pickLanguage(item.code)}
-                                                                        className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition ${
+                                                                        className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-press)] px-3 py-2 text-left transition ${
                                                                             active
-                                                                                ? "bg-indigo-500/10 text-[color:var(--foreground)]"
-                                                                                : "hover:bg-[color:var(--background)]"
+                                                                                ? "bg-[var(--container)] text-[var(--foreground)]"
+                                                                                : "hover:bg-[var(--background)]"
                                                                         }`}
                                                                     >
                                                                         <div className="min-w-0">
                                                                             <div className="truncate text-sm font-medium">
                                                                                 {item.name}
                                                                             </div>
-                                                                            <div className="truncate text-[11px] text-[color:var(--muted)]">
+                                                                            <div className="truncate text-[11px] text-[var(--muted)]">
                                                                                 {item.code}
                                                                             </div>
                                                                         </div>
                                                                         {active && (
-                                                                            <Check size={14} className="shrink-0 text-indigo-500" />
+                                                                            <Check size={14} className="shrink-0 text-[var(--primary)]" />
                                                                         )}
                                                                     </button>
                                                                 );
@@ -860,14 +859,14 @@ export default function ImageToTextPdfWorkspace() {
                                                 )}
 
                                                 <div>
-                                                    <div className="px-2 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[color:var(--muted)]">
+                                                    <div className="px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                                                         All languages
                                                     </div>
 
                                                     <div className="space-y-1">
                                                         {filteredOtherLanguages.length === 0 &&
                                                         filteredRecommended.length === 0 ? (
-                                                            <div className="px-3 py-4 text-sm text-[color:var(--muted)]">
+                                                            <div className="px-3 py-4 text-sm text-[var(--muted)]">
                                                                 No languages match your search.
                                                             </div>
                                                         ) : (
@@ -878,22 +877,22 @@ export default function ImageToTextPdfWorkspace() {
                                                                         key={item.code}
                                                                         type="button"
                                                                         onClick={() => pickLanguage(item.code)}
-                                                                        className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition ${
+                                                                        className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-press)] px-3 py-2 text-left transition ${
                                                                             active
-                                                                                ? "bg-indigo-500/10 text-[color:var(--foreground)]"
-                                                                                : "hover:bg-[color:var(--background)]"
+                                                                                ? "bg-[var(--container)] text-[var(--foreground)]"
+                                                                                : "hover:bg-[var(--background)]"
                                                                         }`}
                                                                     >
                                                                         <div className="min-w-0">
                                                                             <div className="truncate text-sm font-medium">
                                                                                 {item.name}
                                                                             </div>
-                                                                            <div className="truncate text-[11px] text-[color:var(--muted)]">
+                                                                            <div className="truncate text-[11px] text-[var(--muted)]">
                                                                                 {item.code}
                                                                             </div>
                                                                         </div>
                                                                         {active && (
-                                                                            <Check size={14} className="shrink-0 text-indigo-500" />
+                                                                            <Check size={14} className="shrink-0 text-[var(--primary)]" />
                                                                         )}
                                                                     </button>
                                                                 );
@@ -907,23 +906,23 @@ export default function ImageToTextPdfWorkspace() {
                                 </div>
 
                                 {lang === "auto" && (
-                                    <div className="mt-3 rounded-xl border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs leading-5 text-amber-900 dark:text-amber-100">
+                                    <div className="mt-3 rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] px-3 py-2 text-xs leading-5 text-[var(--foreground)]">
                                         <strong>Tip:</strong> Auto detect works well for documents with unknown or multiple languages, but it may not always choose the best language pack. If you know the document's primary language, selecting it manually will usually produce more accurate OCR results.
                                     </div>
                                 )}
 
-                                <p className="mt-2 text-[11px] leading-5 text-[color:var(--muted)]">
+                                <p className="mt-2 text-[11px] leading-5 text-[var(--muted)]">
                                     Choose the OCR language pack for this document. Multiple languages can be configured on the worker.
                                 </p>
                             </div>
                         </div>
 
                         {success && (
-                            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                                <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={16} />
+                            <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                                <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={16} />
                                 <div className="text-xs">
                                     <p className="font-semibold">Searchable PDF Created!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)]">
                                         The images were combined in order and processed into one searchable PDF.
                                     </p>
                                 </div>
@@ -932,17 +931,17 @@ export default function ImageToTextPdfWorkspace() {
 
                         <div className="w-full space-y-4">
                             {isUploadingR2 ? (
-                                <div className="w-full p-6 bg-[var(--card)] border border-[color:var(--border)] rounded-2xl shadow-md transition-all">
+                                <div className="w-full p-6 bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)]  transition-all">
                                     <div className="flex items-center justify-between mb-3">
                                         <div className="flex items-center space-x-2">
-                                            <Loader2 className="w-4 h-4 text-indigo-500 animate-spin" />
-                                            <span className="text-sm font-semibold text-[color:var(--foreground)]">
+                                            <Loader2 className="w-4 h-4 text-[var(--primary)] animate-spin motion-reduce:animate-none" />
+                                            <span className="text-sm font-semibold text-[var(--foreground)]">
                                                 {isCancellingUpload
                                                     ? "Cancelling upload..."
                                                     : `Uploading images to storage (${uploadProgress?.current || 0}/${uploadProgress?.total || images.length})...`}
                                             </span>
                                         </div>
-                                        <span className="text-xs text-[color:var(--muted)] font-mono">
+                                        <span className="text-xs text-[var(--muted)] font-mono">
                                             {uploadProgress
                                                 ? Math.round((uploadProgress.current / (uploadProgress.total || 1)) * 100)
                                                 : 0}%
@@ -951,7 +950,7 @@ export default function ImageToTextPdfWorkspace() {
 
                                     <div className="w-full bg-[color:var(--border)]/40 h-2.5 rounded-full overflow-hidden mb-4">
                                         <div
-                                            className="h-full bg-indigo-500 transition-all duration-300 ease-out"
+                                            className="h-full bg-[var(--primary)] transition-all duration-300 ease-out"
                                             style={{
                                                 width: `${uploadProgress ? Math.round((uploadProgress.current / (uploadProgress.total || 1)) * 100) : 0}%`,
                                             }}
@@ -959,15 +958,14 @@ export default function ImageToTextPdfWorkspace() {
                                     </div>
 
                                     <div className="flex items-center justify-end space-x-2 mt-3">
-                                        <button
+                                        <Button variant="secondary" size="sm"
                                             type="button"
                                             onClick={cancelUpload}
                                             disabled={isCancellingUpload}
-                                            className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-lg text-red-500 bg-red-500/10 hover:bg-red-500/20 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                                         >
                                             {isCancellingUpload ? (
                                                 <>
-                                                    <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                                                    <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin motion-reduce:animate-none" />
                                                     Cancelling...
                                                 </>
                                             ) : (
@@ -976,11 +974,11 @@ export default function ImageToTextPdfWorkspace() {
                                                     Cancel Upload
                                                 </>
                                             )}
-                                        </button>
+                                        </Button>
                                     </div>
                                 </div>
                             ) : taskId || taskStatus ? (
-                                <div className="flex flex-col items-center justify-center space-y-3 py-4 border rounded-xl border-dashed">
+                                <div className="flex flex-col items-center justify-center space-y-3 py-4 border rounded-[var(--radius-press)] border-dashed">
                                     <PdfProgressTracker
                                         taskId={taskId}
                                         status={isValidatingResult ? "PROCESSING" : taskStatus || undefined}
@@ -999,16 +997,15 @@ export default function ImageToTextPdfWorkspace() {
                             ) : (
                                 <>
                                 {signInRequired && (
-                                    <div role="status" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-[color:var(--foreground)]">
+                                    <div role="status" className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-3 text-xs text-[var(--foreground)]">
                                         <p className="font-semibold">Sign in required</p>
-                                        <p className="mt-1 text-[color:var(--muted)]">Sign in to create a searchable PDF from images. Nothing is uploaded until you sign in.</p>
-                                        <button
+                                        <p className="mt-1 text-[var(--muted)]">Sign in to create a searchable PDF from images. Nothing is uploaded until you sign in.</p>
+                                        <Button variant="secondary" size="sm"
                                             type="button"
                                             onClick={() => openAuthModal("login")}
-                                            className="mt-2 rounded-lg border border-indigo-500/40 px-3 py-1.5 text-xs font-semibold text-indigo-600"
                                         >
                                             Sign in
-                                        </button>
+                                        </Button>
                                     </div>
                                 )}
                                 <PdfActionButton
@@ -1021,31 +1018,30 @@ export default function ImageToTextPdfWorkspace() {
                                 </>
                             )}
 
-                            <button
+                            <Button variant="secondary" size="sm"
                                 type="button"
                                 onClick={clearAll}
-                                className="w-full py-2.5 rounded-xl border border-[color:var(--border)] bg-[var(--card)] text-xs font-bold text-[color:var(--muted)] hover:text-[color:var(--foreground)] hover:border-[color:var(--muted)] transition flex items-center justify-center gap-1.5"
                             >
                                 Clear and go back
-                            </button>
+                            </Button>
                         </div>
                     </div>
 
                     <div className="lg:col-span-7 space-y-4">
-                        <div className="flex items-center justify-between border-b border-[color:var(--border)] pb-2">
-                            <h3 className="text-sm font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-1.5">
-                                <FileType size={16} className="text-indigo-500" />
+                        <div className="flex items-center justify-between border-b border-[var(--outline)] pb-2">
+                            <h3 className="text-sm font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
+                                <FileType size={16} className="text-[var(--primary)]" />
                                 Selected Images ({images.length})
                             </h3>
                         </div>
 
                         {images.length === 0 ? (
-                            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[color:var(--border)] bg-[color:var(--background)]/30 min-h-[320px] text-center p-8">
-                                <div className="p-4 rounded-full mb-4 bg-[color:var(--background)] text-[color:var(--muted)]">
+                            <div className="flex flex-col items-center justify-center rounded-[var(--radius-press)] border border-dashed border-[var(--outline)] bg-[var(--background)] min-h-[320px] text-center p-8">
+                                <div className="p-4 rounded-full mb-4 bg-[var(--background)] text-[var(--muted)]">
                                     <UploadCloud size={32} />
                                 </div>
-                                <h4 className="text-base font-bold text-[color:var(--foreground)]">No images selected</h4>
-                                <p className="mt-2 text-sm text-[color:var(--muted)] max-w-sm">
+                                <h4 className="text-base font-medium text-[var(--foreground)]">No images selected</h4>
+                                <p className="mt-2 text-sm text-[var(--muted)] max-w-sm">
                                     Use the shared upload page to choose the first image batch, then add more images here if needed.
                                 </p>
                             </div>
@@ -1054,56 +1050,54 @@ export default function ImageToTextPdfWorkspace() {
                                 {images.map((img, index) => (
                                     <div
                                         key={img.id}
-                                        className="relative group rounded-xl border border-[color:var(--border)] bg-[var(--card)] p-2 flex flex-col justify-between overflow-hidden shadow-sm transition hover:border-[color:var(--muted)]"
+                                        className="relative group rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2 flex flex-col justify-between overflow-hidden  transition hover:border-[color:var(--muted)]"
                                     >
-                                        <div className="aspect-[3/4] relative w-full rounded-lg bg-[color:var(--border)]/30 overflow-hidden flex items-center justify-center">
+                                        <div className="aspect-[3/4] relative w-full rounded-[var(--radius-press)] bg-[color:var(--border)]/30 overflow-hidden flex items-center justify-center">
                                             <img
                                                 src={img.previewUrl}
                                                 alt={`Selected image ${index + 1}`}
                                                 className="w-full h-full object-cover"
                                             />
 
-                                            <div className="absolute top-1.5 left-1.5 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                                            <div className="absolute top-1.5 left-1.5 bg-[var(--container)] text-[var(--foreground)] text-[11px] font-semibold px-2 py-0.5 rounded-[var(--radius-press)]">
                                                 {index + 1}
                                             </div>
 
                                             <button
                                                 type="button"
                                                 onClick={() => removeImage(img.id)}
-                                                className="absolute top-1.5 right-1.5 p-1.5 rounded-md bg-red-500 text-white opacity-0 group-hover:opacity-100 transition z-10"
+                                                className="absolute top-1.5 right-1.5 p-1.5 rounded-[var(--radius-press)] bg-[var(--primary)] text-[var(--on-primary)] opacity-0 group-hover:opacity-100 transition z-10"
                                             >
                                                 <Trash2 size={12} />
                                             </button>
                                         </div>
 
                                         <div className="mt-2 px-1">
-                                            <p className="text-[10px] truncate font-mono text-[color:var(--muted)]">
+                                            <p className="text-[11px] truncate font-mono text-[var(--muted)]">
                                                 {img.file.name}
                                             </p>
-                                            <p className="text-[10px] text-[color:var(--muted)] mt-0.5">
+                                            <p className="text-[11px] text-[var(--muted)] mt-0.5">
                                                 {formatBytes(img.file.size)}
                                             </p>
                                         </div>
 
-                                        <div className="flex items-center gap-1 mt-2 pt-1.5 border-t border-[color:var(--border)]/60 justify-end">
-                                            <button
+                                        <div className="flex items-center gap-1 mt-2 pt-1.5 border-t border-[var(--outline)]/60 justify-end">
+                                            <Button variant="secondary" size="sm"
                                                 type="button"
                                                 disabled={index === 0}
                                                 onClick={() => moveImage(index, "up")}
-                                                className="p-1 rounded-md border border-[color:var(--border)] hover:bg-[color:var(--card)] disabled:opacity-30 text-[color:var(--foreground)]"
                                                 aria-label="Move image up"
                                             >
                                                 <ArrowUp size={10} />
-                                            </button>
-                                            <button
+                                            </Button>
+                                            <Button variant="secondary" size="sm"
                                                 type="button"
                                                 disabled={index === images.length - 1}
                                                 onClick={() => moveImage(index, "down")}
-                                                className="p-1 rounded-md border border-[color:var(--border)] hover:bg-[color:var(--card)] disabled:opacity-30 text-[color:var(--foreground)]"
                                                 aria-label="Move image down"
                                             >
                                                 <ArrowDown size={10} />
-                                            </button>
+                                            </Button>
                                         </div>
                                     </div>
                                 ))}
