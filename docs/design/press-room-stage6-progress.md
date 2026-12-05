@@ -230,7 +230,7 @@ Dialogs and drawers rendered with the new veil in both themes: command palette (
 
 - New `tests/unit/pressRoomPagesContrast.test.ts`: every colour pair used by the stage 6 pages in both themes (fields, notices, buttons, links, pricing, Badge states, ledger tables, long-form reading, state pages, FAQ), the dialog backdrop against the veiled page, the derived `--scrim` values, and a grep guard over 41 page files (bridge names and Tailwind bridge aliases, palette colours, hex or rgb literals, gradients, `dark:`, `/N` tints, `text-white`, text under 11px, large radii, blur, weight 700+). A deliberate violation was injected once to confirm the guard fails.
 - Loader-test mock additions only (no assertion changed): `backendAvailabilityUi.test.mts` (`Field`, `Button` for `ContactForm`) and `passwordChangeSignout.test.mts` (`Button`, `Card`, `Roller`, `Field`, `Input` and `AuthShell` for the login and settings pages).
-- Results: `tsc --noEmit` clean; unit suite 188/188 files; lint on touched files 66 errors and 11 warnings at HEAD, 66 and 12 before the last tidy-up and 66 and 11 after it, none new.
+- Results: `tsc --noEmit` clean; unit suite 188/188 files; lint on touched files 66 errors and 11 warnings at HEAD and 66 and 11 now (no new problems; the existing ones are in files that were already flagged).
 
 ## 6.8 E2E comparison
 
