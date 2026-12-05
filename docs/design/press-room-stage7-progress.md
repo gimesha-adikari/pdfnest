@@ -271,7 +271,7 @@ From the `platen` folder: `./run_dev.sh` (dev server on 3000, API on 8080, worke
 ### Push plan (outline, not executed)
 
 1. Review locally with the checklist above; run `npm run build` and the unit suite once more on the exact commit to push.
-2. The work is on `redesign/press-room`; it is 90-plus commits ahead of `main` (`b23922e`) and also contains earlier non-redesign commits, so check `git log main..redesign/press-room` for anything that should not ship together.
+2. The work is on `redesign/press-room`; it is 83 commits ahead of `main` (`b23922e`) and also contains earlier non-redesign commits, so check `git log main..redesign/press-room` for anything that should not ship together.
 3. Push the branch (not main) and let Vercel build the preview deployment. After the preview is up, check: the build log is clean and `/design` is 404; `/`, `/tools`, one tool, `/login`, `/pricing`, `/privacy`, `/dashboard` (signed in) in both themes; no flash of the wrong theme on first load; fonts (one preload); the mobile drawer; a 404.
 4. Environment on Vercel: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_GOOGLE_CLIENT_ID` must be set for a managed build (the build script validates them).
 5. If the preview is good, merge to `main` through a pull request, watch the production deployment, and re-check the same pages plus `/sitemap.xml`, `/robots.txt` and the share image.
