@@ -180,7 +180,7 @@ export default function CodeToPdfWorkspace() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     {/* LEFT COLUMN: Configuration Metrics */}
                     <div className="lg:col-span-5 space-y-6">
-                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-4">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4">
                             <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
                                 1. Active Script
                             </h2>
@@ -193,7 +193,7 @@ export default function CodeToPdfWorkspace() {
                             />
                         </div>
 
-                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
                             <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                                 <Sliders size={14} />
                                 <span>2. Format Script Layout Metrics</span>
@@ -301,7 +301,7 @@ export default function CodeToPdfWorkspace() {
                     </div>
 
                     {/* RIGHT COLUMN: Real-Time Vector Preview Sheet Deck */}
-                    <div className="lg:col-span-7 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-4">
+                    <div className="lg:col-span-7 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4">
                         <h2 className="text-sm font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                             <Eye size={16} />
                             <span>3. Real-Time Document Layout</span>
@@ -324,7 +324,7 @@ export default function CodeToPdfWorkspace() {
                                 ) : previewUrl ? <p>PDF preview ready.</p> : <p>Select options to render code layout.</p>}
                             </div>
                             {previewUrl && (
-                                <div className="w-full h-full flex items-center justify-center overflow-auto  bg-[var(--container)] rounded-[var(--radius-press)] p-2">
+                                <div className="w-full h-full flex items-center justify-center overflow-auto bg-[var(--container)] rounded-[var(--radius-press)] p-2">
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
                                         src={previewUrl}

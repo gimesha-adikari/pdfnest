@@ -512,7 +512,7 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
                                     disabled={historyPast.length === 0}
                                     onClick={handleUndoAction}
                                     className="rounded-[var(--radius-press)] p-1.5 text-[var(--foreground)] transition hover:bg-background
-                                    disabled:opacity-30"
+ disabled:opacity-30"
                                     title="Undo"
                                 >
                                     <Undo2 size={14} />
@@ -522,7 +522,7 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
                                     disabled={historyFuture.length === 0}
                                     onClick={handleRedoAction}
                                     className="rounded-[var(--radius-press)] p-1.5 text-[var(--foreground)] transition hover:bg-background
-                                    disabled:opacity-30"
+ disabled:opacity-30"
                                     title="Redo"
                                 >
                                     <Redo2 size={14} />
@@ -530,7 +530,7 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
                             </div>
 
                             <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 px-3 py-2 text-xs
-                            font-medium text-muted">
+ font-medium text-muted">
                                 Page {currentPage} / {totalPages || "?"}
                             </div>
                         </div>
@@ -570,7 +570,7 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
                                     onChange={(e) => setKeywords(e.target.value)}
                                     placeholder="e.g. Passport, John Doe"
                                     className="mt-1.5 h-24 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-3 text-sm
-                                    text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)]"
+ text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)]"
                                 />
                             </div>
                         ) : (
@@ -585,7 +585,7 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
                                             <div
                                                 key={box.id}
                                                 className="flex items-center justify-between rounded-[var(--radius-press)] bg-[var(--container)] px-3 py-1.5 text-xs
-                                                text-[var(--foreground)] "
+ text-[var(--foreground)] "
                                             >
                                                 <span>Area {idx + 1} (Page {box.page})</span>
                                                 <button
@@ -603,7 +603,7 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
                         )}
 
                         {isAnalyzing && (
-                            <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] p-4">
+                            <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-4">
                                 <Loader2 className="mt-0.5 animate-spin text-[var(--foreground)]" size={16} />
                                 <div className="text-xs text-(--foreground)/90">
                                     <p className="font-semibold">Analyzing page structure...</p>
@@ -614,7 +614,7 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
 
                         {analysisError && (
                             <div className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-4 text-xs
-                            text-[var(--foreground)] ">
+ text-[var(--foreground)] ">
                                 <p className="font-semibold">Analysis unavailable</p>
                                 <p className="mt-0.5 opacity-80">{analysisError}</p>
                             </div>
@@ -699,7 +699,7 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
                                     type="button"
                                     onClick={() => removeBox(activeId)}
                                     className="inline-flex items-center gap-1.5 rounded-[var(--radius-press)] bg-[var(--error-subtle)] px-3 py-1.5
-                                    text-xs font-semibold text-[var(--error)] transition hover:bg-[var(--error-subtle)] hover:text-[var(--error)]"
+ text-xs font-semibold text-[var(--error)] transition hover:bg-[var(--error-subtle)] hover:text-[var(--error)]"
                                 >
                                     <Trash2 size={14} /> Remove Box
                                 </button>
@@ -722,7 +722,7 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
                             type="button"
                             onClick={handleRedactionSubmit}
                             disabled={isProcessing || isRenderingCanvas}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {isProcessing ? <Loader2 size={16} className="animate-spin" /> : <ShieldAlert size={16} />}
                             Execute Secure Redaction
@@ -733,16 +733,16 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
 
             <div className="flex min-h-0 flex-col lg:col-span-7">
                 <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)]
-                bg-(--background)/30 p-4">
+ bg-(--background)/30 p-4">
                     <div className="mb-4 flex items-center justify-between border-b border-[var(--outline)] pb-3 text-sm font-bold
-                     text-[var(--foreground)]">
+ text-[var(--foreground)]">
                         <span className="flex items-center gap-2">
                             <Eye size={16} className="text-[var(--foreground)]" /> Redaction Canvas
                         </span>
 
                         {totalPages > 0 && (
                             <div className="flex select-none items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)]
-                            bg-[var(--surface)] px-2 py-0.5 font-mono text-xs text-muted">
+ bg-[var(--surface)] px-2 py-0.5 font-mono text-xs text-muted">
                                 <button
                                     type="button"
                                     disabled={currentPage <= 1}
@@ -774,12 +774,12 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
 
                     <div
                         className="relative flex min-h-105 w-full items-start justify-start overflow-auto rounded-[var(--radius-press)]
-                        border border-[var(--outline)] bg-[var(--container)] p-4 "
+ border border-[var(--outline)] bg-[var(--container)] p-4 "
                         onClick={() => setActiveId(null)}
                     >
                         {isRenderingCanvas && (
                             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-[var(--radius-press)]
-                            bg-(--background)/40 text-xs font-medium text-muted ">
+ bg-(--background)/40 text-xs font-medium text-muted ">
                                 <Loader2 className="mb-2 animate-spin text-[var(--foreground)]" size={24} />
                                 Rendering document preview...
                             </div>
@@ -788,7 +788,7 @@ export default function RedactTool({ baseFile, onRedactedFile }: RedactToolProps
                         <div
                             ref={containerRef}
                             className="relative inline-block max-w-none cursor-crosshair overflow-hidden rounded-[var(--radius-press)] border
-                             border-[var(--outline)] bg-[var(--page-paper)] select-none touch-none"
+ border-[var(--outline)] bg-[var(--page-paper)] select-none touch-none"
                             onMouseDown={(e) => handleMouseDown(e, currentPage)}
                             onMouseMove={(e) => handleMouseMove(e, currentPage)}
                             onMouseUp={() => handleMouseUp()}

@@ -192,7 +192,7 @@ export default function StructuredDocumentV2Workspace({ profile }: Props) {
     return <>
         <PdfToolHero title={title} description={description} />
         <div className="mx-auto mt-10 max-w-5xl space-y-6">
-            <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5  sm:p-8">
+            <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5 sm:p-8">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex min-w-0 items-center gap-3"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-press)] bg-[var(--container)] text-[var(--foreground)]"><FileText size={22} /></div><div className="min-w-0"><p className="truncate text-sm font-semibold text-[var(--foreground)]">{fileName}</p><p className="mt-1 text-xs text-[var(--muted)]">{file ? `${(file.size / 1024 / 1024).toFixed(2)} MB · PDF` : jobId ? "Resuming a durable structured job" : "PDF input"}</p></div></div>
                     {(file || jobId) && state !== "SUCCEEDED" && <Button variant="secondary" size="sm" type="button" onClick={reset}><RotateCcw size={14} /> New document</Button>}

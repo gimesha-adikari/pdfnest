@@ -132,7 +132,7 @@ export default function InsertBlankTool({
                                         value={insertAt}
                                         onChange={(e) => setInsertAt(e.target.value as "start" | "end" | "after")}
                                         className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-2.5
-                                        text-sm font-medium text-[var(--foreground)] outline-none transition
+ text-sm font-medium text-[var(--foreground)] outline-none transition
                                         focus:border-[var(--ink)]"
                                     >
                                         <option value="start">At the absolute beginning</option>
@@ -163,7 +163,7 @@ export default function InsertBlankTool({
                                                 )
                                             }
                                             className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-2.5
-                                            text-sm font-medium text-[var(--foreground)] outline-none transition
+ text-sm font-medium text-[var(--foreground)] outline-none transition
                                             focus:border-[var(--ink)]"
                                         />
                                         <button
@@ -178,7 +178,7 @@ export default function InsertBlankTool({
                                                     )
                                                 )
                                             }
-                                            className="w-fit rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] transition hover:bg-[var(--container)]"
+                                            className="w-fit rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] transition hover:bg-[var(--container)]"
                                         >
                                             Use Current ({Number.isFinite(currentPageIndex) ? currentPageIndex + 1 : 1})
                                         </button>
@@ -200,7 +200,7 @@ export default function InsertBlankTool({
                                             )
                                         }
                                         className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-2.5
-                                        text-sm font-medium text-[var(--foreground)] outline-none transition
+ text-sm font-medium text-[var(--foreground)] outline-none transition
                                         focus:border-[var(--ink)]"
                                     />
                                 </div>
@@ -247,8 +247,8 @@ export default function InsertBlankTool({
                                     onClick={handleInsertProcessing}
                                     disabled={isProcessing}
                                     className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)]
-                                    bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition
-                                    hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+ bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition
+                                     disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {isProcessing
                                         ? <Loader2 size={16} className="animate-spin" />

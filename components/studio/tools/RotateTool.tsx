@@ -147,7 +147,7 @@ function PageCard({
                 </div>
 
                 {rotation > 0 && (
-                    <div className="absolute bottom-2 left-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-foreground)]">
+                    <div className="absolute bottom-2 left-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-2 py-0.5 text-[11px] font-bold text-[var(--on-primary)]">
                         +{rotation}°
                     </div>
                 )}
@@ -338,7 +338,7 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
                     onClick={clearAllRotations}
                     disabled={isProcessing}
                     className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-background p-2 text-muted transition hover:bg-[var(--surface)]
-                    hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+ hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
                     title="Reset rotations"
                 >
                     <X size={16} />
@@ -357,14 +357,14 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
                             </p>
                         </div>
 
-                        <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
+                        <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
                             Base
                         </span>
                     </div>
 
                     <div className="mt-3 flex items-center gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2.5">
                         <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)]
-                        bg-background">
+ bg-background">
                             {metadata[getFileKey(baseFile)]?.thumbnail ? (
                                 <img
                                     src={metadata[getFileKey(baseFile)]?.thumbnail}
@@ -411,7 +411,7 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
 
                 {success && (
                     <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)]
-                    bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+ bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
                         <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={18} />
                         <div>
                             <p className="text-sm font-semibold">Rotation loaded into Studio.</p>
@@ -491,7 +491,7 @@ export default function RotateTool({ baseFile, onRotatedFile }: RotateToolProps)
                     type="button"
                     onClick={handleRotateProcessing}
                     disabled={isProcessing}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {isProcessing ? (
                         <>

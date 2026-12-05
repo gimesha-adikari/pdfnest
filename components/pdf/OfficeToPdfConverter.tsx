@@ -157,12 +157,12 @@ export default function OfficeToPdfConverter({
                 )}
 
                 {previewUrl ? (
-                    <div className="w-full h-full flex items-center justify-center overflow-auto  bg-[var(--container)] rounded-[var(--radius-press)] p-2">
+                    <div className="w-full h-full flex items-center justify-center overflow-auto bg-[var(--container)] rounded-[var(--radius-press)] p-2">
                         <img src={previewUrl} alt="Office Document Layout Preview" className="max-w-full max-h-full object-contain rounded-[var(--radius-press)] border border-[var(--outline)]/50 " />
                     </div>
                 ) : (
                     <div className="text-center p-8 space-y-2">
-                        <FileText size={40} className="mx-auto text-[color:var(--border)] stroke-[1.5]" />
+                        <FileText size={40} className="mx-auto text-[var(--muted)] stroke-[1.5]" />
                         <p className="text-xs font-medium text-[var(--muted)] max-w-xs mx-auto"> Staging area empty. Drop an active office layout frame onto the left workspace dashboard. </p>
                     </div>
                 )}

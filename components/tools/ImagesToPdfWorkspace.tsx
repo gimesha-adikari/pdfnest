@@ -624,7 +624,7 @@ export default function ImagesToPdfWorkspace() {
 
                         {/* Image Queue Section */}
                         {images.length > 0 && (
-                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5  space-y-4">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5 space-y-4">
                                 <div className="flex items-center justify-between border-b border-[var(--outline)] pb-3">
                                     <div className="flex items-center gap-2">
                                         <div className="w-2 h-2 rounded-full bg-[var(--primary)]" />
@@ -654,7 +654,7 @@ export default function ImagesToPdfWorkspace() {
                                         return (
                                             <div
                                                 key={`${img.name}-${index}-${img.lastModified}`}
-                                                className="group relative rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] overflow-hidden  flex flex-col justify-between transition hover:border-[var(--ink)] "
+                                                className="group relative rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] overflow-hidden flex flex-col justify-between transition hover:border-[var(--ink)] "
                                             >
                                                 {/* Top Action / Index Bar */}
                                                 <div className="flex items-center justify-between p-1.5 border-b border-[var(--outline)] bg-[var(--container)]">
@@ -717,7 +717,7 @@ export default function ImagesToPdfWorkspace() {
 
                     {/* RIGHT COLUMN: CONFIGURATION, VENUE & PRIMARY ACTION */}
                     <div className="lg:col-span-4 sticky top-6 space-y-5">
-                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-6">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-6">
                             {/* Summary Details */}
                             <div>
                                 <h3 className="text-xs font-medium uppercase tracking-wider text-[var(--foreground)] mb-4 flex items-center gap-2">
@@ -793,7 +793,7 @@ export default function ImagesToPdfWorkspace() {
                         onClick={(e) => {
                             if (!(e.target as HTMLElement).closest('.cursor-move')) setSelectedItemIds([]);
                         }}
-                        className="w-full min-w-0 border border-[var(--outline)] rounded-[var(--radius-press)] p-6 lg:p-8 overflow-x-auto overflow-y-auto flex flex-col gap-8 items-center max-h-[850px]  bg-[var(--container)]"
+                        className="w-full min-w-0 border border-[var(--outline)] rounded-[var(--radius-press)] p-6 lg:p-8 overflow-x-auto overflow-y-auto flex flex-col gap-8 items-center max-h-[850px] bg-[var(--container)]"
                     >
                         {Array.from({length: customPagesCount}).map((_, pageIdx) => {
                             const itemsOnThisPage = canvasItems.filter((item) => item.pageIndex === pageIdx);
@@ -811,7 +811,7 @@ export default function ImagesToPdfWorkspace() {
                                             canvasRefs.current[pageIdx] = el;
                                         }}
                                         style={{ width: `${canvasWidth}px`, height: `${canvasHeight}px` }}
-                                        className="w-[595px] h-[842px] shrink-0 relative bg-[var(--page-paper)] border border-[var(--outline)]  rounded-sm overflow-hidden select-none"
+                                        className="w-[595px] h-[842px] shrink-0 relative bg-[var(--page-paper)] border border-[var(--outline)] rounded-sm overflow-hidden select-none"
                                         onPointerMove={handleInteractionMove}
                                         onPointerUp={handleInteractionEnd}
                                         onPointerDown={(e) => {
@@ -997,7 +997,7 @@ export default function ImagesToPdfWorkspace() {
                                                     };
                                                 });
                                             }}
-                                            onMouseUp={() => pushToHistory(canvasItems)} className="w-full accent-indigo-500 h-1.5 bg-[color:var(--border)] rounded-[var(--radius-press)] appearance-none cursor-pointer accent-[var(--primary)]"
+                                            onMouseUp={() => pushToHistory(canvasItems)} className="w-full accent-[var(--primary)] h-1.5 bg-[var(--container)] rounded-[var(--radius-press)] appearance-none cursor-pointer accent-[var(--primary)]"
                                         />
                                     </div>
 
@@ -1014,7 +1014,7 @@ export default function ImagesToPdfWorkspace() {
                                                 max="12"
                                                 value={leadingItem.borderWidth}
                                                 onChange={(e) => updateSelectedItemsFields(() => ({ borderWidth: Number(e.target.value) }))}
-                                                onMouseUp={() => pushToHistory(canvasItems)} className="flex-1 accent-indigo-500 h-1.5 bg-[color:var(--border)] rounded-[var(--radius-press)] appearance-none cursor-pointer accent-[var(--primary)]"
+                                                onMouseUp={() => pushToHistory(canvasItems)} className="flex-1 accent-[var(--primary)] h-1.5 bg-[var(--container)] rounded-[var(--radius-press)] appearance-none cursor-pointer accent-[var(--primary)]"
                                             />
                                             <Input
                                                 type="color"
@@ -1041,7 +1041,7 @@ export default function ImagesToPdfWorkspace() {
                                                 const baseVal = Number(e.target.value);
                                                 updateSelectedItemsFields(() => ({ zIndex: baseVal }));
                                             }}
-                                            onMouseUp={() => pushToHistory(canvasItems)} className="w-full accent-purple-500 h-1.5 bg-[color:var(--border)] rounded-[var(--radius-press)] appearance-none cursor-pointer accent-[var(--primary)]"
+                                            onMouseUp={() => pushToHistory(canvasItems)} className="w-full accent-[var(--primary)] h-1.5 bg-[var(--container)] rounded-[var(--radius-press)] appearance-none cursor-pointer accent-[var(--primary)]"
                                         />
                                     </div>
                                 </div>

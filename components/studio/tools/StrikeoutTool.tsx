@@ -829,7 +829,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                         </div>
 
                         {isAnalyzing && (
-                            <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] p-4">
+                            <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-4">
                                 <Loader2 className="mt-0.5 animate-spin text-[var(--foreground)]" size={16} />
                                 <div className="text-xs text-(--foreground)/90">
                                     <p className="font-semibold">Analyzing page structure...</p>
@@ -974,7 +974,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                             type="button"
                             onClick={handleStrikeoutProcessing}
                             disabled={isProcessing || isRenderingCanvas || boxes.length === 0}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {isProcessing ? <Loader2 size={16} className="animate-spin" /> : <Strikethrough size={16} />}
                             Save Strikeouts

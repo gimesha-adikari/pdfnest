@@ -289,7 +289,7 @@ export default function StudioToolBar({
                                     className={[
                                         "flex h-7 w-7 items-center justify-center rounded-[var(--radius-press)] relative",
                                         active
-                                            ? "bg-[var(--accent-subtle)] text-[var(--foreground)]"
+                                            ? "bg-[var(--container)] text-[var(--foreground)]"
                                             : isBlockedOffline
                                                 ? "bg-[var(--surface)] text-[color:var(--muted)]"
                                                 : "bg-[var(--surface)] text-[color:var(--muted)]",

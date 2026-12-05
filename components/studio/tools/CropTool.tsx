@@ -524,7 +524,7 @@ export default function CropTool({ baseFile, onCroppedFile }: CropToolProps) {
                 <button
                     onClick={handleApplyCrop}
                     disabled={isProcessing || preview.isLoading || isLoading || pdfDimensions.width === 0}
-                    className="w-full flex items-center justify-center gap-2 bg-[var(--primary-container)] hover:bg-[var(--accent-hover)] text-[var(--accent-foreground)] font-medium py-3 px-4 rounded-[var(--radius-press)] transition disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                    className="w-full flex items-center justify-center gap-2 bg-[var(--primary)] text-[var(--on-primary)] font-medium py-3 px-4 rounded-[var(--radius-press)] transition disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                 >
                     {isProcessing ? <Loader2 size={18} className="animate-spin" /> : <Crop size={18} />}
                     Apply crop
@@ -599,7 +599,7 @@ export default function CropTool({ baseFile, onCroppedFile }: CropToolProps) {
                             className="absolute border-2 border-[var(--page-overlay)] bg-[var(--page-overlay-fill)] shadow-[0_0_0_9999px_color-mix(in_srgb,var(--page-overlay-ink)_42%,transparent)] cursor-move z-10"
                             onMouseDown={(e) => handleMouseDown("move", e)}
                         >
-                            <div className="absolute top-1 left-1 bg-[var(--primary-container)] text-[11px] text-[var(--accent-foreground)] font-bold px-1 py-0.5 rounded-[var(--radius-press)] pointer-events-none select-none uppercase tracking-wider">
+                            <div className="absolute top-1 left-1 bg-[var(--primary)] text-[11px] text-[var(--on-primary)] font-bold px-1 py-0.5 rounded-[var(--radius-press)] pointer-events-none select-none uppercase tracking-wider">
                                 Crop Box
                             </div>
 

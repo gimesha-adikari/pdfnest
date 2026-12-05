@@ -228,7 +228,7 @@ export default function RotatePdfWorkspace() {
                 description="Rotate individual pages or the entire document layout visually before applying native adjustments."
             />
 
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => {
                         cancelActiveOperation();
@@ -272,16 +272,16 @@ export default function RotatePdfWorkspace() {
                                     return (
                                         <div
                                             key={pageNum}
-                                            className="flex flex-col items-center bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-2 relative  transition "
+                                            className="flex flex-col items-center bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-2 relative transition "
                                         >
-                                            <div className="absolute top-2 left-2 bg-[var(--container)]  text-[var(--foreground)] rounded-[var(--radius-press)] text-[11px] font-semibold px-1.5 py-0.5 z-10">
+                                            <div className="absolute top-2 left-2 bg-[var(--container)] text-[var(--foreground)] rounded-[var(--radius-press)] text-[11px] font-semibold px-1.5 py-0.5 z-10">
                                                 Pg {pageNum}
                                             </div>
 
                                             <button
                                                 type="button"
                                                 onClick={() => rotatePageClockwise(pageNum)}
-                                                className="absolute top-2 right-2 p-1.5 rounded-[var(--radius-press)] bg-[var(--primary)] hover:bg-[var(--container)] text-[var(--on-primary)]  transition z-10"
+                                                className="absolute top-2 right-2 p-1.5 rounded-[var(--radius-press)] bg-[var(--primary)] hover:bg-[var(--container)] text-[var(--on-primary)] transition z-10"
                                             >
                                                 <RotateCw size={12} />
                                             </button>

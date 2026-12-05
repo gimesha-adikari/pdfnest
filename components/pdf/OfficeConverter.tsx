@@ -140,7 +140,7 @@ export default function OfficeConverter({targetFormat, title, description, icon}
 
             <div
                 className="lg:col-span-7 flex flex-col items-center justify-center bg-(--background)/30 border
-                border-[var(--outline)] rounded-[var(--radius-press)] p-8 text-center min-h-65 relative overflow-hidden">
+ border-[var(--outline)] rounded-[var(--radius-press)] p-8 text-center min-h-65 relative overflow-hidden">
                 {isProcessing ? (
                     <div
                         className="space-y-3 flex flex-col items-center justify-center text-[var(--muted)] motion-safe:animate-pulse">

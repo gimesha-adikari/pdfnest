@@ -123,7 +123,7 @@ export default function EditMetadataWorkspace() {
                 description="Modify hidden document properties like Title, Author, Subject, and SEO Keywords for better search indexing."
             />
 
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  relative">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 relative">
                 <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <div className="lg:col-span-5 space-y-6">
                         <div className="flex flex-col gap-2">
@@ -164,7 +164,7 @@ export default function EditMetadataWorkspace() {
 
                     <div className="lg:col-span-7 flex flex-col justify-start bg-[var(--background)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 relative">
                         {isReadingFile && (
-                            <div className="absolute inset-0 z-10 bg-[var(--background)]  rounded-[var(--radius-press)] flex flex-col items-center justify-center text-[var(--muted)]">
+                            <div className="absolute inset-0 z-10 bg-[var(--background)] rounded-[var(--radius-press)] flex flex-col items-center justify-center text-[var(--muted)]">
                                 <Loader2 className="animate-spin motion-reduce:animate-none mb-3 text-[var(--primary)]" size={28} />
                                 <p className="text-sm font-medium">Scanning dictionary values from server payload...</p>
                             </div>

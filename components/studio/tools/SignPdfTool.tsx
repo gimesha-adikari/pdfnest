@@ -328,7 +328,7 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
                         {error && (
                             <div
                                 className="rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] p-4 text-xs
-                                text-[var(--error)] ">
+ text-[var(--error)] ">
                                 {error}
                             </div>
                         )}
@@ -336,7 +336,7 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
                         {success && (
                             <div
                                 className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)]
-                                bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+ bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
                                 <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[var(--success)]"/>
                                 <div className="text-xs">
                                     <p className="font-semibold">Signed successfully!</p>
@@ -351,7 +351,7 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
                             type="button"
                             onClick={handleSignDocument}
                             disabled={isProcessing || !signatureBlob || stamps.length === 0}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {isProcessing ? <Loader2 size={16} className="animate-spin"/> : <Plus size={16}/>}
                             Stamp {stamps.length} Signature{stamps.length !== 1 ? "s" : ""}
@@ -363,10 +363,10 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
             <div className="flex min-h-0 flex-col lg:col-span-7">
                 <div
                     className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)]
-                    bg-(--background)/30 p-4">
+ bg-(--background)/30 p-4">
                     <div
                         className="mb-4 flex items-center justify-between border-b border-[var(--outline)] pb-3 text-sm font-bold
-                         text-[var(--foreground)]">
+ text-[var(--foreground)]">
                         <span className="flex items-center gap-2">
                             <PenTool size={16} className="text-[var(--foreground)]"/>
                             Signature Preview
@@ -452,7 +452,7 @@ export default function SignPdfTool({baseFile, onSignedFile}: SignPdfToolProps) 
                             onClick={handleAddStamp}
                             disabled={!signatureUrl}
                             className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-2
-                             text-sm font-semibold text-[var(--foreground)] transition hover:bg-background
+ text-sm font-semibold text-[var(--foreground)] transition hover:bg-background
                              disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             <Plus size={14}/> Add Signature to Page {currentPage}

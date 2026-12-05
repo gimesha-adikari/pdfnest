@@ -177,7 +177,7 @@ export default function SplitPdfWorkspace() {
                 description="Select specific pages visually from your document and extract them into a clean, unified file instantly."
             />
 
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => {
                         setFile(null);
@@ -247,12 +247,12 @@ export default function SplitPdfWorkspace() {
                                                     }
                                                 </LazyPdfThumbnail>
 
-                                                <div className="absolute bottom-0 w-full py-1 text-center text-[11px] font-semibold  bg-[var(--container)] text-[var(--foreground)]">
+                                                <div className="absolute bottom-0 w-full py-1 text-center text-[11px] font-semibold bg-[var(--container)] text-[var(--foreground)]">
                                                     Pg {pageNum}
                                                 </div>
 
                                                 {isSelected && (
-                                                    <div className="absolute top-2 right-2 bg-[var(--primary)] rounded-full text-[var(--on-primary)]  scale-110 z-10">
+                                                    <div className="absolute top-2 right-2 bg-[var(--primary)] rounded-full text-[var(--on-primary)] scale-110 z-10">
                                                         <CheckCircle2 size={20} className="fill-[var(--primary)] stroke-[var(--on-primary)]" />
                                                     </div>
                                                 )}

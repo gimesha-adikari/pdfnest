@@ -240,7 +240,7 @@ export default function RedactPdfWorkspace() {
                 description="Search matching text variables or draw boxes manually to securely scrub file coordinates."
             />
 
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 {isReading ? (
                     <div className="flex flex-col items-center justify-center p-12 gap-3 text-[var(--muted)] motion-safe:animate-pulse">
                         <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)]" size={32} />
@@ -304,9 +304,9 @@ export default function RedactPdfWorkspace() {
                             </div>
 
                             {/* View Panel Display Component */}
-                            <div className="lg:col-span-8 flex flex-col gap-6 p-6 border rounded-[var(--radius-press)] bg-zinc-900/5 max-h-[700px] overflow-y-auto overflow-x-hidden w-full" ref={containerRef}>
+                            <div className="lg:col-span-8 flex flex-col gap-6 p-6 border rounded-[var(--radius-press)] bg-[var(--container)] max-h-[700px] overflow-y-auto overflow-x-hidden w-full" ref={containerRef}>
                                 {Array.from({ length: totalPages }, (_, i) => (
-                                    <div key={i} className="relative  flex flex-col items-center select-none w-full">
+                                    <div key={i} className="relative flex flex-col items-center select-none w-full">
                                         <canvas
                                             ref={(el) => { if (el) canvasRefs.current[i] = el; }}
                                             onMouseDown={(e) => handleMouseDown(e, i + 1)}

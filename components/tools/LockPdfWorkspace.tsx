@@ -157,7 +157,7 @@ export default function LockPdfWorkspace() {
                 title="Protect PDF"
                 description="Secure your documents by applying robust high-grade permissions encryption configurations via standard native server configurations."
             />
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="mt-8 space-y-6">
                     <PdfFileInfo
                         file={file}

@@ -174,14 +174,14 @@ export default function MarkdownToPdfWorkspace() {
             <PdfToolHero
                 title="Markdown to PDF Converter"
                 description="Convert Markdown notes (.md) into clean, typography-focused stylized portrait vector PDFs with deterministic page layouts."
-                icon={<FileCode size={32} className="text-cyan-500" />}
+                icon={<FileCode size={32} className="text-[var(--foreground)]" />}
             />
 
             <div className="mx-auto max-w-7xl px-4 py-8">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     {/* LEFT COLUMN: Configuration Metrics */}
                     <div className="lg:col-span-5 space-y-6">
-                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-4">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4">
                             <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
                                 1. Active Document
                             </h2>
@@ -194,7 +194,7 @@ export default function MarkdownToPdfWorkspace() {
                             />
                         </div>
 
-                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
                             <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                                 <Sliders size={14} />
                                 <span>2. Page Layout Metrics</span>
@@ -282,7 +282,7 @@ export default function MarkdownToPdfWorkspace() {
                         </div>
 
                         {/* EXECUTION MODE CONTROLS */}
-                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-4">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4">
                             <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
                                 3. Execution Infrastructure
                             </h2>
@@ -304,7 +304,7 @@ export default function MarkdownToPdfWorkspace() {
 
                     {/* RIGHT COLUMN: Live Vector Document Mirror */}
                     <div className="lg:col-span-7">
-                        <div className="sticky top-6 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-4">
+                        <div className="sticky top-6 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4">
                             <div className="flex items-center justify-between">
                                 <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                                     <Eye size={14} />
@@ -315,13 +315,13 @@ export default function MarkdownToPdfWorkspace() {
                                 </span>
                             </div>
 
-                            <div role="region" aria-label="Markdown conversion status" className="relative min-h-[460px] flex items-center justify-center rounded-[var(--radius-press)] bg-[var(--container)] border border-[var(--outline)] overflow-hidden  p-4">
+                            <div role="region" aria-label="Markdown conversion status" className="relative min-h-[460px] flex items-center justify-center rounded-[var(--radius-press)] bg-[var(--container)] border border-[var(--outline)] overflow-hidden p-4">
                                 {/* The optional toast is assertive. Keep this durable
                                     status polite and available even without its handler. */}
                                 <div role="status" aria-live="polite" aria-atomic="true" className={previewUrl ? "sr-only" : "max-w-md text-center"}>
                                     {isPreviewLoading ? (
                                         <div className="flex flex-col items-center gap-3">
-                                            <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none text-cyan-400" size={32} />
+                                            <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--foreground)]" size={32} />
                                             <p className="text-xs font-medium text-[var(--muted)]">
                                                 Formatting Vector Markdown Layout...
                                             </p>
@@ -343,7 +343,7 @@ export default function MarkdownToPdfWorkspace() {
                                         <img
                                             src={previewUrl}
                                             alt="Markdown Layout Document Snapshot Mirror"
-                                            className="max-h-[580px] w-auto rounded-[var(--radius-press)]  border border-[var(--outline)]"
+                                            className="max-h-[580px] w-auto rounded-[var(--radius-press)] border border-[var(--outline)]"
                                         />
                                     </div>
                                 )}

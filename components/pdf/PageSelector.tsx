@@ -24,9 +24,9 @@ export default function PageSelector({
                     <button
                         onClick={onSelectAll}
                         className="
-                            rounded-lg
+ rounded-lg
                             border
-                            border-border
+                            border-[var(--outline)]
                             px-4
                             py-2
                         "
@@ -37,9 +37,9 @@ export default function PageSelector({
                     <button
                         onClick={onClear}
                         className="
-                            rounded-lg
+ rounded-lg
                             border
-                            border-border
+                            border-[var(--outline)]
                             px-4
                             py-2
                         "
@@ -60,7 +60,7 @@ export default function PageSelector({
             <div className="mt-6">
                 <div
                     className="
-                        grid
+ grid
                         grid-cols-4
                         gap-3
                         md:grid-cols-6
@@ -94,8 +94,8 @@ export default function PageSelector({
 
                                         ${
                                         selected
-                                            ? "border-indigo-500 bg-indigo-600 text-white"
-                                            : "border-border hover:border-indigo-400"
+                                            ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)]"
+                                            : "border-[var(--outline)] hover:border-[var(--primary)]"
                                     }
                                     `}
                                 >

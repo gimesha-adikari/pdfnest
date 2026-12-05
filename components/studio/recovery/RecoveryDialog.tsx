@@ -48,7 +48,7 @@ export default function RecoveryDialog({
 
                         <button
                             onClick={onResume}
-                            className="rounded-[var(--radius-press)] bg-[var(--primary-container)] px-5 py-2 font-semibold text-[var(--accent-foreground)]"
+                            className="rounded-[var(--radius-press)] bg-[var(--primary)] px-5 py-2 font-semibold text-[var(--on-primary)]"
                         >
                             Resume
                         </button>

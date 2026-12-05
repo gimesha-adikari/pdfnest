@@ -23,7 +23,7 @@ export default function ThemeToggle() {
             aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
             onClick={() => setTheme(isDark ? "light" : "dark")}
             className="
-        flex h-9 w-9 shrink-0 items-center justify-center
+ flex h-9 w-9 shrink-0 items-center justify-center
         rounded-[var(--radius-press)] border border-[var(--outline)]
         bg-[var(--surface)] text-[var(--foreground)]
         transition-colors duration-[var(--duration-stamp)] hover:border-[var(--ink)]

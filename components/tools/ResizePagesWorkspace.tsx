@@ -247,7 +247,7 @@ export default function ResizePagesWorkspace() {
 
                         <section aria-labelledby="rs-preview-title">
                             <h3 id="rs-preview-title" className="mb-2 text-sm font-medium">Preview (page {firstTarget})</h3>
-                            <div className="overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-neutral-200 p-2">
+                            <div className="overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-2">
                                 {problem ? (
                                     <p className="p-6 text-sm text-[var(--muted)]">Fix the problem on the left to see the preview.</p>
                                 ) : (

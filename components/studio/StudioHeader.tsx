@@ -83,7 +83,7 @@ export default function StudioHeader({
             <div className="w-full px-3 sm:px-4 lg:px-6">
                 <div className="flex h-16 items-center justify-between gap-3">
                     <Link href="/" className="flex items-center gap-2 rounded-[var(--radius-press)] p-1">
-                        <div className="relative h-10 w-10 overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] ">
+                        <div className="relative h-10 w-10 overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] ">
                             <Image
                                 src="/platen-logo.svg"
                                 alt="Platen"
@@ -181,7 +181,7 @@ export default function StudioHeader({
                         {isLoggedIn && user?.role === "admin" && (
                             <Link
                                 href="/admin"
-                                className="hidden md:inline-flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] px-3 py-1.5 text-xs font-bold text-[var(--foreground)] hover:bg-[var(--container)] transition"
+                                className="hidden md:inline-flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-3 py-1.5 text-xs font-bold text-[var(--foreground)] hover:bg-[var(--container)] transition"
                             >
                                 <ShieldAlert size={12} />
                                 Admin
@@ -209,7 +209,7 @@ export default function StudioHeader({
                                 {isGuest && (
                                     <Link
                                         href={`/register?callbackUrl=${encodeURIComponent(pathname)}`}
-                                        className="rounded-[var(--radius-press)] bg-[var(--primary-container)] px-3 py-2 text-xs font-bold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)] transition"
+                                        className="rounded-[var(--radius-press)] bg-[var(--primary)] px-3 py-2 text-xs font-bold text-[var(--on-primary)] transition"
                                     >
                                         Create Account
                                     </Link>

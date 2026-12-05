@@ -415,7 +415,7 @@ export default function OcrTextV2Workspace() {
             />
 
             <div className="mx-auto mt-10 max-w-5xl space-y-6">
-                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5  sm:p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5 sm:p-8">
                     <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                         <div className="min-w-0">
                             <div className="flex items-center gap-3">

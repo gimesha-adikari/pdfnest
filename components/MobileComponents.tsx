@@ -28,7 +28,7 @@ export function MobileLink({
             href={href}
             onClick={close}
             className="
-        flex items-center gap-3 rounded-[var(--radius-press)] px-3 py-2
+ flex items-center gap-3 rounded-[var(--radius-press)] px-3 py-2
         text-[13px] font-semibold text-[var(--foreground)]
         transition-colors duration-[var(--duration-stamp)]
         hover:bg-[var(--container)]
@@ -68,7 +68,7 @@ export function ToolGroup({
                         href={tool.href}
                         onClick={close}
                         className="
-              block rounded-[var(--radius-press)] px-2.5 py-1.5 text-[13px] font-normal
+ block rounded-[var(--radius-press)] px-2.5 py-1.5 text-[13px] font-normal
               text-[var(--foreground)]
               transition-colors duration-[var(--duration-stamp)]
               hover:bg-[var(--container)]
@@ -79,7 +79,7 @@ export function ToolGroup({
 
                             {tool.isNew && (
                                 <span className="
-                  rounded-[var(--radius-press)] bg-[var(--primary)]
+ rounded-[var(--radius-press)] bg-[var(--primary)]
                   px-1.5 py-0.5 font-mono text-[11px]
                   font-medium uppercase tracking-wider text-[var(--on-primary)]
                 ">

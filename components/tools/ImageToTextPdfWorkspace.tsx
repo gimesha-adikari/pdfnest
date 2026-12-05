@@ -709,7 +709,7 @@ export default function ImageToTextPdfWorkspace() {
                 description="Convert one or more scanned images into a searchable PDF while preserving the original layout, colors, logos, and design."
             />
 
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <div className="lg:col-span-5 space-y-6">
                         <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4 space-y-3">
@@ -931,7 +931,7 @@ export default function ImageToTextPdfWorkspace() {
 
                         <div className="w-full space-y-4">
                             {isUploadingR2 ? (
-                                <div className="w-full p-6 bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)]  transition-all">
+                                <div className="w-full p-6 bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] transition-all">
                                     <div className="flex items-center justify-between mb-3">
                                         <div className="flex items-center space-x-2">
                                             <Loader2 className="w-4 h-4 text-[var(--primary)] animate-spin motion-reduce:animate-none" />
@@ -948,7 +948,7 @@ export default function ImageToTextPdfWorkspace() {
                                         </span>
                                     </div>
 
-                                    <div className="w-full bg-[color:var(--border)]/40 h-2.5 rounded-full overflow-hidden mb-4">
+                                    <div className="w-full bg-[var(--container)] h-2.5 rounded-full overflow-hidden mb-4">
                                         <div
                                             className="h-full bg-[var(--primary)] transition-all duration-300 ease-out"
                                             style={{
@@ -1050,9 +1050,9 @@ export default function ImageToTextPdfWorkspace() {
                                 {images.map((img, index) => (
                                     <div
                                         key={img.id}
-                                        className="relative group rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2 flex flex-col justify-between overflow-hidden  transition hover:border-[color:var(--muted)]"
+                                        className="relative group rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2 flex flex-col justify-between overflow-hidden transition hover:border-[color:var(--muted)]"
                                     >
-                                        <div className="aspect-[3/4] relative w-full rounded-[var(--radius-press)] bg-[color:var(--border)]/30 overflow-hidden flex items-center justify-center">
+                                        <div className="aspect-[3/4] relative w-full rounded-[var(--radius-press)] bg-[var(--container)] overflow-hidden flex items-center justify-center">
                                             <img
                                                 src={img.previewUrl}
                                                 alt={`Selected image ${index + 1}`}

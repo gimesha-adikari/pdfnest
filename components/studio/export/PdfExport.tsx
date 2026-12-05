@@ -71,7 +71,7 @@ export default function PdfExport({ file, onExportedFile }: StudioExportProps) {
                 type="button"
                 onClick={handleExport}
                 disabled={isProcessing}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
             >
                 <Download size={16} />
                 {isProcessing ? "Exporting..." : "Export PDF"}

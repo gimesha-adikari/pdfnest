@@ -119,7 +119,7 @@ export default function ReorderPagesWorkspace() {
                 description="Drag, drop, and shuffle pages visually to reorder your document structures flawlessly."
             />
 
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 {isLoadingElements ? (
                     <div className="flex flex-col items-center justify-center py-20 text-[var(--muted)]">
                         <Loader2 className="animate-spin motion-reduce:animate-none mb-3 text-[var(--primary)]" size={32} />

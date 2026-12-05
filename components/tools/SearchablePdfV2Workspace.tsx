@@ -581,7 +581,7 @@ export default function SearchablePdfV2Workspace() {
         <>
             <PdfToolHero title="Build a searchable PDF" description="Turn scanned page images (JPG, PNG or WebP) into one searchable PDF. You choose the page order." />
             <div className="mx-auto mt-10 max-w-5xl space-y-6 px-4 pb-10">
-                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5  sm:p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5 sm:p-8">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div>
                             <div className="flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-press)] bg-[var(--container)] text-[var(--foreground)]"><ImagePlus size={22} /></div><div><h1 className="font-display text-[22px] leading-7 tracking-[-0.25px] font-medium text-[var(--foreground)]">Build a searchable PDF</h1><p className="mt-1 text-xs text-[var(--muted)]">Add images, arrange them in reading order, then start the server job.</p></div></div>

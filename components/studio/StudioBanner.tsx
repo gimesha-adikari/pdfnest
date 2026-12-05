@@ -26,7 +26,7 @@ export default function StudioBanner({
         <div className="mb-4 flex flex-col gap-4 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] p-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
                 <div className="flex items-center gap-2">
-                    <div className="rounded-[var(--radius-press)] bg-[var(--accent-subtle)] p-2 text-[var(--foreground)]">
+                    <div className="rounded-[var(--radius-press)] bg-[var(--container)] p-2 text-[var(--foreground)]">
                         <FileText size={20} />
                     </div>
 

@@ -347,7 +347,7 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
                                 <button
                                     type="button"
                                     onClick={addTextBox}
-                                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-3 py-2 text-xs font-semibold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)]"
+                                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-press)] bg-[var(--primary)] px-3 py-2 text-xs font-semibold text-[var(--on-primary)] transition "
                                 >
                                     <Plus size={12} /> Add Box
                                 </button>
@@ -369,7 +369,7 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
                                         value={activeElement.text}
                                         onChange={(e) => updateActiveElement({ text: e.target.value })}
                                         className="min-h-27.5 w-full rounded-[var(--radius-press)] border border-[var(--outline)]
-                                        bg-background px-4 py-3 text-sm font-medium text-[var(--foreground)] outline-none transition focus:border-[var(--ink)]"
+ bg-background px-4 py-3 text-sm font-medium text-[var(--foreground)] outline-none transition focus:border-[var(--ink)]"
                                     />
                                 </div>
 
@@ -387,7 +387,7 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
                                                 updateActiveElement({ fontSize: parseInt(e.target.value, 10) || 24 })
                                             }
                                             className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background
-                                            px-4 py-2 text-sm font-medium text-[var(--foreground)] outline-none
+ px-4 py-2 text-sm font-medium text-[var(--foreground)] outline-none
                                             transition focus:border-[var(--ink)]"
                                         />
                                     </div>
@@ -403,7 +403,7 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
                                                 onChange={(e) =>
                                                     updateActiveElement({ color: e.target.value })}
                                                 className="h-9 w-9 rounded-[var(--radius-press)] cursor-pointer bg-transparent
-                                                border-0 p-0"
+ border-0 p-0"
                                             />
                                             <span className="text-sm font-mono text-muted">
                                                 {activeElement.color.toUpperCase()}
@@ -420,7 +420,7 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
                                         type="button"
                                         onClick={deleteActiveElement}
                                         className="inline-flex items-center gap-1.5 rounded-[var(--radius-press)] bg-[var(--error-subtle)]
-                                        px-3 py-1.5 text-xs font-semibold text-[var(--error)] transition
+ px-3 py-1.5 text-xs font-semibold text-[var(--error)] transition
                                         hover:bg-[var(--error-subtle)] hover:text-[var(--error)]"
                                     >
                                         <Trash2 size={14} /> Remove Box
@@ -429,7 +429,7 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
                             </div>
                         ) : (
                             <div className="flex flex-col items-center justify-center rounded-[var(--radius-press)] border-2
-                            border-dashed border-[var(--outline)] py-6 text-center text-muted">
+ border-dashed border-[var(--outline)] py-6 text-center text-muted">
                                 <MousePointerSquareDashed size={24} className="mb-2 opacity-50" />
                                 <p className="text-sm font-medium">No box selected</p>
                                 <p className="mt-1 text-xs opacity-70">Click a box on the canvas or add a new one.</p>
@@ -444,7 +444,7 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
 
                         {success && (
                             <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)]
-                            bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+ bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
                                 <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[var(--success)]" />
                                 <div className="text-xs">
                                     <p className="font-semibold">Text successfully applied!</p>
@@ -460,8 +460,8 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
                             onClick={handleTextProcessing}
                             disabled={isProcessing || isRenderingCanvas || elements.length === 0}
                             className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)]
-                            bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition
-                            hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+ bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition
+                             disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {isProcessing || isRenderingCanvas ? (
                                 <Loader2 size={16} className="animate-spin" />
@@ -476,9 +476,9 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
 
             <div className="flex min-h-0 flex-col lg:col-span-7">
                 <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)]
-                bg-(--background)/30 p-4">
+ bg-(--background)/30 p-4">
                     <div className="mb-4 flex items-center justify-between border-b border-[var(--outline)] pb-3 text-sm
-                    font-bold text-[var(--foreground)]">
+ font-bold text-[var(--foreground)]">
                         <span className="flex items-center gap-2">
                             <Type size={16} className="text-[var(--foreground)]" />
                             Interactive Canvas
@@ -511,12 +511,12 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
 
                     <div
                         className="relative flex min-h-105 w-full items-start justify-start overflow-auto
-                        rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-4 "
+ rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-4 "
                         onClick={() => setActiveId(null)}
                     >
                         {isRenderingCanvas && (
                             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center
-                            rounded-[var(--radius-press)] bg-(--background)/40 text-xs font-medium text-muted ">
+ rounded-[var(--radius-press)] bg-(--background)/40 text-xs font-medium text-muted ">
                                 <Loader2 className="mb-2 animate-spin text-[var(--foreground)]" size={24} />
                                 Rendering Document Matrix...
                             </div>
@@ -525,7 +525,7 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
                         <div
                             ref={containerRef}
                             className="relative inline-block rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--page-paper)]
-                            "
+ "
                             onClick={(e) => e.stopPropagation()}
                         >
                             <canvas ref={canvasRef} className="block select-none pointer-events-none" />
@@ -557,9 +557,9 @@ export default function AddTextTool({ baseFile, onTextApplied }: AddTextToolProp
                                         }}
                                         className={`cursor-move transition-shadow ${
                                             isActive
-                                                ? "z-20 rounded-[var(--radius-press)] bg-[var(--accent-subtle)] ring-2 " +
+                                                ? "z-20 rounded-[var(--radius-press)] bg-[var(--container)] ring-2 " +
                                                 "ring-[var(--page-overlay)]"
-                                                : "z-10 hover:ring-1 hover:ring-border"
+                                                : "z-10 hover:ring-1 hover:ring-[var(--outline)]"
                                         }`}
                                     >
                                         <textarea

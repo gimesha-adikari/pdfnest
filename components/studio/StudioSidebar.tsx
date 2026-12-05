@@ -96,7 +96,7 @@ export default function StudioSidebar({
                             : "justify-center"
                     }`}
                 >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-press)] bg-[var(--accent-subtle)] text-[var(--foreground)]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-press)] bg-[var(--container)] text-[var(--foreground)]">
                         <Upload size={16} />
                     </div>
 

@@ -818,7 +818,7 @@ export default function HighlightPdfWorkspace() {
                 description="Select text-like regions, choose Smart / Manual / OCR, and bake the highlight into the PDF."
             />
 
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
                     <div className="lg:col-span-5 space-y-6">
                         <PdfFileInfo
@@ -1074,7 +1074,7 @@ export default function HighlightPdfWorkspace() {
 
                     <div className="lg:col-span-7 flex flex-col bg-[var(--background)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 relative w-full">
                         {isRenderingCanvas && (
-                            <div className="absolute inset-0 bg-[var(--background)]  rounded-[var(--radius-press)] z-20 flex flex-col items-center justify-center text-xs font-medium text-[var(--muted)]">
+                            <div className="absolute inset-0 bg-[var(--background)] rounded-[var(--radius-press)] z-20 flex flex-col items-center justify-center text-xs font-medium text-[var(--muted)]">
                                 <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)] mb-2" size={24} />
                                 Synchronizing view matrix framework...
                             </div>
@@ -1127,7 +1127,7 @@ export default function HighlightPdfWorkspace() {
 
                             <div
                                 ref={containerRef}
-                                className="relative  rounded border border-[var(--outline)] bg-[var(--page-paper)] max-w-full h-auto cursor-crosshair select-none touch-none overflow-hidden"
+                                className="relative rounded border border-[var(--outline)] bg-[var(--page-paper)] max-w-full h-auto cursor-crosshair select-none touch-none overflow-hidden"
                                 onPointerDown={handleContainerPointerDown}
                                 onPointerMove={handleContainerPointerMove}
                                 onPointerUp={handleContainerPointerUp}

@@ -241,7 +241,7 @@ export function HeaderView({
                             <div
                                 style={forceHide ? {display: "none"} : undefined}
                                 className="
-                                    invisible absolute left-1/2 top-full z-50 w-[820px] -translate-x-1/2 pt-2 opacity-0
+ invisible absolute left-1/2 top-full z-50 w-[820px] -translate-x-1/2 pt-2 opacity-0
                                     transition-opacity duration-[var(--duration-sheet)]
                                     group-hover/menu:visible group-hover/menu:opacity-100
                                     group-focus-within/menu:visible group-focus-within/menu:opacity-100

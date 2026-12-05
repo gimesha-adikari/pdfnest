@@ -43,7 +43,7 @@ export const StudioV2Entry: React.FC<StudioV2EntryProps> = ({
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex items-center justify-center p-6">
       <section className="w-full max-w-xl rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-6 sm:p-9 ">
         <div className="mb-7 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] text-[var(--foreground)]">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] text-[var(--foreground)]">
             <FileUp className="h-6 w-6" />
           </div>
           <p className="text-[11px] font-semibold tracking-[0.22em] text-[var(--foreground)]">PLATEN</p>
@@ -60,7 +60,7 @@ export const StudioV2Entry: React.FC<StudioV2EntryProps> = ({
         </div>
 
         {isCreating ? (
-          <div className="flex min-h-52 flex-col items-center justify-center rounded-[var(--radius-press)] border border-dashed border-[var(--outline)] bg-[var(--accent-subtle)] text-center">
+          <div className="flex min-h-52 flex-col items-center justify-center rounded-[var(--radius-press)] border border-dashed border-[var(--outline)] bg-[var(--container)] text-center">
             <Loader2 className="h-7 w-7 animate-spin text-[var(--foreground)]" />
             <p className="mt-3 text-sm font-medium text-[var(--foreground)]">Preparing Studio document…</p>
             <p className="mt-1 text-xs text-[var(--muted)]">Validating the PDF and building Version 0.</p>

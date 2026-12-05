@@ -185,7 +185,7 @@ export default function WatermarkPdfWorkspace() {
                 description="Embed personalized secure text stamps or custom graphic image signatures into high-fidelity PDF layouts seamlessly."
             />
 
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
                     <div className="lg:col-span-5 space-y-6">
                         <PdfFileInfo file={file} onClear={() => {
@@ -330,7 +330,7 @@ export default function WatermarkPdfWorkspace() {
 
                     <div className="lg:col-span-7 flex flex-col justify-between bg-[var(--background)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 relative min-h-[500px]">
                         {preview.isLoading && (
-                            <div className="absolute inset-0 bg-[var(--background)]  rounded-[var(--radius-press)] z-20 flex flex-col items-center justify-center text-xs font-medium text-[var(--muted)]">
+                            <div className="absolute inset-0 bg-[var(--background)] rounded-[var(--radius-press)] z-20 flex flex-col items-center justify-center text-xs font-medium text-[var(--muted)]">
                                 <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)] mb-2" size={24} />
                                 Rasterizing layout vectors...
                             </div>
@@ -352,7 +352,7 @@ export default function WatermarkPdfWorkspace() {
                         </div>
 
                         <div className="flex-1 w-full flex items-center justify-center bg-[var(--container)] rounded-[var(--radius-press)] border border-[var(--outline)] relative overflow-hidden p-4 select-none min-h-[380px]">
-                            <div className="relative  rounded border border-[var(--outline)] bg-[var(--page-paper)] max-w-full">
+                            <div className="relative rounded border border-[var(--outline)] bg-[var(--page-paper)] max-w-full">
                                 {preview.src ? (
                                     <img src={preview.src} alt={`Page ${currentPage}`} className="max-w-full h-auto block rounded" />
                                 ) : (

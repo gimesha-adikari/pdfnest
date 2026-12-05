@@ -213,7 +213,7 @@ export default function DuplicatePagesWorkspace() {
                 description="Clone specific pages or custom range layouts multiple times within your document sequence instantly."
             />
 
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
 
                     {/* Controls Sidebar */}
@@ -316,7 +316,7 @@ export default function DuplicatePagesWorkspace() {
                     {/* Simulator Preview Area */}
                     <div className="lg:col-span-7 flex flex-col bg-[var(--background)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 relative w-full">
                         {preview.isLoading && (
-                            <div className="absolute inset-0 bg-[var(--background)]  rounded-[var(--radius-press)] z-20 flex flex-col items-center justify-center text-xs font-medium text-[var(--muted)]">
+                            <div className="absolute inset-0 bg-[var(--background)] rounded-[var(--radius-press)] z-20 flex flex-col items-center justify-center text-xs font-medium text-[var(--muted)]">
                                 <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)] mb-2" size={24} />
                                 Rendering Document Preview Matrix...
                             </div>
@@ -334,7 +334,7 @@ export default function DuplicatePagesWorkspace() {
                         </div>
 
                         <div className="w-full flex flex-col items-center justify-center bg-[var(--container)] rounded-[var(--radius-press)] border border-[var(--outline)] p-4 relative overflow-hidden min-h-[420px] group">
-                            <div className="relative  rounded border border-[var(--outline)]/20 bg-[var(--page-paper)] max-w-full h-auto">
+                            <div className="relative rounded border border-[var(--outline)]/20 bg-[var(--page-paper)] max-w-full h-auto">
                                 {preview.src ? (
                                     <img src={preview.src} alt={`Page ${currentPage}`} className="max-w-full h-auto block rounded" />
                                 ) : (
@@ -348,7 +348,7 @@ export default function DuplicatePagesWorkspace() {
                             <button
                                 type="button"
                                 onClick={() => setPageSelection(String(currentPage))}
-                                className="absolute bottom-4 bg-[var(--foreground)] text-[var(--background)] font-medium text-xs px-3 py-1.5 rounded-[var(--radius-press)]  opacity-0 group-hover:opacity-100  hover:bg-[var(--container)] transition duration-200"
+                                className="absolute bottom-4 bg-[var(--foreground)] text-[var(--background)] font-medium text-xs px-3 py-1.5 rounded-[var(--radius-press)] opacity-0 group-hover:opacity-100  hover:bg-[var(--container)] transition duration-200"
                             >
                                 Duplicate This Page ({currentPage})
                             </button>

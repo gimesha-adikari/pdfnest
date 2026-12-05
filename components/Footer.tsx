@@ -20,7 +20,7 @@ export function FooterView({ billingMode }: { billingMode?: "free" | "normal" | 
     return (
         <footer
             className="
-                relative
+ relative
                 z-10
                 mt-auto
                 border-t

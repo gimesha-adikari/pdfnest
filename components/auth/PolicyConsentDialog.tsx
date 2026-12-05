@@ -68,7 +68,7 @@ export default function PolicyConsentDialog({
                             type="checkbox"
                             checked={checked}
                             onChange={(e) => setChecked(e.target.checked)}
-                            className="mt-1 h-4 w-4 rounded border-[var(--outline)] accent-indigo-500"
+                            className="mt-1 h-4 w-4 rounded border-[var(--outline)] accent-[var(--primary)]"
                         />
                         <span className="text-sm leading-6 text-[var(--muted)]">
                             I agree to the{" "}

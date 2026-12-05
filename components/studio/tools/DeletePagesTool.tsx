@@ -137,14 +137,14 @@ function PageCard({
             <div
                 className={[
                     "absolute bottom-0 w-full py-1 text-center text-[11px] font-bold ",
-                    selected ? "bg-[var(--primary-container)] text-[var(--accent-foreground)]" : "bg-[var(--page-overlay-ink)] text-[var(--page-paper)]",
+                    selected ? "bg-[var(--primary)] text-[var(--on-primary)]" : "bg-[var(--page-overlay-ink)] text-[var(--page-paper)]",
                 ].join(" ")}
             >
                 {selected ? `Delete Pg ${pageNum}` : `Pg ${pageNum}`}
             </div>
 
             {selected && (
-                <div className="absolute right-2 top-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] p-1 text-[var(--accent-foreground)] ">
+                <div className="absolute right-2 top-2 rounded-[var(--radius-press)] bg-[var(--primary)] p-1 text-[var(--on-primary)] ">
                     <Trash2 size={14} />
                 </div>
             )}
@@ -451,7 +451,7 @@ export default function DeletePagesTool({ baseFile, onDeletedFile }: DeletePages
                         type="button"
                         onClick={handleDeleteProcessing}
                         disabled={pagesToDelete.size === 0 || isProcessing}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isProcessing ? (
                             <>

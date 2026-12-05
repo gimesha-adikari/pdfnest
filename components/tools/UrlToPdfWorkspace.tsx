@@ -214,7 +214,7 @@ export default function UrlToPdfWorkspace() {
             <div className="mx-auto max-w-7xl px-4 py-8 w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div className="lg:col-span-5 space-y-6">
-                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-5">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-5">
                             <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">1. Webpage Address Link</h2>
                             <div className="space-y-2">
                                 <label className="text-xs font-medium text-[var(--muted)]">Target Web URL</label>
@@ -234,7 +234,7 @@ export default function UrlToPdfWorkspace() {
                         </div>
 
                         {url && url.startsWith("http") && (
-                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
                                 <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                                     <Sliders size={14} />
                                     <span>2. Format Printing Boundaries</span>
@@ -289,7 +289,7 @@ export default function UrlToPdfWorkspace() {
                         )}
                     </div>
 
-                    <div className="lg:col-span-7 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-4 w-full">
+                    <div className="lg:col-span-7 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4 w-full">
                         <h2 className="text-sm font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                             <Eye size={16} />
                             <span>3. Real-Time Document Layout</span>
@@ -297,7 +297,7 @@ export default function UrlToPdfWorkspace() {
 
                         <div className="relative w-full aspect-[3/4] rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] overflow-hidden flex items-center justify-center p-4">
                             {taskId || taskStatus ? (
-                                <div className="absolute inset-0 bg-[var(--surface)]  z-10 flex flex-col items-center justify-center p-6">
+                                <div className="absolute inset-0 bg-[var(--surface)] z-10 flex flex-col items-center justify-center p-6">
                                     <PdfProgressTracker
                                         taskId={taskId}
                                         status={taskStatus || undefined}
@@ -315,19 +315,19 @@ export default function UrlToPdfWorkspace() {
                                     />
                                 </div>
                             ) : isPreviewLoading ? (
-                                <div className="absolute inset-0 bg-[var(--surface)]  z-10 flex flex-col items-center justify-center gap-3">
+                                <div className="absolute inset-0 bg-[var(--surface)] z-10 flex flex-col items-center justify-center gap-3">
                                     <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)]" size={32} />
                                     <p className="text-xs font-semibold text-[var(--muted)] text-center max-w-xs px-4">Contacting remote address clusters...</p>
                                 </div>
                             ) : null}
 
                             {previewUrl ? (
-                                <div className="w-full h-full flex items-center justify-center overflow-auto  bg-[var(--container)] rounded-[var(--radius-press)] p-2">
-                                    <img src={previewUrl} alt="Webpage Document Capture Preview" className="max-w-full max-h-full object-contain rounded-[var(--radius-press)] border border-[var(--outline)]/50  transition-transform duration-200" />
+                                <div className="w-full h-full flex items-center justify-center overflow-auto bg-[var(--container)] rounded-[var(--radius-press)] p-2">
+                                    <img src={previewUrl} alt="Webpage Document Capture Preview" className="max-w-full max-h-full object-contain rounded-[var(--radius-press)] border border-[var(--outline)]/50 transition-transform duration-200" />
                                 </div>
                             ) : (
                                 <div className="text-center p-8 space-y-2">
-                                    <Globe size={40} className="mx-auto text-[color:var(--border)] stroke-[1.5]" />
+                                    <Globe size={40} className="mx-auto text-[var(--muted)] stroke-[1.5]" />
                                     <p className="text-xs font-medium text-[var(--muted)] max-w-xs mx-auto"> Staging workspace inactive. Input a valid link on the left to compile preview vectors. </p>
                                 </div>
                             )}

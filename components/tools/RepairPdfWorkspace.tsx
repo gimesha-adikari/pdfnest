@@ -65,7 +65,7 @@ export default function RepairPdfWorkspace() {
                 icon={<Wrench size={32} className="text-[var(--foreground)]" />}
             />
 
-            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 md:p-8  space-y-6">
+            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 md:p-8 space-y-6">
                 <PdfFileInfo
                     file={file}
                     onClear={() => {

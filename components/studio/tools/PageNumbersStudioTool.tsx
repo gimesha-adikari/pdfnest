@@ -271,7 +271,7 @@ export default function PageNumbersStudioTool({
                                     value={fontSize}
                                     onChange={(e) => setFontSize(Number(e.target.value))}
                                     className="mt-2 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-transparent px-4
-                                    py-3 text-sm text-[var(--foreground)] outline-none focus:border-[var(--info)]"
+ py-3 text-sm text-[var(--foreground)] outline-none focus:border-[var(--info)]"
                                 />
                             </div>
                             <div>
@@ -280,7 +280,7 @@ export default function PageNumbersStudioTool({
                                     value={position}
                                     onChange={(e) => setPosition(e.target.value)}
                                     className="mt-2 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-3 text-sm
-                                    text-[var(--foreground)] outline-none focus:border-[var(--info)]"
+ text-[var(--foreground)] outline-none focus:border-[var(--info)]"
                                 >
                                     <option value="bc">Bottom Center (Standard)</option>
                                     <option value="bl">Bottom Left</option>
@@ -336,15 +336,15 @@ export default function PageNumbersStudioTool({
 
             <div className="flex min-h-0 flex-col lg:col-span-7">
                 <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-press)] border
-                border-[var(--outline)] bg-(--background)/30 p-4">
+ border-[var(--outline)] bg-(--background)/30 p-4">
                     <div className="mb-4 flex items-center justify-between border-b border-[var(--outline)] pb-3 text-sm font-bold
-                     text-[var(--foreground)]">
+ text-[var(--foreground)]">
                         <span className="flex items-center gap-2">
                             <FileText size={16} className="text-[var(--info)]" />
                             Page Number Preview
                         </span>
                         <div className="flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-2 py-0.5
-                        font-mono text-xs text-muted select-none">
+ font-mono text-xs text-muted select-none">
                             <span>
                                 Page {previewPageNumber} of {totalPages}
                             </span>
@@ -353,16 +353,16 @@ export default function PageNumbersStudioTool({
 
                     {(isRenderingCanvas || !pdfDocument) && (
                         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-[var(--radius-press)]
-                        bg-(--background)/40 text-xs font-medium text-muted ">
+ bg-(--background)/40 text-xs font-medium text-muted ">
                             <Loader2 className="mb-2 animate-spin text-[var(--info)]" size={24} />
                             Rendering preview...
                         </div>
                     )}
 
                     <div className="flex flex-1 items-center justify-center overflow-hidden rounded-[var(--radius-press)] border
-                    border-[var(--outline)] bg-[var(--container)] p-4 ">
+ border-[var(--outline)] bg-[var(--container)] p-4 ">
                         <div className="relative max-h-full max-w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--page-paper)]
-                        ">
+ ">
                             <canvas ref={canvasRef} className="block max-h-[52vh] max-w-full rounded-[var(--radius-press)] object-contain" />
 
                             <div

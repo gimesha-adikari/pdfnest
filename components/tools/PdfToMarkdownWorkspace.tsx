@@ -203,7 +203,7 @@ export default function PdfToMarkdownWorkspace() {
     return (
         <div className="w-full max-w-3xl mx-auto px-4 py-8 md:py-12 space-y-8 min-h-[520px] flex flex-col justify-center">
             {/* 1. Selected Document Card Panel */}
-            <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-5 md:p-6  relative overflow-hidden transition-all">
+            <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-5 md:p-6 relative overflow-hidden transition-all">
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-[var(--outline)]/60">
                     <div className="flex items-center gap-2">
                         <span className="flex h-2 w-2 rounded-full bg-[var(--success)] motion-safe:animate-pulse" />
@@ -221,7 +221,7 @@ export default function PdfToMarkdownWorkspace() {
 
             {/* 2. Conversion Visual Transformation Node */}
             {!isPolling && (
-                <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6  relative">
+                <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 relative">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         {/* Source Format */}
                         <div className="flex items-center gap-4 w-full md:w-auto">
@@ -425,7 +425,7 @@ export default function PdfToMarkdownWorkspace() {
 
             {/* 4. Dedicated Processing State Panel */}
             {isPolling && (
-                <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 md:p-8 space-y-6  relative overflow-hidden">
+                <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 md:p-8 space-y-6 relative overflow-hidden">
                     <div className="flex flex-col items-center justify-center text-center space-y-3">
                         <div className="relative flex items-center justify-center w-16 h-16 rounded-[var(--radius-press)] bg-[var(--container)] border border-[var(--primary)]">
                             <FileText size={28} className="text-[var(--primary)] motion-safe:animate-pulse" />

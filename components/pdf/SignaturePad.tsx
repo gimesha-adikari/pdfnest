@@ -391,7 +391,7 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                             <button
                                 type="button"
                                 onClick={clearUploadedImage}
-                                className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-[var(--radius-press)] bg-[var(--primary)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--on-primary)]  transition hover:opacity-90"
+                                className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-[var(--radius-press)] bg-[var(--primary)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--on-primary)] transition hover:opacity-90"
                             >
                                 <X size={12} />
                                 Remove

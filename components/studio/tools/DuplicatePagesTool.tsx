@@ -222,7 +222,7 @@ export default function DuplicatePagesTool({
                             <button
                                 type="button"
                                 onClick={() => applyPreset("current")}
-                                className="flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] px-2.5 py-1 text-[11px] font-bold text-[var(--foreground)] transition hover:bg-[var(--container)]"
+                                className="flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2.5 py-1 text-[11px] font-bold text-[var(--foreground)] transition hover:bg-[var(--container)]"
                             >
                                 <Sparkles size={10}/>
                                 Current Page ({currentPageNumber})
@@ -240,7 +240,7 @@ export default function DuplicatePagesTool({
                                 onClick={() => applyPreset("even")}
                                 disabled={totalPages === 0}
                                 className="
-                                rounded-[var(--radius-press)]
+ rounded-[var(--radius-press)]
                                 border
                                 border-[var(--outline)]
                                 px-2.5 py-1
@@ -259,7 +259,7 @@ export default function DuplicatePagesTool({
                                 onClick={() => applyPreset("odd")}
                                 disabled={totalPages === 0}
                                 className="
-                                rounded-[var(--radius-press)]
+ rounded-[var(--radius-press)]
                                 border
                                 border-[var(--outline)]
                                 px-2.5
@@ -349,7 +349,7 @@ export default function DuplicatePagesTool({
                         type="button"
                         onClick={handleDuplicateProcessing}
                         disabled={isProcessing || !!validationError}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isProcessing ? <Layers3 size={16} className="animate-spin"/> : <CopyPlus size={16}/>}
                         Duplicate pages into current document

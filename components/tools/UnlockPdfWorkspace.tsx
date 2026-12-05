@@ -99,7 +99,7 @@ export default function UnlockPdfWorkspace() {
                 title="Unlock PDF"
                 description="Strip protection limits, passwords, and security encryption blocks instantly from your documents using our specialized binary processing engine."
             />
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="mt-4 space-y-6">
                     <PdfFileInfo
                         file={file}

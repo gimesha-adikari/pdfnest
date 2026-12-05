@@ -726,7 +726,7 @@ export default function AdminPage() {
                                         onClick={() => handleSaveSubscription(selectedUserDetail.user.ID, selectedUserDetail.user.Email)}
                                         disabled={isSavingSubscription}
                                         aria-busy={isSavingSubscription}
-                                        className="w-full py-2.5 bg-[var(--primary)] text-[var(--on-primary)] font-semibold rounded-[var(--radius-press)] transition flex items-center justify-center gap-2  text-xs"
+                                        className="w-full py-2.5 bg-[var(--primary)] text-[var(--on-primary)] font-semibold rounded-[var(--radius-press)] transition flex items-center justify-center gap-2 text-xs"
                                     >
                                         {isSavingSubscription ? <Loader2 size={14} className="animate-spin"/> : <Save size={14}/>}
                                         {isSavingSubscription ? "Saving Subscription Modifications…" : "Save Subscription Modifications"}

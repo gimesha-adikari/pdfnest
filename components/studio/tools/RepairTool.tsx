@@ -89,7 +89,7 @@ export default function RepairTool({
 
                 <div
                     className="flex items-start justify-between gap-3 rounded-[var(--radius-press)] border border-[var(--outline)]
-                     bg-(--background)/40 p-4">
+ bg-(--background)/40 p-4">
                     <div>
                         <p className="text-sm font-semibold text-[var(--foreground)]">Current document</p>
                         <p className="mt-1 max-w-55 truncate text-xs text-muted">
@@ -120,7 +120,7 @@ export default function RepairTool({
                 {success && (
                     <div
                         className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)]
-                        bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+ bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
                         <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={18}/>
                         <div>
                             <p className="text-sm font-semibold">Document repair complete!</p>
@@ -135,8 +135,8 @@ export default function RepairTool({
                     type="button"
                     onClick={handleProcess}
                     disabled={isProcessing}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4
-                    py-3 text-sm font-bold text-[var(--foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4
+ py-3 text-sm font-bold text-[var(--foreground)] transition  disabled:cursor-not-allowed
                     disabled:opacity-50"
                 >
                     {isProcessing ? (

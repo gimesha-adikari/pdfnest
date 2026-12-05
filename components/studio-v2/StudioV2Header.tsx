@@ -628,7 +628,7 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
               type="button"
               onClick={() => void submitRedaction()}
               disabled={isMaterializing || submissionGuard.isPending("materialize:redact")}
-              className="rounded-[var(--radius-press)] bg-[var(--accent-hover)] px-2.5 py-1.5 text-xs font-medium text-[var(--accent-foreground)] hover:bg-[var(--primary-container)] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-[var(--radius-press)] bg-[var(--primary)] px-2.5 py-1.5 text-xs font-medium text-[var(--on-primary)] hover:bg-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-50"
               aria-label="Apply permanent redaction"
             >
               Apply Redaction
@@ -744,7 +744,7 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
           <p className="mb-3 text-[11px] leading-4 text-[var(--muted)]">Placement is derived from authoritative PDF page dimensions. This follows V1&apos;s global-page behavior.</p>
           <div className="mb-3 flex gap-1">
             {(["text", "image"] as const).map((kind) => (
-              <button key={kind} type="button" onClick={() => { setWatermarkKind(kind); setWatermarkError(null); }} className={`studio-v2-focus flex-1 rounded-[var(--radius-press)] border px-2 py-1.5 text-xs ${watermarkKind === kind ? "border-[var(--ink)] bg-[var(--primary-container)] text-[var(--accent-foreground)]" : "border-[var(--outline)] text-[var(--muted)]"}`} aria-label={`${kind === "text" ? "Text" : "Image"} watermark`}>
+              <button key={kind} type="button" onClick={() => { setWatermarkKind(kind); setWatermarkError(null); }} className={`studio-v2-focus flex-1 rounded-[var(--radius-press)] border px-2 py-1.5 text-xs ${watermarkKind === kind ? "border-[var(--ink)] bg-[var(--primary)] text-[var(--on-primary)]" : "border-[var(--outline)] text-[var(--muted)]"}`} aria-label={`${kind === "text" ? "Text" : "Image"} watermark`}>
                 {kind === "text" ? "Text" : "Image"}
               </button>
             ))}

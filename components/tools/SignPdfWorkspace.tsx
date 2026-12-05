@@ -257,7 +257,7 @@ export default function SignPdfWorkspace() {
             <PdfToolHero title="e-Sign PDF Document" description="Place your signature on any page." icon={<PenTool size={32} className="text-[var(--primary)]" />} />
 
             <div className="mt-12 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
-                <div className="lg:col-span-5 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  space-y-6">
+                <div className="lg:col-span-5 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-6">
                     <h2 className="text-sm font-medium uppercase tracking-wider text-[var(--muted)]">1. Create Signature</h2>
                     <SignaturePad onSignatureChange={setSignatureBlob} />
 
@@ -294,7 +294,7 @@ export default function SignPdfWorkspace() {
                     </div>
                 </div>
 
-                <div className="lg:col-span-7 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6  min-h-[600px] flex flex-col w-full">
+                <div className="lg:col-span-7 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 min-h-[600px] flex flex-col w-full">
                     <div className="flex items-center justify-between mb-4 bg-[var(--background)] p-2 rounded-[var(--radius-press)] border border-[var(--outline)]">
                         <div className="flex items-center gap-2">
                             <Button variant="secondary" size="sm"
@@ -323,14 +323,14 @@ export default function SignPdfWorkspace() {
 
                     <div className="flex-1 relative w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] overflow-hidden flex items-center justify-center p-4">
                         {isPreviewLoading && (
-                            <div className="absolute inset-0 bg-[var(--surface)]  z-10 flex flex-col items-center justify-center gap-3">
+                            <div className="absolute inset-0 bg-[var(--surface)] z-10 flex flex-col items-center justify-center gap-3">
                                 <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)]" size={32} />
                                 <p className="text-xs font-semibold text-[var(--muted)]">Loading Page {currentPage}...</p>
                             </div>
                         )}
 
                         {pagePreviewUrl && (
-                            <div ref={previewContainerRef} className="relative  border border-[var(--outline)]">
+                            <div ref={previewContainerRef} className="relative border border-[var(--outline)]">
                                 <img src={pagePreviewUrl} alt={`Page ${currentPage}`} className="max-w-full max-h-[700px] object-contain pointer-events-none" />
 
                                 {currentPageStamps.map((stamp) => (

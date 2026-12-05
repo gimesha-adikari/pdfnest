@@ -128,7 +128,7 @@ export default function GrayscaleTool({
                     type="button"
                     onClick={handleProcess}
                     disabled={isProcessing}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {isProcessing ? (
                         <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--outline)] border-t-[var(--foreground)]" />

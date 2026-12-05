@@ -207,7 +207,7 @@ export default function AboutPage() {
                         {highlights.map((item: any, i: number) => (
                             <div
                                 key={i}
-                                className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 transition  "
+                                className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 transition "
                             >
                                 <h3 className="text-xl mb-3 font-display font-medium">
                                     {resolveAboutHighlightTitle(item, resolvedToolCount)}

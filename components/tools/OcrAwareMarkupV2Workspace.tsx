@@ -493,7 +493,7 @@ export default function OcrAwareMarkupV2Workspace({ action }: { action: OcrAware
 
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)] lg:items-start">
                 <div className="space-y-4">
-                    <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4  sm:p-5">
+                    <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4 sm:p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
                                 <h2 className="text-base font-medium text-[var(--foreground)]">Review your document</h2>
@@ -507,7 +507,7 @@ export default function OcrAwareMarkupV2Workspace({ action }: { action: OcrAware
                     </section>
                 </div>
 
-                <form onSubmit={(event) => { event.preventDefault(); void submit(); }} className="space-y-5 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5  sm:p-6">
+                <form onSubmit={(event) => { event.preventDefault(); void submit(); }} className="space-y-5 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5 sm:p-6">
                     <div>
                         <h2 className="text-base font-medium text-[var(--foreground)]">Set up your mark</h2>
                         <p className="mt-1 text-xs text-[var(--muted)]">Choose text in the preview or use Find text for a keyboard-friendly workflow.</p>

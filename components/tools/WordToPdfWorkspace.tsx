@@ -77,7 +77,7 @@ export default function WordToPdfWorkspace() {
                 icon={<FileText size={32} className="text-[var(--foreground)]" />}
             />
 
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full max-w-4xl mx-auto">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full max-w-4xl mx-auto">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => {
                         setFile(null);

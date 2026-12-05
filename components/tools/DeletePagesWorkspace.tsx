@@ -256,7 +256,7 @@ export default function DeletePagesWorkspace() {
                                                 </div>
 
                                                 {isSelectedForDeletion && (
-                                                    <div className="absolute top-2 right-2 bg-[var(--primary)] rounded-full text-[var(--on-primary)]  scale-110 z-10 p-1">
+                                                    <div className="absolute top-2 right-2 bg-[var(--primary)] rounded-full text-[var(--on-primary)] scale-110 z-10 p-1">
                                                         <Trash2 size={14} />
                                                     </div>
                                                 )}

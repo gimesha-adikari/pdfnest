@@ -171,7 +171,7 @@ export default function PageNumbersWorkspace() {
                                 <div className="relative border border-[var(--outline)] bg-[var(--page-paper)]">
                                     <img src={preview.src} alt="Document Preview Frame" className="max-h-56 object-contain" />
                                     <div className={`absolute inset-x-0 p-2 text-[11px] font-semibold text-[var(--foreground)] flex ${position.startsWith('t') ? 'top-0' : 'bottom-0'} ${position.endsWith('l') ? 'justify-start pl-4' : position.endsWith('r') ? 'justify-end pr-4' : 'justify-center'}`}>
-                                        <span className="bg-[var(--page-overlay-fill)] px-1 rounded-[var(--radius-press)] border border-[var(--page-overlay)]  text-[var(--page-overlay-ink)]">Page 1</span>
+                                        <span className="bg-[var(--page-overlay-fill)] px-1 rounded-[var(--radius-press)] border border-[var(--page-overlay)] text-[var(--page-overlay-ink)]">Page 1</span>
                                     </div>
                                 </div>
                             ) : (

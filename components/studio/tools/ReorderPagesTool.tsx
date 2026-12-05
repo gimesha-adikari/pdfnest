@@ -71,7 +71,7 @@ function PageCard({
 
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                    <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] px-2 py-0.5 text-[11px] font-bold text-[var(--foreground)]">
+                    <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2 py-0.5 text-[11px] font-bold text-[var(--foreground)]">
                         Pg {pageNum}
                     </span>
                     <p className="truncate text-sm font-semibold text-[color:var(--foreground)]">
@@ -259,7 +259,7 @@ export default function ReorderPagesTool({ baseFile, onReorderedFile }: ReorderP
                             </p>
                         </div>
 
-                        <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
+                        <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
                             Base
                         </span>
                     </div>
@@ -368,7 +368,7 @@ export default function ReorderPagesTool({ baseFile, onReorderedFile }: ReorderP
                     type="button"
                     onClick={handleReorderSubmission}
                     disabled={isProcessing || isReadingTotal || pageOrder.length === 0}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {isProcessing ? (
                         <>

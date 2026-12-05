@@ -195,7 +195,7 @@ export default function SplitTool({
                     onClick={clearSelection}
                     disabled={selectedPages.size === 0 || isProcessing}
                     className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-background p-2 text-muted transition hover:bg-[var(--surface)]
-                    hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+ hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
                     title="Clear selection"
                 >
                     <X size={16} />
@@ -214,14 +214,14 @@ export default function SplitTool({
                             </p>
                         </div>
 
-                        <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--accent-subtle)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
+                        <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
                             Base
                         </span>
                     </div>
 
                     <div className="flex items-center gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2.5">
                         <div className="flex h-16 w-12 shrink-0 items-center justify-center rounded-[var(--radius-press)] border
-                        border-[var(--outline)] bg-background text-muted">
+ border-[var(--outline)] bg-background text-muted">
                             <FileText size={16} />
                         </div>
 
@@ -360,7 +360,7 @@ export default function SplitTool({
                     type="button"
                     onClick={handleSplitProcessing}
                     disabled={selectedPages.size === 0 || isProcessing}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {isProcessing ? (
                         <>

@@ -138,7 +138,7 @@ export default function MobileNav() {
             <nav
                 aria-label="Primary"
                 className="
-          md:hidden fixed bottom-4 left-4 right-4 z-50
+ md:hidden fixed bottom-4 left-4 right-4 z-50
           flex items-center justify-around
           rounded-[var(--radius-press)] border
           border-[var(--ink)]

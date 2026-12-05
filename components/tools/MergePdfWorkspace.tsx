@@ -381,7 +381,7 @@ export default function MergePdfWorkspace() {
                 title="Merge PDF"
                 description="Combine multiple PDF files into a single document."
             />
-            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8  w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <PdfUploader
                     onFilesAccepted={addFiles}
                     onFilesSelected={handleFilesSelected}

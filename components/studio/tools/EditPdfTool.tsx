@@ -536,7 +536,7 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                                     notify("Workspace reset.", "info");
                                 }}
                                 className="inline-flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)]
-                                px-3 py-2 text-sm font-medium text-[var(--foreground)] transition hover:bg-background"
+ px-3 py-2 text-sm font-medium text-[var(--foreground)] transition hover:bg-background"
                             >
                                 <RefreshCw size={13}/> Reset Workspace
                             </button>
@@ -602,7 +602,7 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
 
                         {!isExtracting && isDocumentRotated && (
                             <div className="mb-6 flex flex-col gap-4 rounded-[var(--radius-press)] border border-[var(--warning)]
-                            bg-[var(--warning-subtle)] p-4 text-[var(--warning-text)] sm:flex-row
+ bg-[var(--warning-subtle)] p-4 text-[var(--warning-text)] sm:flex-row
                             sm:items-center sm:justify-between">
                                 <div className="flex items-start gap-3">
                                     <AlertTriangle className="mt-0.5 shrink-0 text-[var(--warning-text)]" size={20}/>
@@ -617,7 +617,7 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                                 <Link
                                     href="/rotate-pdf"
                                     className="inline-flex items-center gap-2 rounded-[var(--radius-press)] bg-[var(--warning)] px-4
-                                    py-2 text-xs font-bold text-[var(--foreground)] transition
+ py-2 text-xs font-bold text-[var(--foreground)] transition
                                     hover:bg-[var(--warning)]"
                                 >
                                     <RotateCw size={14}/> Fix with Rotate Tool
@@ -627,7 +627,7 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
 
                         {error && (
                             <div className="mb-6 rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] p-4
-                            text-xs text-[var(--error)] ">
+ text-xs text-[var(--error)] ">
                                 {error}
                             </div>
                         )}
@@ -660,18 +660,18 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                                 </div>
 
                                 <div className="space-y-8 rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/30
-                                p-4 sm:p-6">
+ p-4 sm:p-6">
                                     {pages.map((page, pageIdx) => (
                                         <div
                                             key={page.page_num}
                                             className="relative mx-auto flex w-full max-w-full shrink-0
-                                            flex-col items-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--page-paper)]
+ flex-col items-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--page-paper)]
                                             p-4 "
                                             style={{minHeight: page.height + 100}}
                                         >
                                             <div className="mb-3 flex w-full items-center justify-between">
                                                 <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)]
-                                                px-2 py-1 text-xs font-bold text-[var(--foreground)]">
+ px-2 py-1 text-xs font-bold text-[var(--foreground)]">
                                                     Page {page.page_num}
                                                 </span>
                                                 <span className="text-xs text-muted">
@@ -680,7 +680,7 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                                             </div>
 
                                             <div className="relative overflow-hidden rounded-[var(--radius-press)] border
-                                            border-[var(--outline)] ">
+ border-[var(--outline)] ">
                                                 <canvas
                                                     ref={(node) => {
                                                         if (node) {
@@ -730,8 +730,8 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                                     onClick={handleCompileSubmit}
                                     disabled={isCompiling || pages.length === 0}
                                     className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)]
-                                    bg-[var(--primary-container)] px-4 py-3 text-sm font-bold text-[var(--accent-foreground)] transition
-                                    hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+ bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition
+                                     disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {isCompiling ? (
                                         <><Loader2 className="animate-spin" size={16}/>
