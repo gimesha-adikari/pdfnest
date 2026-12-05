@@ -49,22 +49,22 @@ export default function BillingCompletePage() {
 
     return (
         <main className="min-h-screen flex items-center justify-center px-6 bg-[var(--background)] text-[var(--foreground)]">
-            <div className="w-full max-w-md rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 text-center shadow-xl">
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
+            <div className="w-full max-w-md rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 text-center ">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[var(--radius-press)] bg-[var(--container)] text-[var(--foreground)]">
                     <Loader2 className="h-6 w-6 animate-spin" />
                 </div>
 
-                <h1 className="text-2xl font-black tracking-tight">Activating your plan</h1>
-                <p className="mt-3 text-sm text-[color:var(--muted)] leading-relaxed">
+                <h1 className="text-2xl font-display font-medium tracking-tight">Activating your plan</h1>
+                <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">
                     Your payment completed. We are updating your account now.
                 </p>
 
-                <div className="mt-6 flex items-center justify-center gap-2 text-xs font-semibold text-[color:var(--muted-foreground)]">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                <div className="mt-6 flex items-center justify-center gap-2 text-xs font-semibold text-[var(--muted)]">
+                    <CheckCircle2 className="h-4 w-4 text-[var(--foreground)]" />
                     Refreshing account status automatically
                 </div>
 
-                <p className="mt-4 text-[11px] text-[color:var(--muted)]">
+                <p className="mt-4 text-[11px] text-[var(--muted)]">
                     Attempts: {attempts} {isLoading ? "• loading session..." : ""}
                 </p>
             </div>

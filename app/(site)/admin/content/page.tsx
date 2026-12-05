@@ -189,19 +189,19 @@ export default function AdminContentEditor() {
     const pageSurface =
         "min-h-screen bg-[var(--background)] p-4 md:p-8 text-[var(--foreground)]";
     const panel =
-        "rounded-3xl border border-[color:var(--border)] bg-[var(--card)] shadow-[0_18px_50px_rgba(0,0,0,0.08)]";
+        "rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] ";
     const subtlePanel =
-        "rounded-2xl border border-[color:var(--border)] bg-[var(--card)] shadow-[0_10px_28px_rgba(0,0,0,0.06)]";
+        "rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] ";
     const topBar =
         "flex items-center justify-between gap-4";
     const primaryBtn =
-        "inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 text-xs font-bold text-white shadow-lg shadow-indigo-500/10 transition-all hover:brightness-105 active:scale-[0.98] disabled:opacity-40";
+        "inline-flex items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-6 py-3 text-xs font-semibold text-[var(--on-primary)]   transition-colors hover:brightness-105 active:scale-[0.98] disabled:opacity-40";
     const tabBase =
-        "px-4 py-2 text-xs font-bold rounded-lg transition-all capitalize border border-transparent";
+        "px-4 py-2 text-xs font-semibold rounded-[var(--radius-press)] transition-colors capitalize border border-transparent";
     const tabActive =
-        "bg-[var(--primary)] text-white shadow-md";
+        "bg-[var(--primary)] text-[var(--on-primary)] ";
     const tabInactive =
-        "text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)] hover:bg-[color:var(--background)]";
+        "text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--background)]";
 
     if (isLoading || isFetching || !isLoggedIn || user?.role !== "admin") {
         return (
@@ -218,12 +218,12 @@ export default function AdminContentEditor() {
                 <div className={topBar}>
                     <Link
                         href="/admin"
-                        className="inline-flex items-center gap-2 text-xs font-bold text-[var(--primary)] transition-colors hover:opacity-80"
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--primary)] transition-colors hover:opacity-80"
                     >
                         <ArrowLeft size={14} /> Back to Control panel
                     </Link>
 
-                    <span className="rounded-full border border-[color:var(--border)] bg-[var(--card)] px-3 py-1 font-mono text-xs text-[color:var(--muted-foreground)]">
+                    <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-3 py-1 font-mono text-xs text-[var(--muted)]">
             Role: Admin
           </span>
                 </div>
@@ -231,11 +231,11 @@ export default function AdminContentEditor() {
                 {/* Info Card Banner */}
                 <div className={`${panel} flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between`}>
                     <div className="space-y-1">
-                        <h1 className="flex items-center gap-2.5 text-2xl font-black text-[color:var(--foreground)]">
+                        <h1 className="flex items-center gap-2.5 text-2xl font-display font-medium text-[var(--foreground)]">
                             <FileText className="text-[var(--primary)]" size={26} />
                             Platform Content Engine
                         </h1>
-                        <p className="text-xs font-medium text-[color:var(--muted-foreground)]">
+                        <p className="text-xs font-medium text-[var(--muted)]">
                             Configure landing descriptions, plan subscription matrix variations, workspace configurations, and specific About Studio layers.
                         </p>
                     </div>

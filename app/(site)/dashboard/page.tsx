@@ -1,4 +1,6 @@
 "use client";
+import { Badge } from "@/components/ui/Badge";
+import { buttonClassName } from "@/components/ui/Button";
 
 import React, {useEffect, useState} from "react";
 import Link from "next/link";
@@ -97,7 +99,7 @@ export default function UserDashboard() {
 
     if (isLoading || isFetching) {
         return <div className="min-h-screen flex items-center justify-center"><Loader2
-            className="animate-spin text-indigo-500" size={32}/></div>;
+            className="animate-spin text-[var(--foreground)]" size={32}/></div>;
     }
 
     if (!isLoggedIn || !subscription) return null;
@@ -108,20 +110,20 @@ export default function UserDashboard() {
                 <div className="mx-auto max-w-4xl space-y-8">
                     <div className="flex flex-wrap items-center justify-between gap-4">
                         <div>
-                            <h1 className="text-3xl font-black">Your PDF workspace</h1>
+                            <h1 className="text-3xl font-display font-medium">Your PDF workspace</h1>
                             <p className="mt-2 text-sm text-[var(--muted)]">Everything you need to work with PDFs, in one place.</p>
                         </div>
-                        <Link href="/dashboard/settings" className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-sm font-bold hover:border-indigo-500">
+                        <Link href="/dashboard/settings" className={`${buttonClassName("secondary","sm")}`}>
                             <Settings size={18} /> Account Settings
                         </Link>
                     </div>
-                    <section className="rounded-3xl border border-emerald-500/20 bg-emerald-500/5 p-6 md:p-8">
+                    <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-6 md:p-8">
                         <div className="flex items-center gap-3">
-                            <CheckCircle2 size={24} className="text-emerald-500" />
-                            <h2 className="text-xl font-extrabold">Free PDF processing</h2>
+                            <CheckCircle2 size={24} className="text-[var(--foreground)]" />
+                            <h2 className="text-xl font-display font-medium">Free PDF processing</h2>
                         </div>
                         <p role="status" className="mt-3 text-sm text-[var(--muted)]">Cloud processing is currently free for everyone. No subscription or purchased credits are needed for supported tools. Technical and safety limits still apply.</p>
-                        <Link href="/tools" className="mt-5 inline-flex rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">Explore free tools</Link>
+                        <Link href="/tools" className="mt-5 inline-flex rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-[var(--on-primary)] ">Explore free tools</Link>
                     </section>
                     {subscription.tier !== "free" && (
                         <p className="text-sm text-[var(--muted)]">Have an existing paid subscription? You can manage or cancel it in <Link href="/dashboard/settings#billing" className="font-semibold underline">Account Settings</Link>.</p>
@@ -154,8 +156,8 @@ export default function UserDashboard() {
                 {/* Dashboard Header with Settings Link */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                        <h1 className="text-3xl font-black text-[color:var(--foreground)]">Account & Billing</h1>
-                        <p className="text-[color:var(--muted-foreground)] mt-2">
+                        <h1 className="text-3xl font-display font-medium text-[var(--foreground)]">Account & Billing</h1>
+                        <p className="text-[var(--muted)] mt-2">
                             {isFreeOperatingMode
                                 ? "Your stored subscription and billing history remain available. Processing is currently free for everyone."
                                 : "Manage your subscription capacity plan and add standalone credit buckets."}
@@ -163,7 +165,7 @@ export default function UserDashboard() {
                     </div>
                     <Link
                         href="/dashboard/settings"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[var(--card)] border border-[color:var(--border)] rounded-xl text-sm font-bold text-[color:var(--foreground)] hover:border-indigo-500 hover:text-indigo-500 transition-colors shadow-sm shrink-0"
+                        className={`${buttonClassName("secondary","sm")}`}
                     >
                         <Settings size={18} />
                         Account Settings
@@ -174,22 +176,22 @@ export default function UserDashboard() {
 
                 {/* Main Plan Overview Status Display Card */}
                 <div
-                    className="bg-[var(--card)] border border-[color:var(--border)] rounded-3xl p-8 relative overflow-hidden">
+                    className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-8 relative overflow-hidden">
                     {hasActiveSubscription && (
                         <div
-                            className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 to-purple-500"></div>
+                            className="absolute top-0 left-0 w-full h-1 "></div>
                     )}
 
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                         <div>
-                            <p className="text-sm font-semibold text-[color:var(--muted-foreground)] uppercase tracking-wider mb-2">Current
+                            <p className="text-sm font-semibold text-[var(--muted)] uppercase tracking-wider mb-2">Current
                                 Active Level</p>
-                            <h2 className="text-4xl font-black flex items-center gap-3">
+                            <h2 className="text-4xl font-display font-medium flex items-center gap-3">
                                 {getTierLabel()}
                                 {hasActiveSubscription &&
-                                    <Zap className="text-indigo-500 fill-indigo-500/20" size={28}/>}
+                                    <Zap className="text-[var(--foreground)] " size={28}/>}
                             </h2>
-                            <p className="text-sm mt-3 text-[color:var(--muted-foreground)]">
+                            <p className="text-sm mt-3 text-[var(--muted)]">
                                 {hasActiveSubscription
                                     ? `Your subscription is active. Renews on ${new Date(subscription.current_period_end).toLocaleDateString()}.`
                                     : isFreeOperatingMode
@@ -201,13 +203,13 @@ export default function UserDashboard() {
                                 <div className="mt-5 flex flex-wrap gap-3">
                                     {subscription.update_url && (
                                         <a href={subscription.update_url} target="_blank" rel="noopener noreferrer"
-                                           className="px-4 py-2 bg-[var(--background)] border border-[color:var(--border)] rounded-xl text-sm font-bold hover:border-indigo-500 hover:text-indigo-500 transition-colors shadow-sm">
+                                           className={`${buttonClassName("secondary","sm")}`}>
                                             Update Payment Method
                                         </a>
                                     )}
                                     {subscription.cancel_url && (
                                         <a href={subscription.cancel_url} target="_blank" rel="noopener noreferrer"
-                                           className="px-4 py-2 bg-red-500/10 text-red-500 border border-red-500/20 rounded-xl text-sm font-bold hover:bg-red-500/20 transition-colors shadow-sm">
+                                           className={`${buttonClassName("destructive","sm")}`}>
                                             Cancel Plan
                                         </a>
                                     )}
@@ -217,9 +219,9 @@ export default function UserDashboard() {
                     </div>
 
                     <div
-                        className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-[color:var(--border)] pt-8">
+                        className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-[var(--outline)] pt-8">
                         <div className="flex items-center gap-3">
-                            <CheckCircle2 className="text-emerald-500" size={20}/>
+                            <CheckCircle2 className="text-[var(--foreground)]" size={20}/>
                             <span className="text-sm">
                                 {isFreeOperatingMode
                                     ? "Cloud processing is currently free for everyone."
@@ -229,7 +231,7 @@ export default function UserDashboard() {
                             </span>
                         </div>
                         <div className="flex items-center gap-3">
-                            <CheckCircle2 className="text-emerald-500" size={20}/>
+                            <CheckCircle2 className="text-[var(--foreground)]" size={20}/>
                             <span className="text-sm">Many tools process files in your browser</span>
                         </div>
                     </div>
@@ -237,16 +239,16 @@ export default function UserDashboard() {
 
                 {/* REPLACED: Contextual Subscription Tier Callout Card Routing to Subscription Page */}
                 <div
-                    className="bg-gradient-to-br from-[var(--card)] to-indigo-500/[0.03] border border-indigo-500/20 rounded-3xl p-8 relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                    className=" border border-[var(--outline)] rounded-[var(--radius-press)] p-8 relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                     <div className="space-y-2">
                         <span
-                            className="inline-flex items-center gap-1 text-[10px] font-black tracking-widest bg-indigo-500 text-white px-2.5 py-1 rounded-md uppercase">
+                            className="inline-flex items-center gap-1 text-[11px] font-display font-medium tracking-widest bg-[var(--primary)] text-[var(--on-primary)] px-2.5 py-1 rounded-[var(--radius-press)] uppercase">
                             <Sparkles size={10}/> Plans Comparison
                         </span>
-                        <h3 className="text-xl font-extrabold text-[color:var(--foreground)] pt-1">
+                        <h3 className="text-xl font-display font-medium text-[var(--foreground)] pt-1">
                             {isFreeOperatingMode ? "Processing is currently free for everyone." : "Looking for higher processing capacity?"}
                         </h3>
-                        <p className="text-xs text-[color:var(--muted-foreground)] leading-relaxed max-w-xl">
+                        <p className="text-xs text-[var(--muted)] leading-relaxed max-w-xl">
                             {isFreeOperatingMode
                                 ? "Existing subscriptions remain active and manageable from account settings."
                                 : billingPolicy
@@ -257,7 +259,7 @@ export default function UserDashboard() {
                     {purchasesEnabled && (
                         <Link
                             href="/subscribe"
-                            className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 px-5 py-3 text-xs font-bold text-white shadow-md hover:opacity-95 transition-all shrink-0 text-center"
+                            className={`${buttonClassName("primary","sm")} w-full shrink-0 text-center sm:w-auto`}
                         >
                             View Tier Plans & Pricing
                         </Link>
@@ -265,16 +267,16 @@ export default function UserDashboard() {
                 </div>
 
                 {/* Standalone Extra Credit Buying Module */}
-                <div className="bg-[var(--card)] border border-[color:var(--border)] rounded-3xl p-6 space-y-6">
+                <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 space-y-6">
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div className="flex items-center gap-4">
-                            <div className="p-4 bg-amber-500/10 text-amber-500 rounded-2xl">
+                            <div className="p-4 bg-[var(--container)] text-[var(--foreground)] rounded-[var(--radius-press)]">
                                 <Coins size={28}/>
                             </div>
                             <div>
-                                <h3 className="text-lg font-black text-[color:var(--foreground)]">Custom Package
+                                <h3 className="text-lg font-display font-medium text-[var(--foreground)]">Custom Package
                                     Credits</h3>
-                                <p className="text-sm text-[color:var(--muted-foreground)] mt-0.5">
+                                <p className="text-sm text-[var(--muted)] mt-0.5">
                                     {isFreeOperatingMode
                                         ? "Your stored credit balance remains in your account. Processing is currently free."
                                         : "Purchased tokens are used automatically if your daily tier quota gets exceeded."}
@@ -283,16 +285,16 @@ export default function UserDashboard() {
                         </div>
                         <div className="text-left sm:text-right">
                             <span
-                                className="text-3xl font-black text-amber-500">{subscription.custom_credits || 0}</span>
+                                className="text-3xl font-display font-medium text-[var(--foreground)]">{subscription.custom_credits || 0}</span>
                             <span
-                                className="text-xs text-[color:var(--muted-foreground)] block font-bold uppercase tracking-wider mt-0.5">Available Balance</span>
+                                className="text-xs text-[var(--muted)] block font-semibold uppercase tracking-wider mt-0.5">Available Balance</span>
                         </div>
                     </div>
 
-                    <div className="border-t border-[color:var(--border)] pt-4">
+                    <div className="border-t border-[var(--outline)] pt-4">
                         {purchasesEnabled ? (
                             <>
-                                <p className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider mb-3">
+                                <p className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider mb-3">
                                     Top Up Document Credits
                                 </p>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -301,28 +303,28 @@ export default function UserDashboard() {
                                     key={pack.credits}
                                     disabled={isBuyingCredits}
                                     onClick={() => handleBuyCredits(pack.credits)}
-                                    className="p-3 bg-[color:var(--background)] border border-[color:var(--border)] rounded-xl flex items-center justify-between hover:border-amber-500/50 transition font-medium group text-xs text-left disabled:opacity-60"
+                                    className="p-3 bg-[var(--background)] border border-[var(--outline)] rounded-[var(--radius-press)] flex items-center justify-between hover:border-[var(--outline)] transition font-medium group text-xs text-left disabled:"
                                 >
                                     <div>
-                    <span className="font-bold block text-[color:var(--foreground)]">
+                    <span className="font-semibold block text-[var(--foreground)]">
                         {pack.credits} Credits Pack
                     </span>
 
-                                        <span className="text-[11px] text-[color:var(--muted-foreground)]">
+                                        <span className="text-[11px] text-[var(--muted)]">
                         ${pack.price.toFixed(2)} One-off
                     </span>
                                     </div>
 
                                     <ArrowUpRight
                                         size={14}
-                                        className="text-[color:var(--muted-foreground)] group-hover:text-amber-500 transition-colors"
+                                        className="text-[var(--muted)] group-hover:text-[var(--foreground)] transition-colors"
                                     />
                                 </button>
                             ))}
                                 </div>
                             </>
                         ) : (
-                            <p role="status" className="border-t border-[color:var(--border)] pt-4 text-sm text-[color:var(--muted-foreground)]">
+                            <p role="status" className="border-t border-[var(--outline)] pt-4 text-sm text-[var(--muted)]">
                                 {isFreeOperatingMode
                                     ? "Credit top-ups are temporarily unavailable. No purchase is needed for supported processing."
                                     : "Credit purchases are unavailable until billing policy is confirmed."}
@@ -333,21 +335,21 @@ export default function UserDashboard() {
 
                 {/* Payment History Section */}
                 <div>
-                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                        <History size={20} className="text-indigo-500"/> Payment History
+                    <h3 className="text-xl mb-4 flex items-center gap-2 font-display font-medium">
+                        <History size={20} className="text-[var(--foreground)]"/> Payment History
                     </h3>
 
                     {transactions.length === 0 ? (
                         <div
-                            className="bg-[var(--card)] border border-[color:var(--border)] rounded-2xl p-8 text-center text-[color:var(--muted-foreground)]">
+                            className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-8 text-center text-[var(--muted)]">
                             No past transactions found.
                         </div>
                     ) : (
                         <div
-                            className="bg-[var(--card)] border border-[color:var(--border)] rounded-2xl overflow-hidden">
+                            className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] overflow-hidden">
                             <table className="w-full text-left text-sm">
                                 <thead
-                                    className="bg-[color:var(--background)]/50 border-b border-[color:var(--border)]">
+                                    className="bg-[var(--background)] border-b border-[var(--outline)]">
                                 <tr>
                                     <th className="p-4 font-semibold">Date</th>
                                     <th className="p-4 font-semibold">Amount</th>
@@ -358,16 +360,13 @@ export default function UserDashboard() {
                                 <tbody>
                                 {transactions.map((tx) => (
                                     <tr key={tx.ID}
-                                        className="border-b border-[color:var(--border)] last:border-0 hover:bg-[color:var(--background)]/50">
+                                        className="border-b border-[var(--outline)] last:border-0 hover:bg-[var(--background)]">
                                         <td className="p-4">{new Date(tx.CreatedAt).toLocaleDateString()}</td>
                                         <td className="p-4 font-semibold">{tx.Amount} {tx.Currency}</td>
                                         <td className="p-4">
-                                                <span
-                                                    className="px-2 py-1 rounded-md text-xs font-bold uppercase bg-emerald-500/10 text-emerald-500">
-                                                    {tx.Status}
-                                                </span>
+                                                <Badge variant={/^(completed|paid|billed)$/i.test(String(tx.Status)) ? 'success' : /^(failed|canceled|cancelled|past_due)$/i.test(String(tx.Status)) ? 'error' : 'neutral'}>{tx.Status}</Badge>
                                         </td>
-                                        <td className="p-4 text-right font-mono text-xs text-[color:var(--muted-foreground)]">
+                                        <td className="p-4 text-right font-mono text-xs text-[var(--muted)]">
                                             {tx.PaddleTransactionID}
                                         </td>
                                     </tr>

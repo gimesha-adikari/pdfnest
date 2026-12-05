@@ -31,7 +31,7 @@ export default function DashboardAuthGuard({ children }: DashboardAuthGuardProps
                 aria-label="Checking authentication"
                 aria-busy="true"
             >
-                <Loader2 className="animate-spin text-indigo-500" size={32} />
+                <Loader2 className="animate-spin text-[var(--foreground)]" size={32} />
             </div>
         );
     }

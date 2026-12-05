@@ -1,4 +1,5 @@
 "use client";
+import { controlClass } from "@/components/ui/Field";
 
 import React from "react";
 
@@ -14,7 +15,7 @@ export default function LandingPageContexts({
                                                 formatLabel,
                                             }: LandingPageContextsProps) {
     return (
-        <div className="grid gap-4 p-6 text-[color:var(--foreground)]">
+        <div className="grid gap-4 p-6 text-[var(--foreground)]">
             {Object.keys(homeData).map((key) => {
                 const value = homeData[key] || "";
                 const isTextArea =
@@ -25,11 +26,11 @@ export default function LandingPageContexts({
                 return (
                     <div
                         key={key}
-                        className="space-y-2.5 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-5 shadow-sm"
+                        className="space-y-2.5 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5 "
                     >
-                        <label className="block text-xs font-bold text-[color:var(--foreground)]">
+                        <label className="block text-xs font-semibold text-[var(--foreground)]">
                             {formatLabel(key)}
-                            <span className="mt-0.5 block font-mono text-[10px] text-[color:var(--muted-foreground)]">
+                            <span className="mt-0.5 block font-mono text-[11px] text-[var(--muted)]">
                 {key}
               </span>
                         </label>
@@ -39,14 +40,14 @@ export default function LandingPageContexts({
                                 value={value}
                                 onChange={(e) => setHomeData({ ...homeData, [key]: e.target.value })}
                                 rows={3}
-                                className="w-full rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] p-3 text-xs leading-relaxed text-[color:var(--foreground)] outline-none transition-colors focus:border-[var(--primary)]"
+                                className={`${controlClass}`}
                             />
                         ) : (
                             <input
                                 type="text"
                                 value={value}
                                 onChange={(e) => setHomeData({ ...homeData, [key]: e.target.value })}
-                                className="w-full rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] px-4 py-3 text-xs font-medium text-[color:var(--foreground)] outline-none transition-colors focus:border-[var(--primary)]"
+                                className={`${controlClass}`}
                             />
                         )}
                     </div>

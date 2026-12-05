@@ -1,4 +1,5 @@
 "use client";
+import { controlClass } from "@/components/ui/Field";
 
 import React, { useState } from "react";
 import { Info, Sparkles, Shield, Rocket, Plus, Trash2, Heart } from "lucide-react";
@@ -66,7 +67,7 @@ export default function AboutPageContexts({
 
     const renderTextField = (key: string, label: string, isTextArea = false) => (
         <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[color:var(--muted-foreground)]">
+            <label className="block text-xs font-medium text-[var(--muted)]">
                 {label}
             </label>
 
@@ -75,24 +76,24 @@ export default function AboutPageContexts({
                     value={aboutData[key] || ""}
                     onChange={(e) => updateField(key, e.target.value)}
                     rows={3}
-                    className="w-full rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] p-3 text-xs leading-relaxed text-[color:var(--foreground)] outline-none transition-colors focus:border-[var(--primary)]"
+                    className={`${controlClass}`}
                 />
             ) : (
                 <input
                     type="text"
                     value={aboutData[key] || ""}
                     onChange={(e) => updateField(key, e.target.value)}
-                    className="w-full rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-2.5 text-xs text-[color:var(--foreground)] outline-none transition-colors focus:border-[var(--primary)]"
+                    className={`${controlClass}`}
                 />
             )}
         </div>
     );
 
     return (
-        <div className="space-y-6 p-6 text-[color:var(--foreground)]">
+        <div className="space-y-6 p-6 text-[var(--foreground)]">
             {/* Hero Configurations */}
-            <div className="space-y-4 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm">
-                <h4 className="flex items-center gap-1.5 border-b border-[color:var(--border)] pb-2 text-xs font-bold uppercase tracking-wider text-[color:var(--primary)]">
+            <div className="space-y-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 ">
+                <h4 className="flex items-center gap-1.5 border-b border-[var(--outline)] pb-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                     <Sparkles size={12} /> Hero Section Identity
                 </h4>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -103,8 +104,8 @@ export default function AboutPageContexts({
             </div>
 
             {/* Core Highlights Array Matrix */}
-            <div className="space-y-4 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm">
-                <h4 className="flex items-center gap-1.5 border-b border-[color:var(--border)] pb-2 text-xs font-bold uppercase tracking-wider text-[color:var(--primary)]">
+            <div className="space-y-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 ">
+                <h4 className="flex items-center gap-1.5 border-b border-[var(--outline)] pb-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                     <Info size={12} /> Dynamic Value Highlights
                 </h4>
 
@@ -114,8 +115,8 @@ export default function AboutPageContexts({
                 </div>
 
                 {/* Highlight Addition Grid Form */}
-                <div className="space-y-3 rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] p-4">
-          <span className="block text-[10px] font-bold uppercase tracking-wider text-[color:var(--muted-foreground)]">
+                <div className="space-y-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4">
+          <span className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
             Add Platform Advantage Card
           </span>
 
@@ -125,14 +126,14 @@ export default function AboutPageContexts({
                             placeholder="Card Title (e.g., Ultra Fast)"
                             value={newHighlightTitle}
                             onChange={(e) => setNewHighlightTitle(e.target.value)}
-                            className="rounded-lg border border-[color:var(--border)] bg-[var(--card)] px-3 py-2 text-xs text-[color:var(--foreground)] outline-none transition-colors focus:border-[var(--primary)]"
+                            className={`${controlClass}`}
                         />
                         <input
                             type="text"
                             placeholder="Short Description text..."
                             value={newHighlightDesc}
                             onChange={(e) => setNewHighlightDesc(e.target.value)}
-                            className="rounded-lg border border-[color:var(--border)] bg-[var(--card)] px-3 py-2 text-xs text-[color:var(--foreground)] outline-none transition-colors focus:border-[var(--primary)]"
+                            className={`${controlClass}`}
                         />
                     </div>
 
@@ -140,7 +141,7 @@ export default function AboutPageContexts({
                         type="button"
                         onClick={addHighlight}
                         disabled={!newHighlightTitle.trim() || !newHighlightDesc.trim()}
-                        className="inline-flex w-full items-center justify-center gap-1 rounded-lg bg-[var(--primary)] py-2 text-xs font-bold text-white transition-all hover:brightness-105 disabled:opacity-40"
+                        className="inline-flex w-full items-center justify-center gap-1 rounded-[var(--radius-press)] bg-[var(--primary)] py-2 text-xs font-semibold text-[var(--on-primary)] transition-colors hover:brightness-105 disabled:opacity-40"
                     >
                         <Plus size={14} /> Insert Value Card
                     </button>
@@ -151,12 +152,12 @@ export default function AboutPageContexts({
                     {safeParse(aboutData.HighlightsJson).map((item: any, idx: number) => (
                         <div
                             key={idx}
-                            className="group relative rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-4"
+                            className="group relative rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4"
                         >
                             <button
                                 type="button"
                                 onClick={() => removeHighlight(idx)}
-                                className="absolute right-2 top-2 text-[color:var(--muted-foreground)] opacity-0 transition-opacity hover:text-red-500 group-hover:opacity-100"
+                                className="absolute right-2 top-2 text-[var(--muted)] opacity-0 transition-opacity hover:text-[var(--foreground)] group-hover:opacity-100"
                             >
                                 <Trash2 size={13} />
                             </button>
@@ -177,9 +178,9 @@ export default function AboutPageContexts({
                                         )
                                     )
                                 }
-                                className="w-full rounded-lg border border-transparent bg-transparent px-1 py-0.5 text-xs font-bold text-[color:var(--foreground)] outline-none transition-colors focus:border-[var(--primary)] focus:bg-[var(--card)]"
+                                className={`${controlClass}`}
                             />
-                            <p className="mt-1 text-[11px] leading-relaxed text-[color:var(--muted-foreground)]">
+                            <p className="mt-1 text-[11px] leading-relaxed text-[var(--muted)]">
                                 {item.description}
                             </p>
                         </div>
@@ -190,8 +191,8 @@ export default function AboutPageContexts({
             {/* Feature Blocks: Studio & Canvas Split Grid Layout */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {/* Studio Layer Card Container */}
-                <div className="space-y-4 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6">
-                    <h4 className="border-b border-[color:var(--border)] pb-2 text-xs font-bold uppercase tracking-wider text-[color:var(--primary)]">
+                <div className="space-y-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6">
+                    <h4 className="border-b border-[var(--outline)] pb-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                         Workspace Split A: Virtual Studio
                     </h4>
 
@@ -199,7 +200,7 @@ export default function AboutPageContexts({
                     {renderTextField("StudioDescription", "Studio Overview Summary", true)}
 
                     <div className="space-y-2 pt-2">
-                        <label className="block text-[11px] font-bold uppercase tracking-wide text-[color:var(--muted-foreground)]">
+                        <label className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
                             Studio Feature Highlights
                         </label>
                         <div className="flex gap-2">
@@ -210,12 +211,12 @@ export default function AboutPageContexts({
                                 onChange={(e) =>
                                     setArrayInputs({ ...arrayInputs, StudioFeaturesJson: e.target.value })
                                 }
-                                className="flex-1 rounded-lg border border-[color:var(--border)] bg-[var(--background)] px-3 py-2 text-xs text-[color:var(--foreground)] outline-none"
+                                className={`${controlClass} flex-1`}
                             />
                             <button
                                 type="button"
                                 onClick={() => addArrayItem("StudioFeaturesJson")}
-                                className="rounded-lg border border-[color:var(--border)] bg-[var(--card)] p-2 text-[color:var(--foreground)] transition-colors hover:bg-[color:var(--background)]"
+                                className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2 text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
                             >
                                 <Plus size={14} />
                             </button>
@@ -225,13 +226,13 @@ export default function AboutPageContexts({
                             {safeParse(aboutData.StudioFeaturesJson).map((item: string, i: number) => (
                                 <span
                                     key={i}
-                                    className="inline-flex items-center gap-1 rounded-md border border-blue-500/10 bg-blue-500/5 px-2.5 py-1 text-[11px] text-blue-500"
+                                    className="inline-flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2.5 py-1 text-[11px] text-[var(--foreground)]"
                                 >
                   {item}
                                     <button
                                         type="button"
                                         onClick={() => removeArrayItem("StudioFeaturesJson", i)}
-                                        className="hover:text-red-500"
+                                        className="hover:text-[var(--foreground)]"
                                     >
                     <Trash2 size={10} />
                   </button>
@@ -242,8 +243,8 @@ export default function AboutPageContexts({
                 </div>
 
                 {/* Interactive Canvas Configurations */}
-                <div className="space-y-4 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6">
-                    <h4 className="border-b border-[color:var(--border)] pb-2 text-xs font-bold uppercase tracking-wider text-[color:var(--primary)]">
+                <div className="space-y-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6">
+                    <h4 className="border-b border-[var(--outline)] pb-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                         Workspace Split B: Interactive Canvas
                     </h4>
 
@@ -251,7 +252,7 @@ export default function AboutPageContexts({
                     {renderTextField("CanvasDescription", "Canvas Overview Summary", true)}
 
                     <div className="space-y-2 pt-2">
-                        <label className="block text-[11px] font-bold uppercase tracking-wide text-[color:var(--muted-foreground)]">
+                        <label className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
                             Canvas Feature Highlights
                         </label>
                         <div className="flex gap-2">
@@ -262,12 +263,12 @@ export default function AboutPageContexts({
                                 onChange={(e) =>
                                     setArrayInputs({ ...arrayInputs, CanvasFeaturesJson: e.target.value })
                                 }
-                                className="flex-1 rounded-lg border border-[color:var(--border)] bg-[var(--background)] px-3 py-2 text-xs text-[color:var(--foreground)] outline-none"
+                                className={`${controlClass} flex-1`}
                             />
                             <button
                                 type="button"
                                 onClick={() => addArrayItem("CanvasFeaturesJson")}
-                                className="rounded-lg border border-[color:var(--border)] bg-[var(--card)] p-2 text-[color:var(--foreground)] transition-colors hover:bg-[color:var(--background)]"
+                                className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2 text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
                             >
                                 <Plus size={14} />
                             </button>
@@ -277,13 +278,13 @@ export default function AboutPageContexts({
                             {safeParse(aboutData.CanvasFeaturesJson).map((item: string, i: number) => (
                                 <span
                                     key={i}
-                                    className="inline-flex items-center gap-1 rounded-md border border-amber-500/10 bg-amber-500/5 px-2.5 py-1 text-[11px] text-amber-500"
+                                    className="inline-flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2.5 py-1 text-[11px] text-[var(--foreground)]"
                                 >
                   {item}
                                     <button
                                         type="button"
                                         onClick={() => removeArrayItem("CanvasFeaturesJson", i)}
-                                        className="hover:text-red-500"
+                                        className="hover:text-[var(--foreground)]"
                                     >
                     <Trash2 size={10} />
                   </button>
@@ -295,8 +296,8 @@ export default function AboutPageContexts({
             </div>
 
             {/* Security Contexts Block */}
-            <div className="space-y-4 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm">
-                <h4 className="flex items-center gap-1.5 border-b border-[color:var(--border)] pb-2 text-xs font-bold uppercase tracking-wider text-[color:var(--primary)]">
+            <div className="space-y-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 ">
+                <h4 className="flex items-center gap-1.5 border-b border-[var(--outline)] pb-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                     <Shield size={12} /> Data Privacy & Operational Security
                 </h4>
                 {renderTextField("SecurityTitle", "Security Section Title Heading")}
@@ -305,15 +306,15 @@ export default function AboutPageContexts({
 
             {/* Roadmap Metrics & Missions Container Split */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div className="space-y-4 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6">
-                    <h4 className="flex items-center gap-1.5 border-b border-[color:var(--border)] pb-2 text-xs font-bold uppercase tracking-wider text-[color:var(--primary)]">
+                <div className="space-y-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6">
+                    <h4 className="flex items-center gap-1.5 border-b border-[var(--outline)] pb-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                         <Rocket size={12} /> Technical Roadmap Matrix
                     </h4>
 
                     {renderTextField("RoadmapTitle", "Roadmap Container Heading Title")}
 
                     <div className="space-y-2 pt-1">
-                        <label className="block text-[11px] font-bold uppercase tracking-wide text-[color:var(--muted-foreground)]">
+                        <label className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
                             Upcoming Target Items
                         </label>
                         <div className="flex gap-2">
@@ -322,12 +323,12 @@ export default function AboutPageContexts({
                                 placeholder="e.g., AI Translation Layer"
                                 value={arrayInputs["RoadmapJson"] || ""}
                                 onChange={(e) => setArrayInputs({ ...arrayInputs, RoadmapJson: e.target.value })}
-                                className="flex-1 rounded-lg border border-[color:var(--border)] bg-[var(--background)] px-3 py-2 text-xs text-[color:var(--foreground)] outline-none"
+                                className={`${controlClass} flex-1`}
                             />
                             <button
                                 type="button"
                                 onClick={() => addArrayItem("RoadmapJson")}
-                                className="rounded-lg border border-[color:var(--border)] bg-[var(--card)] p-2 text-[color:var(--foreground)] transition-colors hover:bg-[color:var(--background)]"
+                                className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2 text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
                             >
                                 <Plus size={14} />
                             </button>
@@ -337,13 +338,13 @@ export default function AboutPageContexts({
                             {safeParse(aboutData.RoadmapJson).map((item: string, i: number) => (
                                 <div
                                     key={i}
-                                    className="flex items-center justify-between rounded-lg border border-sky-500/10 bg-sky-500/5 px-2.5 py-1.5 text-xs text-sky-500"
+                                    className="flex items-center justify-between rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2.5 py-1.5 text-xs text-[var(--foreground)]"
                                 >
                                     <span className="truncate pr-2">🚀 {item}</span>
                                     <button
                                         type="button"
                                         onClick={() => removeArrayItem("RoadmapJson", i)}
-                                        className="hover:text-red-500"
+                                        className="hover:text-[var(--foreground)]"
                                     >
                                         <Trash2 size={12} />
                                     </button>
@@ -353,8 +354,8 @@ export default function AboutPageContexts({
                     </div>
                 </div>
 
-                <div className="space-y-4 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6">
-                    <h4 className="flex items-center gap-1.5 border-b border-[color:var(--border)] pb-2 text-xs font-bold uppercase tracking-wider text-[color:var(--primary)]">
+                <div className="space-y-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6">
+                    <h4 className="flex items-center gap-1.5 border-b border-[var(--outline)] pb-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                         <Heart size={12} /> Strategic Intent & Platform Mission
                     </h4>
 
