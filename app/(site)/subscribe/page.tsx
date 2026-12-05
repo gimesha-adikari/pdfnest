@@ -3,18 +3,23 @@
 import { FILE_RETENTION_COPY } from "@/lib/fileRetentionCopy";
 
 import React, {useEffect, useState} from "react";
-import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {useAuth} from "@/context/AuthContext";
 import {fetchJson, type ClientError} from "@/lib/api";
 import {openPaddleTransactionOverlay} from "@/lib/paddle";
-import {ArrowUpRight, CheckCircle2, ChevronDown, Cpu, HelpCircle, Layers, Sparkles, Zap} from "lucide-react";
+import {AlertTriangle, ArrowUpRight, Check, CheckCircle2, ChevronDown, Cpu, HelpCircle, Layers, Sparkles, Zap} from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import {fallbackSubscribeContent, SubscribeContent} from "@/lib/contentSubscribe";
 import PlanButtons from "@/components/subscription/PlanButtons";
 import {notify, notifyBackendError} from "@/lib/notify";
 import { useTools } from "@/context/ToolContext";
 import { TOTAL_TOOL_COUNT } from "@/lib/toolsData";
 import {canStartPurchase} from "@/lib/billingPolicyUi";
+
+const NOTE =
+    "flex items-start gap-2.5 rounded-[var(--radius-press)] border border-l-2 border-[var(--outline)] border-l-[var(--warning)] bg-[var(--surface)] p-3 text-[14px] leading-[21px] text-[var(--foreground)]";
 
 type BillingInterval = "monthly" | "yearly";
 
@@ -163,8 +168,10 @@ export default function SubscribePage() {
     // Do not flash paid content while the session policy is loading.
     if (billingPolicy?.mode !== "normal") {
         return (
-            <main className="min-h-screen flex items-center justify-center bg-[var(--background)] px-6 text-[var(--foreground)]">
-                <p role="status" className="text-center text-sm text-[var(--muted)]">
+            <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[var(--background)] px-6 text-center text-[var(--foreground)]">
+                {isFreeOperatingMode && <Badge variant="stamp">Free</Badge>}
+                <h1 className="font-display text-[32px] font-medium leading-10 tracking-[-0.25px]">Pricing</h1>
+                <p role="status" className="max-w-md text-[14px] leading-[21px] text-[var(--muted)]">
                     {isFreeOperatingMode
                         ? "Opening the free PDF tools…"
                         : "Pricing is unavailable until your account policy is confirmed."}
@@ -173,192 +180,111 @@ export default function SubscribePage() {
         );
     }
 
+    const checkItem = "mt-0.5 shrink-0 text-[var(--success)]";
+
     return (
-        <main className="relative min-h-screen overflow-hidden bg-[var(--background)] text-[var(--foreground)] pb-24">
-            <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 select-none">
-                <div
-                    className="absolute inset-0 opacity-[0.015] dark:opacity-[0.03] bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:60px_60px]"/>
-                <div
-                    className="animate-glow-slow absolute -top-40 -left-40 h-[800px] w-[800px] rounded-full bg-indigo-500/15 dark:bg-indigo-500/10 blur-[150px]"/>
-                <div
-                    className="animate-glow-medium absolute top-40 right-0 h-[700px] w-[700px] rounded-full bg-purple-500/15 dark:bg-purple-500/10 blur-[150px]"/>
-            </div>
-
+        <main className="min-h-screen bg-[var(--background)] pb-24 text-[var(--foreground)]">
             <section className="mx-auto max-w-7xl px-6 py-4">
-                <header className="mx-auto mt-16 max-w-3xl text-center flex flex-col items-center">
-                    <span
-                        className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/20 bg-indigo-500/5 dark:bg-indigo-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-indigo-500 shadow-sm backdrop-blur-md mb-6">
-                        <Sparkles size={12} className="animate-pulse"/> {content.heroBadge}
-                    </span>
+                <header className="mx-auto mt-16 flex max-w-3xl flex-col items-center text-center">
+                    <Badge variant="neutral" icon={<Sparkles size={12} aria-hidden />} className="mb-6">
+                        {content.heroBadge}
+                    </Badge>
 
-                    <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-[1.05]">
-                        {content.heroTitle} <br/>
-                        <span
-                            className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent drop-shadow-[0_2px_40px_rgba(99,102,241,0.2)] select-none">
-                            {content.heroTitleGradient}
-                        </span>
+                    <h1 className="font-display text-[40px] font-medium leading-[46px] tracking-[-0.5px] sm:text-[56px] sm:leading-[62px]">
+                        {content.heroTitle} <br />
+                        <span>{content.heroTitleGradient}</span>
                     </h1>
 
-                    <p className="mt-6 text-sm sm:text-base max-w-xl leading-relaxed text-[color:var(--muted)] font-medium">
-                        {isFreeOperatingMode
-                            ? "Cloud processing is currently free for everyone. Existing subscriptions remain active and manageable."
-                            : isBillingPolicyUnknown
-                                ? "Plan information is available, but purchase availability could not be confirmed. New checkout stays disabled until billing policy is known."
+                    <p className="mt-6 max-w-xl text-[15px] leading-[22px] text-[var(--muted)]">
+                        {isBillingPolicyUnknown
+                            ? "Plan information is available, but purchase availability could not be confirmed. New checkout stays disabled until billing policy is known."
                             : content.heroSubtitle}
                     </p>
 
-                    {isFreeOperatingMode && (
-                        <p role="status" className="mt-5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-5 py-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-                            Processing is currently free for everyone. New subscription purchases are temporarily unavailable.
-                        </p>
-                    )}
-
                     {isBillingPolicyUnknown && (
-                        <p role="status" className="mt-5 rounded-xl border border-amber-500/20 bg-amber-500/5 px-5 py-3 text-sm font-semibold text-amber-700 dark:text-amber-300">
+                        <p role="status" className={`${NOTE} mt-5 text-left`}>
+                            <AlertTriangle size={16} aria-hidden className="mt-[3px] shrink-0 text-[var(--warning)]" />
                             Purchase availability is currently unknown. Refresh your account before starting checkout.
                         </p>
                     )}
 
-                    <div className="mt-8 flex items-center justify-center gap-4">
-                        <a
-                            href="#plans"
-                            className="rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 px-5 py-3 text-xs font-bold text-white shadow-md hover:opacity-95 transition-all"
-                        >
-                            View Plans
-                        </a>
-                        <a
-                            href="#features"
-                            className="rounded-xl bg-[var(--card)] border border-[color:var(--border)] px-5 py-3 text-xs font-bold text-[color:var(--foreground)] hover:border-[color:var(--muted)] transition-all"
-                        >
-                            Compare Features
-                        </a>
+                    <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                        <Button href="#plans" size="sm">View Plans</Button>
+                        <Button href="#features" variant="secondary" size="sm">Compare Features</Button>
                     </div>
                 </header>
 
-                <div id="features" className="mt-24 max-w-5xl mx-auto">
-                    <div className="text-center mb-12">
-                        <h2 className="text-2xl font-black tracking-tight">
+                <div id="features" className="mx-auto mt-24 max-w-5xl">
+                    <div className="mb-12 text-center">
+                        <h2 className="font-display text-[28px] font-medium leading-9 tracking-[-0.25px]">
                             {isFreeOperatingMode ? "Document tools for every workflow" : content.premiumSectionTitle}
                         </h2>
                     </div>
 
                     <div className="grid gap-6 md:grid-cols-3">
-                        <div
-                            className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)]/40 p-6 backdrop-blur-md">
-                            <div className="p-3 bg-indigo-500/10 text-indigo-500 rounded-xl w-fit mb-4">
-                                <Layers size={20}/>
-                            </div>
-                            <h3 className="font-extrabold text-md text-[color:var(--foreground)]">{content.studioTitle}</h3>
-                            <p className="text-xs text-[color:var(--muted)] mt-2 leading-relaxed">
-                                {isFreeOperatingMode
-                                    ? "Processing is currently free for everyone. Existing subscriptions remain active and manageable."
-                                    : content.studioDescription}
-                            </p>
-                            <ul className="mt-4 space-y-2 text-xs font-semibold text-[color:var(--muted-foreground)]">
-                                {(isFreeOperatingMode
-                                    ? ["Account and subscription records stay separate from processing access.", "Technical and safety limits still apply."]
-                                    : getBullets(content.studioBulletPoints)).map((pt, i) => (
-                                    <li key={i} className="flex items-center gap-2">✓ {pt}</li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        <div
-                            className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)]/40 p-6 backdrop-blur-md">
-                            <div className="p-3 bg-purple-500/10 text-purple-500 rounded-xl w-fit mb-4">
-                                <Cpu size={20}/>
-                            </div>
-                            <h3 className="font-extrabold text-md text-[color:var(--foreground)]">{content.canvasTitle}</h3>
-                            <p className="text-xs text-[color:var(--muted)] mt-2 leading-relaxed">
-                                {isFreeOperatingMode
-                                    ? "Document complexity and technical resource safeguards continue to apply."
-                                    : content.canvasDescription}
-                            </p>
-                            <ul className="mt-4 space-y-2 text-xs font-semibold text-[color:var(--muted-foreground)]">
-                                {(isFreeOperatingMode
-                                    ? ["Page and file validation remains in place.", "Resource and safety controls remain active."]
-                                    : getBullets(content.canvasBulletPoints)).map((pt, i) => (
-                                    <li key={i} className="flex items-center gap-2">✓ {pt}</li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        <div
-                            className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)]/40 p-6 backdrop-blur-md">
-                            <div className="p-3 bg-pink-500/10 text-pink-500 rounded-xl w-fit mb-4">
-                                <Zap size={20}/>
-                            </div>
-                            <h3 className="font-extrabold text-md text-[color:var(--foreground)]">{content.speedTitle}</h3>
-                            <p className="text-xs text-[color:var(--muted)] mt-2 leading-relaxed">
-                                {isFreeOperatingMode
-                                    ? "Supported cloud processing is available under the current free operating policy."
-                                    : content.speedDescription}
-                            </p>
-                            <ul className="mt-4 space-y-2 text-xs font-semibold text-[color:var(--muted-foreground)]">
-                                {(isFreeOperatingMode
-                                    ? ["Processing-unit billing limits are not enforced during free mode.", "Technical limits are not removed."]
-                                    : getBullets(content.speedBulletPoints)).map((pt, i) => (
-                                    <li key={i} className="flex items-center gap-2">✓ {pt}</li>
-                                ))}
-                            </ul>
-                        </div>
+                        {[
+                            { Icon: Layers, title: content.studioTitle, free: "Processing is currently free for everyone. Existing subscriptions remain active and manageable.", text: content.studioDescription, freeBullets: ["Account and subscription records stay separate from processing access.", "Technical and safety limits still apply."], bullets: content.studioBulletPoints },
+                            { Icon: Cpu, title: content.canvasTitle, free: "Document complexity and technical resource safeguards continue to apply.", text: content.canvasDescription, freeBullets: ["Page and file validation remains in place.", "Resource and safety controls remain active."], bullets: content.canvasBulletPoints },
+                            { Icon: Zap, title: content.speedTitle, free: "Supported cloud processing is available under the current free operating policy.", text: content.speedDescription, freeBullets: ["Processing-unit billing limits are not enforced during free mode.", "Technical limits are not removed."], bullets: content.speedBulletPoints },
+                        ].map(({ Icon, title, free, text, freeBullets, bullets }) => (
+                            <Card key={title}>
+                                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] text-[var(--foreground)]">
+                                    <Icon size={20} aria-hidden />
+                                </div>
+                                <h3 className="font-display text-[20px] font-medium leading-7">{title}</h3>
+                                <p className="mt-2 text-[13px] leading-[19px] text-[var(--muted)]">{isFreeOperatingMode ? free : text}</p>
+                                <ul className="mt-4 space-y-2 border-t border-[var(--outline)] pt-4 text-[13px] leading-[19px] text-[var(--foreground)]">
+                                    {(isFreeOperatingMode ? freeBullets : getBullets(bullets)).map((pt, i) => (
+                                        <li key={i} className="flex items-start gap-2">
+                                            <Check size={14} aria-hidden className={checkItem} />
+                                            {pt}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </Card>
+                        ))}
                     </div>
                 </div>
 
-                <div id="plans" className="mt-24 grid gap-8 md:grid-cols-3 max-w-6xl mx-auto items-stretch">
-                    <div
-                        className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)]/50 backdrop-blur-xl p-8 flex flex-col justify-between transition-all">
+                <div id="plans" className="mx-auto mt-24 grid max-w-6xl items-stretch gap-6 md:grid-cols-3">
+                    <Card className="flex flex-col justify-between p-8">
                         <div>
-                            <h3 className="text-xl font-extrabold capitalize text-[color:var(--foreground)]">{content.freeTitle}</h3>
-                            <div className="flex items-baseline gap-1 my-4">
-                                <span className="text-4xl font-black">${content.freePrice}</span>
+                            <h3 className="font-display text-[24px] font-medium capitalize leading-8">{content.freeTitle}</h3>
+                            <div className="my-4 flex items-baseline gap-1">
+                                <span className="font-mono text-[40px] font-medium leading-[48px] tabular-nums">${content.freePrice}</span>
                             </div>
-                            <p className="text-xs text-[color:var(--muted)] font-medium mb-6">{content.freeSubtitle}</p>
-                            <hr className="border-[color:var(--border)] my-4"/>
-                            <ul className="space-y-3 mb-8">
+                            <p className="mb-6 text-[13px] leading-[19px] text-[var(--muted)]">{content.freeSubtitle}</p>
+                            <hr className="my-4 border-[var(--outline)]" />
+                            <ul className="mb-8 space-y-3">
                                 {planBullets(freeBulletPoints, "Free").map((pt, i) => (
                                     <li
                                         key={i}
-                                        className={`flex items-start gap-2 text-xs ${i === getBullets(freeBulletPoints).length - 1 ? "font-bold text-[color:var(--foreground)] mt-4" : "font-medium text-[color:var(--muted)]"}`}
+                                        className={`flex items-start gap-2 text-[13px] leading-[19px] ${i === getBullets(freeBulletPoints).length - 1 ? "mt-4 font-semibold text-[var(--foreground)]" : "text-[var(--muted)]"}`}
                                     >
-                                        {i < getBullets(freeBulletPoints).length - 1 && (
-                                            <CheckCircle2 size={14} className="text-indigo-500 mt-0.5 shrink-0"/>
-                                        )}
+                                        {i < getBullets(freeBulletPoints).length - 1 && <CheckCircle2 size={14} aria-hidden className={checkItem} />}
                                         {pt}
                                     </li>
                                 ))}
                             </ul>
                         </div>
-                        <button
-                            disabled
-                            className="w-full py-3 px-4 rounded-xl font-bold text-xs bg-neutral-800 text-neutral-500 opacity-60"
-                        >
+                        <Button disabled className="w-full">
                             {currentTier === "free" && !isGuest ? "Current Plan" : "Free Plan Included"}
-                        </button>
-                    </div>
+                        </Button>
+                    </Card>
 
-                    <div
-                        className={`rounded-3xl border bg-[var(--card)]/50 backdrop-blur-xl p-8 flex flex-col justify-between transition-all ${
-                            currentTier === "plus" ? "border-indigo-500 ring-1 ring-indigo-500/20" : "border-[color:var(--border)]"
-                        }`}
-                    >
+                    <Card className={`flex flex-col justify-between p-8 ${currentTier === "plus" ? "border-[var(--ink)]" : ""}`}>
                         <div>
-                            <h3 className="text-xl font-extrabold capitalize text-[color:var(--foreground)]">{content.plusTitle}</h3>
-                            <div className="flex items-baseline gap-1 my-4">
-                                <span className="text-4xl font-black">${plusMonthlyPrice}</span>
-                                <span className="text-xs text-[color:var(--muted)]">/month</span>
+                            <h3 className="font-display text-[24px] font-medium capitalize leading-8">{content.plusTitle}</h3>
+                            <div className="my-4 flex items-baseline gap-1">
+                                <span className="font-mono text-[40px] font-medium leading-[48px] tabular-nums">${plusMonthlyPrice}</span>
+                                <span className="font-mono text-[12px] text-[var(--muted)]">/month</span>
                             </div>
-                            <p className="text-xs text-[color:var(--muted)] font-medium mb-6">
-                                {isFreeOperatingMode
-                                    ? "Existing Plus subscriptions remain active and manageable. Processing is currently free for everyone."
-                                    : content.plusSubtitle}
-                            </p>
-                            <hr className="border-[color:var(--border)] my-4"/>
-                            <ul className="space-y-3 mb-8">
+                            <p className="mb-6 text-[13px] leading-[19px] text-[var(--muted)]">{content.plusSubtitle}</p>
+                            <hr className="my-4 border-[var(--outline)]" />
+                            <ul className="mb-8 space-y-3">
                                 {planBullets(content.plusBulletPoints, "Plus").map((pt, i) => (
-                                    <li key={i}
-                                        className="flex items-start gap-2 text-xs font-medium text-[color:var(--muted)]">
-                                        <CheckCircle2 size={14} className="text-indigo-500 mt-0.5 shrink-0"/> {pt}
+                                    <li key={i} className="flex items-start gap-2 text-[13px] leading-[19px] text-[var(--muted)]">
+                                        <CheckCircle2 size={14} aria-hidden className={checkItem} /> {pt}
                                     </li>
                                 ))}
                             </ul>
@@ -374,38 +300,28 @@ export default function SubscribePage() {
                             trialText={content.trialText}
                             onUpgrade={handlePlanUpgrade}
                         />
-                    </div>
+                    </Card>
 
-                    <div
-                        className="rounded-3xl border-2 border-indigo-500 bg-[var(--card)] backdrop-blur-xl p-8 flex flex-col justify-between transition-all shadow-2xl relative scale-105 md:-translate-y-2 z-10">
-                        <span
-                            className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-[10px] font-black tracking-widest px-4 py-1 rounded-full uppercase shadow-md">
-                            {purchasesEnabled ? "RECOMMENDED" : isFreeOperatingMode ? "PLAN INFORMATION" : "PLAN DETAILS"}
-                        </span>
+                    <Card className="relative flex flex-col justify-between border-2 border-[var(--ink)] p-8">
+                        <div className="absolute -top-3 left-6">
+                            <Badge variant="accent">{purchasesEnabled ? "RECOMMENDED" : "PLAN DETAILS"}</Badge>
+                        </div>
 
                         <div>
-                            <div className="flex justify-between items-start">
-                                <h3 className="text-xl font-extrabold capitalize text-[color:var(--foreground)]">{content.proTitle}</h3>
-                                <span
-                                    className="bg-indigo-500/10 text-indigo-500 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase border border-indigo-500/20">
-                                    {purchasesEnabled ? "MOST POWERFUL" : isFreeOperatingMode ? "STORED TIER" : "PLAN DETAILS"}
-                                </span>
+                            <div className="flex items-start justify-between gap-3">
+                                <h3 className="font-display text-[24px] font-medium capitalize leading-8">{content.proTitle}</h3>
+                                <Badge variant="neutral">{purchasesEnabled ? "MOST POWERFUL" : "PLAN DETAILS"}</Badge>
                             </div>
-                            <div className="flex items-baseline gap-1 my-4">
-                                <span className="text-4xl font-black">${proMonthlyPrice}</span>
-                                <span className="text-xs text-[color:var(--muted)]">/month</span>
+                            <div className="my-4 flex items-baseline gap-1">
+                                <span className="font-mono text-[40px] font-medium leading-[48px] tabular-nums">${proMonthlyPrice}</span>
+                                <span className="font-mono text-[12px] text-[var(--muted)]">/month</span>
                             </div>
-                            <p className="text-xs text-[color:var(--muted)] font-medium mb-6">
-                                {isFreeOperatingMode
-                                    ? "Existing Pro subscriptions remain active and manageable. Processing is currently free for everyone."
-                                    : content.proSubtitle}
-                            </p>
-                            <hr className="border-[color:var(--border)] my-4"/>
-                            <ul className="space-y-3 mb-8">
+                            <p className="mb-6 text-[13px] leading-[19px] text-[var(--muted)]">{content.proSubtitle}</p>
+                            <hr className="my-4 border-[var(--outline)]" />
+                            <ul className="mb-8 space-y-3">
                                 {planBullets(content.proBulletPoints, "Pro").map((pt, i) => (
-                                    <li key={i}
-                                        className="flex items-start gap-2 text-xs font-medium text-[color:var(--muted)]">
-                                        <CheckCircle2 size={14} className="text-emerald-500 mt-0.5 shrink-0"/> {pt}
+                                    <li key={i} className="flex items-start gap-2 text-[13px] leading-[19px] text-[var(--muted)]">
+                                        <CheckCircle2 size={14} aria-hidden className={checkItem} /> {pt}
                                     </li>
                                 ))}
                             </ul>
@@ -421,11 +337,11 @@ export default function SubscribePage() {
                             trialText={content.trialText}
                             onUpgrade={handlePlanUpgrade}
                         />
-                    </div>
+                    </Card>
                 </div>
 
                 {purchasesEnabled && (
-                    <div className="mt-8 text-center text-xs text-[color:var(--muted)] font-medium max-w-xl mx-auto">
+                    <div className="mx-auto mt-8 max-w-xl text-center text-[13px] leading-[19px] text-[var(--muted)]">
                         <p>
                             Subscriptions auto-renew automatically at the end of each billing cycle (monthly or yearly) until canceled.
                             You may cancel anytime from your account dashboard or by contacting support before your renewal date.
@@ -433,47 +349,49 @@ export default function SubscribePage() {
                     </div>
                 )}
 
-                <div className="mt-28 border-t border-[color:var(--border)] pt-20 max-w-4xl mx-auto text-center">
-                    <h3 className="text-xl font-black tracking-tight mb-2">{content.securityTitle}</h3>
-                    <p className="text-xs text-[color:var(--muted)] max-w-lg mx-auto font-medium">{content.securitySubtitle}</p>
-                    <div
-                        className="grid gap-4 sm:grid-cols-4 text-center mt-10 font-bold text-xs text-[color:var(--muted-foreground)]">
+                <div className="mx-auto mt-28 max-w-4xl border-t border-[var(--outline)] pt-20 text-center">
+                    <h3 className="mb-2 font-display text-[24px] font-medium leading-8">{content.securityTitle}</h3>
+                    <p className="mx-auto max-w-lg text-[13px] leading-[19px] text-[var(--muted)]">{content.securitySubtitle}</p>
+                    <div className="mt-10 grid gap-4 text-center sm:grid-cols-4">
                         {getBullets(content.securityTags).map((tag, i) => (
-                            <div key={i}
-                                 className="p-4 bg-[var(--card)]/30 border border-[color:var(--border)] rounded-2xl">
-                                ✓ {tag.toLowerCase() === "no permanent storage" ? "Workflow-specific retention" : tag.toLowerCase() === "automatic cleanup" ? "Separate physical cleanup" : tag}
+                            <div
+                                key={i}
+                                className="flex items-center justify-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4 font-mono text-[12px] font-medium uppercase leading-[16px] tracking-[0.5px] text-[var(--foreground)]"
+                            >
+                                <Check size={14} aria-hidden className="shrink-0 text-[var(--success)]" />
+                                {tag.toLowerCase() === "no permanent storage" ? "Workflow-specific retention" : tag.toLowerCase() === "automatic cleanup" ? "Separate physical cleanup" : tag}
                             </div>
                         ))}
                     </div>
                 </div>
 
-                <div className="mt-28 border-t border-[color:var(--border)] pt-20 max-w-3xl mx-auto">
-                    <h3 className="text-2xl font-black text-center mb-10 tracking-tight flex items-center justify-center gap-2">
-                        <HelpCircle size={20} className="text-indigo-500"/> General FAQ
+                <div className="mx-auto mt-28 max-w-3xl border-t border-[var(--outline)] pt-20">
+                    <h3 className="mb-10 flex items-center justify-center gap-2 text-center font-display text-[28px] font-medium leading-9 tracking-[-0.25px]">
+                        <HelpCircle size={20} aria-hidden className="text-[var(--foreground)]" /> General FAQ
                     </h3>
 
-                    <div className="space-y-4">
+                    <div className="divide-y divide-[var(--outline)] rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)]">
                         {displayedFaqs.map((faq: any, index: number) => {
                             const isOpen = activeFaq === index;
                             return (
-                                <div key={index}
-                                     className="border border-[color:var(--border)] bg-[var(--card)]/30 rounded-2xl overflow-hidden">
+                                <div key={index}>
                                     <button
                                         onClick={() => setActiveFaq(isOpen ? null : index)}
-                                        className="w-full flex items-center justify-between p-5 text-left font-bold text-xs sm:text-sm text-[color:var(--foreground)] outline-none hover:bg-[color:var(--background)]/40 transition"
+                                        className="flex w-full items-center justify-between gap-4 p-5 text-left text-[15px] font-semibold leading-[22px] text-[var(--foreground)] transition-colors hover:bg-[var(--container)]"
                                     >
                                         <span>{faq.q}</span>
                                         <ChevronDown
                                             size={16}
-                                            className={`text-[color:var(--muted)] transition-transform ${isOpen ? "rotate-180" : ""}`}
+                                            aria-hidden
+                                            className={`shrink-0 text-[var(--muted)] transition-transform ${isOpen ? "rotate-180" : ""}`}
                                         />
                                     </button>
                                     <div
-                                        className={`transition-all duration-200 overflow-hidden ${
-                                            isOpen ? "max-h-40 border-t border-[color:var(--border)] p-5 bg-[color:var(--background)]/20" : "max-h-0"
+                                        className={`overflow-hidden transition-all duration-200 ${
+                                            isOpen ? "max-h-40 border-t border-[var(--outline)] bg-[var(--background)] p-5" : "max-h-0"
                                         }`}
                                     >
-                                        <p className="text-xs sm:text-sm text-[color:var(--muted)] leading-relaxed font-medium">{faq.q === "Are my files stored?" ? FILE_RETENTION_COPY.summary : faq.a}</p>
+                                        <p className="text-[14px] leading-[21px] text-[var(--muted)]">{faq.q === "Are my files stored?" ? FILE_RETENTION_COPY.summary : faq.a}</p>
                                     </div>
                                 </div>
                             );
@@ -481,87 +399,58 @@ export default function SubscribePage() {
                     </div>
                 </div>
 
-                <div
-                    className="mt-28 max-w-4xl mx-auto bg-gradient-to-br from-[var(--card)] to-indigo-500/5 border border-indigo-500/20 rounded-3xl p-8 backdrop-blur-md text-center">
+                <Card className="mx-auto mt-28 max-w-4xl p-8 text-center">
                     {isGuest && (
                         <>
-                            <h3 className="text-xl font-black text-[color:var(--foreground)]">{content.ctaGuestTitle}</h3>
-                            <Link
-                                href="/register"
-                                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-3 text-xs font-bold text-white transition-transform hover:scale-[1.02]"
-                            >
-                                Create Free Account <ArrowUpRight size={14}/>
-                            </Link>
+                            <h3 className="font-display text-[24px] font-medium leading-8">{content.ctaGuestTitle}</h3>
+                            <Button href="/register" className="mt-6" iconRight={<ArrowUpRight size={14} aria-hidden />}>
+                                Create Free Account
+                            </Button>
                         </>
                     )}
 
                     {!isGuest && currentTier === "free" && purchasesEnabled && (
                         <>
-                            <h3 className="text-xl font-black text-[color:var(--foreground)]">{content.ctaFreeTitle}</h3>
-                            <p className="text-xs text-[color:var(--muted)] mt-1 font-medium">{content.ctaFreeSubtitle}</p>
-                            <a
-                                href="#plans"
-                                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-3 text-xs font-bold text-white transition-transform hover:scale-[1.02]"
-                            >
-                                Upgrade to Plus or Pro
-                            </a>
+                            <h3 className="font-display text-[24px] font-medium leading-8">{content.ctaFreeTitle}</h3>
+                            <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">{content.ctaFreeSubtitle}</p>
+                            <Button href="#plans" className="mt-6">Upgrade to Plus or Pro</Button>
                         </>
                     )}
 
                     {!isGuest && currentTier === "free" && !purchasesEnabled && (
                         <>
-                            <h3 className="text-xl font-black text-[color:var(--foreground)]">
-                                {isFreeOperatingMode ? "Processing is currently free for everyone." : "Purchase availability is being checked."}
-                            </h3>
-                            <p className="text-xs text-[color:var(--muted)] mt-1 font-medium">
-                                {isFreeOperatingMode
-                                    ? "No subscription is needed for supported processing. You can still manage your account from the dashboard."
-                                    : "Refresh your account before starting a new purchase."}
-                            </p>
-                            {isLoggedIn && <Link href="/dashboard/settings#billing" className="mt-6 inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] px-6 py-3 text-xs font-bold">Account billing settings</Link>}
+                            <h3 className="font-display text-[24px] font-medium leading-8">Purchase availability is being checked.</h3>
+                            <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">Refresh your account before starting a new purchase.</p>
+                            {isLoggedIn && <Button href="/dashboard/settings#billing" variant="secondary" className="mt-6">Account billing settings</Button>}
                         </>
                     )}
 
                     {!isGuest && currentTier === "plus" && purchasesEnabled && (
                         <>
-                            <h3 className="text-xl font-black text-[color:var(--foreground)]">{content.ctaPlusTitle}</h3>
-                            <p className="text-xs text-[color:var(--muted)] mt-1 font-medium">{content.ctaPlusSubtitle}</p>
-                            <button
-                                onClick={() => handlePlanUpgrade("pro", "monthly")}
-                                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-3 text-xs font-bold text-white transition-transform hover:scale-[1.02]"
-                            >
-                                Upgrade to Pro Capacity
-                            </button>
+                            <h3 className="font-display text-[24px] font-medium leading-8">{content.ctaPlusTitle}</h3>
+                            <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">{content.ctaPlusSubtitle}</p>
+                            <Button onClick={() => handlePlanUpgrade("pro", "monthly")} className="mt-6">Upgrade to Pro Capacity</Button>
                         </>
                     )}
 
                     {!isGuest && currentTier === "plus" && !purchasesEnabled && (
                         <>
-                            <h3 className="text-xl font-black text-[color:var(--foreground)]">
-                                {isFreeOperatingMode ? "Your Plus subscription remains active." : "Purchase availability is being checked."}
-                            </h3>
-                            <p className="text-xs text-[color:var(--muted)] mt-1 font-medium">
-                                {isFreeOperatingMode
-                                    ? "Processing is currently free for everyone; existing subscription management remains available."
-                                    : "Refresh your account before starting a new purchase."}
-                            </p>
-                            <Link href="/dashboard/settings#billing" className="mt-6 inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] px-6 py-3 text-xs font-bold">Manage billing</Link>
+                            <h3 className="font-display text-[24px] font-medium leading-8">Purchase availability is being checked.</h3>
+                            <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">Refresh your account before starting a new purchase.</p>
+                            <Button href="/dashboard/settings#billing" variant="secondary" className="mt-6">Manage billing</Button>
                         </>
                     )}
 
                     {!isGuest && currentTier === "pro" && (
                         <>
-                            <h3 className="text-xl font-black text-[color:var(--foreground)]">{content.ctaProTitle}</h3>
-                            <p className="text-xs text-[color:var(--muted)] mt-1 font-medium">{content.ctaProSubtitle}</p>
-                            <Link
-                                href="/dashboard"
-                                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-3 text-xs font-bold text-white transition-transform hover:scale-[1.02]"
-                            >
-                                Open Dashboard <ArrowUpRight size={14}/>
-                            </Link>
+                            <h3 className="font-display text-[24px] font-medium leading-8">{content.ctaProTitle}</h3>
+                            <p className="mt-1 text-[13px] leading-[19px] text-[var(--muted)]">{content.ctaProSubtitle}</p>
+                            <Button href="/dashboard" className="mt-6" iconRight={<ArrowUpRight size={14} aria-hidden />}>
+                                Open Dashboard
+                            </Button>
                         </>
                     )}
-                </div>
+                </Card>
             </section>
         </main>
     );
