@@ -1,8 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import MarkdownView from "./MarkdownView";
+import dynamic from "next/dynamic";
 import { CODE_BLOCK, TAB_STRIP, tabClass } from "@/components/tools/analyzerStyles";
+
+// Client-only on purpose. The sanitizer behind MarkdownView loads jsdom, and this module is part of the
+// static server graph of the shared tool workspace routes. A Markdown source only exists after a
+// client-side result, so the server never needs to render the rendered view.
+const MarkdownView = dynamic(() => import("./MarkdownView"), { ssr: false });
 
 /**
  * A Markdown preview with a Rendered / Raw toggle (Rendered by default). The raw view shows the
