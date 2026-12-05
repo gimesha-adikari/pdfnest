@@ -1,4 +1,5 @@
 "use client";
+import { DIALOG_BACKDROP, DIALOG_SURFACE } from "@/components/ui/surfaces";
 
 import { useState } from "react";
 import { ChevronDown, X } from "lucide-react";
@@ -31,12 +32,12 @@ export default function ExportDialog({
     return (
         <>
             <div
-                className="fixed inset-0 z-[90] bg-[var(--ink)]/50 "
+                className={`${DIALOG_BACKDROP} z-[90]`}
                 onClick={onClose}
             />
 
             <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-                <div className="w-full max-w-xl rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] ">
+                <div className={`${DIALOG_SURFACE} w-full max-w-xl`}>
                     <div className="flex items-center justify-between border-b border-[color:var(--outline)] px-6 py-5">
                         <div>
                             <h2 className="text-xl font-bold">Export Document</h2>

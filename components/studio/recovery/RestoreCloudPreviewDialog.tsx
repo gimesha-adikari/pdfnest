@@ -1,4 +1,5 @@
 "use client";
+import { DIALOG_BACKDROP, DIALOG_SURFACE } from "@/components/ui/surfaces";
 
 interface RestoreCloudPreviewDialogProps {
     stage: "inspecting" | "consent";
@@ -15,14 +16,14 @@ export default function RestoreCloudPreviewDialog({
 
     return (
         <>
-            <div className="fixed inset-0 z-[220] bg-[var(--ink)]/50" />
+            <div className={`${DIALOG_BACKDROP} z-[220]`} />
             <div className="fixed inset-0 z-[221] flex items-center justify-center p-4">
                 <section
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby="studio-restore-preview-title"
                     aria-busy={inspecting}
-                    className="w-full max-w-xl rounded-[var(--radius-press)] bg-[var(--surface)] p-7 "
+                    className={`${DIALOG_SURFACE} w-full max-w-xl p-7`}
                 >
                     <h2 id="studio-restore-preview-title" className="text-xl font-bold">
                         {inspecting

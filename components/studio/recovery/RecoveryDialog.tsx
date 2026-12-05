@@ -1,4 +1,5 @@
 "use client";
+import { DIALOG_BACKDROP, DIALOG_SURFACE } from "@/components/ui/surfaces";
 
 interface RecoveryDialogProps {
     open: boolean;
@@ -17,10 +18,10 @@ export default function RecoveryDialog({
 
     return (
         <>
-            <div className="fixed inset-0 z-[200] bg-[var(--ink)]/50" />
+            <div className={`${DIALOG_BACKDROP} z-[200]`} />
 
             <div className="fixed inset-0 z-[201] flex items-center justify-center">
-                <div className="w-full max-w-md rounded-[var(--radius-press)] bg-[var(--surface)] p-8 ">
+                <div className={`${DIALOG_SURFACE} w-full max-w-md p-8`}>
 
                     <h2 className="text-xl font-bold">
                         Resume previous session?

@@ -136,6 +136,8 @@
   .studio-v2-canvas { position:relative; z-index:10; display:flex; flex:1; flex-direction:column; align-items:center; gap:48px; overflow:auto; padding:22px 32px 96px; scroll-behavior:smooth; }
   .studio-v2-canvas-intro { position:sticky; z-index:4; top:-22px; display:flex; align-items:center; justify-content:space-between; gap:12px; width:min(100%,940px); min-height:42px; padding:8px 0 7px; border-bottom:1px solid var(--outline); color:var(--muted); background:var(--container); font-family:var(--font-mono); font-size:11px; letter-spacing:.4px; }
   .studio-v2-canvas-intro strong { color:var(--foreground); font-weight:500; }
+  /* Stage 7: the page chip (absolute, top 12 + 34 high) sits above the canvas content from tablet up; the first row of the canvas starts below it. Layout only. */
+  @media (min-width:768px) { .studio-v2-canvas { padding-top:58px; } .studio-v2-canvas-intro { top:46px; } }
   .studio-v2-canvas-page-jump { display:flex; align-items:center; gap:5px; }
   .studio-v2-canvas-page-jump button { display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--outline-strong); border-radius:var(--radius-press); color:var(--foreground); background:var(--surface); }
   .studio-v2-canvas-page-jump button:hover:not(:disabled) { border-color:var(--ink); }
