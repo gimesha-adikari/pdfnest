@@ -77,8 +77,8 @@ function MiniFileCard({
     disableMoveDown: boolean;
 }) {
     return (
-        <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3">
-            <div className="relative h-14 w-11 shrink-0 overflow-hidden rounded-xl border border-border bg-background">
+        <div className="flex items-center gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-3">
+            <div className="relative h-14 w-11 shrink-0 overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-background">
                 <LazyPdfThumbnail file={file} page={1} scale={0.2} className="h-full w-full">
                     {({ src, isLoading }) =>
                         src ? (
@@ -98,10 +98,10 @@ function MiniFileCard({
 
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-bold text-indigo-500">
+                    <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2 py-0.5 text-[11px] font-bold text-[var(--foreground)]">
                         #{index + 1}
                     </span>
-                    <p className="truncate text-sm font-semibold text-foreground">
+                    <p className="truncate text-sm font-semibold text-[var(--foreground)]">
                         {file.name}
                     </p>
                 </div>
@@ -117,8 +117,8 @@ function MiniFileCard({
                     type="button"
                     onClick={onMoveUp}
                     disabled={disableMoveUp}
-                    className="rounded-lg border border-border bg-background p-1.5 text-muted transition
-                    hover:text-foreground disabled:cursor-not-allowed disabled:opacity-30"
+                    className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-background p-1.5 text-muted transition
+ hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-30"
                     title="Move up"
                 >
                     <ArrowUp size={14} />
@@ -128,8 +128,8 @@ function MiniFileCard({
                     type="button"
                     onClick={onMoveDown}
                     disabled={disableMoveDown}
-                    className="rounded-lg border border-border bg-background p-1.5 text-muted transition
-                    hover:text-foreground disabled:cursor-not-allowed disabled:opacity-30"
+                    className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-background p-1.5 text-muted transition
+ hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-30"
                     title="Move down"
                 >
                     <ArrowDown size={14} />
@@ -138,7 +138,7 @@ function MiniFileCard({
                 <button
                     type="button"
                     onClick={onRemove}
-                    className="rounded-lg border border-border bg-background p-1.5 text-muted transition hover:text-red-500"
+                    className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-background p-1.5 text-muted transition hover:text-[var(--error)]"
                     title="Remove"
                 >
                     <Trash2 size={14} />
@@ -334,10 +334,10 @@ export function MergeTool({baseFile, onMergedFile}: MergeToolProps) {
     const canMerge = Boolean(baseFile) && stagedFiles.length > 0;
 
     return (
-        <section className="w-full overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+        <section className="w-full overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] ">
+            <div className="flex items-center justify-between border-b border-[var(--outline)] px-4 py-3">
                 <div className="min-w-0">
-                    <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
+                    <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--foreground)]">
                         <Layers3 size={16}/>
                         Merge PDFs
                     </h3>
@@ -350,8 +350,8 @@ export function MergeTool({baseFile, onMergedFile}: MergeToolProps) {
                     type="button"
                     onClick={clearStagedFiles}
                     disabled={stagedFiles.length === 0 || isMerging}
-                    className="rounded-xl border border-border bg-background p-2 text-muted transition hover:bg-card
-                     hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-background p-2 text-muted transition hover:bg-[var(--surface)]
+ hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
                     title="Clear added files"
                 >
                     <X size={16}/>
@@ -367,10 +367,10 @@ export function MergeTool({baseFile, onMergedFile}: MergeToolProps) {
                     accept=".pdf"
                 />
 
-                <div className="rounded-2xl border border-border bg-(--background)/40 p-3">
+                <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-3">
                     <div className="mb-3 flex items-center justify-between">
                         <div>
-                            <p className="text-sm font-semibold text-foreground">
+                            <p className="text-sm font-semibold text-[var(--foreground)]">
                                 Current document
                             </p>
                             <p className="text-xs text-muted">
@@ -379,14 +379,14 @@ export function MergeTool({baseFile, onMergedFile}: MergeToolProps) {
                         </div>
 
                         <span
-                            className="rounded-full border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-500">
+                            className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
                             Base
                         </span>
                     </div>
 
                     {baseFile ? (
-                        <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-2.5">
-                            <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-xl border border-border bg-background">
+                        <div className="flex items-center gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2.5">
+                            <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-background">
                                 <LazyPdfThumbnail file={baseFile} page={1} scale={0.2} className="h-full w-full">
                                     {({ src, isLoading }) =>
                                         src ? (
@@ -405,7 +405,7 @@ export function MergeTool({baseFile, onMergedFile}: MergeToolProps) {
                             </div>
 
                             <div className="min-w-0 flex-1">
-                                <p className="truncate text-sm font-semibold text-foreground">
+                                <p className="truncate text-sm font-semibold text-[var(--foreground)]">
                                     {baseFile.name}
                                 </p>
                                 <p className="text-xs text-muted">
@@ -416,17 +416,17 @@ export function MergeTool({baseFile, onMergedFile}: MergeToolProps) {
                             </div>
                         </div>
                     ) : (
-                        <div className="rounded-xl border border-dashed border-border bg-card p-4 text-center
-                        text-xs text-muted">
+                        <div className="rounded-[var(--radius-press)] border border-dashed border-[var(--outline)] bg-[var(--surface)] p-4 text-center
+ text-xs text-muted">
                             Open a PDF in Studio first.
                         </div>
                     )}
                 </div>
 
-                <div className="rounded-2xl border border-border bg-(--background)/40 p-3">
+                <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-3">
                     <div className="mb-3 flex items-center justify-between">
                         <div>
-                            <p className="text-sm font-semibold text-foreground">
+                            <p className="text-sm font-semibold text-[var(--foreground)]">
                                 Added files
                             </p>
                             <p className="text-xs text-muted">
@@ -435,14 +435,14 @@ export function MergeTool({baseFile, onMergedFile}: MergeToolProps) {
                         </div>
 
                         {isMerging && (
-                            <Loader2 className="animate-spin text-indigo-500" size={16}/>
+                            <Loader2 className="animate-spin text-[var(--foreground)]" size={16}/>
                         )}
                     </div>
 
                     <div className="space-y-2">
                         {stagedFiles.length === 0 ? (
-                            <div className="rounded-xl border border-dashed border-border bg-card p-4
-                            text-center text-xs text-muted">
+                            <div className="rounded-[var(--radius-press)] border border-dashed border-[var(--outline)] bg-[var(--surface)] p-4
+ text-center text-xs text-muted">
                                 Add a PDF here before merging.
                             </div>
                         ) : (
@@ -470,29 +470,29 @@ export function MergeTool({baseFile, onMergedFile}: MergeToolProps) {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 rounded-2xl border border-border bg-(--background)/40
-                p-3 text-sm">
+                <div className="grid grid-cols-3 gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40
+ p-3 text-sm">
                     <div>
-                        <p className="text-[10px] uppercase tracking-wider text-muted">
+                        <p className="text-[11px] uppercase tracking-wider text-muted">
                             Files
                         </p>
-                        <p className="mt-1 font-semibold text-foreground">
+                        <p className="mt-1 font-semibold text-[var(--foreground)]">
                             {allFiles.length}
                         </p>
                     </div>
                     <div>
-                        <p className="text-[10px] uppercase tracking-wider text-muted">
+                        <p className="text-[11px] uppercase tracking-wider text-muted">
                             Size
                         </p>
-                        <p className="mt-1 font-semibold text-foreground">
+                        <p className="mt-1 font-semibold text-[var(--foreground)]">
                             {totalSizeMB} MB
                         </p>
                     </div>
                     <div>
-                        <p className="text-[10px] uppercase tracking-wider text-muted">
+                        <p className="text-[11px] uppercase tracking-wider text-muted">
                             Pages
                         </p>
-                        <p className="mt-1 font-semibold text-foreground">
+                        <p className="mt-1 font-semibold text-[var(--foreground)]">
                             {totalPagesInQueue > 0 ? totalPagesInQueue : "Loading..."}
                         </p>
                     </div>
@@ -502,8 +502,8 @@ export function MergeTool({baseFile, onMergedFile}: MergeToolProps) {
                     type="button"
                     onClick={mergePdfs}
                     disabled={!canMerge || isMerging}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4
-                    py-3 text-sm font-bold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4
+ py-3 text-sm font-bold text-[var(--foreground)] transition  disabled:cursor-not-allowed
                     disabled:opacity-50"
                 >
                     {isMerging ? (

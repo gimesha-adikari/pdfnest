@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import MarkdownView from "./MarkdownView";
+import { CODE_BLOCK, TAB_STRIP, tabClass } from "@/components/tools/analyzerStyles";
 
 /**
  * A Markdown preview with a Rendered / Raw toggle (Rendered by default). The raw view shows the
@@ -26,24 +27,20 @@ export default function MarkdownPreview({
             role="tab"
             aria-selected={mode === m}
             onClick={() => setMode(m)}
-            className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
-                mode === m
-                    ? "bg-[var(--primary)] text-[color:var(--primary-foreground)]"
-                    : "text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)]"
-            }`}
+            className={tabClass(mode === m)}
         >
             {text}
         </button>
     );
     return (
         <div className={`min-w-0 space-y-2 ${className}`}>
-            <div role="tablist" aria-label={`${label} view`} className="inline-flex gap-1 rounded-lg border border-[color:var(--border)] bg-[var(--background)] p-0.5">
+            <div role="tablist" aria-label={`${label} view`} className={TAB_STRIP}>
                 {tab("rendered", "Rendered")}
                 {tab("raw", "Raw")}
             </div>
             {mode === "rendered" ? (
                 <div
-                    className={`${maxHeightClass} max-w-full overflow-auto rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-4 sm:p-6`}
+                    className={`${maxHeightClass} max-w-full overflow-auto rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4 sm:p-6`}
                     tabIndex={0}
                     aria-label={`${label} (rendered)`}
                     data-testid="md-rendered"
@@ -52,7 +49,7 @@ export default function MarkdownPreview({
                 </div>
             ) : (
                 <pre
-                    className={`${maxHeightClass} max-w-full overflow-auto whitespace-pre-wrap break-words rounded-2xl border border-[color:var(--border)] bg-[var(--accent-subtle)] p-4 font-mono text-[11px] leading-relaxed text-[color:var(--foreground)]`}
+                    className={`${CODE_BLOCK} ${maxHeightClass} whitespace-pre-wrap break-words`}
                     tabIndex={0}
                     aria-label={`${label} (raw)`}
                     data-testid="md-raw"

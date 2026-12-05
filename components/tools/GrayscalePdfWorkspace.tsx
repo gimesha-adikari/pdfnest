@@ -8,7 +8,7 @@ export default function GrayscalePdfWorkspace() {
         <PdfSimpleAction
             title="Convert PDF to Grayscale"
             description="Remove all color from your document to save printer ink and reduce file size."
-            icon={<Droplet size={32} className="text-gray-500" />}
+            icon={<Droplet size={32} className="text-[var(--muted)]" />}
             apiEndpoint="/api/optimize/grayscale"
             actionText="Convert to Black & White"
             loadingText="Flattening color profiles..."

@@ -1,4 +1,5 @@
 "use client";
+import { DIALOG_BACKDROP, DIALOG_SURFACE } from "@/components/ui/surfaces";
 
 import { useState } from "react";
 import { ChevronDown, X } from "lucide-react";
@@ -31,13 +32,13 @@ export default function ExportDialog({
     return (
         <>
             <div
-                className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-sm"
+                className={`${DIALOG_BACKDROP} z-[90]`}
                 onClick={onClose}
             />
 
             <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-                <div className="w-full max-w-xl rounded-3xl border border-[color:var(--border)] bg-[var(--card)] shadow-2xl">
-                    <div className="flex items-center justify-between border-b border-[color:var(--border)] px-6 py-5">
+                <div className={`${DIALOG_SURFACE} w-full max-w-xl`}>
+                    <div className="flex items-center justify-between border-b border-[color:var(--outline)] px-6 py-5">
                         <div>
                             <h2 className="text-xl font-bold">Export Document</h2>
                             <p className="mt-1 text-sm text-[color:var(--muted)]">
@@ -47,7 +48,7 @@ export default function ExportDialog({
 
                         <button
                             onClick={onClose}
-                            className="rounded-xl p-2 transition hover:bg-[color:var(--background)]"
+                            className="rounded-[var(--radius-press)] p-2 transition hover:bg-[color:var(--background)]"
                         >
                             <X size={18} />
                         </button>
@@ -62,7 +63,7 @@ export default function ExportDialog({
                                 <select
                                     value={format}
                                     onChange={(e) => setFormat(e.target.value as ExportFormat)}
-                                    className="w-full appearance-none rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] px-4 py-3 pr-10 text-sm font-medium text-[color:var(--foreground)] outline-none transition focus:border-indigo-500"
+                                    className="w-full appearance-none rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[color:var(--background)] px-4 py-3 pr-10 text-sm font-medium text-[color:var(--foreground)] outline-none transition focus:border-[var(--ink)]"
                                 >
                                     <option value="pdf">PDF</option>
                                     <option value="docx">Word (.docx)</option>

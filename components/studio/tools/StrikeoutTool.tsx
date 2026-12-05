@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { RollerBar } from "@/components/ui/Roller";
 import {
     ChevronLeft,
     ChevronRight,
@@ -757,19 +758,19 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
         <div className="grid h-full min-h-0 grid-cols-1 gap-6 overflow-hidden p-4 lg:grid-cols-12">
             <div className="flex min-h-0 flex-col lg:col-span-5">
                 <div className="flex-1 space-y-4 overflow-y-auto pr-2">
-                    <div className="rounded-2xl border border-border bg-card p-6 space-y-5">
-                        <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                            <Strikethrough size={16} className="text-indigo-500" />
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-5">
+                        <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
+                            <Strikethrough size={16} className="text-[var(--foreground)]" />
                             Strikeout Configuration
                         </h3>
 
                         <div className="flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-1 rounded-xl border border-border bg-(--background)/40 p-1">
+                            <div className="flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-1">
                                 <button
                                     type="button"
                                     disabled={historyPast.length === 0}
                                     onClick={handleUndoAction}
-                                    className="rounded-lg p-1.5 text-foreground transition hover:bg-background disabled:opacity-30"
+                                    className="rounded-[var(--radius-press)] p-1.5 text-[var(--foreground)] transition hover:bg-background disabled:opacity-30"
                                     title="Undo"
                                 >
                                     <Undo2 size={14} />
@@ -778,25 +779,25 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                                     type="button"
                                     disabled={historyFuture.length === 0}
                                     onClick={handleRedoAction}
-                                    className="rounded-lg p-1.5 text-foreground transition hover:bg-background disabled:opacity-30"
+                                    className="rounded-[var(--radius-press)] p-1.5 text-[var(--foreground)] transition hover:bg-background disabled:opacity-30"
                                     title="Redo"
                                 >
                                     <Redo2 size={14} />
                                 </button>
                             </div>
 
-                            <div className="rounded-xl border border-border bg-(--background)/40 px-3 py-2 text-xs font-medium text-muted">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 px-3 py-2 text-xs font-medium text-muted">
                                 Page {currentPage} / {totalPages || "?"}
                             </div>
                         </div>
 
-                        <div className="space-y-3 rounded-2xl border border-border bg-(--background)/40 p-4">
+                        <div className="space-y-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-4">
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[10px] font-bold uppercase text-muted">Mode</label>
+                                <label className="text-[11px] font-bold uppercase text-muted">Mode</label>
                                 <select
                                     value={strikeoutMode}
                                     onChange={(e) => setStrikeoutMode(e.target.value as StrikeoutMode)}
-                                    className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm font-medium text-foreground outline-none transition focus:border-indigo-500"
+                                    className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-2 text-sm font-medium text-[var(--foreground)] outline-none transition focus:border-[var(--ink)]"
                                 >
                                     <option value="smart" disabled={!canUseSmartMode}>
                                         Smart (recommended)
@@ -807,7 +808,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                             </div>
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[10px] font-bold uppercase text-muted">Active Marker Color</label>
+                                <label className="text-[11px] font-bold uppercase text-muted">Active Marker Color</label>
                                 <div className="flex flex-wrap items-center gap-2">
                                     {STRIKE_COLORS.map((c) => (
                                         <button
@@ -815,9 +816,9 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                                             type="button"
                                             onClick={() => setSelectedColor(c.hex)}
                                             style={{ backgroundColor: c.hex }}
-                                            className={`h-8 w-8 rounded-full border-2 transition ${
+                                            className={`h-8 w-8 rounded-[var(--radius-press)] border-2 transition ${
                                                 selectedColor === c.hex
-                                                    ? "scale-110 border-indigo-600 shadow-md"
+                                                    ? "scale-110 border-[var(--ink)] "
                                                     : "border-transparent hover:scale-105"
                                             }`}
                                             title={c.name}
@@ -828,8 +829,8 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                         </div>
 
                         {isAnalyzing && (
-                            <div className="flex items-start gap-3 rounded-xl border border-indigo-500/20 bg-indigo-500/10 p-4">
-                                <Loader2 className="mt-0.5 animate-spin text-indigo-500" size={16} />
+                            <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-4">
+                                <Loader2 className="mt-0.5 animate-spin text-[var(--foreground)]" size={16} />
                                 <div className="text-xs text-(--foreground)/90">
                                     <p className="font-semibold">Analyzing page structure...</p>
                                     <p className="mt-0.5 text-muted">Detecting text pages before strikeout processing.</p>
@@ -838,7 +839,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                         )}
 
                         {analysisError && (
-                            <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-4 text-xs text-amber-900 dark:text-amber-200">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-4 text-xs text-[var(--foreground)] ">
                                 <p className="font-semibold">Analysis unavailable</p>
                                 <p className="mt-0.5 opacity-80">{analysisError}</p>
                             </div>
@@ -846,16 +847,16 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
 
                         {analysisLoaded && currentPageAnalysis && (
                             <div
-                                className={`rounded-xl border p-4 ${
-                                    isScannedPage ? "border-amber-500/20 bg-amber-500/10" : "border-emerald-500/20 bg-emerald-500/10"
+                                className={`rounded-[var(--radius-press)] border p-4 ${
+                                    isScannedPage ? "border-[var(--warning)] bg-[var(--warning-subtle)]" : "border-[var(--success)] bg-[var(--success-subtle)]"
                                 }`}
                             >
                                 <div className="flex items-start justify-between gap-3">
                                     <div className="flex items-start gap-3">
                                         {isScannedPage ? (
-                                            <ScanText className="mt-0.5 text-amber-600" size={18} />
+                                            <ScanText className="mt-0.5 text-[var(--warning-text)]" size={18} />
                                         ) : (
-                                            <Sparkles className="mt-0.5 text-emerald-500" size={18} />
+                                            <Sparkles className="mt-0.5 text-[var(--success)]" size={18} />
                                         )}
                                         <div className="text-xs">
                                             <p className="font-semibold">Page {currentPage} is {prettyKind(pageKind)}</p>
@@ -871,7 +872,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                                         </div>
                                     </div>
 
-                                    <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
+                                    <div className="text-[11px] font-bold uppercase tracking-wider text-muted">
                                         {currentPageAnalysis.wordCount} words
                                     </div>
                                 </div>
@@ -881,10 +882,10 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                                         <button
                                             type="button"
                                             onClick={() => setStrikeoutMode("manual")}
-                                            className={`flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+                                            className={`flex items-center justify-center gap-1.5 rounded-[var(--radius-press)] border px-3 py-2 text-xs font-semibold transition ${
                                                 strikeoutMode === "manual"
-                                                    ? "border-indigo-500 bg-indigo-500 text-white"
-                                                    : "border-border bg-white/60 dark:bg-black/10"
+                                                    ? "border-[var(--ink)] bg-[var(--container)] text-[var(--foreground)]"
+                                                    : "border-[var(--outline)] bg-[var(--surface)] "
                                             }`}
                                         >
                                             <MousePointer2 size={14} />
@@ -893,10 +894,10 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                                         <button
                                             type="button"
                                             onClick={() => setStrikeoutMode("ocr")}
-                                            className={`flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+                                            className={`flex items-center justify-center gap-1.5 rounded-[var(--radius-press)] border px-3 py-2 text-xs font-semibold transition ${
                                                 strikeoutMode === "ocr"
-                                                    ? "border-indigo-500 bg-indigo-500 text-white"
-                                                    : "border-border bg-white/60 dark:bg-black/10"
+                                                    ? "border-[var(--ink)] bg-[var(--container)] text-[var(--foreground)]"
+                                                    : "border-[var(--outline)] bg-[var(--surface)] "
                                             }`}
                                         >
                                             <ScanText size={14} />
@@ -906,7 +907,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                                 )}
 
                                 {isTextPage && (
-                                    <div className="mt-3 text-[10px] text-muted">
+                                    <div className="mt-3 text-[11px] text-muted">
                                         Smart mode will use native text before any fallback behavior.
                                     </div>
                                 )}
@@ -914,12 +915,12 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                         )}
 
                         {activeId && (
-                            <div className="flex items-center justify-between border-t border-border pt-3">
+                            <div className="flex items-center justify-between border-t border-[var(--outline)] pt-3">
                                 <span className="text-xs font-semibold text-muted">Marker selected</span>
                                 <button
                                     type="button"
                                     onClick={deleteActiveBox}
-                                    className="inline-flex items-center gap-1.5 rounded-lg bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-500 transition hover:bg-red-500/20 hover:text-red-600"
+                                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-press)] bg-[var(--error-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--error)] transition hover:bg-[var(--error-subtle)] hover:text-[var(--error)]"
                                 >
                                     <Trash2 size={14} /> Remove Box
                                 </button>
@@ -927,11 +928,11 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                         )}
 
                         {success && (
-                            <div className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                                <ShieldCheck className="mt-0.5 shrink-0 text-emerald-500" size={16} />
+                            <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                                <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={16} />
                                 <div className="text-xs">
                                     <p className="font-semibold">Strikeouts applied successfully!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)] ">
                                         The strikeout PDF has been loaded back into Studio.
                                     </p>
                                 </div>
@@ -939,32 +940,21 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                         )}
 
                         {!success && (job || jobError || jobId || isProcessing) && (
-                            <div className="rounded-2xl border border-border bg-background/40 p-4">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-background/40 p-4">
                                 <div className="flex items-center justify-between text-xs text-muted">
                                     <span className="inline-flex items-center gap-2">
                                         {isProcessing ||
                                         job?.status === "running" ||
                                         job?.status === "queued" ||
                                         (jobId && !job) ? (
-                                            <Loader2 size={14} className="animate-spin text-foreground" />
+                                            <Loader2 size={14} className="animate-spin text-[var(--foreground)]" />
                                         ) : null}
                                         {statusText}
                                     </span>
                                     <span>{Math.round(progress)}%</span>
                                 </div>
 
-                                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
-                                    <div
-                                        className={`h-full rounded-full transition-all ${
-                                            jobError || job?.status === "failed"
-                                                ? "bg-red-500"
-                                                : job?.status === "succeeded"
-                                                    ? "bg-emerald-500"
-                                                    : "bg-foreground"
-                                        }`}
-                                        style={{ width: `${progress}%` }}
-                                    />
-                                </div>
+                                <div className="mt-2" aria-hidden="true"><RollerBar value={progress} /></div>
 
                                 <p className="mt-2 text-[11px] text-muted">
                                         {jobError ||
@@ -984,7 +974,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                             type="button"
                             onClick={handleStrikeoutProcessing}
                             disabled={isProcessing || isRenderingCanvas || boxes.length === 0}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {isProcessing ? <Loader2 size={16} className="animate-spin" /> : <Strikethrough size={16} />}
                             Save Strikeouts
@@ -994,14 +984,14 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
             </div>
 
             <div className="flex min-h-0 flex-col lg:col-span-7">
-                <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-[color:var(--background)]/30 p-4">
-                    <div className="mb-4 flex items-center justify-between border-b border-border pb-3 text-sm font-bold text-[color:var(--foreground)]">
+                <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[color:var(--background)]/30 p-4">
+                    <div className="mb-4 flex items-center justify-between border-b border-[var(--outline)] pb-3 text-sm font-bold text-[color:var(--foreground)]">
                         <span className="flex items-center gap-2">
-                            <Eye size={16} className="text-indigo-500" /> Strikeout Canvas
+                            <Eye size={16} className="text-[var(--foreground)]" /> Strikeout Canvas
                         </span>
 
                         {totalPages > 0 && (
-                            <div className="flex select-none items-center gap-2 rounded-lg border border-border bg-[var(--card)] px-2 py-0.5 font-mono text-xs text-muted">
+                            <div className="flex select-none items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-2 py-0.5 font-mono text-xs text-muted">
                                 <button
                                     type="button"
                                     disabled={currentPage <= 1}
@@ -1009,7 +999,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                                         setCurrentPage((p) => p - 1);
                                         setActiveId(null);
                                     }}
-                                    className="transition hover:text-foreground disabled:opacity-20"
+                                    className="transition hover:text-[var(--foreground)] disabled:opacity-20"
                                 >
                                     <ChevronLeft size={14} />
                                 </button>
@@ -1023,7 +1013,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                                         setCurrentPage((p) => p + 1);
                                         setActiveId(null);
                                     }}
-                                    className="transition hover:text-foreground disabled:opacity-20"
+                                    className="transition hover:text-[var(--foreground)] disabled:opacity-20"
                                 >
                                     <ChevronRight size={14} />
                                 </button>
@@ -1032,19 +1022,19 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                     </div>
 
                     <div
-                        className="relative flex min-h-[420px] w-full items-start justify-start overflow-auto rounded-xl border border-border bg-gray-500/5 p-4 dark:bg-black/20"
+                        className="relative flex min-h-[420px] w-full items-start justify-start overflow-auto rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-4 "
                         onClick={() => setActiveId(null)}
                     >
                         {(isRenderingCanvas || scannedPreviewLoading) && (
-                            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-xl bg-background/40 text-xs font-medium text-muted backdrop-blur-sm">
-                                <Loader2 className="mb-2 animate-spin text-indigo-500" size={24} />
+                            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-[var(--radius-press)] bg-background/40 text-xs font-medium text-muted ">
+                                <Loader2 className="mb-2 animate-spin text-[var(--foreground)]" size={24} />
                                 {isScannedPage ? "Loading scanned preview..." : "Synchronizing view matrix framework..."}
                             </div>
                         )}
 
                         <div
                             ref={containerRef}
-                            className="relative inline-block max-w-none cursor-crosshair overflow-hidden rounded border border-gray-400/20 bg-white shadow-xl select-none touch-none"
+                            className="relative inline-block max-w-none cursor-crosshair overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--page-paper)] select-none touch-none"
                             onPointerDown={handleContainerPointerDown}
                             onPointerMove={handleContainerPointerMove}
                             onPointerUp={handleContainerPointerUp}
@@ -1052,7 +1042,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                         >
                             <canvas
                                 ref={canvasRef}
-                                className={`block max-w-full h-auto rounded pointer-events-none ${
+                                className={`block max-w-full h-auto rounded-[var(--radius-press)] pointer-events-none ${
                                     isScannedPage ? "opacity-0" : "opacity-100"
                                 }`}
                             />
@@ -1061,7 +1051,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                                 <img
                                     src={scannedPreviewSrc}
                                     alt={`Scanned page preview ${currentPage}`}
-                                    className="pointer-events-none absolute inset-0 h-full w-full rounded object-contain"
+                                    className="pointer-events-none absolute inset-0 h-full w-full rounded-[var(--radius-press)] object-contain"
                                 />
                             )}
 
@@ -1089,7 +1079,7 @@ export default function StrikeoutTool({ baseFile, onStrikeoutFile }: StrikeoutTo
                                         }}
                                         className={`transition-all ${
                                             isActive
-                                                ? "z-20 rounded ring-2 ring-indigo-600 opacity-60 shadow-md"
+                                                ? "z-20 rounded-[var(--radius-press)] ring-2 ring-[var(--page-overlay)] opacity-60 "
                                                 : "z-10 hover:opacity-50"
                                         }`}
                                     >

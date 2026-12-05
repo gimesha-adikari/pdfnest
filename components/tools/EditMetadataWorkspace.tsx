@@ -17,6 +17,7 @@ import { ProcessingModeSelector } from "@/components/shared/ProcessingModeSelect
 import { ProcessingMode } from "@/lib/execution/types";
 import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 
+import { Input } from "@/components/ui/Input";
 export default function EditMetadataWorkspace() {
     const { requireAuth } = useAuth();
     const router = useRouter();
@@ -122,7 +123,7 @@ export default function EditMetadataWorkspace() {
                 description="Modify hidden document properties like Title, Author, Subject, and SEO Keywords for better search indexing."
             />
 
-            <div className="mt-12 rounded-3xl border border-border bg-[var(--card)] p-8 shadow-lg relative">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 relative">
                 <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <div className="lg:col-span-5 space-y-6">
                         <div className="flex flex-col gap-2">
@@ -141,11 +142,11 @@ export default function EditMetadataWorkspace() {
 
 
                         {success && (
-                            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                                <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={16} />
+                            <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                                <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={16} />
                                 <div className="text-xs">
                                     <p className="font-semibold">Metadata dictionary updated!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">The hidden file properties were successfully modified without altering page content.</p>
+                                    <p className="mt-0.5 text-[var(--foreground)]">The hidden file properties were successfully modified without altering page content.</p>
                                 </div>
                             </div>
                         )}
@@ -161,68 +162,64 @@ export default function EditMetadataWorkspace() {
                         </div>
                     </div>
 
-                    <div className="lg:col-span-7 flex flex-col justify-start bg-[color:var(--background)]/30 border border-[color:var(--border)] rounded-2xl p-6 relative">
+                    <div className="lg:col-span-7 flex flex-col justify-start bg-[var(--background)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 relative">
                         {isReadingFile && (
-                            <div className="absolute inset-0 z-10 bg-[color:var(--background)]/50 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center text-[color:var(--muted)]">
-                                <Loader2 className="animate-spin mb-3 text-indigo-500" size={28} />
+                            <div className="absolute inset-0 z-10 bg-[var(--background)] rounded-[var(--radius-press)] flex flex-col items-center justify-center text-[var(--muted)]">
+                                <Loader2 className="animate-spin motion-reduce:animate-none mb-3 text-[var(--primary)]" size={28} />
                                 <p className="text-sm font-medium">Scanning dictionary values from server payload...</p>
                             </div>
                         )}
 
-                        <div className="w-full flex items-center justify-between mb-6 border-b border-[color:var(--border)] pb-3 text-[color:var(--foreground)] text-sm font-bold">
-                            <span className="flex items-center gap-2"><Tags size={16} className="text-indigo-500" /> Information Dictionary Editor</span>
+                        <div className="w-full flex items-center justify-between mb-6 border-b border-[var(--outline)] pb-3 text-[var(--foreground)] text-sm font-semibold">
+                            <span className="flex items-center gap-2"><Tags size={16} className="text-[var(--primary)]" /> Information Dictionary Editor</span>
                         </div>
 
                         <div className="space-y-5">
                             <div className="space-y-2">
-                                <label className="text-[11px] font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-1.5">
+                                <label className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
                                     <FileText size={12} /> Document Title
                                 </label>
-                                <input
+                                <Input
                                     type="text"
                                     value={title}
                                     onChange={(e) => setTitle(e.target.value)}
                                     placeholder="e.g., Q3 Financial Report"
-                                    className="w-full px-4 py-3 bg-[var(--card)] border border-[color:var(--border)] rounded-xl text-sm outline-none focus:border-indigo-500 font-medium transition text-[color:var(--foreground)]"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[11px] font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-1.5">
+                                <label className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
                                     <User size={12} /> Author / Creator
                                 </label>
-                                <input
+                                <Input
                                     type="text"
                                     value={author}
                                     onChange={(e) => setAuthor(e.target.value)}
                                     placeholder="e.g., Jane Doe, Acme Corp"
-                                    className="w-full px-4 py-3 bg-[var(--card)] border border-[color:var(--border)] rounded-xl text-sm outline-none focus:border-indigo-500 font-medium transition text-[color:var(--foreground)]"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[11px] font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-1.5">
+                                <label className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
                                     <BookOpen size={12} /> Subject Matter
                                 </label>
-                                <input
+                                <Input
                                     type="text"
                                     value={subject}
                                     onChange={(e) => setSubject(e.target.value)}
                                     placeholder="e.g., Quarterly Earnings Summary"
-                                    className="w-full px-4 py-3 bg-[var(--card)] border border-[color:var(--border)] rounded-xl text-sm outline-none focus:border-indigo-500 font-medium transition text-[color:var(--foreground)]"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[11px] font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-1.5">
+                                <label className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
                                     <Tags size={12} /> Search Keywords (Comma separated)
                                 </label>
-                                <input
+                                <Input
                                     type="text"
                                     value={keywords}
                                     onChange={(e) => setKeywords(e.target.value)}
                                     placeholder="finance, Q3, report, earnings"
-                                    className="w-full px-4 py-3 bg-[var(--card)] border border-[color:var(--border)] rounded-xl text-sm outline-none focus:border-indigo-500 font-medium transition text-[color:var(--foreground)]"
                                 />
                             </div>
                         </div>

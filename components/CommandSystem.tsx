@@ -1,4 +1,5 @@
 "use client";
+import { DIALOG_BACKDROP, DIALOG_SURFACE } from "@/components/ui/surfaces";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -134,18 +135,18 @@ export default function CommandSystem({
 
     return (
         <div
-            className="fixed inset-0 z-[999] bg-black/60 backdrop-blur-sm flex items-start justify-center pt-24 px-4"
+            className={`${DIALOG_BACKDROP} z-[999] flex items-start justify-center pt-24 px-4`}
             onClick={closeCommand}
         >
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-label="Command palette"
-                className="w-full max-w-xl rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl overflow-hidden"
+                className={`${DIALOG_SURFACE} w-full max-w-xl overflow-hidden`}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Search */}
-                <div className="relative border-b border-[var(--border-subtle)]">
+                <div className="relative border-b border-[var(--outline)]">
                     <input
                         autoFocus
                         value={query}
@@ -154,10 +155,10 @@ export default function CommandSystem({
                             setActive(0);
                         }}
                         placeholder="Search commands, tools, actions..."
-                        className="w-full px-4 py-3.5 bg-transparent text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] outline-none"
+                        className="w-full px-4 py-3.5 bg-transparent text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] outline-none"
                     />
                     <div className="absolute right-3.5 top-1/2 -translate-y-1/2">
-                        <kbd className="rounded border border-[var(--border)] bg-[var(--surface-secondary)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--muted-foreground)]">
+                        <kbd className="rounded border border-[var(--outline)] bg-[var(--container)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--muted)]">
                             ESC
                         </kbd>
                     </div>
@@ -173,8 +174,8 @@ export default function CommandSystem({
                                 px-3 py-2 rounded-lg cursor-pointer flex items-center justify-between transition-colors
                                 ${
                                 i === active
-                                    ? "bg-[var(--accent)] text-white"
-                                    : "text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-hover)]"
+                                    ? "bg-[var(--primary)] text-[var(--on-primary)]"
+                                    : "text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--container)]"
                             }
                             `}
                         >
@@ -183,16 +184,16 @@ export default function CommandSystem({
                                     {cmd.title}
                                 </span>
                                 {cmd.description && (
-                                    <span className={`text-[11px] ${i === active ? "text-white/85" : "text-[var(--muted-foreground)]"}`}>
+                                    <span className={`text-[11px] ${i === active ? "text-[var(--on-primary)]" : "text-[var(--muted)]"}`}>
                                         {cmd.description}
                                     </span>
                                 )}
                             </div>
 
-                            <span className={`font-mono text-[9px] uppercase px-1.5 py-0.5 rounded border ${
+                            <span className={`font-mono text-[11px] uppercase px-1.5 py-0.5 rounded border ${
                                 i === active
                                     ? "bg-white/20 border-white/30 text-white"
-                                    : "bg-[var(--surface-secondary)] border-[var(--border)] text-[var(--muted-foreground)]"
+                                    : "bg-[var(--container)] border-[var(--outline)] text-[var(--muted)]"
                             }`}>
                                 {cmd.type}
                             </span>
@@ -201,7 +202,7 @@ export default function CommandSystem({
                 </div>
 
                 {/* Footer */}
-                <div className="px-4 py-2 text-[11px] font-mono text-[var(--muted-foreground)] border-t border-[var(--border-subtle)] bg-[var(--surface-secondary)] flex items-center justify-between">
+                <div className="px-4 py-2 text-[11px] font-mono text-[var(--muted)] border-t border-[var(--outline)] bg-[var(--container)] flex items-center justify-between">
                     <span className="flex items-center gap-2">
                         <span>↑↓ to navigate</span>
                         <span>•</span>

@@ -28,31 +28,31 @@ function SurfaceCard({ surface }: { surface: OcrV2DevelopmentSurface }) {
         <Link
             href={surface.href}
             data-testid={`developing-tool-${surface.id}`}
-            className="group flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-card)] p-5 shadow-sm transition hover:border-[var(--accent)]/50 hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="group flex h-full flex-col justify-between rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-5 transition hover:border-[var(--ink)] hover:bg-[var(--container)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
         >
             <div>
                 <div className="flex items-start justify-between gap-3">
-                    <span className="rounded-full border border-[var(--border)] px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-[var(--muted-foreground)]">
+                    <span className="rounded-[var(--radius-press)] border border-[var(--outline)] px-2 py-1 font-mono text-[11px] uppercase tracking-wide text-[var(--muted)]">
                         {surface.category}
                     </span>
                     {isHiddenDedicated ? (
-                        <EyeOff size={16} aria-label="Hidden from public catalog" className="text-amber-600" />
+                        <EyeOff size={16} aria-label="Hidden from public catalog" className="text-[var(--warning)]" />
                     ) : (
-                        <ShieldCheck size={16} aria-label="Public route preserved" className="text-emerald-600" />
+                        <ShieldCheck size={16} aria-label="Public route preserved" className="text-[var(--success)]" />
                     )}
                 </div>
-                <h2 className="mt-4 text-base font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)]">
+                <h2 className="mt-4 text-base text-[var(--foreground)] group-hover:text-[var(--primary)] font-display font-medium">
                     {surface.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{surface.description}</p>
             </div>
-            <div className="mt-5 border-t border-[var(--border-subtle)] pt-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+            <div className="mt-5 border-t border-[var(--outline)] pt-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
                     {surface.classification}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">{surface.notes}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)]">
-                    Open surface <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--foreground)]">
+                    Open surface <ArrowRight size={14} className="transition-transform " />
                 </span>
             </div>
         </Link>
@@ -67,19 +67,19 @@ export default function DevelopingToolsPage() {
     return (
         <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8" data-testid="developing-tools-page">
             <section className="mx-auto max-w-3xl text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--accent)]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] text-[var(--primary)]">
                     <FlaskConical size={22} />
                 </div>
-                <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+                <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
                     Temporary development directory
                 </p>
-                <h1 className="mt-3 text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
+                <h1 className="mt-3 text-3xl tracking-tight text-[var(--foreground)] sm:text-4xl font-display font-medium">
                     OCR V2 development surfaces
                 </h1>
                 <p className="mt-4 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
                     Dedicated OCR V2 tools that are ready for normal discovery are listed in the main catalog. This page retains only shared, fallback, and other internal OCR V2 surfaces.
                 </p>
-                <p className="mt-3 text-xs text-[var(--muted-foreground)]">
+                <p className="mt-3 text-xs text-[var(--muted)]">
                     This page is not part of normal navigation, search, related tools, or the sitemap.
                 </p>
             </section>
@@ -91,7 +91,7 @@ export default function DevelopingToolsPage() {
                             <h2 id="dedicated-ocr-v2-heading" className="text-xl font-semibold text-[var(--foreground)]">Dedicated OCR V2 surfaces</h2>
                             <p className="mt-1 text-sm text-[var(--muted)]">Migrated consumer-specific routes retained for development and validation.</p>
                         </div>
-                        <span className="font-mono text-xs text-[var(--muted-foreground)]">{dedicated.length} surfaces</span>
+                        <span className="font-mono text-xs text-[var(--muted)]">{dedicated.length} surfaces</span>
                     </div>
                     <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {dedicated.map((surface) => <SurfaceCard key={surface.id} surface={surface} />)}

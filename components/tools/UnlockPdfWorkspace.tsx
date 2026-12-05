@@ -99,7 +99,7 @@ export default function UnlockPdfWorkspace() {
                 title="Unlock PDF"
                 description="Strip protection limits, passwords, and security encryption blocks instantly from your documents using our specialized binary processing engine."
             />
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="mt-4 space-y-6">
                     <PdfFileInfo
                         file={file}
@@ -109,12 +109,12 @@ export default function UnlockPdfWorkspace() {
                         }}
                     />
 
-                    <div className="rounded-2xl border border-[color:var(--border)] p-5">
-                        <h3 className="text-lg font-semibold flex items-center gap-2 text-[color:var(--foreground)]">
-                            <Unlock size={18} className="text-indigo-500" /> Security Access Verification
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5">
+                        <h3 className="font-display text-[22px] leading-7 tracking-[-0.25px] font-medium flex items-center gap-2 text-[var(--foreground)]">
+                            <Unlock size={18} className="text-[var(--primary)]" /> Security Access Verification
                         </h3>
                         <div className="mt-4">
-                            <label className="text-sm font-medium text-[color:var(--muted)]">
+                            <label className="text-sm font-medium text-[var(--muted)]">
                                 Current Document Password
                             </label>
                             <PasswordField
@@ -126,7 +126,7 @@ export default function UnlockPdfWorkspace() {
                                 }}
                                 autoComplete="off"
                                 placeholder="Enter the password to decrypt the file"
-                                className="mt-2 w-full rounded-xl border border-[color:var(--border)] bg-transparent p-3 text-sm outline-none transition focus:border-indigo-500 text-[color:var(--foreground)]"
+                                className="mt-2 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-transparent p-3 text-sm outline-none transition border-[var(--primary)] text-[var(--foreground)]"
                             />
                         </div>
                     </div>
@@ -139,8 +139,8 @@ export default function UnlockPdfWorkspace() {
                             disabled={isProcessing}
                         />
 
-                        <div className="flex items-center gap-2 text-xs text-[color:var(--muted)] px-1">
-                            <Lock size={12} className="text-emerald-500 shrink-0" />
+                        <div className="flex items-center gap-2 text-xs text-[var(--muted)] px-1">
+                            <Lock size={12} className="text-[var(--foreground)] shrink-0" />
                             <span>
                                 {processingMode === "cloud"
                                     ? "Cloud Mode: File and password are processed securely on high-performance cloud servers."
@@ -153,17 +153,17 @@ export default function UnlockPdfWorkspace() {
                         </div>
                     </div>
 
-                    <div className="rounded-2xl border border-[color:var(--border)] p-4">
-                        <p className="text-sm text-[color:var(--muted)]">Target document footprint</p>
-                        <p className="mt-1 text-2xl font-bold text-[color:var(--foreground)]">{fileExtractedSize} MB</p>
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
+                        <p className="text-sm text-[var(--muted)]">Target document footprint</p>
+                        <p className="mt-1 font-display text-[32px] font-medium leading-[38px] tabular-nums text-[var(--foreground)]">{fileExtractedSize} MB</p>
                     </div>
 
                     {errorMessage && (
-                        <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-red-900 dark:text-red-200 flex items-start gap-3">
-                            <ShieldAlert className="text-red-500 mt-0.5 shrink-0" size={18} />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                            <ShieldAlert className="text-[var(--foreground)] mt-0.5 shrink-0" size={18} />
                             <div>
                                 <p className="text-sm font-semibold">Decryption Failed</p>
-                                <p className="text-xs mt-0.5 text-red-800/80 dark:text-red-200/70">
+                                <p className="text-xs mt-0.5 text-[var(--foreground)]/80">
                                     {errorMessage}
                                 </p>
                             </div>
@@ -171,11 +171,11 @@ export default function UnlockPdfWorkspace() {
                     )}
 
                     {success && (
-                        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                            <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={18} />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-5 text-[var(--foreground)] flex items-start gap-3">
+                            <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={18} />
                             <div>
                                 <p className="text-sm font-semibold">Security restrictions dropped successfully!</p>
-                                <p className="text-xs mt-1 text-emerald-800/80 dark:text-emerald-200/70">
+                                <p className="text-xs mt-1 text-[var(--foreground)]">
                                     The unlocked binary configuration properties were validated and processed.
                                 </p>
                             </div>

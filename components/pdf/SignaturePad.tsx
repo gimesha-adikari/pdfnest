@@ -211,14 +211,14 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
 
     return (
         <div className="space-y-4">
-            <div className="flex items-center gap-2 rounded-2xl border border-[color:var(--border)] bg-[var(--background)]/40 p-1">
+            <div className="flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-1">
                 <button
                     type="button"
                     onClick={() => setMode("draw")}
-                    className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition ${
+                    className={`flex flex-1 items-center justify-center gap-2 rounded-[var(--radius-press)] px-3 py-2 text-xs font-semibold transition ${
                         mode === "draw"
-                            ? "bg-[var(--card)] text-indigo-600 shadow-sm"
-                            : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
+                            ? "bg-[var(--surface)] text-[var(--primary)] "
+                            : "text-[var(--muted)] hover:text-[var(--foreground)]"
                     }`}
                 >
                     <PenTool size={14} />
@@ -227,10 +227,10 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                 <button
                     type="button"
                     onClick={() => setMode("upload")}
-                    className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition ${
+                    className={`flex flex-1 items-center justify-center gap-2 rounded-[var(--radius-press)] px-3 py-2 text-xs font-semibold transition ${
                         mode === "upload"
-                            ? "bg-[var(--card)] text-indigo-600 shadow-sm"
-                            : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
+                            ? "bg-[var(--surface)] text-[var(--primary)] "
+                            : "text-[var(--muted)] hover:text-[var(--foreground)]"
                     }`}
                 >
                     <ImageIcon size={14} />
@@ -240,9 +240,9 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
 
             {mode === "draw" ? (
                 <>
-                    <div className="space-y-3 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-4">
+                    <div className="space-y-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4">
                         <div className="flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+                            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                                 <Palette size={14} />
                                 Pen Color
                             </div>
@@ -259,14 +259,14 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                                         onClick={() => setPenColor(color)}
                                         className={`h-6 w-6 rounded-full border transition ${
                                             penColor === color
-                                                ? "scale-110 border-[color:var(--foreground)]"
-                                                : "border-[color:var(--border)]"
+                                                ? "scale-110 border-[var(--foreground)]"
+                                                : "border-[var(--outline)]"
                                         }`}
                                         style={{ backgroundColor: color }}
                                         aria-label={`Choose ${color}`}
                                     />
                                 ))}
-                                <label className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[color:var(--border)] bg-[color:var(--background)] text-[color:var(--muted)] transition hover:text-[color:var(--foreground)]">
+                                <label className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[var(--outline)] bg-[var(--background)] text-[var(--muted)] transition hover:text-[var(--foreground)]">
                                     <input
                                         type="color"
                                         value={penColor}
@@ -279,7 +279,7 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                         </div>
 
                         <div className="space-y-2">
-                            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[color:var(--muted)]">
+                            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                                 <span>Stroke width</span>
                                 <span>{strokeWidth.toFixed(1)} px</span>
                             </div>
@@ -290,17 +290,17 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                                 step={0.5}
                                 value={strokeWidth}
                                 onChange={(e) => setStrokeWidth(Number(e.target.value))}
-                                className="w-full accent-indigo-600"
+                                className="w-full accent-[var(--primary)]"
                             />
                         </div>
                     </div>
 
                     <div
                         ref={wrapperRef}
-                        className="relative overflow-hidden rounded-2xl border-2 border-dashed border-[color:var(--border)] bg-white"
+                        className="relative overflow-hidden rounded-[var(--radius-press)] border-2 border-dashed border-[var(--outline)] bg-[var(--page-paper)]"
                     >
                         {isEmpty && (
-                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm font-medium text-[color:var(--muted)]">
+                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm font-medium text-[var(--page-overlay-ink)]">
                                 Draw your signature here
                             </div>
                         )}
@@ -325,7 +325,7 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                             onClick={handleUndo}
                             disabled={!canUseDrawnSignature}
                             aria-label={undoButtonLabel}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-3 py-2 text-xs font-semibold text-[color:var(--foreground)] transition hover:bg-[color:var(--background)] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex items-center gap-1.5 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] transition hover:bg-[var(--background)] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             <Undo2 size={14} />
                             Undo
@@ -335,7 +335,7 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                             type="button"
                             onClick={clearDrawnSignature}
                             disabled={isEmpty}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex items-center gap-1.5 rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] transition hover:bg-[var(--error-subtle)] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             <Eraser size={14} />
                             Clear
@@ -343,20 +343,20 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                     </div>
 
                     {!isEmpty && (
-                        <p className="text-xs text-[color:var(--muted)]">
+                        <p className="text-xs text-[var(--muted)]">
                             Ctrl+Z undo, Delete clears the drawing.
                         </p>
                     )}
                 </>
             ) : (
                 <div className="space-y-3">
-                    <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-4">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4">
                         <div className="flex items-center justify-between gap-3">
                             <div>
-                                <p className="text-sm font-semibold text-[color:var(--foreground)]">
+                                <p className="text-sm font-semibold text-[var(--foreground)]">
                                     Upload signature image
                                 </p>
-                                <p className="mt-1 text-xs text-[color:var(--muted)]">
+                                <p className="mt-1 text-xs text-[var(--muted)]">
                                     PNG, JPG, or WEBP works best.
                                 </p>
                             </div>
@@ -364,7 +364,7 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                             <button
                                 type="button"
                                 onClick={() => fileInputRef.current?.click()}
-                                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+                                className="inline-flex items-center gap-1.5 rounded-[var(--radius-press)] bg-[var(--primary)] px-3 py-2 text-xs font-semibold text-[var(--on-primary)] transition hover:bg-[var(--container)]"
                             >
                                 <Upload size={14} />
                                 Choose file
@@ -381,7 +381,7 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                     </div>
 
                     {uploadedUrl ? (
-                        <div className="relative overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white p-4">
+                        <div className="relative overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--page-paper)] p-4">
                             <img
                                 src={uploadedUrl}
                                 alt="Uploaded signature preview"
@@ -391,19 +391,19 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                             <button
                                 type="button"
                                 onClick={clearUploadedImage}
-                                className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-xl bg-red-500 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-red-600"
+                                className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-[var(--radius-press)] bg-[var(--primary)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--on-primary)] transition hover:opacity-90"
                             >
                                 <X size={12} />
                                 Remove
                             </button>
                         </div>
                     ) : (
-                        <div className="rounded-2xl border-2 border-dashed border-[color:var(--border)] bg-[color:var(--background)]/30 p-6 text-center">
-                            <Upload className="mx-auto text-[color:var(--muted)]" size={24} />
-                            <p className="mt-2 text-sm font-medium text-[color:var(--foreground)]">
+                        <div className="rounded-[var(--radius-press)] border-2 border-dashed border-[var(--outline)] bg-[var(--background)] p-6 text-center">
+                            <Upload className="mx-auto text-[var(--muted)]" size={24} />
+                            <p className="mt-2 text-sm font-medium text-[var(--foreground)]">
                                 No image selected
                             </p>
-                            <p className="mt-1 text-xs text-[color:var(--muted)]">
+                            <p className="mt-1 text-xs text-[var(--muted)]">
                                 Pick an image file to use as a signature.
                             </p>
                         </div>
@@ -414,7 +414,7 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                             type="button"
                             onClick={clearUploadedImage}
                             disabled={!uploadedBlob}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex items-center gap-1.5 rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] transition hover:bg-[var(--error-subtle)] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             <Eraser size={14} />
                             Clear image
@@ -422,14 +422,14 @@ export default function SignaturePad({ onSignatureChange, undoButtonLabel = "Und
                     </div>
 
                     {canUseUploadedSignature && (
-                        <p className="text-xs text-[color:var(--muted)]">
+                        <p className="text-xs text-[var(--muted)]">
                             The selected image is ready to use.
                         </p>
                     )}
                 </div>
             )}
 
-            <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)]/40 p-3 text-xs text-[color:var(--muted)]">
+            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-3 text-xs text-[var(--muted)]">
                 The parent component receives a PNG blob when you draw a signature, or the uploaded image file when you choose an image.
             </div>
         </div>

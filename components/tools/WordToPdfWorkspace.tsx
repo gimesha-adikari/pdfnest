@@ -74,37 +74,37 @@ export default function WordToPdfWorkspace() {
             <PdfToolHero
                 title="Convert Word to PDF"
                 description="Transform Microsoft Word templates (.docx) into exact standardized document formats instantly."
-                icon={<FileText size={32} className="text-blue-500" />}
+                icon={<FileText size={32} className="text-[var(--foreground)]" />}
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full max-w-4xl mx-auto">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full max-w-4xl mx-auto">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => {
                         setFile(null);
                         router.push(`/${toolId}`);
                     }} />
 
-                    <div className="rounded-2xl border border-[color:var(--border)] p-5 bg-[color:var(--background)]/40 flex items-center gap-4">
-                        <div className="p-3 bg-blue-500/10 text-blue-500 rounded-xl">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5 bg-[var(--background)] flex items-center gap-4">
+                        <div className="p-3 bg-[var(--info-subtle)] text-[var(--foreground)] rounded-[var(--radius-press)]">
                             <FileText size={24} />
                         </div>
                         <div>
-                            <h3 className="text-sm font-bold text-[color:var(--foreground)]">Format Conversion Staging Area</h3>
-                            <p className="text-xs text-[color:var(--muted)] mt-0.5">Your office file will be compiled securely into a sanitized vector document on our backend container nodes.</p>
+                            <h3 className="text-sm font-medium text-[var(--foreground)]">Format Conversion Staging Area</h3>
+                            <p className="text-xs text-[var(--muted)] mt-0.5">Your office file will be compiled securely into a sanitized vector document on our backend container nodes.</p>
                         </div>
                     </div>
 
-                    <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                        <p className="text-sm text-[color:var(--muted)]">Source document template payload footprint</p>
-                        <p className="mt-1 text-2xl font-bold text-[color:var(--foreground)]">{fileExtractedSize} MB</p>
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                        <p className="text-sm text-[var(--muted)]">Source document template payload footprint</p>
+                        <p className="mt-1 font-display text-[32px] font-medium leading-[38px] tabular-nums text-[var(--foreground)]">{fileExtractedSize} MB</p>
                     </div>
 
                     {success && (
-                        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                            <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={18} />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-5 text-[var(--foreground)] flex items-start gap-3">
+                            <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={18} />
                             <div>
                                 <p className="text-sm font-semibold">Document schema generation complete!</p>
-                                <p className="text-xs mt-1 text-emerald-800/80 dark:text-emerald-200/70">
+                                <p className="text-xs mt-1 text-[var(--foreground)]">
                                     The Word text components and visual layouts have been bound and rendered into a unified layout structure successfully.
                                 </p>
                             </div>

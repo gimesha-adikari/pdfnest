@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { UploadCloud, Lock, Loader2, ShieldAlert } from "lucide-react";
+import { UploadCloud, Lock, Loader2, ShieldAlert, XCircle } from "lucide-react";
+import { Button, buttonClassName } from "@/components/ui/Button";
 import { uploadAndDownloadFile } from "@/lib/api";
 import { ExecutionManager } from "@/lib/execution/ExecutionManager";
 import { ExecutionError, type ProcessingMode } from "@/lib/execution/types";
@@ -60,6 +61,8 @@ interface PdfUploaderProps {
     inputPolicy?: PdfInputPolicy;
     /** Optional synchronous admission check, before inspection or Cloud consent. */
     validateFile?: (file: File) => string | null;
+    /** Real per-route upload limit label such as "100 MB". Shown as "MAX 100 MB · PDF ONLY"; omitted when not given. */
+    maxSize?: string;
 }
 
 interface UploadQueue {
@@ -70,16 +73,62 @@ interface UploadQueue {
     cloudSubmissionInitiated: boolean;
 }
 
+function isPdfOnlyAccept(accept: string): boolean {
+    const types = accept.toLowerCase();
+    return (types.includes("pdf") && !types.includes("image") && !types.includes("*/*")) || types === "";
+}
+
+const ACCEPT_TOKEN_LABEL: Record<string, string> = {
+    "application/pdf": "PDF",
+    "image/*": "IMAGES",
+    "text/markdown": "MD",
+};
+
+/** "PDF ONLY" style label for the platen bed from the existing `accept` prop; undefined when it cannot be stated honestly. */
+export function acceptedTypeLabel(accept: string): string | undefined {
+    const tokens = accept.split(",").map((token) => token.trim().toLowerCase()).filter(Boolean);
+    if (tokens.length === 0) return "PDF ONLY";
+    const labels: string[] = [];
+    for (const token of tokens) {
+        const label = token.startsWith(".") ? token.slice(1).toUpperCase() : ACCEPT_TOKEN_LABEL[token];
+        if (!label || !/^[A-Z0-9]+$/.test(label)) return undefined;
+        if (!labels.includes(label)) labels.push(label);
+    }
+    if (labels.length === 0 || labels.length > 3) return undefined;
+    return `${labels.join(" · ")} ONLY`;
+}
+
+/** Corner label above the bed's limit label: "MAX 100 MB · PDF ONLY", or only the part that is known. */
+export function bedLimitLabel(accept: string, maxSize?: string): string | undefined {
+    const parts = [maxSize ? `MAX ${maxSize}` : undefined, acceptedTypeLabel(accept)].filter(Boolean);
+    return parts.length > 0 ? parts.join(" · ") : undefined;
+}
+
 function defaultUploadDescription(accept: string): string {
     const types = accept.toLowerCase();
     const pdfOnly = types.includes("pdf") && !types.includes("image") && !types.includes("*/*");
     return pdfOnly || types === "" ? "Drop PDF files here or click to browse" : "Drop files here or click to browse";
 }
 
+const NOTE_SURFACE = "flex w-full flex-col items-center justify-center rounded-[var(--radius-press)] border border-l-4 border-[var(--ink)] border-l-[var(--warning)] bg-[var(--surface)] p-8 text-[var(--foreground)] sm:p-10";
+const NOTE_COPY = "text-[13px] leading-[19px] text-[var(--muted)]";
+const NOTE_WARNING = "border-l-2 border-[var(--warning)] pl-2 text-[13px] leading-[19px] text-[var(--foreground)]";
+
+/** Error line: icon + mono label + message. The message alone is the live region, so its text is unchanged. */
+function UploadError({ message, className }: { message: string; className?: string }) {
+    return (
+        <div className={`flex items-start gap-2 border-l-2 border-[var(--error)] bg-[var(--surface)] py-1 pl-2 text-left ${className ?? ""}`}>
+            <XCircle size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--error)]" />
+            <span aria-hidden="true" className="mt-px shrink-0 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px] text-[var(--foreground)]">Error</span>
+            <span role="alert" className="min-w-0 text-[13px] leading-[19px] text-[var(--foreground)]">{message}</span>
+        </div>
+    );
+}
+
 export default function PdfUploader({
     onFilesAccepted,
     onFilesSelected,
-    title = "Select or Drop Files Here",
+    title,
     description,
     accept = "*/*",
     multiple = false,
@@ -91,7 +140,12 @@ export default function PdfUploader({
     initialFiles,
     inputPolicy = "strict",
     validateFile,
+    maxSize,
 }: PdfUploaderProps) {
+    // The input keeps its original accessible name; the visible serif prompt is adapted for the platen bed.
+    const inputLabel = title ?? "Select or Drop Files Here";
+    const bedTitle = title ?? (isPdfOnlyAccept(accept) ? "Drop PDFs onto the platen" : "Drop files onto the platen");
+    const [dragActive, setDragActive] = useState(false);
     const [queue, setQueue] = useState<UploadQueue | null>(null);
     const [sessionConsentFiles, setSessionConsentFiles] = useState<File[] | null>(null);
     const [password, setPassword] = useState("");
@@ -258,12 +312,18 @@ export default function PdfUploader({
     const handleDrop = useCallback((event: React.DragEvent<HTMLDivElement>) => {
         event.preventDefault();
         event.stopPropagation();
+        setDragActive(false);
         void handleFiles(Array.from(event.dataTransfer.files || []));
     }, [handleFiles]);
 
     const handleDragOver = useCallback((event: React.DragEvent<HTMLDivElement>) => {
         event.preventDefault();
         event.stopPropagation();
+        setDragActive(true);
+    }, []);
+
+    const handleDragLeave = useCallback((event: React.DragEvent<HTMLDivElement>) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragActive(false);
     }, []);
 
     const acceptCloudSessionUpload = useCallback(async () => {
@@ -459,15 +519,15 @@ export default function PdfUploader({
 
     if (sessionConsentFiles) {
         return (
-            <div role="dialog" aria-labelledby="cloud-upload-title" className="flex flex-col items-center justify-center p-8 sm:p-10 w-full border border-amber-500/40 bg-amber-500/5 rounded-xl">
-                <div className="p-3.5 rounded-lg bg-amber-500/10 text-amber-600 mb-4"><Lock size={22} /></div>
-                <h2 id="cloud-upload-title" className="text-sm font-semibold text-[var(--foreground)] text-center mb-2">Cloud upload authorization</h2>
-                <p className="text-xs text-[var(--muted)] text-center mb-5 max-w-md">
+            <div role="dialog" aria-labelledby="cloud-upload-title" className={NOTE_SURFACE}>
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[var(--radius-press)] border border-[var(--ink)] bg-[var(--container)] text-[var(--foreground)]"><Lock size={22} aria-hidden="true" /></div>
+                <h2 id="cloud-upload-title" className="mb-2 text-center font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">Cloud upload authorization</h2>
+                <p className={`${NOTE_COPY} mb-5 max-w-md text-center`}>
                     This workflow sends the selected file to Platen Cloud to create or update an online Studio document. Protection inspection is intentionally skipped here, so this authorization applies to every selected file.
                 </p>
                 <div className="flex gap-3">
-                    <button type="button" onClick={() => cancelPreparation()} className="px-3 py-2 text-xs text-[var(--muted)]">Cancel upload</button>
-                    <button type="button" onClick={() => void acceptCloudSessionUpload()} className="px-4 py-2 text-xs font-semibold text-white bg-[var(--accent)] rounded-lg">Authorize Cloud upload</button>
+                    <Button type="button" variant="ghost" size="sm" onClick={() => cancelPreparation()}>Cancel upload</Button>
+                    <Button type="button" size="sm" onClick={() => void acceptCloudSessionUpload()}>Authorize Cloud upload</Button>
                 </div>
             </div>
         );
@@ -478,12 +538,12 @@ export default function PdfUploader({
         const explicitUnlock = protectedFileHandling === "explicit-unlock";
 
         return (
-            <div role="dialog" aria-labelledby="protected-document-title" className="flex flex-col items-center justify-center p-8 sm:p-10 w-full border border-rose-500/40 bg-rose-500/5 rounded-xl select-none">
-                <div className="p-3.5 rounded-lg bg-rose-500/10 text-rose-500 mb-4"><Lock size={22} /></div>
-                <h2 id="protected-document-title" className="text-sm font-semibold text-[var(--foreground)] text-center mb-1">
+            <div role="dialog" aria-labelledby="protected-document-title" className={`${NOTE_SURFACE} select-none`}>
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[var(--radius-press)] border border-[var(--ink)] bg-[var(--container)] text-[var(--foreground)]"><Lock size={22} aria-hidden="true" /></div>
+                <h2 id="protected-document-title" className="mb-1 text-center font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">
                     Protected document detected {queue.remaining.length > 1 && `(1 of ${queue.remaining.length})`}
                 </h2>
-                <p className="text-xs text-[var(--muted)] text-center mb-4 max-w-sm">
+                <p className={`${NOTE_COPY} mb-4 max-w-sm text-center`}>
                     {cloudOnly
                         ? `“${activeLockedFile.name}” is encrypted. Cloud processing is required for this tool. Entering the password unlocks the PDF locally; the prepared file is sent only after you authorize this tool's Cloud processing on the next screen.`
                         : cloudConsent
@@ -494,17 +554,17 @@ export default function PdfUploader({
                 </p>
 
                 {failClosed ? (
-                    <div className="max-w-sm text-center text-xs text-[var(--muted)]">
+                    <div className={`${NOTE_COPY} max-w-sm text-center`}>
                         This workflow does not have an approved protected-PDF preparation path. Choose an unlocked PDF or use a workflow with an explicit preparation choice. No file or password has been sent.
                     </div>
                 ) : explicitUnlock ? (
-                    <div className="max-w-sm text-center text-xs text-[var(--muted)]">
+                    <div className={`${NOTE_COPY} max-w-sm text-center`}>
                         Unlock PDF accepts the protected source for its intentional unlock operation. No preparation request has been made yet.
                     </div>
                 ) : (
                     <div className="w-full max-w-sm flex flex-col gap-3 pointer-events-auto">
                         {canChooseMode && (
-                            <div role="group" aria-label="Processing mode for protected input" className="grid grid-cols-3 gap-1 rounded-lg border border-[var(--border)] p-1">
+                            <div role="group" aria-label="Processing mode for protected input" className="grid grid-cols-3 gap-1 rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-[var(--background)] p-1">
                                 {(["device", "auto", "cloud"] as const).map((mode) => (
                                     <button
                                         key={mode}
@@ -512,7 +572,7 @@ export default function PdfUploader({
                                         aria-pressed={selectedMode === mode}
                                         disabled={isPreparing || (mode === "device" && deviceLockedOut)}
                                         onClick={() => setQueue((current) => current ? { ...current, processingMode: mode } : current)}
-                                        className={`rounded-md px-2 py-2 text-xs capitalize disabled:opacity-50 ${selectedMode === mode ? "bg-[var(--accent)] text-white" : "text-[var(--muted)]"}`}
+                                        className={`rounded-[var(--radius-press)] border px-2 py-2 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px] transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${selectedMode === mode ? "border-[var(--ink)] bg-[var(--foreground)] text-[var(--background)]" : "border-transparent text-[var(--muted)] hover:bg-[var(--container)] hover:text-[var(--foreground)]"}`}
                                     >
                                         {mode === "device" ? "Device" : mode === "auto" ? "Auto" : "Cloud"}
                                     </button>
@@ -521,7 +581,7 @@ export default function PdfUploader({
                         )}
 
                         {deviceLockedOut && (
-                            <p role="status" className="text-xs text-amber-700 dark:text-amber-300">
+                            <p role="status" className={NOTE_WARNING}>
                                 A Cloud request was already started for this source. File delivery may have occurred, so Device-only mode is unavailable.
                             </p>
                         )}
@@ -533,42 +593,44 @@ export default function PdfUploader({
                             autoComplete="off"
                             disabled={isPreparing}
                             aria-label="PDF password"
-                            className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-card)] px-4 py-2.5 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:border-[var(--accent)] focus:outline-none text-center shadow-sm"
+                            className="w-full rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-[var(--surface)] px-4 py-2.5 text-center text-[13px] text-[var(--foreground)] placeholder:text-[var(--muted)] hover:border-[var(--ink)]"
                             onKeyDown={(event) => {
                                 if (event.key === "Enter" && password && !isPreparing) void handleProtectedFile();
                             }}
                         />
 
                         {cloudOnly ? (
-                            <p className="text-xs text-[var(--muted)]">
+                            <p className={NOTE_COPY}>
                                 Local password preparation and Cloud processing have separate consent steps. No file or password is sent during local unlock.
                             </p>
                         ) : cloudConsent ? (
-                            <p className="text-xs text-[var(--muted)]">
+                            <p className={NOTE_COPY}>
                                 Local password preparation and any Cloud submission have separate consent steps. No file or password is sent during local unlock.
                             </p>
                         ) : selectedMode === "cloud" ? (
-                            <p className="text-xs text-amber-700 dark:text-amber-300">
+                            <p className={NOTE_WARNING}>
                                 Clicking “Authorize Cloud unlock” sends this encrypted PDF and its password to Platen Cloud now. Auto fallback alone does not authorize this request.
                             </p>
                         ) : (
-                            <p className="text-xs text-[var(--muted)]">
+                            <p className={NOTE_COPY}>
                                 The password is used for local unlock now. Auto applies only to later processing; a local unlock failure will not fall back to Cloud.
                             </p>
                         )}
 
-                        {error && <span role="alert" className="text-[11px] text-rose-600 text-center">{error}</span>}
+                        {error && <UploadError message={error} />}
                         {isPreparing && activePreparationMode === "cloud" && hasCloudSubmissionInitiated(queue?.remaining[0]) && (
-                            <span className="text-[11px] text-amber-700 dark:text-amber-300 text-center">
+                            <span className={NOTE_WARNING}>
                                 A Cloud request was started. Cancelling stops follow-on work, but file delivery may have occurred and cannot be recalled.
                             </span>
                         )}
                     </div>
                 )}
 
-                <div className="flex justify-center gap-3 mt-4">
-                    <button
+                <div className="mt-4 flex flex-wrap justify-center gap-3">
+                    <Button
                         type="button"
+                        variant="ghost"
+                        size="sm"
                         onClick={() => {
                             const cloudRequestStarted = isPreparing && activePreparationMode === "cloud" &&
                                 hasCloudSubmissionInitiated(queue?.remaining[0]);
@@ -578,33 +640,33 @@ export default function PdfUploader({
                                     : "Preparation was cancelled before a Cloud request started. No file or password was sent."
                                 : undefined);
                         }}
-                        className="px-3 py-1.5 text-xs text-[var(--muted)]"
                     >
                         {isPreparing ? "Cancel preparation" : "Cancel all"}
-                    </button>
+                    </Button>
                     {!failClosed && !explicitUnlock && (
                         <>
-                            <button
+                            <Button
                                 type="button"
+                                size="sm"
                                 onClick={() => void handleProtectedFile()}
                                 disabled={isPreparing || !password || (!cloudOnly && selectedMode === "device" && deviceLockedOut)}
-                                className="flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium text-white bg-[var(--accent)] rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 {isPreparing
-                                    ? <><Loader2 className="animate-spin" size={13} />{activePreparationMode === "cloud" ? "Authorizing Cloud unlock…" : "Preparing…"}</>
+                                    ? <><Loader2 className="animate-spin motion-reduce:animate-none" size={13} aria-hidden="true" />{activePreparationMode === "cloud" ? "Authorizing Cloud unlock…" : "Preparing…"}</>
                                     : cloudOnly
                                         ? "Unlock locally"
                                         : selectedMode === "cloud" ? "Authorize Cloud unlock" : "Unlock on this device"}
-                            </button>
+                            </Button>
                             {(cloudOnly || cloudConsent) && error && (
-                                <button
+                                <Button
                                     type="button"
-                                onClick={() => void handleProtectedFile("cloud")}
+                                    variant="secondary"
+                                    size="sm"
+                                    onClick={() => void handleProtectedFile("cloud")}
                                     disabled={isPreparing || !password}
-                                    className="px-4 py-1.5 text-xs font-medium text-amber-900 border border-amber-500/50 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed dark:text-amber-200"
                                 >
                                     Authorize Cloud unlock
-                                </button>
+                                </Button>
                             )}
                         </>
                     )}
@@ -620,27 +682,137 @@ export default function PdfUploader({
             accept={accept}
             multiple={multiple}
             onChange={handleChange}
-            aria-label={title}
+            aria-label={inputLabel}
             className={showDropZone ? "absolute inset-0 z-20 h-full w-full cursor-pointer opacity-0" : "sr-only"}
         />
     );
 
     if (!showDropZone) {
-        return <>{fileInput}{error && <p role="alert" className="mt-2 text-xs text-rose-600">{error}</p>}</>;
+        return <>{fileInput}{error && <UploadError message={error} className="mt-2" />}</>;
     }
 
+    const state: BedState = isInspecting ? "inspecting" : error ? "error" : dragActive ? "drag" : "idle";
+
     return (
-        <div onDrop={handleDrop} onDragOver={handleDragOver} className="relative border border-dashed rounded-xl transition-all outline-none border-[var(--border)] bg-[var(--surface-card)] hover:border-[var(--accent)]/50 hover:bg-[var(--surface-hover)] overflow-hidden group shadow-sm">
-            {fileInput}
-            <div className="flex flex-col items-center justify-center py-14 px-6 w-full h-full select-none pointer-events-none text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--accent)] mb-4 group-hover:border-[var(--accent)]/30 group-hover:bg-[var(--accent-subtle)] transition-colors">
-                    {isInspecting ? <Loader2 className="animate-spin" size={22} /> : <UploadCloud size={22} />}
-                </div>
-                <p className="text-sm font-semibold text-[var(--foreground)] mb-1 group-hover:text-[var(--accent)] transition-colors">{title}</p>
-                <p className="text-xs text-[var(--muted)] max-w-sm">{isInspecting ? "Checking PDF protection locally…" : description ?? defaultUploadDescription(accept)}</p>
+        <PlatenBed
+            state={state}
+            title={bedTitle}
+            hint={isInspecting ? "Checking PDF protection locally…" : description ?? defaultUploadDescription(accept)}
+            limit={bedLimitLabel(accept, maxSize)}
+            multiple={multiple}
+            paper={acceptedTypeLabel(accept) === "PDF ONLY"}
+            error={error}
+            input={fileInput}
+            rootProps={{ onDrop: handleDrop, onDragOver: handleDragOver, onDragLeave: handleDragLeave }}
+        />
+    );
+}
+
+export type BedState = "idle" | "drag" | "inspecting" | "error";
+
+interface PlatenBedProps {
+    state: BedState;
+    title: string;
+    hint: string;
+    /** Corner label such as "MAX 100 MB · PDF ONLY"; omitted when nothing real is known. */
+    limit?: string;
+    multiple?: boolean;
+    /** Show the paper size ("8.5×11 / A4") in the corner label: only for tools whose accepted type is PDF only. */
+    paper?: boolean;
+    error?: string | null;
+    /** The native file input (absolute, covers the bed). Omitted in the /design review. */
+    input?: React.ReactNode;
+    rootProps?: React.HTMLAttributes<HTMLDivElement>;
+}
+
+/**
+ * The "platen bed" (spec §4 Dropzone): ink frame with crop marks, mono corner labels, dashed inner bed, icon tile, serif
+ * prompt and a visual "Select files" stamp. State drives the border and background: idle (hover ink), drag (primary 2px dashed on
+ * container), inspecting (solid ink, spinner) and error (error dashed border plus an icon + "Error" label line).
+ * Presentational, so /design can show every state; PdfUploader owns the behaviour.
+ */
+export function PlatenBed({ state, title, hint, limit, multiple, paper, error, input, rootProps }: PlatenBedProps) {
+    return (
+        <div
+            {...rootProps}
+            data-dropzone
+            data-drag-active={state === "drag" ? "true" : "false"}
+            data-state={state}
+            aria-busy={state === "inspecting" || undefined}
+            className="group relative overflow-hidden border border-[var(--ink)] bg-[var(--surface)] p-6 text-[var(--foreground)] has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-[var(--ink)] sm:p-8"
+        >
+            <CropMarks />
+            {input}
+
+            {/* Corner labels (decorative; the input carries the accessible name). */}
+            <div aria-hidden="true" className="pointer-events-none mb-4 flex items-center justify-between gap-4 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px]">
+                <span className="flex min-w-0 items-center gap-2 text-[var(--secondary)]">
+                    <RegistrationTarget className="shrink-0 text-[var(--secondary)]" />
+                    <span className="truncate">{paper ? "Platen bed · 8.5×11 / A4" : "Platen bed"}</span>
+                </span>
+                {limit ? (
+                    <span className="flex min-w-0 items-center gap-2 text-[var(--muted)]">
+                        <span data-bed-limit className="truncate">{limit}</span>
+                        <RegistrationTarget className="shrink-0 text-[var(--primary)]" />
+                    </span>
+                ) : (
+                    <RegistrationTarget className="shrink-0 text-[var(--primary)]" />
+                )}
             </div>
-            {error && <p role="alert" className="absolute bottom-2 left-3 right-3 z-30 rounded bg-[var(--surface-card)] px-2 py-1 text-center text-[11px] text-rose-600">{error}</p>}
-            {isInspecting && <ShieldAlert className="sr-only" aria-label="No file has been submitted while protection is checked" />}
+
+            <div
+                className={`pointer-events-none flex w-full select-none flex-col items-center justify-center px-6 py-14 text-center transition-colors duration-[var(--duration-stamp)] ${
+                    state === "drag"
+                        ? "border-2 border-dashed border-[var(--primary)] bg-[var(--container)]"
+                        : state === "inspecting"
+                            ? "border border-solid border-[var(--ink)] bg-[var(--background)]"
+                            : state === "error"
+                                ? "border border-dashed border-[var(--error)] bg-[var(--background)]"
+                                : "border border-dashed border-[var(--outline-strong)] bg-[var(--background)] group-hover:border-[var(--ink)]"
+                }`}
+            >
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[var(--radius-press)] border border-[var(--ink)] bg-[var(--surface)] text-[var(--primary)]">
+                    {state === "inspecting" ? <Loader2 className="animate-spin motion-reduce:animate-none" size={22} aria-hidden="true" /> : <UploadCloud size={22} aria-hidden="true" />}
+                </div>
+                <p className="mb-1 font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">{title}</p>
+                <p className="mb-5 max-w-sm text-[13px] leading-[19px] text-[var(--muted)]">{hint}</p>
+                {/* Visual "Select files" stamp: the whole bed is one native file input, so this is not a second control. */}
+                <span aria-hidden="true" className={buttonClassName("primary", "md", "pointer-events-none")}>
+                    <UploadCloud size={16} aria-hidden="true" />
+                    {multiple ? "Select files" : "Select file"}
+                </span>
+            </div>
+
+            {error && <UploadError message={error} className="relative z-30 mt-4" />}
+            {state === "inspecting" && <ShieldAlert className="sr-only" aria-label="No file has been submitted while protection is checked" />}
         </div>
+    );
+}
+
+/** Four 16px crop marks at 8px inset (spec §4 "Dropzone"). */
+function CropMarks() {
+    const mark = "pointer-events-none absolute text-[var(--ink)]";
+    const svg = (rotate: string, position: string) => (
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" className={`${mark} ${position}`} style={{ transform: rotate }}>
+            <path d="M0.6 15V0.6H15" fill="none" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+    );
+    return (
+        <>
+            {svg("rotate(0deg)", "left-2 top-2")}
+            {svg("rotate(90deg)", "right-2 top-2")}
+            {svg("rotate(270deg)", "bottom-2 left-2")}
+            {svg("rotate(180deg)", "bottom-2 right-2")}
+        </>
+    );
+}
+
+/** 16px registration target glyph (circle and cross). */
+function RegistrationTarget({ className }: { className?: string }) {
+    return (
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" className={className}>
+            <circle cx="8" cy="8" r="4.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+            <path d="M8 1V15M1 8H15" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
     );
 }

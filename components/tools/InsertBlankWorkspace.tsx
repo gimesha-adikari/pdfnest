@@ -16,6 +16,9 @@ import { ProcessingModeSelector } from "@/components/shared/ProcessingModeSelect
 import { ProcessingMode } from "@/lib/execution/types";
 import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
+import { Button } from "@/components/ui/Button";
 interface CustomPdfFile extends File {
     originalPassword?: string;
 }
@@ -201,7 +204,7 @@ export default function InsertBlankWorkspace() {
                 description="Inject clear template margins or empty sheet spaces seamlessly into any position of your PDF file format layout."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
 
                     {/* Controls Sidebar */}
@@ -218,52 +221,49 @@ export default function InsertBlankWorkspace() {
                             disabled={isProcessing}
                         />
 
-                        <div className="rounded-2xl border border-[color:var(--border)] p-5 bg-[color:var(--background)]/50 space-y-4">
-                            <h3 className="text-sm font-semibold flex items-center gap-2">
-                                <PlusSquare size={16} className="text-indigo-500" />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5 bg-[var(--background)] space-y-4">
+                            <h3 className="text-sm font-medium flex items-center gap-2">
+                                <PlusSquare size={16} className="text-[var(--primary)]" />
                                 Placement Strategies
                             </h3>
 
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[10px] text-[color:var(--muted)] font-bold uppercase">Insert Strategy</label>
-                                <select
+                                <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">Insert Strategy</label>
+                                <Select
                                     value={insertAt}
                                     onChange={(e) => setInsertAt(e.target.value as any)}
-                                    className="w-full px-4 py-2.5 text-sm border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl text-[color:var(--foreground)] font-medium outline-none transition focus:border-indigo-500"
                                 >
                                     <option value="start">At the absolute beginning</option>
                                     <option value="end">At the absolute end</option>
                                     <option value="after">After a specific sheet page number</option>
-                                </select>
+                                </Select>
                             </div>
 
                             {insertAt === "after" && (
                                 <div className="flex flex-col gap-1.5 animate-fadeIn">
-                                    <label className="text-[10px] text-[color:var(--muted)] font-bold uppercase">Insert After Page Number</label>
+                                    <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">Insert After Page Number</label>
                                     <div className="flex items-center gap-3">
-                                        <input
+                                        <Input
                                             type="number"
                                             min={1}
                                             max={totalPages}
                                             value={targetPage}
                                             onChange={(e) => setTargetPage(Math.max(1, Math.min(totalPages, parseInt(e.target.value) || 1)))}
-                                            className="w-full px-4 py-2.5 text-sm border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl text-[color:var(--foreground)] font-medium outline-none transition focus:border-indigo-500"
                                         />
-                                        <button
+                                        <Button variant="secondary" size="sm"
                                             type="button"
                                             onClick={() => setTargetPage(currentPage)}
-                                            className="text-xs shrink-0 font-semibold px-3 py-2.5 rounded-xl border border-indigo-500/30 text-indigo-500 bg-indigo-500/5 hover:bg-indigo-500/10 transition"
                                         >
                                             Use Current ({currentPage})
-                                        </button>
+                                        </Button>
                                     </div>
                                 </div>
                             )}
 
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-[10px] text-[color:var(--muted)] font-bold uppercase">Number of Blank Sheets to Add (Max 10)</label>
-                                <input
+                                <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">Number of Blank Sheets to Add (Max 10)</label>
+                                <Input
                                     type="number"
                                     min={1}
                                     max={10}
@@ -273,19 +273,18 @@ export default function InsertBlankWorkspace() {
                                             Math.min(10, Math.max(1, parseInt(e.target.value, 10) || 1))
                                         )
                                     }
-                                    className="w-full px-4 py-2.5 text-sm border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl text-[color:var(--foreground)] font-medium outline-none transition focus:border-indigo-500"
                                 />
                             </div>
                         </div>
 
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                                <p className="text-sm text-[color:var(--muted)]">Source asset size</p>
-                                <p className="mt-1 text-xl font-bold text-[color:var(--foreground)]">{fileExtractedSize} MB</p>
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                                <p className="text-sm text-[var(--muted)]">Source asset size</p>
+                                <p className="mt-1 text-xl font-semibold text-[var(--foreground)]">{fileExtractedSize} MB</p>
                             </div>
-                            <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                                <p className="text-sm text-[color:var(--muted)]">Total Pages</p>
-                                <p className="mt-1 text-xl font-bold text-indigo-500">{totalPages} Pages</p>
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                                <p className="text-sm text-[var(--muted)]">Total Pages</p>
+                                <p className="mt-1 text-xl font-semibold text-[var(--primary)]">{totalPages} Pages</p>
                             </div>
                         </div>
 
@@ -299,27 +298,27 @@ export default function InsertBlankWorkspace() {
                     </div>
 
                     {/* Reference Preview Panel */}
-                    <div className="lg:col-span-7 flex flex-col bg-[color:var(--background)]/30 border border-[color:var(--border)] rounded-2xl p-6 relative w-full">
+                    <div className="lg:col-span-7 flex flex-col bg-[var(--background)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 relative w-full">
                         {isRenderingCanvas && (
-                            <div className="absolute inset-0 bg-[color:var(--background)]/40 backdrop-blur-sm rounded-2xl z-20 flex flex-col items-center justify-center text-xs font-medium text-[color:var(--muted)]">
-                                <Loader2 className="animate-spin text-indigo-500 mb-2" size={24} />
+                            <div className="absolute inset-0 bg-[var(--background)] rounded-[var(--radius-press)] z-20 flex flex-col items-center justify-center text-xs font-medium text-[var(--muted)]">
+                                <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)] mb-2" size={24} />
                                 Synchronizing structural matrix frames...
                             </div>
                         )}
 
-                        <div className="w-full flex items-center justify-between border-b border-[color:var(--border)] pb-3 text-[color:var(--foreground)] text-sm font-bold mb-4">
-                            <span className="flex items-center gap-2"><Eye size={16} className="text-indigo-500" /> Reference Viewer</span>
+                        <div className="w-full flex items-center justify-between border-b border-[var(--outline)] pb-3 text-[var(--foreground)] text-sm font-semibold mb-4">
+                            <span className="flex items-center gap-2"><Eye size={16} className="text-[var(--primary)]" /> Reference Viewer</span>
                             {totalPages > 0 && (
-                                <div className="flex items-center gap-2 border border-[color:var(--border)] px-2 py-0.5 rounded-lg bg-[var(--card)] text-xs text-[color:var(--muted)] font-mono select-none">
-                                    <button type="button" disabled={currentPage <= 1} onClick={() => setCurrentPage(p => p - 1)} className="hover:text-[color:var(--foreground)] disabled:opacity-20 transition"><ChevronLeft size={14} /></button>
+                                <div className="flex items-center gap-2 border border-[var(--outline)] px-2 py-0.5 rounded-[var(--radius-press)] bg-[var(--surface)] text-xs text-[var(--muted)] font-mono select-none">
+                                    <Button variant="ghost" size="sm" type="button" disabled={currentPage <= 1} onClick={() => setCurrentPage(p => p - 1)}><ChevronLeft size={14} /></Button>
                                     <span>Page {currentPage} of {totalPages}</span>
-                                    <button type="button" disabled={currentPage >= totalPages} onClick={() => setCurrentPage(p => p + 1)} className="hover:text-[color:var(--foreground)] disabled:opacity-20 transition"><ChevronRight size={14} /></button>
+                                    <Button variant="ghost" size="sm" type="button" disabled={currentPage >= totalPages} onClick={() => setCurrentPage(p => p + 1)}><ChevronRight size={14} /></Button>
                                 </div>
                             )}
                         </div>
 
-                        <div className="w-full flex flex-col items-center justify-center bg-gray-500/5 dark:bg-black/20 rounded-xl border border-[color:var(--border)] p-4 relative overflow-hidden min-h-[420px] group">
-                            <div className="relative shadow-xl rounded border border-gray-400/20 bg-white max-w-full h-auto">
+                        <div className="w-full flex flex-col items-center justify-center bg-[var(--container)] rounded-[var(--radius-press)] border border-[var(--outline)] p-4 relative overflow-hidden min-h-[420px] group">
+                            <div className="relative rounded border border-[var(--outline)]/20 bg-[var(--page-paper)] max-w-full h-auto">
                                 <canvas ref={canvasRef} className="max-w-full h-auto block rounded" />
                             </div>
 
@@ -330,18 +329,18 @@ export default function InsertBlankWorkspace() {
                                     setInsertAt("after");
                                     setTargetPage(currentPage);
                                 }}
-                                className="absolute bottom-4 bg-slate-900/90 text-white font-medium text-xs px-3 py-1.5 rounded-xl shadow-md opacity-0 group-hover:opacity-100 backdrop-blur-sm hover:bg-indigo-600 transition duration-200"
+                                className="absolute bottom-4 bg-[var(--foreground)] text-[var(--background)] font-medium text-xs px-3 py-1.5 rounded-[var(--radius-press)] opacity-0 group-hover:opacity-100  hover:bg-[var(--container)] transition duration-200"
                             >
                                 Insert blank page after page {currentPage}
                             </button>
                         </div>
 
                         {success && (
-                            <div className="w-full mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                                <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={16} />
+                            <div className="w-full mt-6 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                                <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={16} />
                                 <div className="text-xs">
                                     <p className="font-semibold">Blank spaces mapped successfully!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)]">
                                         The layout matrices structural vectors have processed correctly.
                                     </p>
                                 </div>

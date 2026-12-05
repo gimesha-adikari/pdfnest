@@ -1,21 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import {
-  Undo2,
-  Redo2,
-  Search,
-  Settings,
-  HelpCircle,
-  User,
-  CheckCircle2,
-  Download,
-  Loader2,
-  AlertCircle,
-  ChevronDown,
-  MoreHorizontal,
-  FileText,
-} from "lucide-react";
+import { Undo2, Redo2, Search, Settings, HelpCircle, User, CheckCircle2, Download, Loader2, AlertCircle, ChevronDown, MoreHorizontal, FileText, AlertTriangle } from "lucide-react";
 import { DocumentInfo, StudioV2RedactionDraftBox } from "./types";
 import { StudioAssetDTO, StudioCompressionLevel, StudioMergeParameters, StudioPageNumberingParameters, StudioWatermarkParameters, VDMPageNumberingDTO, VDMPageDescriptorDTO } from "@/lib/studio-v2/api";
 import { StudioV2Popover } from "./StudioV2Popover";
@@ -391,21 +377,21 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
       case "saving":
         return (
           <div role="status" className="studio-v2-status processing">
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--studio-accent)]" />
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--foreground)]" />
             <span>Syncing...</span>
           </div>
         );
       case "error":
         return (
           <div role="alert" className="studio-v2-status error">
-            <AlertCircle className="w-3.5 h-3.5 text-red-400" />
+            <AlertCircle className="w-3.5 h-3.5 text-[var(--error)]" />
             <span>Sync Error</span>
           </div>
         );
       case "loading":
         return (
           <div role="status" className="studio-v2-status processing">
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#9AA1AD]" />
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--muted)]" />
             <span>Loading...</span>
           </div>
         );
@@ -413,7 +399,7 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
       default:
         return (
           <div role="status" className="studio-v2-status">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[var(--success)]" />
             <span>Saved</span>
           </div>
         );
@@ -470,9 +456,9 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
           className="studio-v2-search"
           aria-label="Search commands"
         >
-          <Search className="w-3.5 h-3.5 text-[#9AA1AD]" />
+          <Search className="w-3.5 h-3.5 text-[var(--muted)]" />
           <span>Search tools and pages</span>
-          <kbd className="font-mono text-[10px] border border-[#292D35] rounded px-1 text-[#717784] ml-2">
+          <kbd className="font-mono text-[11px] border border-[var(--outline)] rounded-[var(--radius-press)] px-1 text-[var(--muted)] ml-2">
             ⌘K
           </kbd>
         </button>
@@ -482,7 +468,7 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
           type="button"
           onClick={onOpenSettings}
           data-testid="studio-settings"
-          className="studio-v2-focus p-1.5 text-[var(--studio-muted)] hover:text-[var(--studio-text)] hover:bg-[var(--studio-surface-raised)] rounded transition-colors"
+          className="studio-v2-focus p-1.5 text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--container)] rounded-[var(--radius-press)] transition-colors"
           aria-label="Settings"
         >
           <Settings className="w-4 h-4" />
@@ -491,13 +477,13 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
           type="button"
           onClick={onOpenHelp}
           data-testid="studio-header-help"
-          className="studio-v2-focus p-1.5 text-[var(--studio-muted)] hover:text-[var(--studio-text)] hover:bg-[var(--studio-surface-raised)] rounded transition-colors"
+          className="studio-v2-focus p-1.5 text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--container)] rounded-[var(--radius-press)] transition-colors"
           aria-label="Help"
         >
           <HelpCircle className="w-4 h-4" />
         </button>
 
-        <div className="w-px h-4 bg-[var(--studio-border)] mx-1" />
+        <div className="w-px h-4 bg-[var(--outline)] mx-1" />
 
         {/* Authenticated Studio has no sign-in affordance. */}
         <div className="studio-v2-low-frequency-actions" aria-label="Optimization actions">
@@ -506,7 +492,7 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
             type="button"
             onClick={() => togglePopover("compress")}
             disabled={materializeDisabled || isMaterializing || submissionGuard.isPending("materialize:compress")}
-            className="studio-v2-focus studio-v2-toolbar-control flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            className="studio-v2-focus studio-v2-toolbar-control flex items-center gap-1.5 rounded-[var(--radius-press)] px-2.5 py-1.5 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50"
             aria-label="Compress PDF"
             aria-expanded={activeToolbarPopover === "compress"}
             aria-haspopup="dialog"
@@ -516,14 +502,14 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
             <span>{submissionGuard.isPending("materialize:compress") ? "Compressing…" : "Compress"}</span>
             <ChevronDown className="w-3 h-3" />
           </button>
-          <button type="button" onClick={() => void submissionGuard.run("materialize:grayscale", async () => { await onGrayscale?.(); })} disabled={materializeDisabled || isMaterializing || submissionGuard.isPending("materialize:grayscale")} className="studio-v2-focus studio-v2-toolbar-control rounded px-2 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50" aria-label="Convert to Grayscale" title="Convert the current Studio version to grayscale">{submissionGuard.isPending("materialize:grayscale") ? "Applying…" : "Grayscale"}</button>
-          <button type="button" onClick={() => void submissionGuard.run("materialize:repair", async () => { await onRepair?.(); })} disabled={materializeDisabled || isMaterializing || submissionGuard.isPending("materialize:repair")} className="studio-v2-focus studio-v2-toolbar-control rounded px-2 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50" aria-label="Repair PDF" title="Create a repaired Studio version">{submissionGuard.isPending("materialize:repair") ? "Repairing…" : "Repair"}</button>
+          <button type="button" onClick={() => void submissionGuard.run("materialize:grayscale", async () => { await onGrayscale?.(); })} disabled={materializeDisabled || isMaterializing || submissionGuard.isPending("materialize:grayscale")} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50" aria-label="Convert to Grayscale" title="Convert the current Studio version to grayscale">{submissionGuard.isPending("materialize:grayscale") ? "Applying…" : "Grayscale"}</button>
+          <button type="button" onClick={() => void submissionGuard.run("materialize:repair", async () => { await onRepair?.(); })} disabled={materializeDisabled || isMaterializing || submissionGuard.isPending("materialize:repair")} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50" aria-label="Repair PDF" title="Create a repaired Studio version">{submissionGuard.isPending("materialize:repair") ? "Repairing…" : "Repair"}</button>
         </div>
         <div className="studio-v2-low-frequency-actions" aria-label="Document tools">
-          <button ref={redactTriggerRef} type="button" onClick={() => { setRedactError(null); togglePopover("redact"); }} disabled={materializeDisabled || isMaterializing} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-1.5 text-xs text-red-300/90 disabled:cursor-not-allowed disabled:opacity-50" aria-label="Redact PDF" aria-expanded={activeToolbarPopover === "redact"} aria-haspopup="dialog" title="Permanently remove matching text in a new Studio version">Redact</button>
-          <button ref={mergeSplitTriggerRef} type="button" onClick={() => { setMergeUploadError(null); setSplitError(null); togglePopover("mergeSplit"); }} disabled={materializeDisabled || isMaterializing} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50" aria-label="Merge and Split PDF" aria-expanded={activeToolbarPopover === "mergeSplit"} aria-haspopup="dialog" title="Merge a secondary PDF or trim the current pages">Merge / Split</button>
-          <button ref={watermarkTriggerRef} type="button" onClick={() => { setWatermarkError(null); togglePopover("watermark"); }} disabled={materializeDisabled || isMaterializing} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50" aria-label="Watermark PDF" aria-expanded={activeToolbarPopover === "watermark"} aria-haspopup="dialog" title="Add a text or image watermark to all current pages">Watermark</button>
-          <button ref={pageNumbersTriggerRef} type="button" onClick={() => { setPageNumbersError(null); togglePopover("pageNumbers"); }} disabled={materializeDisabled || isMaterializing} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50" aria-label="Page Numbers" aria-expanded={activeToolbarPopover === "pageNumbers"} aria-haspopup="dialog" title="Add or remove sequential page numbers" data-testid="studio-page-numbers-button">Page Numbers</button>
+          <button ref={redactTriggerRef} type="button" onClick={() => { setRedactError(null); togglePopover("redact"); }} disabled={materializeDisabled || isMaterializing} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-1.5 text-xs text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50" aria-label="Redact PDF" aria-expanded={activeToolbarPopover === "redact"} aria-haspopup="dialog" title="Permanently remove matching text in a new Studio version">Redact</button>
+          <button ref={mergeSplitTriggerRef} type="button" onClick={() => { setMergeUploadError(null); setSplitError(null); togglePopover("mergeSplit"); }} disabled={materializeDisabled || isMaterializing} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50" aria-label="Merge and Split PDF" aria-expanded={activeToolbarPopover === "mergeSplit"} aria-haspopup="dialog" title="Merge a secondary PDF or trim the current pages">Merge / Split</button>
+          <button ref={watermarkTriggerRef} type="button" onClick={() => { setWatermarkError(null); togglePopover("watermark"); }} disabled={materializeDisabled || isMaterializing} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50" aria-label="Watermark PDF" aria-expanded={activeToolbarPopover === "watermark"} aria-haspopup="dialog" title="Add a text or image watermark to all current pages">Watermark</button>
+          <button ref={pageNumbersTriggerRef} type="button" onClick={() => { setPageNumbersError(null); togglePopover("pageNumbers"); }} disabled={materializeDisabled || isMaterializing} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50" aria-label="Page Numbers" aria-expanded={activeToolbarPopover === "pageNumbers"} aria-haspopup="dialog" title="Add or remove sequential page numbers" data-testid="studio-page-numbers-button">Page Numbers</button>
         </div>
         <button ref={moreTriggerRef} type="button" onClick={() => { onMoreOpened?.(); togglePopover("more"); }} className="studio-v2-more-button" aria-label="More document tools" aria-expanded={activeToolbarPopover === "more"} aria-haspopup="dialog"><MoreHorizontal className="w-3.5 h-3.5" /> <span>More</span></button>
         <button
@@ -557,39 +543,39 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
       <StudioV2Popover open={activeToolbarPopover === "more"} onClose={() => setActiveToolbarPopover(null)} triggerRef={moreTriggerRef} label="More document tools" width={252} className="studio-v2-more-popover">
         <div className="studio-v2-more-group-label">Document tools</div>
         <div className="grid gap-1">
-          <button type="button" onClick={() => openPopoverFromMore("compress")} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs">Compress</button>
-          <button type="button" onClick={() => { void submissionGuard.run("materialize:grayscale", async () => { await onGrayscale?.(); }); setActiveToolbarPopover(null); }} disabled={materializeDisabled || isMaterializing || submissionGuard.isPending("materialize:grayscale")} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs disabled:opacity-50">{submissionGuard.isPending("materialize:grayscale") ? "Applying…" : "Grayscale"}</button>
-          <button type="button" onClick={() => { void submissionGuard.run("materialize:repair", async () => { await onRepair?.(); }); setActiveToolbarPopover(null); }} disabled={materializeDisabled || isMaterializing || submissionGuard.isPending("materialize:repair")} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs disabled:opacity-50">{submissionGuard.isPending("materialize:repair") ? "Repairing…" : "Repair"}</button>
-          <button type="button" onClick={() => { openPopoverFromMore("redact"); setRedactError(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs">Redact</button>
-          <button type="button" onClick={() => { openPopoverFromMore("mergeSplit"); setMergeUploadError(null); setSplitError(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs">Merge / Split</button>
-          <button type="button" onClick={() => { openPopoverFromMore("watermark"); setWatermarkError(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs">Watermark</button>
-          <button type="button" onClick={() => { openPopoverFromMore("pageNumbers"); setPageNumbersError(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs">Page Numbers</button>
+          <button type="button" onClick={() => openPopoverFromMore("compress")} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs">Compress</button>
+          <button type="button" onClick={() => { void submissionGuard.run("materialize:grayscale", async () => { await onGrayscale?.(); }); setActiveToolbarPopover(null); }} disabled={materializeDisabled || isMaterializing || submissionGuard.isPending("materialize:grayscale")} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs disabled:opacity-50">{submissionGuard.isPending("materialize:grayscale") ? "Applying…" : "Grayscale"}</button>
+          <button type="button" onClick={() => { void submissionGuard.run("materialize:repair", async () => { await onRepair?.(); }); setActiveToolbarPopover(null); }} disabled={materializeDisabled || isMaterializing || submissionGuard.isPending("materialize:repair")} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs disabled:opacity-50">{submissionGuard.isPending("materialize:repair") ? "Repairing…" : "Repair"}</button>
+          <button type="button" onClick={() => { openPopoverFromMore("redact"); setRedactError(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs">Redact</button>
+          <button type="button" onClick={() => { openPopoverFromMore("mergeSplit"); setMergeUploadError(null); setSplitError(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs">Merge / Split</button>
+          <button type="button" onClick={() => { openPopoverFromMore("watermark"); setWatermarkError(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs">Watermark</button>
+          <button type="button" onClick={() => { openPopoverFromMore("pageNumbers"); setPageNumbersError(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs">Page Numbers</button>
         </div>
         <div className="studio-v2-more-group-label studio-v2-more-group-divider">View</div>
         <div className="grid gap-1">
-          <button type="button" onClick={() => { onOpenHistory?.(); setActiveToolbarPopover(null); }} disabled={!onOpenHistory} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs disabled:opacity-50">Version history</button>
-          <button type="button" onClick={() => { onOpenLayers?.(); setActiveToolbarPopover(null); }} disabled={!onOpenLayers} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs disabled:opacity-50">Layers</button>
-          <button type="button" onClick={() => { onFitToScreen?.(); setActiveToolbarPopover(null); }} disabled={!onFitToScreen} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs disabled:opacity-50">Fit page</button>
-          <button type="button" onClick={() => { onFitToScreen?.(); setActiveToolbarPopover(null); }} disabled={!onFitToScreen} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs disabled:opacity-50">Fit width</button>
+          <button type="button" onClick={() => { onOpenHistory?.(); setActiveToolbarPopover(null); }} disabled={!onOpenHistory} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs disabled:opacity-50">Version history</button>
+          <button type="button" onClick={() => { onOpenLayers?.(); setActiveToolbarPopover(null); }} disabled={!onOpenLayers} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs disabled:opacity-50">Layers</button>
+          <button type="button" onClick={() => { onFitToScreen?.(); setActiveToolbarPopover(null); }} disabled={!onFitToScreen} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs disabled:opacity-50">Fit page</button>
+          <button type="button" onClick={() => { onFitToScreen?.(); setActiveToolbarPopover(null); }} disabled={!onFitToScreen} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs disabled:opacity-50">Fit width</button>
         </div>
         <div className="studio-v2-more-group-label studio-v2-more-group-divider">Help</div>
         <div className="grid gap-1">
-          <button type="button" onClick={() => { onOpenCommandPalette?.(); setActiveToolbarPopover(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs">Command palette <span className="float-right font-mono text-[10px] text-[#717784]">⌘K</span></button>
-          <button type="button" onClick={() => { onOpenHelp?.(); setActiveToolbarPopover(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded px-2.5 py-2 text-left text-xs">Keyboard shortcuts</button>
+          <button type="button" onClick={() => { onOpenCommandPalette?.(); setActiveToolbarPopover(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs">Command palette <span className="float-right font-mono text-[11px] text-[var(--muted)]">⌘K</span></button>
+          <button type="button" onClick={() => { onOpenHelp?.(); setActiveToolbarPopover(null); }} className="studio-v2-focus studio-v2-toolbar-control rounded-[var(--radius-press)] px-2.5 py-2 text-left text-xs">Keyboard shortcuts</button>
         </div>
       </StudioV2Popover>
-      <StudioV2Popover open={activeToolbarPopover === "redact"} onClose={() => setActiveToolbarPopover(null)} triggerRef={getPopoverTriggerRef("redact")} label="Redact PDF" width={320} className="border-red-900/70" closeOnOutsidePointerDown={redactionMode !== "area"}>
+      <StudioV2Popover open={activeToolbarPopover === "redact"} onClose={() => setActiveToolbarPopover(null)} triggerRef={getPopoverTriggerRef("redact")} label="Redact PDF" width={320} className="border-[var(--error)]" closeOnOutsidePointerDown={redactionMode !== "area"}>
         <div>
-          <div className="mb-2 text-xs font-semibold text-white">Apply permanent redaction?</div>
-          <p className="mb-3 text-[11px] leading-4 text-[#9AA1AD]">
+          <div className="mb-2 text-xs font-semibold text-[var(--foreground)]">Apply permanent redaction?</div>
+          <p className="mb-3 text-[11px] leading-4 text-[var(--muted)]">
             Selected content is removed from the new immutable PDF version. Pending regions are not permanent until Apply.
           </p>
-          <div className="mb-3 grid grid-cols-2 gap-1 rounded border border-[#292D35] bg-[#101216] p-1" role="tablist" aria-label="Redaction mode">
-            <button type="button" role="tab" aria-selected={redactionMode === "text"} data-testid="studio-redaction-text-mode" onClick={() => onRedactionModeChange?.("text")} className={`rounded px-2 py-1.5 text-xs ${redactionMode === "text" ? "bg-red-900/70 text-white" : "text-[#9AA1AD] hover:text-white"}`}>Text</button>
-            <button type="button" role="tab" aria-selected={redactionMode === "area"} data-testid="studio-redaction-area-mode" onClick={() => onRedactionModeChange?.("area")} className={`rounded px-2 py-1.5 text-xs ${redactionMode === "area" ? "bg-red-900/70 text-white" : "text-[#9AA1AD] hover:text-white"}`}>Area</button>
+          <div className="mb-3 grid grid-cols-2 gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-1" role="tablist" aria-label="Redaction mode">
+            <button type="button" role="tab" aria-selected={redactionMode === "text"} data-testid="studio-redaction-text-mode" onClick={() => onRedactionModeChange?.("text")} className={`rounded-[var(--radius-press)] px-2 py-1.5 text-xs ${redactionMode === "text" ? "bg-[var(--error-subtle)] text-[var(--foreground)]" : "text-[var(--muted)] hover:text-[var(--foreground)]"}`}>Text</button>
+            <button type="button" role="tab" aria-selected={redactionMode === "area"} data-testid="studio-redaction-area-mode" onClick={() => onRedactionModeChange?.("area")} className={`rounded-[var(--radius-press)] px-2 py-1.5 text-xs ${redactionMode === "area" ? "bg-[var(--error-subtle)] text-[var(--foreground)]" : "text-[var(--muted)] hover:text-[var(--foreground)]"}`}>Area</button>
           </div>
           {redactionMode === "area" && (
-            <div className="mb-3 rounded border border-red-900/60 bg-red-950/25 p-2 text-[11px] leading-4 text-red-100" data-testid="studio-redaction-area-guidance">
+            <div className="mb-3 rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] p-2 text-[11px] leading-4 text-[var(--foreground)]" data-testid="studio-redaction-area-guidance">
               Drag over visible page content to add a pending permanent region. You can draw on multiple pages before applying.
             </div>
           )}
@@ -606,26 +592,26 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
             }}
             placeholder="Optional keywords, separated by commas"
             disabled={isMaterializing || submissionGuard.isPending("materialize:redact")}
-            className="w-full rounded border border-[#292D35] bg-[#101216] px-2.5 py-2 text-xs text-white outline-none focus:border-[#ef4444] disabled:opacity-50"
+            className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2.5 py-2 text-xs text-[var(--foreground)] outline-none focus:border-[var(--error)] disabled:opacity-50"
             data-testid="studio-redaction-keywords"
           />
           {redactionBoxes.length > 0 && (
-            <div className="mt-3 rounded border border-[#292D35] bg-[#101216] p-2" data-testid="studio-redaction-region-list">
-              <div className="mb-1 flex items-center justify-between text-[11px] text-[#D8DCE3]">
+            <div className="mt-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-2" data-testid="studio-redaction-region-list">
+              <div className="mb-1 flex items-center justify-between text-[11px] text-[var(--foreground)]">
                 <span>{redactionBoxes.length} pending area{redactionBoxes.length === 1 ? "" : "s"}</span>
-                <button type="button" onClick={onClearRedactions} className="text-red-300 hover:text-white" aria-label="Clear all pending redaction areas">Clear all</button>
+                <button type="button" onClick={onClearRedactions} className="text-[var(--foreground)] hover:underline" aria-label="Clear all pending redaction areas">Clear all</button>
               </div>
-              <ul className="space-y-1 text-[10px] text-[#9AA1AD]">
+              <ul className="space-y-1 text-[11px] text-[var(--muted)]">
                 {redactionBoxes.map((box, index) => (
                   <li key={box.id} className="flex items-center justify-between gap-2">
                     <span>Page {box.page} · Area {index + 1}</span>
-                    <button type="button" onClick={() => onRemoveRedactionBox?.(box.id)} className="text-red-300 hover:text-white" aria-label={`Remove pending redaction area ${index + 1}`}>Remove</button>
+                    <button type="button" onClick={() => onRemoveRedactionBox?.(box.id)} className="text-[var(--foreground)] hover:underline" aria-label={`Remove pending redaction area ${index + 1}`}>Remove</button>
                   </li>
                 ))}
               </ul>
             </div>
           )}
-          {redactError && <p className="mt-2 text-[11px] text-red-300">{redactError}</p>}
+          {redactError && <p className="mt-2 text-[11px] text-[var(--foreground)]">{redactError}</p>}
           <div className="mt-3 flex justify-end gap-2">
             <button
               type="button"
@@ -633,7 +619,7 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
                 setActiveToolbarPopover(null);
                 setRedactError(null);
               }}
-              className="rounded border border-[#292D35] px-2.5 py-1.5 text-xs text-[#9AA1AD] hover:text-white"
+              className="rounded-[var(--radius-press)] border border-[var(--outline)] px-2.5 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--foreground)]"
               aria-label="Cancel redaction"
             >
               Cancel
@@ -642,7 +628,7 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
               type="button"
               onClick={() => void submitRedaction()}
               disabled={isMaterializing || submissionGuard.isPending("materialize:redact")}
-              className="rounded bg-[#991b1b] px-2.5 py-1.5 text-xs font-medium text-white hover:bg-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-[var(--radius-press)] bg-[var(--primary)] px-2.5 py-1.5 text-xs font-medium text-[var(--on-primary)] hover:bg-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-50"
               aria-label="Apply permanent redaction"
             >
               Apply Redaction
@@ -652,10 +638,10 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
       </StudioV2Popover>
       <StudioV2Popover open={activeToolbarPopover === "mergeSplit"} onClose={() => setActiveToolbarPopover(null)} triggerRef={getPopoverTriggerRef("mergeSplit")} label="Merge and Split PDF" width={384}>
         <div>
-          <div className="mb-3 text-xs font-semibold text-white">Document pages</div>
-          <div className="rounded border border-[#292D35] bg-[#101216] p-3">
-            <div className="mb-1 text-xs font-semibold text-[#D8DCE3]">Merge PDF</div>
-            <p className="mb-2 text-[11px] leading-4 text-[#9AA1AD]">
+          <div className="mb-3 text-xs font-semibold text-[var(--foreground)]">Document pages</div>
+          <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-3">
+            <div className="mb-1 text-xs font-semibold text-[var(--foreground)]">Merge PDF</div>
+            <p className="mb-2 text-[11px] leading-4 text-[var(--muted)]">
               Queue whole PDF blocks, including the current document, then apply the ordered merge. PDF source files up to 50 MiB each.
             </p>
             <label htmlFor="studio-secondary-pdf" className="sr-only">
@@ -670,42 +656,42 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
               accept="application/pdf,.pdf"
               onChange={(event) => void handleMergeFileChange(event)}
               disabled={isUploadingMergeAsset || isMaterializing || submissionGuard.isPending("upload:merge")}
-              className="block w-full text-[11px] text-[var(--studio-muted)] file:mr-2 file:rounded file:border-0 file:bg-[var(--studio-cta)] file:px-2 file:py-1 file:text-[11px] file:text-white"
+              className="block w-full text-[11px] text-[var(--muted)] file:mr-2 file:rounded-[var(--radius-press)] file:border file:border-solid file:border-[var(--ink)] file:bg-[var(--surface)] file:px-2 file:py-1 file:text-[11px] file:text-[var(--foreground)] hover:file:bg-[var(--container)]"
             />
             <ol className="mt-3 max-h-48 space-y-1 overflow-y-auto" aria-label="Merge document order" data-testid="studio-merge-queue">
               {mergeQueue.map((item, index) => (
-                <li key={item.id} className="flex items-center gap-1 rounded border border-[#292D35] px-2 py-1.5 text-[11px] text-[#D8DCE3]" data-testid={`studio-merge-queue-item-${item.id}`}>
+                <li key={item.id} className="flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] px-2 py-1.5 text-[11px] text-[var(--foreground)]" data-testid={`studio-merge-queue-item-${item.id}`}>
                   <span className="min-w-0 flex-1 truncate">{index + 1}. {item.name}{item.kind === "current_document" ? ` — ${document.pageCount} pages` : ""}</span>
                   {item.status === "uploading" && <Loader2 className="animate-spin" size={12} aria-label={`Uploading ${item.name}`} />}
-                  {item.status === "error" && <span className="text-red-300">Upload failed</span>}
+                  {item.status === "error" && <span className="text-[var(--foreground)]">Upload failed</span>}
                   <button type="button" onClick={() => setMergeQueue((current) => moveMergeQueueItem(current, item.id, -1))} disabled={index === 0 || isUploadingMergeAsset || isMaterializing} aria-label={`Move ${item.name} up`} className="px-1 disabled:opacity-40">↑</button>
                   <button type="button" onClick={() => setMergeQueue((current) => moveMergeQueueItem(current, item.id, 1))} disabled={index === mergeQueue.length - 1 || isUploadingMergeAsset || isMaterializing} aria-label={`Move ${item.name} down`} className="px-1 disabled:opacity-40">↓</button>
-                  {item.kind === "uploaded_asset" && <button type="button" onClick={() => setMergeQueue((current) => removeMergeQueueItem(current, item.id))} disabled={isUploadingMergeAsset || isMaterializing} aria-label={`Remove ${item.name}`} className="px-1 text-red-300 disabled:opacity-40">Remove</button>}
+                  {item.kind === "uploaded_asset" && <button type="button" onClick={() => setMergeQueue((current) => removeMergeQueueItem(current, item.id))} disabled={isUploadingMergeAsset || isMaterializing} aria-label={`Remove ${item.name}`} className="px-1 text-[var(--foreground)] disabled:opacity-40">Remove</button>}
                 </li>
               ))}
             </ol>
             <div className="mt-2 flex justify-end">
-              <button type="button" onClick={() => { setMergeQueue(createMergeQueue()); setMergeUploadError(null); if (mergeInputRef.current) mergeInputRef.current.value = ""; }} disabled={mergeQueue.length === 1 || isUploadingMergeAsset || isMaterializing} className="text-[11px] text-[#9AA1AD] disabled:opacity-40">Clear uploads</button>
+              <button type="button" onClick={() => { setMergeQueue(createMergeQueue()); setMergeUploadError(null); if (mergeInputRef.current) mergeInputRef.current.value = ""; }} disabled={mergeQueue.length === 1 || isUploadingMergeAsset || isMaterializing} className="text-[11px] text-[var(--muted)] disabled:opacity-40">Clear uploads</button>
             </div>
-            {mergeUploadError && <p role="alert" className="mt-2 text-[11px] text-red-300">{mergeUploadError}</p>}
+            {mergeUploadError && <p role="alert" className="mt-2 flex items-start gap-1.5 text-[11px] leading-[15px] text-[var(--foreground)]"><AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0 text-[var(--error)]" aria-hidden="true" /><span>{mergeUploadError}</span></p>}
             <button
               type="button"
               onClick={() => void submitMerge()}
               disabled={!serializeMergeQueue(mergeQueue) || isUploadingMergeAsset || isMaterializing || submissionGuard.isPending("materialize:merge")}
-              className="studio-v2-focus studio-v2-primary mt-3 rounded px-2.5 py-1.5 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="studio-v2-focus studio-v2-primary mt-3 rounded-[var(--radius-press)] px-2.5 py-1.5 text-xs font-medium text-[var(--on-primary)] disabled:cursor-not-allowed disabled:opacity-50"
               aria-label="Merge PDF"
             >
               {submissionGuard.isPending("materialize:merge") ? "Merging…" : "Apply Merge"}
             </button>
           </div>
-          <div className="mt-3 rounded border border-[#292D35] bg-[#101216] p-3">
-            <div className="mb-1 text-xs font-semibold text-[#D8DCE3]">Split current PDF</div>
-            <p className="mb-2 text-[11px] leading-4 text-[#9AA1AD]">
+          <div className="mt-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-3">
+            <div className="mb-1 text-xs font-semibold text-[var(--foreground)]">Split current PDF</div>
+            <p className="mb-2 text-[11px] leading-4 text-[var(--muted)]">
               Select pages visually or enter a range such as 1,3,5-7.
             </p>
-            <div className="mb-2 flex items-center justify-between text-[11px] text-[#D8DCE3]">
+            <div className="mb-2 flex items-center justify-between text-[11px] text-[var(--foreground)]">
               <span data-testid="studio-split-selected-count">{splitSelectedPageIds.size} pages selected</span>
-              <span className="flex gap-2"><button type="button" onClick={() => { const all = new Set(pages.map((page) => page.page_id)); setSplitSelectedPageIds(all); setSplitPages(serializeStudioPageSelection(all, pages)); }} disabled={!pages.length || isMaterializing} className="text-[var(--studio-accent)] disabled:opacity-40">Select All</button><button type="button" onClick={() => { setSplitSelectedPageIds(new Set()); setSplitAnchorId(null); setSplitPages(""); }} disabled={!splitSelectedPageIds.size || isMaterializing} className="text-[var(--studio-muted)] disabled:opacity-40">Clear All</button></span>
+              <span className="flex gap-2"><button type="button" onClick={() => { const all = new Set(pages.map((page) => page.page_id)); setSplitSelectedPageIds(all); setSplitPages(serializeStudioPageSelection(all, pages)); }} disabled={!pages.length || isMaterializing} className="text-[var(--foreground)] disabled:opacity-40">Select All</button><button type="button" onClick={() => { setSplitSelectedPageIds(new Set()); setSplitAnchorId(null); setSplitPages(""); }} disabled={!splitSelectedPageIds.size || isMaterializing} className="text-[var(--muted)] disabled:opacity-40">Clear All</button></span>
             </div>
             <StudioV2SplitSelector sessionId={sessionId} versionId={versionId} pages={pages} selectedPageIds={splitSelectedPageIds} onToggle={toggleSplitPage} />
             <label htmlFor="studio-split-pages" className="sr-only">
@@ -737,14 +723,14 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
               }}
               placeholder="1,3,5-7"
               disabled={isMaterializing}
-              className="studio-v2-focus w-full rounded border border-[var(--studio-border)] bg-[#0B0C0F] px-2.5 py-2 text-xs text-white outline-none focus:border-[var(--studio-focus)] disabled:opacity-50"
+              className="studio-v2-focus w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2.5 py-2 text-xs text-[var(--foreground)] outline-none focus:border-[var(--ink)] disabled:opacity-50"
             />
-            {splitError && <p className="mt-2 text-[11px] text-red-300">{splitError}</p>}
+            {splitError && <p className="mt-2 text-[11px] text-[var(--foreground)]">{splitError}</p>}
             <button
               type="button"
               onClick={() => void submitSplit()}
               disabled={(!splitPages.trim() && !splitSelectedPageIds.size) || isMaterializing || submissionGuard.isPending("materialize:split")}
-              className="studio-v2-focus mt-3 rounded border border-[var(--studio-border)] px-2.5 py-1.5 text-xs font-medium text-[var(--studio-accent)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="studio-v2-focus mt-3 rounded-[var(--radius-press)] border border-[var(--outline)] px-2.5 py-1.5 text-xs font-medium text-[var(--foreground)] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
               aria-label="Apply Split"
             >
               {submissionGuard.isPending("materialize:split") ? "Splitting…" : "Apply Split"}
@@ -754,11 +740,11 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
       </StudioV2Popover>
       <StudioV2Popover open={activeToolbarPopover === "watermark"} onClose={() => setActiveToolbarPopover(null)} triggerRef={getPopoverTriggerRef("watermark")} label="Watermark PDF" width={320}>
         <div>
-          <div className="mb-1 text-xs font-semibold text-white">Watermark all current pages</div>
-          <p className="mb-3 text-[11px] leading-4 text-[#9AA1AD]">Placement is derived from authoritative PDF page dimensions. This follows V1&apos;s global-page behavior.</p>
+          <div className="mb-1 text-xs font-semibold text-[var(--foreground)]">Watermark all current pages</div>
+          <p className="mb-3 text-[11px] leading-4 text-[var(--muted)]">Placement is derived from authoritative PDF page dimensions. This follows V1&apos;s global-page behavior.</p>
           <div className="mb-3 flex gap-1">
             {(["text", "image"] as const).map((kind) => (
-              <button key={kind} type="button" onClick={() => { setWatermarkKind(kind); setWatermarkError(null); }} className={`studio-v2-focus flex-1 rounded border px-2 py-1.5 text-xs ${watermarkKind === kind ? "border-[var(--studio-border-active)] bg-[var(--studio-cta)] text-white" : "border-[var(--studio-border)] text-[var(--studio-muted)]"}`} aria-label={`${kind === "text" ? "Text" : "Image"} watermark`}>
+              <button key={kind} type="button" onClick={() => { setWatermarkKind(kind); setWatermarkError(null); }} className={`studio-v2-focus flex-1 rounded-[var(--radius-press)] border px-2 py-1.5 text-xs ${watermarkKind === kind ? "border-[var(--ink)] bg-[var(--primary)] text-[var(--on-primary)]" : "border-[var(--outline)] text-[var(--muted)]"}`} aria-label={`${kind === "text" ? "Text" : "Image"} watermark`}>
                 {kind === "text" ? "Text" : "Image"}
               </button>
             ))}
@@ -766,54 +752,54 @@ export const StudioV2Header: React.FC<StudioV2HeaderProps> = ({
           {watermarkKind === "text" ? (
             <>
               <label htmlFor="studio-watermark-text" className="sr-only">Watermark text</label>
-              <input key="studio-watermark-text-control" id="studio-watermark-text" aria-label="Watermark text" value={watermarkText} onChange={(event) => setWatermarkText(event.target.value)} className="mb-2 w-full rounded border border-[#292D35] bg-[#101216] px-2.5 py-2 text-xs text-white" />
+              <input key="studio-watermark-text-control" id="studio-watermark-text" aria-label="Watermark text" value={watermarkText} onChange={(event) => setWatermarkText(event.target.value)} className="mb-2 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2.5 py-2 text-xs text-[var(--foreground)]" />
               <label htmlFor="studio-watermark-font" className="sr-only">Watermark font</label>
-              <select id="studio-watermark-font" aria-label="Watermark font" value={watermarkFont} onChange={(event) => setWatermarkFont(event.target.value as typeof watermarkFont)} className="mb-2 w-full rounded border border-[#292D35] bg-[#101216] px-2 py-2 text-xs text-white">
+              <select id="studio-watermark-font" aria-label="Watermark font" value={watermarkFont} onChange={(event) => setWatermarkFont(event.target.value as typeof watermarkFont)} className="mb-2 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-2 text-xs text-[var(--foreground)]">
                 <option>Helvetica</option><option>Times-Roman</option><option>Courier</option>
               </select>
             </>
           ) : (
             <>
               <label htmlFor="studio-watermark-image" className="sr-only">Watermark image</label>
-              <input key="studio-watermark-image-control" id="studio-watermark-image" aria-label="Watermark image" type="file" accept="image/png,image/jpeg,image/jpg,.png,.jpg,.jpeg" onChange={(event) => void handleWatermarkFileChange(event)} disabled={isUploadingWatermark || isMaterializing || submissionGuard.isPending("upload:watermark")} className="mb-2 block w-full text-[11px] text-[var(--studio-muted)] file:mr-2 file:rounded file:border-0 file:bg-[var(--studio-cta)] file:px-2 file:py-1 file:text-[11px] file:text-white" />
-              {watermarkFilename && <div className="mb-2 truncate text-[11px] text-[#D8DCE3]">{isUploadingWatermark ? "Uploading…" : watermarkFilename}</div>}
+              <input key="studio-watermark-image-control" id="studio-watermark-image" aria-label="Watermark image" type="file" accept="image/png,image/jpeg,image/jpg,.png,.jpg,.jpeg" onChange={(event) => void handleWatermarkFileChange(event)} disabled={isUploadingWatermark || isMaterializing || submissionGuard.isPending("upload:watermark")} className="mb-2 block w-full text-[11px] text-[var(--muted)] file:mr-2 file:rounded-[var(--radius-press)] file:border file:border-solid file:border-[var(--ink)] file:bg-[var(--surface)] file:px-2 file:py-1 file:text-[11px] file:text-[var(--foreground)] hover:file:bg-[var(--container)]" />
+              {watermarkFilename && <div className="mb-2 truncate text-[11px] text-[var(--foreground)]">{isUploadingWatermark ? "Uploading…" : watermarkFilename}</div>}
             </>
           )}
           <div className="grid grid-cols-2 gap-2">
-            <label className="text-[11px] text-[#9AA1AD]">Scale {watermarkSize}<input aria-label="Watermark scale" type="range" min="10" max="300" value={watermarkSize} onChange={(event) => setWatermarkSize(Number(event.target.value))} className="w-full" /></label>
-            <label className="text-[11px] text-[#9AA1AD]">Rotation {watermarkRotation}°<input aria-label="Watermark rotation" type="range" min="-180" max="180" value={watermarkRotation} onChange={(event) => setWatermarkRotation(Number(event.target.value))} className="w-full" /></label>
-            <label className="text-[11px] text-[#9AA1AD]">Opacity {watermarkOpacity.toFixed(2)}<input aria-label="Watermark opacity" type="range" min="0.05" max="1" step="0.05" value={watermarkOpacity} onChange={(event) => setWatermarkOpacity(Number(event.target.value))} className="w-full" /></label>
-            <label className="text-[11px] text-[#9AA1AD]">Position<select aria-label="Watermark position" value={watermarkPosition} onChange={(event) => setWatermarkPosition(event.target.value as typeof watermarkPosition)} className="mt-1 w-full rounded border border-[#292D35] bg-[#101216] px-2 py-1 text-xs text-white"><option value="tl">Top left</option><option value="tc">Top center</option><option value="tr">Top right</option><option value="cl">Center left</option><option value="cc">Center</option><option value="cr">Center right</option><option value="bl">Bottom left</option><option value="bc">Bottom center</option><option value="br">Bottom right</option></select></label>
+            <label className="text-[11px] text-[var(--muted)]">Scale {watermarkSize}<input aria-label="Watermark scale" type="range" min="10" max="300" value={watermarkSize} onChange={(event) => setWatermarkSize(Number(event.target.value))} className="w-full" /></label>
+            <label className="text-[11px] text-[var(--muted)]">Rotation {watermarkRotation}°<input aria-label="Watermark rotation" type="range" min="-180" max="180" value={watermarkRotation} onChange={(event) => setWatermarkRotation(Number(event.target.value))} className="w-full" /></label>
+            <label className="text-[11px] text-[var(--muted)]">Opacity {watermarkOpacity.toFixed(2)}<input aria-label="Watermark opacity" type="range" min="0.05" max="1" step="0.05" value={watermarkOpacity} onChange={(event) => setWatermarkOpacity(Number(event.target.value))} className="w-full" /></label>
+            <label className="text-[11px] text-[var(--muted)]">Position<select aria-label="Watermark position" value={watermarkPosition} onChange={(event) => setWatermarkPosition(event.target.value as typeof watermarkPosition)} className="mt-1 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1 text-xs text-[var(--foreground)]"><option value="tl">Top left</option><option value="tc">Top center</option><option value="tr">Top right</option><option value="cl">Center left</option><option value="cc">Center</option><option value="cr">Center right</option><option value="bl">Bottom left</option><option value="bc">Bottom center</option><option value="br">Bottom right</option></select></label>
           </div>
-          {watermarkError && <p className="mt-2 text-[11px] text-red-300">{watermarkError}</p>}
+          {watermarkError && <p className="mt-2 text-[11px] text-[var(--foreground)]">{watermarkError}</p>}
           <div className="mt-3 flex justify-between gap-2">
-            <button type="button" onClick={() => void submissionGuard.run("command:delete_watermark", async () => { await onRemoveWatermark?.(watermarkTargets); })} disabled={!watermarkTargets.length || isMaterializing || submissionGuard.isPending("command:delete_watermark")} className="rounded border border-red-900 px-2.5 py-1.5 text-xs text-red-300 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Remove Watermark">Remove</button>
-            <div className="flex gap-2"><button type="button" onClick={() => setActiveToolbarPopover(null)} className="studio-v2-focus rounded border border-[var(--studio-border)] px-2.5 py-1.5 text-xs text-[var(--studio-muted)]">Cancel</button><button type="button" onClick={() => void submitWatermark()} disabled={isUploadingWatermark || isMaterializing || submissionGuard.isPending("command:add_watermark")} className="studio-v2-focus studio-v2-primary rounded px-2.5 py-1.5 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-50" aria-label="Apply Watermark">{submissionGuard.isPending("command:add_watermark") ? "Applying…" : "Apply Watermark"}</button></div>
+            <button type="button" onClick={() => void submissionGuard.run("command:delete_watermark", async () => { await onRemoveWatermark?.(watermarkTargets); })} disabled={!watermarkTargets.length || isMaterializing || submissionGuard.isPending("command:delete_watermark")} className="rounded-[var(--radius-press)] border border-[var(--error)] px-2.5 py-1.5 text-xs text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40" aria-label="Remove Watermark">Remove</button>
+            <div className="flex gap-2"><button type="button" onClick={() => setActiveToolbarPopover(null)} className="studio-v2-focus rounded-[var(--radius-press)] border border-[var(--outline)] px-2.5 py-1.5 text-xs text-[var(--muted)]">Cancel</button><button type="button" onClick={() => void submitWatermark()} disabled={isUploadingWatermark || isMaterializing || submissionGuard.isPending("command:add_watermark")} className="studio-v2-focus studio-v2-primary rounded-[var(--radius-press)] px-2.5 py-1.5 text-xs font-medium text-[var(--on-primary)] disabled:cursor-not-allowed disabled:opacity-50" aria-label="Apply Watermark">{submissionGuard.isPending("command:add_watermark") ? "Applying…" : "Apply Watermark"}</button></div>
           </div>
         </div>
       </StudioV2Popover>
       <StudioV2Popover open={activeToolbarPopover === "pageNumbers"} onClose={() => setActiveToolbarPopover(null)} triggerRef={getPopoverTriggerRef("pageNumbers")} label="Page Numbers" width={320}>
         <div>
-          <div className="mb-1 text-xs font-semibold text-white">Page Numbers</div>
-          <p className="mb-3 text-[11px] leading-4 text-[#9AA1AD]">Numbers follow the current visible page order and update after page operations.</p>
+          <div className="mb-1 text-xs font-semibold text-[var(--foreground)]">Page Numbers</div>
+          <p className="mb-3 text-[11px] leading-4 text-[var(--muted)]">Numbers follow the current visible page order and update after page operations.</p>
           <label htmlFor="studio-page-numbers-font" className="sr-only">Page number font</label>
-          <select id="studio-page-numbers-font" aria-label="Page number font" value={pageNumbersFont} onChange={(event) => setPageNumbersFont(event.target.value as typeof pageNumbersFont)} className="mb-2 w-full rounded border border-[#292D35] bg-[#101216] px-2 py-2 text-xs text-white" data-testid="studio-page-numbers-font">
+          <select id="studio-page-numbers-font" aria-label="Page number font" value={pageNumbersFont} onChange={(event) => setPageNumbersFont(event.target.value as typeof pageNumbersFont)} className="mb-2 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-2 text-xs text-[var(--foreground)]" data-testid="studio-page-numbers-font">
             <option>Helvetica</option><option>Times-Roman</option><option>Courier</option>
           </select>
           <div className="grid grid-cols-2 gap-2">
-            <label className="text-[11px] text-[#9AA1AD]">Font size {pageNumbersSize}
-              <input aria-label="Page number font size" type="number" min="6" max="72" value={pageNumbersSize} onChange={(event) => setPageNumbersSize(Number(event.target.value))} className="mt-1 w-full rounded border border-[#292D35] bg-[#101216] px-2 py-1 text-xs text-white" data-testid="studio-page-numbers-size" />
+            <label className="text-[11px] text-[var(--muted)]">Font size {pageNumbersSize}
+              <input aria-label="Page number font size" type="number" min="6" max="72" value={pageNumbersSize} onChange={(event) => setPageNumbersSize(Number(event.target.value))} className="mt-1 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1 text-xs text-[var(--foreground)]" data-testid="studio-page-numbers-size" />
             </label>
-            <label className="text-[11px] text-[#9AA1AD]">Position
-              <select aria-label="Page number position" value={pageNumbersPosition} onChange={(event) => setPageNumbersPosition(event.target.value as typeof pageNumbersPosition)} className="mt-1 w-full rounded border border-[#292D35] bg-[#101216] px-2 py-1 text-xs text-white" data-testid="studio-page-numbers-position">
+            <label className="text-[11px] text-[var(--muted)]">Position
+              <select aria-label="Page number position" value={pageNumbersPosition} onChange={(event) => setPageNumbersPosition(event.target.value as typeof pageNumbersPosition)} className="mt-1 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1 text-xs text-[var(--foreground)]" data-testid="studio-page-numbers-position">
                 <option value="bl">Bottom left</option><option value="bc">Bottom center</option><option value="br">Bottom right</option><option value="tl">Top left</option><option value="tc">Top center</option><option value="tr">Top right</option>
               </select>
             </label>
           </div>
-          {pageNumbersError && <p className="mt-2 text-[11px] text-red-300">{pageNumbersError}</p>}
+          {pageNumbersError && <p className="mt-2 text-[11px] text-[var(--foreground)]">{pageNumbersError}</p>}
           <div className="mt-3 flex justify-between gap-2">
-            <button type="button" onClick={() => void submitPageNumbers(false)} disabled={!pageNumbersEnabled || isMaterializing || submissionGuard.isPending("command:update_page_numbering")} className="rounded border border-red-900 px-2.5 py-1.5 text-xs text-red-300 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Remove Page Numbers" data-testid="studio-remove-page-numbers">Remove</button>
-            <div className="flex gap-2"><button type="button" onClick={() => setActiveToolbarPopover(null)} className="studio-v2-focus rounded border border-[var(--studio-border)] px-2.5 py-1.5 text-xs text-[var(--studio-muted)]">Cancel</button><button type="button" onClick={() => void submitPageNumbers(true)} disabled={isMaterializing || !Number.isFinite(pageNumbersSize) || submissionGuard.isPending("command:update_page_numbering")} className="studio-v2-focus studio-v2-primary rounded px-2.5 py-1.5 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-50" aria-label="Apply Page Numbers" data-testid="studio-apply-page-numbers">{submissionGuard.isPending("command:update_page_numbering") ? "Applying…" : "Apply"}</button></div>
+            <button type="button" onClick={() => void submitPageNumbers(false)} disabled={!pageNumbersEnabled || isMaterializing || submissionGuard.isPending("command:update_page_numbering")} className="rounded-[var(--radius-press)] border border-[var(--error)] px-2.5 py-1.5 text-xs text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40" aria-label="Remove Page Numbers" data-testid="studio-remove-page-numbers">Remove</button>
+            <div className="flex gap-2"><button type="button" onClick={() => setActiveToolbarPopover(null)} className="studio-v2-focus rounded-[var(--radius-press)] border border-[var(--outline)] px-2.5 py-1.5 text-xs text-[var(--muted)]">Cancel</button><button type="button" onClick={() => void submitPageNumbers(true)} disabled={isMaterializing || !Number.isFinite(pageNumbersSize) || submissionGuard.isPending("command:update_page_numbering")} className="studio-v2-focus studio-v2-primary rounded-[var(--radius-press)] px-2.5 py-1.5 text-xs font-medium text-[var(--on-primary)] disabled:cursor-not-allowed disabled:opacity-50" aria-label="Apply Page Numbers" data-testid="studio-apply-page-numbers">{submissionGuard.isPending("command:update_page_numbering") ? "Applying…" : "Apply"}</button></div>
           </div>
         </div>
       </StudioV2Popover>

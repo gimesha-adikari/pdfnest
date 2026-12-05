@@ -1,4 +1,6 @@
 "use client";
+import { buttonClassName } from "@/components/ui/Button";
+import { controlClass } from "@/components/ui/Field";
 
 import React, { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
@@ -103,7 +105,7 @@ export default function SettingsPage() {
     if (isLoading) {
         return (
             <div className="min-h-screen flex items-center justify-center">
-                <Loader2 className="animate-spin text-indigo-500" size={32} />
+                <Loader2 className="animate-spin text-[var(--foreground)]" size={32} />
             </div>
         );
     }
@@ -253,8 +255,8 @@ export default function SettingsPage() {
             <div className="max-w-4xl mx-auto space-y-8">
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                     <div>
-                        <h1 className="text-3xl font-black text-[color:var(--foreground)]">Settings</h1>
-                        <p className="text-[color:var(--muted-foreground)] mt-2">
+                        <h1 className="text-3xl font-display font-medium text-[var(--foreground)]">Settings</h1>
+                        <p className="text-[var(--muted)] mt-2">
                             {billingPolicy?.mode === "free"
                                 ? "Manage your account, security, preferences, and any existing subscription."
                                 : "Manage your account, billing, security, and preferences."}
@@ -263,65 +265,65 @@ export default function SettingsPage() {
 
                     <button
                         onClick={() => logout().then(() => router.push("/"))}
-                        className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[color:var(--border)] bg-[var(--card)] hover:border-indigo-500 transition text-sm font-bold"
+                        className={`${buttonClassName("secondary","sm")} disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)] disabled:shadow-none`}
                     >
                         <LogOut size={16} />
                         Logout
                     </button>
                 </div>
 
-                <div className="bg-[var(--card)] border border-[color:var(--border)] rounded-3xl p-8 space-y-6">
-                    <div className="flex items-center gap-3 border-b border-[color:var(--border)] pb-4">
-                        <User className="text-indigo-500" size={24} />
-                        <h2 className="text-xl font-bold text-[color:var(--foreground)]">Profile Information</h2>
+                <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-8 space-y-6">
+                    <div className="flex items-center gap-3 border-b border-[var(--outline)] pb-4">
+                        <User className="text-[var(--foreground)]" size={24} />
+                        <h2 className="text-xl text-[var(--foreground)] font-display font-medium">Profile Information</h2>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                            <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                 Email Address
                             </label>
                             <input
                                 type="email"
                                 disabled
                                 value={user.email}
-                                className="w-full p-3 rounded-xl bg-[color:var(--background)] border border-[color:var(--border)] text-[color:var(--foreground)] opacity-70 cursor-not-allowed"
+                                className={`${controlClass}`}
                             />
                         </div>
 
                         <div>
-                            <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                            <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                 Account Status
                             </label>
                             <div className="flex items-center h-[46px]">
-                                <span className="px-3 py-1 text-xs font-bold uppercase rounded-md bg-emerald-500/10 text-emerald-500">
+                                <span className="px-3 py-1 text-xs font-semibold uppercase rounded-[var(--radius-press)] bg-[var(--container)] text-[var(--foreground)]">
                                     {user.status || "Active"}
                                 </span>
                             </div>
                         </div>
 
                         <div>
-                            <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                            <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                 Login Method
                             </label>
                             <input
                                 type="text"
                                 disabled
                                 value={user.google_id ? "Google" : "Email & Password"}
-                                className="w-full p-3 rounded-xl bg-[color:var(--background)] border border-[color:var(--border)] text-[color:var(--foreground)] opacity-70 cursor-not-allowed"
+                                className={`${controlClass}`}
                             />
                         </div>
 
                         <div>
-                            <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                            <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                 Email Verification
                             </label>
                             <div className="flex items-center h-[46px]">
                                 <span
-                                    className={`px-3 py-1 text-xs font-bold uppercase rounded-md ${
+                                    className={`px-3 py-1 text-xs font-semibold uppercase rounded-[var(--radius-press)] ${
                                         user.email_verified
-                                            ? "bg-emerald-500/10 text-emerald-500"
-                                            : "bg-amber-500/10 text-amber-500"
+                                            ? "bg-[var(--container)] text-[var(--foreground)]"
+                                            : "bg-[var(--container)] text-[var(--foreground)]"
                                     }`}
                                 >
                                     {user.email_verified ? "Verified" : "Not Verified"}
@@ -333,64 +335,64 @@ export default function SettingsPage() {
 
                 {/* Keep management and cancellation reachable for existing paid subscribers. */}
                 {(billingPolicy?.mode !== "free" || (subscription && subscription.tier !== "free")) && (
-                <div id="billing" className="bg-[var(--card)] border border-[color:var(--border)] rounded-3xl p-8 space-y-6">
-                    <div className="flex items-center gap-3 border-b border-[color:var(--border)] pb-4">
-                        <CreditCard className="text-indigo-500" size={24} />
-                        <h2 className="text-xl font-bold text-[color:var(--foreground)]">{billingPolicy?.mode === "free" ? "Existing Subscription" : "Billing & Payment"}</h2>
+                <div id="billing" className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-8 space-y-6">
+                    <div className="flex items-center gap-3 border-b border-[var(--outline)] pb-4">
+                        <CreditCard className="text-[var(--foreground)]" size={24} />
+                        <h2 className="text-xl text-[var(--foreground)] font-display font-medium">{billingPolicy?.mode === "free" ? "Existing Subscription" : "Billing & Payment"}</h2>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                            <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                 Current Plan
                             </label>
                             <input
                                 type="text"
                                 disabled
                                 value={subscription?.tier || "free"}
-                                className="w-full p-3 rounded-xl bg-[color:var(--background)] border border-[color:var(--border)] text-[color:var(--foreground)] opacity-70 cursor-not-allowed"
+                                className={`${controlClass}`}
                             />
                         </div>
 
                         <div>
-                            <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                            <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                 Billing Interval
                             </label>
                             <input
                                 type="text"
                                 disabled
                                 value={subscription?.billing_interval || "monthly"}
-                                className="w-full p-3 rounded-xl bg-[color:var(--background)] border border-[color:var(--border)] text-[color:var(--foreground)] opacity-70 cursor-not-allowed"
+                                className={`${controlClass}`}
                             />
                         </div>
 
                         <div>
-                            <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                            <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                 Subscription Status
                             </label>
                             <input
                                 type="text"
                                 disabled
                                 value={subscription?.status || "free"}
-                                className="w-full p-3 rounded-xl bg-[color:var(--background)] border border-[color:var(--border)] text-[color:var(--foreground)] opacity-70 cursor-not-allowed"
+                                className={`${controlClass}`}
                             />
                         </div>
 
                         <div>
-                            <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                            <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                 Renews / Expires
                             </label>
                             <input
                                 type="text"
                                 disabled
                                 value={subscription?.current_period_end || "-"}
-                                className="w-full p-3 rounded-xl bg-[color:var(--background)] border border-[color:var(--border)] text-[color:var(--foreground)] opacity-70 cursor-not-allowed"
+                                className={`${controlClass}`}
                             />
                         </div>
                     </div>
 
                     {subscription?.tier === "free" ? (
-                        <p className="text-sm text-[color:var(--muted-foreground)]">
+                        <p className="text-sm text-[var(--muted)]">
                             {billingPolicy?.mode === "free"
                                 ? "Processing is currently free for everyone. This account has no paid subscription to manage."
                                 : billingPolicy?.purchases_enabled === true
@@ -400,7 +402,7 @@ export default function SettingsPage() {
                     ) : (
                         <div className="space-y-4">
                             {billingPolicy?.mode === "free" && (
-                                <p role="status" className="text-sm text-[color:var(--muted-foreground)]">
+                                <p role="status" className="text-sm text-[var(--muted)]">
                                     Your {subscription?.tier} subscription remains active. Processing is currently free for everyone; you can still manage or cancel your subscription below.
                                 </p>
                             )}
@@ -408,7 +410,7 @@ export default function SettingsPage() {
                                 <button
                                     onClick={() => openBillingPortal("payment")}
                                     disabled={isOpeningBillingPortal}
-                                    className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)] hover:border-indigo-500 transition text-sm font-bold disabled:opacity-50"
+                                    className={`${buttonClassName("secondary","sm")} disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)] disabled:shadow-none`}
                                 >
                                     {isOpeningBillingPortal ? <Loader2 size={16} className="animate-spin" /> : <Wallet size={16} />}
                                     Update Payment Method
@@ -417,7 +419,7 @@ export default function SettingsPage() {
                                 <button
                                     onClick={() => openBillingPortal("overview")}
                                     disabled={isOpeningBillingPortal}
-                                    className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)] hover:border-indigo-500 transition text-sm font-bold disabled:opacity-50"
+                                    className={`${buttonClassName("secondary","sm")} disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)] disabled:shadow-none`}
                                 >
                                     {isOpeningBillingPortal ? <Loader2 size={16} className="animate-spin" /> : <ExternalLink size={16} />}
                                     View Billing Portal
@@ -426,7 +428,7 @@ export default function SettingsPage() {
                                 <button
                                     onClick={() => openBillingPortal("cancel")}
                                     disabled={isOpeningBillingPortal}
-                                    className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)] hover:border-red-500 hover:text-red-500 transition text-sm font-bold disabled:opacity-50"
+                                    className={`${buttonClassName("destructive","sm")} !bg-[var(--surface)] disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)] disabled:shadow-none`}
                                 >
                                     {isOpeningBillingPortal ? <Loader2 size={16} className="animate-spin" /> : <CreditCard size={16} />}
                                     Manage Subscription
@@ -438,15 +440,15 @@ export default function SettingsPage() {
                 )}
 
                 {!user.google_id ? (
-                    <div className="bg-[var(--card)] border border-[color:var(--border)] rounded-3xl p-8 space-y-6">
-                        <div className="flex items-center gap-3 border-b border-[color:var(--border)] pb-4">
-                            <Shield className="text-indigo-500" size={24} />
-                            <h2 className="text-xl font-bold text-[color:var(--foreground)]">Security</h2>
+                    <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-8 space-y-6">
+                        <div className="flex items-center gap-3 border-b border-[var(--outline)] pb-4">
+                            <Shield className="text-[var(--foreground)]" size={24} />
+                            <h2 className="text-xl text-[var(--foreground)] font-display font-medium">Security</h2>
                         </div>
 
                         <form onSubmit={handlePasswordUpdate} className="space-y-4 max-w-md">
                             <div>
-                                <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                                <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                     Current Password
                                 </label>
                                 <PasswordField
@@ -454,12 +456,12 @@ export default function SettingsPage() {
                                     required
                                     value={passwords.current}
                                     onChange={(e) => setPasswords({ ...passwords, current: e.target.value })}
-                                    className="w-full p-3 rounded-xl bg-[color:var(--background)] border border-[color:var(--border)] focus:border-indigo-500 outline-none transition"
+                                    className="w-full p-3 rounded-[var(--radius-press)] bg-[var(--background)] border border-[var(--outline)] outline-none transition"
                                 />
                             </div>
 
                             <div>
-                                <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                                <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                     New Password
                                 </label>
                                 <PasswordField
@@ -468,12 +470,12 @@ export default function SettingsPage() {
                                     minLength={8}
                                     value={passwords.new}
                                     onChange={(e) => setPasswords({ ...passwords, new: e.target.value })}
-                                    className="w-full p-3 rounded-xl bg-[color:var(--background)] border border-[color:var(--border)] focus:border-indigo-500 outline-none transition"
+                                    className="w-full p-3 rounded-[var(--radius-press)] bg-[var(--background)] border border-[var(--outline)] outline-none transition"
                                 />
                             </div>
 
                             <div>
-                                <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                                <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                     Confirm New Password
                                 </label>
                                 <PasswordField
@@ -482,7 +484,7 @@ export default function SettingsPage() {
                                     minLength={8}
                                     value={passwords.confirm}
                                     onChange={(e) => setPasswords({ ...passwords, confirm: e.target.value })}
-                                    className="w-full p-3 rounded-xl bg-[color:var(--background)] border border-[color:var(--border)] focus:border-indigo-500 outline-none transition"
+                                    className="w-full p-3 rounded-[var(--radius-press)] bg-[var(--background)] border border-[var(--outline)] outline-none transition"
                                 />
                             </div>
 
@@ -490,7 +492,7 @@ export default function SettingsPage() {
                                 <p
                                     role="alert"
                                     aria-live="assertive"
-                                    className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-500"
+                                    className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-3 py-2 text-sm text-[var(--foreground)]"
                                 >
                                     {passwordError}
                                 </p>
@@ -499,7 +501,7 @@ export default function SettingsPage() {
                             <button
                                 type="submit"
                                 disabled={isUpdatingPassword || !passwords.current || !passwords.new}
-                                className="mt-4 flex items-center justify-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition disabled:opacity-50"
+                                className="mt-4 flex items-center justify-center gap-2 bg-[var(--primary)] text-[var(--on-primary)] px-6 py-3 rounded-[var(--radius-press)] text-sm font-semibold transition disabled:"
                             >
                                 {isUpdatingPassword ? <Loader2 size={18} className="animate-spin" /> : <Key size={18} />}
                                 Update Password
@@ -507,32 +509,32 @@ export default function SettingsPage() {
                         </form>
                     </div>
                 ) : (
-                    <div className="bg-[var(--card)] border border-[color:var(--border)] rounded-3xl p-8 space-y-4">
-                        <div className="flex items-center gap-3 border-b border-[color:var(--border)] pb-4">
-                            <Shield className="text-indigo-500" size={24} />
-                            <h2 className="text-xl font-bold text-[color:var(--foreground)]">Security</h2>
+                    <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-8 space-y-4">
+                        <div className="flex items-center gap-3 border-b border-[var(--outline)] pb-4">
+                            <Shield className="text-[var(--foreground)]" size={24} />
+                            <h2 className="text-xl text-[var(--foreground)] font-display font-medium">Security</h2>
                         </div>
-                        <p className="text-sm text-[color:var(--muted-foreground)]">
+                        <p className="text-sm text-[var(--muted)]">
                             You signed in with Google, so password changes are managed through your Google Account.
                         </p>
                     </div>
                 )}
 
-                <div className="bg-[var(--card)] border border-[color:var(--border)] rounded-3xl p-8 space-y-6">
-                    <div className="flex items-center gap-3 border-b border-[color:var(--border)] pb-4">
-                        <Bell className="text-indigo-500" size={24} />
-                        <h2 className="text-xl font-bold text-[color:var(--foreground)]">Preferences</h2>
+                <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-8 space-y-6">
+                    <div className="flex items-center gap-3 border-b border-[var(--outline)] pb-4">
+                        <Bell className="text-[var(--foreground)]" size={24} />
+                        <h2 className="text-xl text-[var(--foreground)] font-display font-medium">Preferences</h2>
                     </div>
 
                     {loadingPreferences ? (
-                        <div className="flex items-center gap-2 text-sm text-[color:var(--muted-foreground)]">
+                        <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
                             <Loader2 className="animate-spin" size={16} />
                             Loading preferences...
                         </div>
                     ) : (
                         <div className="space-y-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <label className="flex items-center gap-3 p-4 rounded-2xl border border-[color:var(--border)] bg-[var(--background)]">
+                                <label className="flex items-center gap-3 p-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)]">
                                     <input
                                         type="checkbox"
                                         checked={preferences.email_notifications}
@@ -541,7 +543,7 @@ export default function SettingsPage() {
                                     <span className="text-sm font-medium">Email notifications</span>
                                 </label>
 
-                                <label className="flex items-center gap-3 p-4 rounded-2xl border border-[color:var(--border)] bg-[var(--background)]">
+                                <label className="flex items-center gap-3 p-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)]">
                                     <input
                                         type="checkbox"
                                         checked={preferences.product_updates}
@@ -551,7 +553,7 @@ export default function SettingsPage() {
                                 </label>
 
                                 {(billingPolicy?.mode !== "free" || subscription?.tier !== "free") && (
-                                <label className="flex items-center gap-3 p-4 rounded-2xl border border-[color:var(--border)] bg-[var(--background)]">
+                                <label className="flex items-center gap-3 p-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)]">
                                     <input
                                         type="checkbox"
                                         checked={preferences.billing_emails}
@@ -561,7 +563,7 @@ export default function SettingsPage() {
                                 </label>
                                 )}
 
-                                <label className="flex items-center gap-3 p-4 rounded-2xl border border-[color:var(--border)] bg-[var(--background)]">
+                                <label className="flex items-center gap-3 p-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)]">
                                     <input
                                         type="checkbox"
                                         checked={preferences.security_alerts}
@@ -573,7 +575,7 @@ export default function SettingsPage() {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                                    <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                         Theme
                                     </label>
                                     <select
@@ -584,7 +586,7 @@ export default function SettingsPage() {
                                                 theme: e.target.value as Preferences["theme"]
                                             })
                                         }
-                                        className="w-full p-3 rounded-xl bg-[color:var(--background)] border border-[color:var(--border)] focus:border-indigo-500 outline-none transition"
+                                        className={`${controlClass}`}
                                     >
                                         <option value="system">System</option>
                                         <option value="light">Light</option>
@@ -593,13 +595,13 @@ export default function SettingsPage() {
                                 </div>
 
                                 <div>
-                                    <label className="text-xs font-bold text-[color:var(--muted-foreground)] uppercase tracking-wider block mb-2">
+                                    <label className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider block mb-2">
                                         Language
                                     </label>
                                     <select
                                         value={preferences.language}
                                         onChange={(e) => setPreferences({ ...preferences, language: e.target.value })}
-                                        className="w-full p-3 rounded-xl bg-[color:var(--background)] border border-[color:var(--border)] focus:border-indigo-500 outline-none transition"
+                                        className={`${controlClass}`}
                                     >
                                         <option value="en">English</option>
                                         <option value="si">Sinhala</option>
@@ -611,7 +613,7 @@ export default function SettingsPage() {
                             <button
                                 onClick={handleSavePreferences}
                                 disabled={isSavingPreferences}
-                                className="flex items-center justify-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition disabled:opacity-50"
+                                className="flex items-center justify-center gap-2 bg-[var(--primary)] text-[var(--on-primary)] px-6 py-3 rounded-[var(--radius-press)] text-sm font-semibold transition disabled:"
                             >
                                 {isSavingPreferences ? <Loader2 size={18} className="animate-spin" /> : <Languages size={18} />}
                                 Save Preferences
@@ -620,33 +622,33 @@ export default function SettingsPage() {
                     )}
                 </div>
 
-                <div className="bg-[var(--card)] border border-[color:var(--border)] rounded-3xl p-8 space-y-6">
-                    <div className="flex items-center gap-3 border-b border-[color:var(--border)] pb-4">
-                        <Download className="text-indigo-500" size={24} />
-                        <h2 className="text-xl font-bold text-[color:var(--foreground)]">Data & Privacy</h2>
+                <div className="bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-8 space-y-6">
+                    <div className="flex items-center gap-3 border-b border-[var(--outline)] pb-4">
+                        <Download className="text-[var(--foreground)]" size={24} />
+                        <h2 className="text-xl text-[var(--foreground)] font-display font-medium">Data & Privacy</h2>
                     </div>
 
-                    <p className="text-sm text-[color:var(--muted-foreground)]">
+                    <p className="text-sm text-[var(--muted)]">
                         Download your account data, usage history, and subscription summary.
                     </p>
 
                     <button
                         onClick={handleExportData}
                         disabled={isExporting}
-                        className="flex items-center justify-center gap-2 bg-[var(--background)] border border-[color:var(--border)] hover:border-indigo-500 hover:text-indigo-500 px-6 py-3 rounded-xl text-sm font-bold transition disabled:opacity-50"
+                        className={`${buttonClassName("secondary","sm")} justify-center disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)] disabled:shadow-none`}
                     >
                         {isExporting ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} />}
                         Export My Data
                     </button>
                 </div>
 
-                <div className="bg-red-500/5 border border-red-500/20 rounded-3xl p-8 space-y-6">
-                    <div className="flex items-center gap-3 border-b border-red-500/20 pb-4">
-                        <Trash2 className="text-red-500" size={24} />
-                        <h2 className="text-xl font-bold text-red-500">Danger Zone</h2>
+                <div className="bg-[var(--container)] border border-[var(--outline)] rounded-[var(--radius-press)] p-8 space-y-6">
+                    <div className="flex items-center gap-3 border-b border-[var(--outline)] pb-4">
+                        <Trash2 className="text-[var(--foreground)]" size={24} />
+                        <h2 className="text-xl text-[var(--foreground)] font-display font-medium">Danger Zone</h2>
                     </div>
 
-                    <p className="text-sm text-red-500/80">
+                    <p className="text-sm text-[var(--foreground)]">
                         Account deletion removes access to your account. Personal information is handled under our
                         Privacy Policy, including its retention exceptions. Documents and exports follow their
                         workflow-specific retention and cleanup rules; account deletion does not confirm physical erasure.
@@ -655,7 +657,7 @@ export default function SettingsPage() {
                     <button
                         onClick={handleDeleteAccount}
                         disabled={isDeleting}
-                        className="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition flex items-center gap-2 disabled:opacity-50"
+                        className={`${buttonClassName("destructive","sm")} !bg-[var(--surface)] disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)] disabled:shadow-none`}
                     >
                         {isDeleting ? <Loader2 size={18} className="animate-spin" /> : <Trash2 size={18} />}
                         Permanently Delete Account

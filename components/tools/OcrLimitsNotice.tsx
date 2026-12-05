@@ -30,8 +30,8 @@ export default function OcrLimitsNotice({ kind, maxLanguages }: OcrLimitsNoticeP
         : `JPG, PNG or WebP, up to ${OCR_MAX_PAGES} images and ${OCR_MAX_UPLOAD_MB} MB in total`;
 
     return (
-        <div data-testid="ocr-limits-notice" className="mt-5 flex items-start gap-2 rounded-2xl border border-[color:var(--border)] bg-[var(--background)]/40 p-3 text-xs leading-relaxed text-[color:var(--muted)]">
-            <Info size={14} className="mt-0.5 shrink-0 text-indigo-500" aria-hidden="true" />
+        <div data-testid="ocr-limits-notice" className="mt-5 flex items-start gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-3 text-xs leading-relaxed text-[var(--muted)]">
+            <Info size={14} className="mt-0.5 shrink-0 text-[var(--primary)]" aria-hidden="true" />
             <p>
                 {accepted}, with up to {languages} languages per run. {OCR_UPLOAD_NOTICE} {OCR_RETENTION_NOTICE}
                 {billingPolicy?.processing_unit_limits_enforced === true && " Each run uses processing units from your plan or guest allowance."}

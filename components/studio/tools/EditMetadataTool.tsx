@@ -138,9 +138,9 @@ export default function EditMetadataTool({
         <div className="grid h-full min-h-0 grid-cols-1 gap-6 overflow-hidden p-4 lg:grid-cols-12">
             <div className="flex min-h-0 flex-col lg:col-span-12">
                 <div className="flex-1 space-y-4 overflow-y-auto pr-2">
-                    <div className="rounded-2xl border border-border bg-card p-6">
-                        <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                            <Tags size={16} className="text-indigo-500" />
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6">
+                        <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
+                            <Tags size={16} className="text-[var(--foreground)]" />
                             Edit Metadata
                         </h3>
 
@@ -149,13 +149,13 @@ export default function EditMetadataTool({
                         </p>
 
                         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                            <div className="rounded-2xl border border-border p-4">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                 <p className="text-sm text-muted">Document size</p>
-                                <p className="mt-1 text-xl font-bold text-foreground">{fileSizeMB} MB</p>
+                                <p className="mt-1 text-xl font-bold text-[var(--foreground)]">{fileSizeMB} MB</p>
                             </div>
-                            <div className="rounded-2xl border border-border p-4">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                 <p className="text-sm text-muted">Status</p>
-                                <p className="mt-1 text-xl font-bold text-indigo-500">
+                                <p className="mt-1 text-xl font-bold text-[var(--foreground)]">
                                     {isReadingFile ? "Reading" : "Ready"}
                                 </p>
                             </div>
@@ -171,7 +171,7 @@ export default function EditMetadataTool({
                                     value={title}
                                     onChange={(e) => setTitle(e.target.value)}
                                     placeholder="e.g., Q3 Financial Report"
-                                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm font-medium text-foreground outline-none transition focus:border-indigo-500"
+                                    className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-3 text-sm font-medium text-[var(--foreground)] outline-none transition focus:border-[var(--ink)]"
                                 />
                             </div>
 
@@ -184,7 +184,7 @@ export default function EditMetadataTool({
                                     value={author}
                                     onChange={(e) => setAuthor(e.target.value)}
                                     placeholder="e.g., Jane Doe, Acme Corp"
-                                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm font-medium text-foreground outline-none transition focus:border-indigo-500"
+                                    className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-3 text-sm font-medium text-[var(--foreground)] outline-none transition focus:border-[var(--ink)]"
                                 />
                             </div>
 
@@ -197,7 +197,7 @@ export default function EditMetadataTool({
                                     value={subject}
                                     onChange={(e) => setSubject(e.target.value)}
                                     placeholder="e.g., Quarterly Earnings Summary"
-                                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm font-medium text-foreground outline-none transition focus:border-indigo-500"
+                                    className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-3 text-sm font-medium text-[var(--foreground)] outline-none transition focus:border-[var(--ink)]"
                                 />
                             </div>
 
@@ -210,24 +210,24 @@ export default function EditMetadataTool({
                                     value={keywords}
                                     onChange={(e) => setKeywords(e.target.value)}
                                     placeholder="finance, q3, report, earnings"
-                                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm font-medium text-foreground outline-none transition focus:border-indigo-500"
+                                    className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-background px-4 py-3 text-sm font-medium text-[var(--foreground)] outline-none transition focus:border-[var(--ink)]"
                                 />
                             </div>
                         </div>
 
                         {isReadingFile && (
-                            <div className="mt-5 flex items-center gap-2 rounded-xl border border-border bg-(--background)/40 p-3 text-xs text-muted">
-                                <Loader2 size={14} className="animate-spin text-indigo-500" />
+                            <div className="mt-5 flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-3 text-xs text-muted">
+                                <Loader2 size={14} className="animate-spin text-[var(--foreground)]" />
                                 Reading metadata from the current document...
                             </div>
                         )}
 
                         {success && (
-                            <div className="mt-5 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                                <ShieldCheck size={16} className="mt-0.5 shrink-0 text-emerald-500" />
+                            <div className="mt-5 flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                                <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[var(--success)]" />
                                 <div className="text-xs">
                                     <p className="font-semibold">Metadata updated successfully!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)] ">
                                         The updated document has been loaded back into Studio.
                                     </p>
                                 </div>
@@ -238,7 +238,7 @@ export default function EditMetadataTool({
                             type="button"
                             onClick={handleMetadataUpdate}
                             disabled={isProcessing || isReadingFile}
-                            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {isProcessing ? <Loader2 size={16} className="animate-spin" /> : <Tags size={16} />}
                             Update Document Properties

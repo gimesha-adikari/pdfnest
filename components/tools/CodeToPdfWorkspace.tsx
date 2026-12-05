@@ -18,6 +18,8 @@ import type { PreviewResource } from "@/lib/preview/types";
 import type { ExecutionResult } from "@/lib/execution/types";
 import type { BackendError } from "@/lib/notify";
 
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 type CodeFailure = { title: string; message: string };
 
 function normalizeCodeFailure(error: unknown): CodeFailure {
@@ -171,15 +173,15 @@ export default function CodeToPdfWorkspace() {
             <PdfToolHero
                 title="Code to PDF Converter"
                 description="Format programming source code files into clean, syntax-highlighted vector PDF documents with deterministic page layouts."
-                icon={<Code size={32} className="text-pink-500" />}
+                icon={<Code size={32} className="text-[var(--primary)]" />}
             />
 
             <div className="mx-auto max-w-7xl px-4 py-8">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     {/* LEFT COLUMN: Configuration Metrics */}
                     <div className="lg:col-span-5 space-y-6">
-                        <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-lg space-y-4">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted)]">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4">
+                            <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
                                 1. Active Script
                             </h2>
                             <PdfFileInfo
@@ -191,35 +193,34 @@ export default function CodeToPdfWorkspace() {
                             />
                         </div>
 
-                        <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-lg space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-2">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
+                            <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                                 <Sliders size={14} />
                                 <span>2. Format Script Layout Metrics</span>
                             </h2>
 
                             <div className="space-y-2">
-                                <label className="text-xs font-medium text-[color:var(--muted)]">Target Page Template</label>
-                                <select
+                                <label className="text-xs font-medium text-[var(--muted)]">Target Page Template</label>
+                                <Select
                                     value={paperSize}
                                     onChange={(e) => setPaperSize(e.target.value)}
-                                    className="w-full text-xs font-semibold p-3 border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl focus:border-indigo-500 text-[color:var(--foreground)] focus:outline-none"
                                 >
                                     <option value="A4">A4 Standard Format (595 × 842 pt)</option>
                                     <option value="letter">US Letter Format (612 × 792 pt)</option>
                                     <option value="legal">US Legal Scale (612 × 1008 pt)</option>
-                                </select>
+                                </Select>
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-xs font-medium text-[color:var(--muted)]">
+                                <label className="text-xs font-medium text-[var(--muted)]">
                                     Page Margin Spacing (Inches)
                                 </label>
                                 <div className="grid grid-cols-2 gap-2">
-                                    <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                        <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">
+                                    <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                        <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">
                                             Top
                                         </span>
-                                        <input
+                                        <Input
                                             type="number"
                                             step="0.05"
                                             min="0"
@@ -228,14 +229,13 @@ export default function CodeToPdfWorkspace() {
                                             onChange={(e) =>
                                                 setMargins({ ...margins, top: parseFloat(e.target.value) || 0 })
                                             }
-                                            className="bg-transparent text-xs font-bold focus:outline-none w-full text-right text-[color:var(--foreground)]"
                                         />
                                     </div>
-                                    <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                        <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">
+                                    <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                        <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">
                                             Bottom
                                         </span>
-                                        <input
+                                        <Input
                                             type="number"
                                             step="0.05"
                                             min="0"
@@ -244,14 +244,13 @@ export default function CodeToPdfWorkspace() {
                                             onChange={(e) =>
                                                 setMargins({ ...margins, bottom: parseFloat(e.target.value) || 0 })
                                             }
-                                            className="bg-transparent text-xs font-bold focus:outline-none w-full text-right text-[color:var(--foreground)]"
                                         />
                                     </div>
-                                    <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                        <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">
+                                    <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                        <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">
                                             Left
                                         </span>
-                                        <input
+                                        <Input
                                             type="number"
                                             step="0.05"
                                             min="0"
@@ -260,14 +259,13 @@ export default function CodeToPdfWorkspace() {
                                             onChange={(e) =>
                                                 setMargins({ ...margins, left: parseFloat(e.target.value) || 0 })
                                             }
-                                            className="bg-transparent text-xs font-bold focus:outline-none w-full text-right text-[color:var(--foreground)]"
                                         />
                                     </div>
-                                    <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                        <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">
+                                    <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                        <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">
                                             Right
                                         </span>
-                                        <input
+                                        <Input
                                             type="number"
                                             step="0.05"
                                             min="0"
@@ -276,14 +274,13 @@ export default function CodeToPdfWorkspace() {
                                             onChange={(e) =>
                                                 setMargins({ ...margins, right: parseFloat(e.target.value) || 0 })
                                             }
-                                            className="bg-transparent text-xs font-bold focus:outline-none w-full text-right text-[color:var(--foreground)]"
                                         />
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="space-y-2 border-t border-[color:var(--border)] pt-4">
-                                <label className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted)]">
+                            <div className="space-y-2 border-t border-[var(--outline)] pt-4">
+                                <label className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
                                     Execution Mode
                                 </label>
                                 <ProcessingModeSelector
@@ -304,35 +301,35 @@ export default function CodeToPdfWorkspace() {
                     </div>
 
                     {/* RIGHT COLUMN: Real-Time Vector Preview Sheet Deck */}
-                    <div className="lg:col-span-7 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-lg space-y-4">
-                        <h2 className="text-sm font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-2">
+                    <div className="lg:col-span-7 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4">
+                        <h2 className="text-sm font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                             <Eye size={16} />
                             <span>3. Real-Time Document Layout</span>
                         </h2>
 
-                        <div role="region" aria-label="Code conversion status" className="relative w-full aspect-[3/4] rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)] overflow-hidden flex items-center justify-center p-4">
+                        <div role="region" aria-label="Code conversion status" className="relative w-full aspect-[3/4] rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] overflow-hidden flex items-center justify-center p-4">
                             <div role="status" aria-live="polite" aria-atomic="true" className={previewUrl ? "sr-only" : "max-w-md text-center"}>
                                 {isPreviewLoading ? (
                                     <div className="flex flex-col items-center gap-3">
-                                        <Loader2 aria-hidden="true" className="animate-spin text-indigo-500" size={32} />
-                                        <p className="text-xs font-semibold text-[color:var(--muted)]">
+                                        <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--primary)]" size={32} />
+                                        <p className="text-xs font-semibold text-[var(--muted)]">
                                             Tokenizing code and rendering vector layout sheets...
                                         </p>
                                     </div>
                                 ) : currentFailure ? (
                                     <>
-                                        <h3 className="text-base font-semibold">{currentFailure.title}</h3>
-                                        <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)]">{currentFailure.message}</p>
+                                        <h3 className="text-base font-medium">{currentFailure.title}</h3>
+                                        <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{currentFailure.message}</p>
                                     </>
                                 ) : previewUrl ? <p>PDF preview ready.</p> : <p>Select options to render code layout.</p>}
                             </div>
                             {previewUrl && (
-                                <div className="w-full h-full flex items-center justify-center overflow-auto shadow-inner bg-neutral-900 rounded-xl p-2">
+                                <div className="w-full h-full flex items-center justify-center overflow-auto bg-[var(--container)] rounded-[var(--radius-press)] p-2">
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
                                         src={previewUrl}
                                         alt="Code Layout Document Snapshot Mirror"
-                                        className="max-w-full max-h-full object-contain rounded-md border border-neutral-700/50 shadow-2xl"
+                                        className="max-w-full max-h-full object-contain rounded-[var(--radius-press)] border border-[var(--outline)]/50 "
                                     />
                                 </div>
                             )}

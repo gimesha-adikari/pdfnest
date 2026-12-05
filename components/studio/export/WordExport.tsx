@@ -92,24 +92,24 @@ export default function WordExport({ file, onExportedFile }: StudioExportProps) 
 
     return (
         <div className="space-y-4">
-            <div className="flex items-start justify-between gap-3 rounded-2xl border border-border bg-(--background)/40 p-4">
+            <div className="flex items-start justify-between gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-4">
                 <div>
-                    <p className="text-sm font-semibold text-foreground">
+                    <p className="text-sm font-semibold text-[var(--foreground)]">
                         Word (.docx)
                     </p>
                     <p className="mt-1 text-xs text-muted">
                         Export the edited PDF as a Microsoft Word document.
                     </p>
                 </div>
-                <FileText size={32} className="text-indigo-500" />
+                <FileText size={32} className="text-[var(--foreground)]" />
             </div>
 
             {isCloudOffline && (
-                <div className="flex items-start gap-2.5 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-900 dark:text-amber-200">
-                    <CloudOff size={16} className="text-amber-500 mt-0.5 shrink-0" />
+                <div className="flex items-start gap-2.5 rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-3.5 text-xs text-[var(--foreground)] ">
+                    <CloudOff size={16} className="text-[var(--warning-text)] mt-0.5 shrink-0" />
                     <div>
                         <p className="font-semibold">{isChecking ? "Checking service availability…" : "Cloud Conversion Unavailable"}</p>
-                        <p className="mt-0.5 text-[11px] text-amber-800/80 dark:text-amber-300/80">
+                        <p className="mt-0.5 text-[11px] text-[var(--foreground)] ">
                             Word conversion requires server-side processing. You can switch to PDF format to export immediately on your device.
                         </p>
                     </div>
@@ -117,11 +117,11 @@ export default function WordExport({ file, onExportedFile }: StudioExportProps) 
             )}
 
             {success && (
-                <div className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                    <ShieldCheck className="mt-0.5 shrink-0 text-emerald-500" size={18} />
+                <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                    <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={18} />
                     <div>
                         <p className="text-sm font-semibold">Word export complete!</p>
-                        <p className="mt-1 text-xs text-emerald-800/80 dark:text-emerald-200/70">
+                        <p className="mt-1 text-xs text-[var(--foreground)] ">
                             The converted Word file is ready.
                         </p>
                     </div>
@@ -132,7 +132,7 @@ export default function WordExport({ file, onExportedFile }: StudioExportProps) 
                 type="button"
                 onClick={handleExport}
                 disabled={isProcessing || isCloudOffline}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
             >
                 {isProcessing ? <Loader2 size={16} className="animate-spin" /> : isCloudOffline ? <CloudOff size={16} /> : <FileText size={16} />}
                 {isProcessing ? "Exporting..." : isChecking ? "Checking service availability…" : isCloudOffline ? "Word Export Offline (Use PDF Export)" : "Export Word (.docx)"}

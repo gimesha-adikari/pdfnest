@@ -105,7 +105,7 @@ export function StudioV2Popover({
         width: position?.width ?? width,
         visibility: position ? "visible" : "hidden",
       }}
-      className={`fixed z-[70] max-h-[calc(100vh-24px)] overflow-y-auto rounded-lg border border-[var(--studio-border-active)] bg-[var(--studio-surface)] p-3 text-[var(--studio-text)] shadow-2xl outline-none ${className}`}
+      className={`fixed z-[70] max-h-[calc(100vh-24px)] overflow-y-auto rounded-[var(--radius-press-lg)] border border-[var(--ink)] bg-[var(--surface)] p-3 text-[var(--foreground)] [box-shadow:var(--shadow-dialog)] outline-none ${className}`}
     >
       {children}
     </div>,

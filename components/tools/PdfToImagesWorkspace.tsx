@@ -14,6 +14,8 @@ import { ProcessingModeSelector } from "@/components/shared/ProcessingModeSelect
 import { ProcessingMode } from "@/lib/execution/types";
 import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 
+import { Select } from "@/components/ui/Select";
+import { Button } from "@/components/ui/Button";
 type ImageTypeOption = {
     value: "jpg" | "png" | "pnggray" | "pngmono";
     label: string;
@@ -108,7 +110,7 @@ export default function PdfToImagesWorkspace() {
                 description="Extract every page of your PDF into high-resolution images. Choose the output type before you convert."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <div className="lg:col-span-5 space-y-6">
                         <PdfFileInfo
@@ -118,28 +120,27 @@ export default function PdfToImagesWorkspace() {
                             }}
                         />
 
-                        <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/40 p-4 space-y-3">
-                            <div className="flex items-center gap-2 text-[color:var(--foreground)]">
-                                <ImageIcon size={16} className="text-indigo-500" />
-                                <h4 className="text-sm font-bold">Image type</h4>
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4 space-y-3">
+                            <div className="flex items-center gap-2 text-[var(--foreground)]">
+                                <ImageIcon size={16} className="text-[var(--primary)]" />
+                                <h4 className="text-sm font-medium">Image type</h4>
                             </div>
 
                             <label className="block">
                                 <span className="sr-only">Choose image type</span>
-                                <select
+                                <Select
                                     value={imageType}
                                     onChange={(e) => setImageType(e.target.value as ImageTypeOption["value"])}
-                                    className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-4 py-3 text-sm font-medium text-[color:var(--foreground)] outline-none transition focus:border-indigo-500"
                                 >
                                     {IMAGE_TYPE_OPTIONS.map((option) => (
                                         <option key={option.value} value={option.value}>
                                             {option.label}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                             </label>
 
-                            <p className="text-xs leading-5 text-[color:var(--muted)]">
+                            <p className="text-xs leading-5 text-[var(--muted)]">
                                 {selectedOption.description}
                             </p>
                         </div>
@@ -154,11 +155,11 @@ export default function PdfToImagesWorkspace() {
                         </div>
 
                         {success && (
-                            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                                <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={16} />
+                            <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                                <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={16} />
                                 <div className="text-xs">
                                     <p className="font-semibold">ZIP file downloaded successfully!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)]">
                                         All pages were extracted as {selectedOption.label} images inside one archive.
                                     </p>
                                 </div>
@@ -175,22 +176,21 @@ export default function PdfToImagesWorkspace() {
                             />
 
                             {!isProcessing && (
-                                <button
+                                <Button variant="secondary" size="sm"
                                     type="button"
                                     onClick={resetTool}
-                                    className="w-full py-2.5 rounded-xl border border-[color:var(--border)] bg-[var(--card)] text-xs font-bold text-[color:var(--muted)] hover:text-[color:var(--foreground)] hover:border-[color:var(--muted)] transition flex items-center justify-center gap-1.5"
                                 >
                                     <RefreshCw size={12} /> Reset and Upload Another Document
-                                </button>
+                                </Button>
                             )}
                         </div>
                     </div>
 
-                    <div className="lg:col-span-7 flex flex-col items-center justify-center bg-[color:var(--background)]/30 border border-dashed border-[color:var(--border)] rounded-2xl p-8 text-center min-h-[260px] relative overflow-hidden">
+                    <div className="lg:col-span-7 flex flex-col items-center justify-center bg-[var(--background)] border border-dashed border-[var(--outline)] rounded-[var(--radius-press)] p-8 text-center min-h-[260px] relative overflow-hidden">
                         {isProcessing ? (
-                            <div className="space-y-3 flex flex-col items-center justify-center text-[color:var(--muted)] animate-pulse">
-                                <Loader2 className="animate-spin text-indigo-500 mb-1" size={32} />
-                                <p className="text-sm font-bold text-[color:var(--foreground)]">
+                            <div className="space-y-3 flex flex-col items-center justify-center text-[var(--muted)] motion-safe:animate-pulse">
+                                <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)] mb-1" size={32} />
+                                <p className="text-sm font-semibold text-[var(--foreground)]">
                                     Rasterizing Pages as {selectedOption.label}...
                                 </p>
                                 <p className="text-xs max-w-xs">
@@ -198,12 +198,12 @@ export default function PdfToImagesWorkspace() {
                                 </p>
                             </div>
                         ) : (
-                            <div className="space-y-4 text-[color:var(--muted)] flex flex-col items-center">
-                                <div className="p-4 rounded-full bg-indigo-500/10 text-indigo-500">
+                            <div className="space-y-4 text-[var(--muted)] flex flex-col items-center">
+                                <div className="p-4 rounded-[var(--radius-press)] bg-[var(--container)] text-[var(--foreground)]">
                                     <FileArchive size={32} />
                                 </div>
                                 <div>
-                                    <h4 className="text-md font-bold text-[color:var(--foreground)]">
+                                    <h4 className="text-md font-medium text-[var(--foreground)]">
                                         Ready for Extraction
                                     </h4>
                                     <p className="text-xs mt-1 max-w-sm">

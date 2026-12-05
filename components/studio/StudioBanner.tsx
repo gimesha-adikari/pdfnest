@@ -23,10 +23,10 @@ export default function StudioBanner({
     }
 
     return (
-        <div className="mb-4 flex flex-col gap-4 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+        <div className="mb-4 flex flex-col gap-4 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] p-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
                 <div className="flex items-center gap-2">
-                    <div className="rounded-2xl bg-indigo-500/10 p-2 text-indigo-500">
+                    <div className="rounded-[var(--radius-press)] bg-[var(--container)] p-2 text-[var(--foreground)]">
                         <FileText size={20} />
                     </div>
 
@@ -44,7 +44,7 @@ export default function StudioBanner({
                 <button
                     type="button"
                     onClick={onToggleSidebar}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-4 py-2 text-sm font-semibold text-[color:var(--foreground)] transition hover:bg-[var(--card)]"
+                    className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] px-4 py-2 text-sm font-semibold text-[color:var(--foreground)] transition hover:bg-[var(--surface)]"
                 >
                     {isSidebarOpen ? <X size={16} /> : <FileText size={16} />}
                     {isSidebarOpen ? "Close panel" : "Open panel"}
@@ -53,7 +53,7 @@ export default function StudioBanner({
                 <button
                     type="button"
                     onClick={onReset}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-4 py-2 text-sm font-semibold text-[color:var(--foreground)] transition hover:bg-[var(--card)]"
+                    className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] px-4 py-2 text-sm font-semibold text-[color:var(--foreground)] transition hover:bg-[var(--surface)]"
                 >
                     <RefreshCw size={16} />
                     Reset

@@ -25,7 +25,7 @@ test.describe('PdfToolHero Workspace Integration Suite', () => {
     // 4. Verify PdfToolHero renders with Hash icon
     await expect(page.locator('h1')).toContainText('Configure Page Numbers');
     await expect(page.getByText('Embed automatic sequential pagination elements')).toBeVisible();
-    await expect(page.locator('.text-center svg.lucide-hash')).toBeVisible();
+    await expect(page.locator('[data-tool-hero] svg.lucide-hash')).toBeVisible();
 
     // 5. Verify Workspace Controls & ProcessingModeSelector render
     await expect(page.getByText('Stylistic Typeface Profiles')).toBeVisible();
@@ -58,7 +58,7 @@ test.describe('PdfToolHero Workspace Integration Suite', () => {
     // 4. Verify PdfToolHero renders with PenTool icon
     await expect(page.locator('h1')).toContainText('e-Sign PDF Document');
     await expect(page.getByText('Place your signature on any page.')).toBeVisible();
-    await expect(page.locator('.text-center svg.lucide-pen-tool')).toBeVisible();
+    await expect(page.locator('[data-tool-hero] svg.lucide-pen-tool')).toBeVisible();
 
     // 5. Verify 0 uncaught React runtime errors
     expect(pageErrors).toEqual([]);

@@ -231,9 +231,9 @@ export default function PageNumbersStudioTool({
         <div className="grid h-full min-h-0 grid-cols-1 gap-6 overflow-hidden p-4 lg:grid-cols-12">
             <div className="flex min-h-0 flex-col lg:col-span-5">
                 <div className="flex-1 space-y-4 overflow-y-auto pr-2">
-                    <div className="rounded-2xl border border-border bg-card p-6 space-y-4">
-                        <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                            <Hash size={16} className="text-blue-500" />
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4">
+                        <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
+                            <Hash size={16} className="text-[var(--info)]" />
                             Page Number Settings
                         </h3>
 
@@ -248,14 +248,14 @@ export default function PageNumbersStudioTool({
                                         key={font.id}
                                         type="button"
                                         onClick={() => setFontFamily(font.id)}
-                                        className={`flex w-full items-center justify-between rounded-xl border p-4 text-left transition-all ${
+                                        className={`flex w-full items-center justify-between rounded-[var(--radius-press)] border p-4 text-left transition-all ${
                                             fontFamily === font.id
-                                                ? "border-blue-500 bg-blue-500/5 text-blue-600 dark:bg-blue-500/10"
-                                                : "border-border bg-(--background)/50 text-foreground hover:bg-background"
+                                                ? "border-[var(--info)] bg-[var(--info-subtle)] text-[var(--info)] "
+                                                : "border-[var(--outline)] bg-(--background)/50 text-[var(--foreground)] hover:bg-background"
                                         }`}
                                     >
                                         <span className={font.cssClass}>{font.name}</span>
-                                        {fontFamily === font.id && <div className="h-2 w-2 rounded-full bg-blue-500" />}
+                                        {fontFamily === font.id && <div className="h-2 w-2 rounded-[var(--radius-press)] bg-[var(--info)]" />}
                                     </button>
                                 ))}
                             </div>
@@ -270,8 +270,8 @@ export default function PageNumbersStudioTool({
                                     max={72}
                                     value={fontSize}
                                     onChange={(e) => setFontSize(Number(e.target.value))}
-                                    className="mt-2 w-full rounded-xl border border-border bg-transparent px-4
-                                    py-3 text-sm text-foreground outline-none focus:border-blue-500"
+                                    className="mt-2 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-transparent px-4
+ py-3 text-sm text-[var(--foreground)] outline-none focus:border-[var(--info)]"
                                 />
                             </div>
                             <div>
@@ -279,8 +279,8 @@ export default function PageNumbersStudioTool({
                                 <select
                                     value={position}
                                     onChange={(e) => setPosition(e.target.value)}
-                                    className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm
-                                    text-foreground outline-none focus:border-blue-500"
+                                    className="mt-2 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-3 text-sm
+ text-[var(--foreground)] outline-none focus:border-[var(--info)]"
                                 >
                                     <option value="bc">Bottom Center (Standard)</option>
                                     <option value="bl">Bottom Left</option>
@@ -293,17 +293,17 @@ export default function PageNumbersStudioTool({
                         </div>
 
                         {error && (
-                            <div className="rounded-xl border border-red-500/20 bg-red-50/50 p-3 text-xs text-red-600 dark:bg-red-500/10 dark:text-red-400">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] p-3 text-xs text-[var(--error)] ">
                                 {error}
                             </div>
                         )}
 
                         {success && (
-                            <div className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                                <FileText size={16} className="mt-0.5 shrink-0 text-emerald-500" />
+                            <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                                <FileText size={16} className="mt-0.5 shrink-0 text-[var(--success)]" />
                                 <div className="text-xs">
                                     <p className="font-semibold">Page numbers compiled successfully!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)] ">
                                         The updated document has been loaded back into Studio.
                                     </p>
                                 </div>
@@ -314,20 +314,20 @@ export default function PageNumbersStudioTool({
                             type="button"
                             onClick={handleNumberingProcessing}
                             disabled={isProcessing || isRenderingCanvas}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--info)] px-4 py-3 text-sm font-bold text-[var(--foreground)] transition hover:bg-[var(--info)] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {isProcessing ? <Loader2 size={16} className="animate-spin" /> : <Hash size={16} />}
                             Insert Sequence Tracking
                         </button>
 
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <div className="rounded-2xl border border-border p-4">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                 <p className="text-sm text-muted">Current page</p>
-                                <p className="mt-1 text-xl font-bold text-foreground">{previewPageNumber}</p>
+                                <p className="mt-1 text-xl font-bold text-[var(--foreground)]">{previewPageNumber}</p>
                             </div>
-                            <div className="rounded-2xl border border-border p-4">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                 <p className="text-sm text-muted">Document size</p>
-                                <p className="mt-1 text-xl font-bold text-foreground">{fileSizeMB} MB</p>
+                                <p className="mt-1 text-xl font-bold text-[var(--foreground)]">{fileSizeMB} MB</p>
                             </div>
                         </div>
                     </div>
@@ -335,16 +335,16 @@ export default function PageNumbersStudioTool({
             </div>
 
             <div className="flex min-h-0 flex-col lg:col-span-7">
-                <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border
-                border-border bg-(--background)/30 p-4">
-                    <div className="mb-4 flex items-center justify-between border-b border-border pb-3 text-sm font-bold
-                     text-foreground">
+                <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-press)] border
+ border-[var(--outline)] bg-(--background)/30 p-4">
+                    <div className="mb-4 flex items-center justify-between border-b border-[var(--outline)] pb-3 text-sm font-bold
+ text-[var(--foreground)]">
                         <span className="flex items-center gap-2">
-                            <FileText size={16} className="text-blue-500" />
+                            <FileText size={16} className="text-[var(--info)]" />
                             Page Number Preview
                         </span>
-                        <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-2 py-0.5
-                        font-mono text-xs text-muted select-none">
+                        <div className="flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-2 py-0.5
+ font-mono text-xs text-muted select-none">
                             <span>
                                 Page {previewPageNumber} of {totalPages}
                             </span>
@@ -352,18 +352,18 @@ export default function PageNumbersStudioTool({
                     </div>
 
                     {(isRenderingCanvas || !pdfDocument) && (
-                        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-2xl
-                        bg-(--background)/40 text-xs font-medium text-muted backdrop-blur-sm">
-                            <Loader2 className="mb-2 animate-spin text-blue-500" size={24} />
+                        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-[var(--radius-press)]
+ bg-(--background)/40 text-xs font-medium text-muted ">
+                            <Loader2 className="mb-2 animate-spin text-[var(--info)]" size={24} />
                             Rendering preview...
                         </div>
                     )}
 
-                    <div className="flex flex-1 items-center justify-center overflow-hidden rounded-xl border
-                    border-border bg-gray-500/5 p-4 dark:bg-black/20">
-                        <div className="relative max-h-full max-w-full rounded border border-gray-400/20 bg-white
-                        shadow-xl">
-                            <canvas ref={canvasRef} className="block max-h-[52vh] max-w-full rounded object-contain" />
+                    <div className="flex flex-1 items-center justify-center overflow-hidden rounded-[var(--radius-press)] border
+ border-[var(--outline)] bg-[var(--container)] p-4 ">
+                        <div className="relative max-h-full max-w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--page-paper)]
+ ">
+                            <canvas ref={canvasRef} className="block max-h-[52vh] max-w-full rounded-[var(--radius-press)] object-contain" />
 
                             <div
                                 style={{
@@ -378,7 +378,7 @@ export default function PageNumbersStudioTool({
                                 }}
                                 className="pointer-events-none z-10 flex select-none items-center justify-center text-center"
                             >
-                                <span className={`whitespace-nowrap text-blue-600 ${fontStyleClass}`}>
+                                <span className={`whitespace-nowrap text-[var(--info)] ${fontStyleClass}`}>
                                     {previewPageNumber}
                                 </span>
                             </div>

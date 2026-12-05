@@ -29,8 +29,8 @@ export default function PdfDropzone({
 
         ${
                 isDragActive
-                    ? "border-indigo-500 bg-indigo-500/10 scale-[1.01]"
-                    : "border-[color:var(--border)] hover:border-indigo-500 hover:bg-indigo-500/5"
+                    ? "border-[var(--primary)] bg-[var(--container)] scale-[1.01]"
+                    : "border-[var(--outline)] hover:border-[var(--primary)] hover:bg-[var(--container)]"
             }
       `}
         >

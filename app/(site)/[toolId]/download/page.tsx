@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, ArrowLeft, Download, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowLeft, Download, ArrowRight, Sparkles } from "lucide-react";
 
 import { useSharedTool } from "@/app/(site)/[toolId]/ClientToolLayout";
 import { useWorkflow } from "@/context/WorkflowContext";
@@ -10,10 +10,15 @@ import { useTools } from "@/context/ToolContext";
 import PdfToolLayout from "@/components/pdf/PdfToolLayout";
 import { getSuggestedNextTools } from "@/lib/toolSuggestions";
 import RepositoryAnalyzerDownload from "@/components/tools/RepositoryAnalyzerDownload";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Receipt } from "@/components/ui/Receipt";
+import { getToolCode } from "@/lib/toolCodes";
+import { buildReceiptRows } from "@/lib/receiptData";
 
 export default function SharedDownloadPage() {
     const router = useRouter();
-    const { toolId, file, downloadData: storedDownload, conversionGeneration, setFile, setDownloadData } = useSharedTool();
+    const { toolId, toolConfig, file, downloadData: storedDownload, conversionGeneration, setFile, setDownloadData } = useSharedTool();
     // Markdown and Code results must carry the current input and execution identity.
     // Other tool download contracts are deliberately unchanged.
     const source = storedDownload?.source;
@@ -83,75 +88,84 @@ export default function SharedDownloadPage() {
         router.push(nextHref);
     };
 
+    // Only real result fields reach the receipt: file name, result size and, for single-input tools, the source size.
+    const receipt = buildReceiptRows({
+        fileName: downloadData.fileName,
+        resultBytes: downloadData.blob.size,
+        sourceBytes: !toolConfig.multiple && file ? file.size : undefined,
+    });
+
     return (
         <PdfToolLayout>
-            <div className="mx-auto max-w-4xl px-4 py-16">
-                <div className="text-center">
-                    <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
-                        <ShieldCheck size={36} />
-                    </div>
-
-                    <h2 className="mt-6 text-2xl font-bold text-[color:var(--foreground)]">
+            <div className="mx-auto max-w-4xl py-8">
+                <div className="mb-8 text-center">
+                    <h2 className="font-display text-[32px] font-medium leading-[38px] tracking-[-0.5px] text-[var(--foreground)]">
                         Task completed successfully!
                     </h2>
 
-                    <p className="mt-2 text-sm text-[color:var(--muted-foreground)]">
+                    <p className="mt-2 text-[15px] leading-[22px] text-[var(--muted)]">
                         Your document is ready. Download it now or send it straight into the next tool.
                     </p>
-
-                    <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                        <button
-                            onClick={triggerDownload}
-                            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-8 py-4 font-semibold text-white transition hover:brightness-105 shadow-md sm:w-auto"
-                        >
-                            <Download size={18} />
-                            Download File
-                        </button>
-
-                        <button
-                            onClick={startOver}
-                            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-6 py-4 font-semibold text-[color:var(--foreground)] transition hover:bg-[color:var(--background)] sm:w-auto"
-                        >
-                            <ArrowLeft size={18} />
-                            Process Another
-                        </button>
-                    </div>
                 </div>
 
+                <Receipt
+                    code={getToolCode(`/${toolId}`)}
+                    rows={receipt.rows}
+                    summary={receipt.summary}
+                    actions={
+                        <>
+                            <Button
+                                size="lg"
+                                onClick={triggerDownload}
+                                iconLeft={<Download size={18} aria-hidden="true" />}
+                            >
+                                Download File
+                            </Button>
+
+                            <Button
+                                variant="secondary"
+                                size="lg"
+                                onClick={startOver}
+                                iconLeft={<ArrowLeft size={18} aria-hidden="true" />}
+                            >
+                                Process Another
+                            </Button>
+                        </>
+                    }
+                />
+
                 {suggestedTools.length > 0 && (
-                    <section className="mt-14 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm">
+                    <section className="mt-14 border border-[var(--outline)] bg-[var(--surface)] p-6">
                         <div className="flex items-center gap-2">
-                            <Sparkles size={18} className="text-indigo-500" />
-                            <h3 className="text-lg font-bold text-[color:var(--foreground)]">
+                            <Sparkles size={18} aria-hidden="true" className="text-[var(--primary)]" />
+                            <h3 className="font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">
                                 Continue with the next step
                             </h3>
                         </div>
 
-                        <p className="mt-2 text-sm leading-6 text-[color:var(--muted-foreground)]">
+                        <p className="mt-2 text-[13px] leading-[19px] text-[var(--muted)]">
                             Open one of these tools and your current file will load automatically.
                         </p>
 
                         <div className="mt-6 grid gap-4 md:grid-cols-3">
                             {suggestedTools.map((tool) => (
-                                <div
-                                    key={tool.href}
-                                    className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-5 shadow-sm"
-                                >
-                                    <h4 className="text-base font-bold text-[color:var(--foreground)]">
+                                <Card key={tool.href} className="flex flex-col bg-[var(--background)] p-5">
+                                    <h4 className="text-[15px] font-semibold leading-[22px] text-[var(--foreground)]">
                                         {tool.title}
                                     </h4>
-                                    <p className="mt-2 text-sm leading-6 text-[color:var(--muted-foreground)]">
+                                    <p className="mt-2 flex-1 text-[13px] leading-[19px] text-[var(--muted)]">
                                         {tool.description}
                                     </p>
 
-                                    <button
+                                    <Button
+                                        size="sm"
+                                        className="mt-4 self-start"
                                         onClick={() => continueWithTool(tool.href)}
-                                        className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-105"
+                                        iconRight={<ArrowRight size={16} aria-hidden="true" />}
                                     >
                                         Open tool
-                                        <ArrowRight size={16} />
-                                    </button>
-                                </div>
+                                    </Button>
+                                </Card>
                             ))}
                         </div>
                     </section>

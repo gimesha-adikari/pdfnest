@@ -7,7 +7,12 @@ import { useAuth } from "@/context/AuthContext";
 import GoogleLoginButton from "@/components/auth/GoogleLoginButton";
 import PolicyConsentDialog from "@/components/auth/PolicyConsentDialog";
 import PasswordField from "@/components/ui/PasswordField";
-import { ArrowLeft, CheckCircle2, Mail, Lock, Loader2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Field, controlClass } from "@/components/ui/Field";
+import { Input } from "@/components/ui/Input";
+import { WordmarkMark } from "@/components/ui/Wordmark";
+import { AUTH_LINK, AuthBackLink, AuthCard, AuthDivider, AuthLoading, AuthNotice } from "@/components/auth/AuthShell";
 import { fetchJson } from "@/lib/api";
 import { safeRedirectPath } from "@/lib/safeRedirect";
 
@@ -131,211 +136,140 @@ function RegisterContent() {
     };
 
     if (isAuthLoading || isLoggedIn) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">
-                <Loader2 className="animate-spin text-indigo-500" size={32} />
-            </div>
-        );
+        return <AuthLoading />;
     }
 
     return (
         <>
-            <div className="min-h-screen flex flex-col md:flex-row bg-[var(--background)]">
-                <div className="hidden md:flex md:w-1/2 bg-indigo-500/5 border-r border-[color:var(--border)] flex-col justify-center p-12 lg:p-24 relative">
-                    <Link
-                        href="/"
-                        className="absolute top-8 left-8 flex items-center gap-2 text-sm font-medium text-[color:var(--muted-foreground)] hover:text-indigo-500 transition-colors"
-                    >
-                        <ArrowLeft size={16} /> Back to Home
-                    </Link>
+            <div className="flex min-h-screen flex-col bg-[var(--background)] text-[var(--foreground)] md:flex-row">
+                <div className="relative hidden flex-col justify-center border-r border-[var(--outline)] bg-[var(--surface)] p-12 md:flex md:w-1/2 lg:p-24">
+                    <div className="absolute left-8 top-8">
+                        <AuthBackLink href="/">Back to Home</AuthBackLink>
+                    </div>
 
                     <div className="max-w-md">
-                        <div className="relative h-12 w-12 mb-6 rounded-xl bg-indigo-500 flex items-center justify-center shadow-lg">
-                            <span className="text-xl font-black text-white">PN</span>
-                        </div>
-                        <h1 className="text-4xl font-black tracking-tight text-[color:var(--foreground)] mb-6">
+                        <WordmarkMark size={40} className="mb-6" />
+                        <h1 className="mb-6 font-display text-[40px] font-medium leading-[48px] tracking-[-0.5px] text-[var(--foreground)]">
                             {billingPolicy?.mode === "free" ? "Work with your PDFs for free." : "Start managing your PDFs like a pro."}
                         </h1>
-                        <ul className="space-y-4">
-                            <li className="flex items-center gap-3 text-[color:var(--muted-foreground)]">
-                                <CheckCircle2 className="text-indigo-500" size={20} />
+                        <ul className="space-y-4 border-t border-[var(--outline)] pt-4">
+                            <li className="flex items-center gap-3 text-[15px] leading-[22px] text-[var(--muted)]">
+                                <CheckCircle2 className="shrink-0 text-[var(--success)]" size={20} aria-hidden />
                                 <span>{billingPolicy?.mode === "free" ? "Supported PDF processing is free for everyone" : "Process up to 5 files daily for free"}</span>
                             </li>
-                            <li className="flex items-center gap-3 text-[color:var(--muted-foreground)]">
-                                <CheckCircle2 className="text-indigo-500" size={20} />
+                            <li className="flex items-center gap-3 text-[15px] leading-[22px] text-[var(--muted)]">
+                                <CheckCircle2 className="shrink-0 text-[var(--success)]" size={20} aria-hidden />
                                 <span>File locking runs in your browser by default</span>
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <div className="flex-1 flex flex-col items-center justify-center p-6 relative">
-                    <Link
-                        href="/"
-                        className="md:hidden absolute top-8 left-6 flex items-center gap-2 text-sm font-medium text-[color:var(--muted-foreground)]"
-                    >
-                        <ArrowLeft size={16} /> Back
-                    </Link>
+                <div className="relative flex flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6">
+                    <div className="mb-4 w-full max-w-md md:hidden">
+                        <AuthBackLink href="/">Back</AuthBackLink>
+                    </div>
 
-                    <div className="w-full max-w-sm flex flex-col items-stretch">
-                        <div className="text-center mb-8">
-                            <h2 className="text-2xl font-black tracking-tight text-[color:var(--foreground)] mb-2">
-                                Create your account
-                            </h2>
-                            <p className="text-sm text-[color:var(--muted-foreground)]">
-                                {billingPolicy?.mode === "free"
-                                    ? "Create an account to save your workflows and manage your documents. Processing is currently free."
-                                    : "Join Platen PDF to unlock your daily quota."}
-                            </p>
-                        </div>
-
-                        {error && (
-                            <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm text-center font-medium">
-                                {error}
-                            </div>
-                        )}
-
+                    <div className="flex w-full max-w-md flex-col items-stretch">
                         {registrationComplete ? (
-                            <div className="rounded-3xl border border-emerald-500/20 bg-emerald-500/5 p-8 text-center">
-                                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10">
-                                    <CheckCircle2 className="h-8 w-8 text-emerald-500" />
+                            <AuthCard
+                                center
+                                titleAs="h2"
+                                title="Account Created!"
+                            >
+                                {error && <AuthNotice tone="error">{error}</AuthNotice>}
+                                <div className="mb-4 flex justify-center">
+                                    <CheckCircle2 size={40} aria-hidden className="text-[var(--success)]" />
                                 </div>
 
-                                <h3 className="text-2xl font-bold mb-3">
-                                    Account Created!
-                                </h3>
+                                <p className="text-[14px] leading-[21px] text-[var(--muted)]">We&apos;ve sent a verification email to</p>
 
-                                <p className="text-[color:var(--muted-foreground)]">
-                                    We&apos;ve sent a verification email to
-                                </p>
+                                <p className="mt-2 break-all font-mono text-[15px] font-medium leading-[22px] text-[var(--foreground)]">{registeredEmail}</p>
 
-                                <p className="font-bold text-lg mt-2 break-all">
-                                    {registeredEmail}
-                                </p>
-
-                                <p className="mt-6 text-sm text-[color:var(--muted-foreground)]">
+                                <p className="mt-5 text-[14px] leading-[21px] text-[var(--muted)]">
                                     Click the verification link in the email before signing in.
                                 </p>
 
-                                {resendSuccess && (
-                                    <div className="mt-5 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-600">
-                                        {resendSuccess}
-                                    </div>
-                                )}
+                                {resendSuccess && <AuthNotice tone="success" className="mt-5 text-left">{resendSuccess}</AuthNotice>}
 
-                                <div className="mt-8 flex flex-col gap-3">
+                                <div className="mt-6 flex flex-col gap-3">
                                     {getMailProvider(registeredEmail) && (
-                                        <a
-                                            href={getMailProvider(registeredEmail)!}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="rounded-xl bg-indigo-500 py-3 font-semibold text-white hover:bg-indigo-600 transition"
-                                        >
+                                        <Button href={getMailProvider(registeredEmail)!} target="_blank" rel="noopener noreferrer" className="w-full">
                                             Open Email Inbox
-                                        </a>
+                                        </Button>
                                     )}
 
-                                    <button
-                                        type="button"
-                                        onClick={handleResendEmail}
-                                        disabled={isResending}
-                                        className="rounded-xl border border-[color:var(--border)] py-3 font-semibold hover:bg-[var(--background)] transition disabled:opacity-60"
-                                    >
-                                        {isResending ? (
-                                            <Loader2 className="mx-auto animate-spin" size={18} />
-                                        ) : (
-                                            "Resend Verification Email"
-                                        )}
-                                    </button>
+                                    <Button type="button" variant="secondary" onClick={handleResendEmail} loading={isResending} className="w-full">
+                                        Resend Verification Email
+                                    </Button>
 
-                                    <Link
-                                        href="/login"
-                                        className="rounded-xl border border-[color:var(--border)] py-3 font-semibold hover:bg-[var(--background)] transition"
-                                    >
+                                    <Button href="/login" variant="secondary" className="w-full">
                                         Back to Login
-                                    </Link>
+                                    </Button>
                                 </div>
-                            </div>
+                            </AuthCard>
                         ) : (
-                            <>
-                                <form onSubmit={handleManualRegister} className="space-y-4 mb-6">
-                                    <div className="relative">
-                                        <Mail
-                                            className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--muted-foreground)]"
-                                            size={18}
-                                        />
-                                        <input
+                            <AuthCard
+                                titleAs="h2"
+                                title="Create your account"
+                                description={
+                                    billingPolicy?.mode === "free"
+                                        ? "Create an account to save your workflows and manage your documents. Processing is currently free."
+                                        : "Join Platen PDF to unlock your daily quota."
+                                }
+                            >
+                                {error && <AuthNotice tone="error">{error}</AuthNotice>}
+
+                                <form onSubmit={handleManualRegister} className="space-y-4">
+                                    <Field id="register-email" label="Email address">
+                                        <Input
                                             type="email"
+                                            name="email"
+                                            autoComplete="email"
                                             placeholder="Email address"
                                             required
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
-                                            className="w-full pl-10 pr-4 py-2.5 bg-[var(--card)] border border-[color:var(--border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                                         />
-                                    </div>
+                                    </Field>
 
-                                    <div className="relative">
-                                        <Lock
-                                            className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--muted-foreground)]"
-                                            size={18}
-                                        />
+                                    <Field id="register-password" label="Password">
                                         <PasswordField
+                                            name="password"
                                             placeholder="Create a password"
                                             autoComplete="new-password"
                                             minLength={8}
                                             required
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
-                                            className="w-full pl-10 pr-4 py-2.5 bg-[var(--card)] border border-[color:var(--border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                                            className={controlClass}
                                         />
-                                    </div>
+                                    </Field>
 
-                                    <button
-                                        type="submit"
-                                        disabled={isSubmitting}
-                                        className="w-full py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl text-sm font-bold flex justify-center items-center gap-2 disabled:opacity-70 transition-colors"
-                                    >
-                                        {isSubmitting ? (
-                                            <Loader2 size={16} className="animate-spin" />
-                                        ) : (
-                                            "Sign Up"
-                                        )}
-                                    </button>
+                                    <Button type="submit" loading={isSubmitting} className="w-full">
+                                        Sign Up
+                                    </Button>
                                 </form>
 
-                                <div className="relative flex items-center justify-center mb-6">
-                                    <div className="absolute inset-0 flex items-center">
-                                        <div className="w-full border-t border-[color:var(--border)]"></div>
-                                    </div>
-                                    <span className="relative bg-[var(--background)] px-4 text-xs font-semibold text-[color:var(--muted-foreground)] uppercase">
-                                        Or
-                                    </span>
-                                </div>
+                                <AuthDivider>Or</AuthDivider>
 
-                                <div className="w-full mb-8">
+                                <div className="w-full">
                                     {!policyAccepted ? (
-                                        <button
-                                            type="button"
-                                            onClick={() => setPolicyDialogOpen(true)}
-                                            className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-4 py-3 text-sm font-semibold text-[color:var(--foreground)] transition-colors hover:bg-[var(--background)]"
-                                        >
+                                        <Button type="button" variant="secondary" className="w-full" onClick={() => setPolicyDialogOpen(true)}>
                                             Continue with Google
-                                        </button>
+                                        </Button>
                                     ) : (
                                         <GoogleLoginButton policyAccepted={policyAccepted} />
                                     )}
                                 </div>
 
-                                <div className="text-sm text-[color:var(--muted-foreground)] text-center">
+                                <p className="mt-6 text-center text-[14px] leading-[21px] text-[var(--muted)]">
                                     Already have an account?{" "}
-                                    <Link
-                                        href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-                                        className="font-semibold text-indigo-500 hover:underline"
-                                    >
+                                    <Link href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className={AUTH_LINK}>
                                         Log in
                                     </Link>
-                                </div>
-                            </>
+                                </p>
+                            </AuthCard>
                         )}
                     </div>
                 </div>
@@ -352,13 +286,7 @@ function RegisterContent() {
 
 export default function RegisterPage() {
     return (
-        <Suspense
-            fallback={
-                <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">
-                    <Loader2 className="animate-spin text-indigo-500" size={32} />
-                </div>
-            }
-        >
+        <Suspense fallback={<AuthLoading />}>
             <RegisterContent />
         </Suspense>
     );

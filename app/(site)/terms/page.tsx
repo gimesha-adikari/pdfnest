@@ -1,3 +1,4 @@
+import { buttonClassName } from "@/components/ui/Button";
 import { FILE_RETENTION_COPY } from "@/lib/fileRetentionCopy";
 import Link from "next/link";
 import {
@@ -39,29 +40,29 @@ function SectionCard({
         { border: string; bg: string; icon: string }
     > = {
         indigo: {
-            border: "border-indigo-500/20",
-            bg: "bg-indigo-500/5",
-            icon: "text-indigo-500",
+            border: "border-[var(--outline)]",
+            bg: "bg-[var(--container)]",
+            icon: "text-[var(--foreground)]",
         },
         emerald: {
-            border: "border-emerald-500/20",
-            bg: "bg-emerald-500/5",
-            icon: "text-emerald-500",
+            border: "border-[var(--outline)]",
+            bg: "bg-[var(--container)]",
+            icon: "text-[var(--success)]",
         },
         amber: {
-            border: "border-amber-500/20",
-            bg: "bg-amber-500/5",
-            icon: "text-amber-500",
+            border: "border-[var(--outline)]",
+            bg: "bg-[var(--container)]",
+            icon: "text-[var(--warning)]",
         },
         rose: {
-            border: "border-rose-500/20",
-            bg: "bg-rose-500/5",
-            icon: "text-rose-500",
+            border: "border-[var(--outline)]",
+            bg: "bg-[var(--container)]",
+            icon: "text-[var(--error)]",
         },
         slate: {
-            border: "border-[color:var(--border)]",
-            bg: "bg-[var(--card)]/40",
-            icon: "text-[color:var(--foreground)]",
+            border: "border-[var(--outline)]",
+            bg: "bg-[var(--surface)]",
+            icon: "text-[var(--foreground)]",
         },
     };
 
@@ -69,13 +70,13 @@ function SectionCard({
 
     return (
         <section
-            className={`rounded-3xl border ${s.border} ${s.bg} p-8 shadow-sm`}
+            className={`rounded-[var(--radius-press)] border ${s.border} ${s.bg} p-8 `}
         >
             <div className="mb-6 flex items-center gap-3">
                 <Icon className={`h-6 w-6 ${s.icon}`} />
-                <h2 className="text-2xl font-black tracking-tight">{title}</h2>
+                <h2 className="text-2xl font-display font-medium tracking-tight">{title}</h2>
             </div>
-            <div className="space-y-4 text-[color:var(--muted)] leading-8">
+            <div className="space-y-4 text-[var(--muted)] leading-8">
                 {children}
             </div>
         </section>
@@ -92,13 +93,13 @@ function ContactChip({
     email: string;
 }) {
     return (
-        <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-4">
-            <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--muted)]">
+        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                 {label}
             </div>
             <EmailButton
                 email={email}
-                className="mt-3 inline-flex w-full items-center justify-between rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-4 py-3 text-sm font-semibold text-[color:var(--foreground)] transition hover:border-indigo-500 hover:text-indigo-500"
+                className="mt-3 inline-flex w-full items-center justify-between rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--foreground)] transition hover:border-[var(--ink)] hover:text-[var(--foreground)]"
                 copyMessage={`${label} copied to clipboard`}
             >
                 <span>{email}</span>
@@ -107,7 +108,7 @@ function ContactChip({
 
             <Link
                 href={href}
-                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-indigo-500 hover:underline"
+                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[var(--foreground)] hover:underline"
             >
                 Open contact page
                 <ArrowRight className="h-4 w-4" />
@@ -118,25 +119,25 @@ function ContactChip({
 
 export default function TermsPage() {
     return (
-        <main className="min-h-screen bg-[color:var(--background)] px-4 py-16 text-[color:var(--foreground)] sm:px-6 lg:px-8">
+        <main className="min-h-screen bg-[var(--background)] px-4 py-16 text-[var(--foreground)] sm:px-6 lg:px-8">
             <div className="mx-auto max-w-6xl">
                 {/* Hero */}
                 <section className="mb-14">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-indigo-400">
+                    <div className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--foreground)]">
                         <Scale className="h-3.5 w-3.5" />
                         Legal
                     </div>
 
                     <div className="mt-6 grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
                         <div>
-                            <h1 className="text-4xl font-black tracking-tight sm:text-6xl">
+                            <h1 className="text-4xl font-display font-medium tracking-tight sm:text-6xl">
                                 <span className="block">Terms of</span>
-                                <span className="block bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                                <span className="block text-[var(--foreground)]">
                                     Service
                                 </span>
                             </h1>
 
-                            <p className="mt-6 max-w-3xl text-base leading-8 text-[color:var(--muted)] md:text-lg">
+                            <p className="mt-6 max-w-3xl text-base leading-8 text-[var(--muted)] md:text-lg">
                                 These Terms of Service govern your access to and use of Platen PDF,
                                 operated by {LEGAL_OPERATOR.legalName}, trading as {LEGAL_OPERATOR.tradingAs}, located at {LEGAL_OPERATOR.fullAddress}.
                             </p>
@@ -144,7 +145,7 @@ export default function TermsPage() {
                             <div className="mt-8 flex flex-wrap gap-3">
                                 <Link
                                     href="/contact"
-                                    className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                                    className={buttonClassName("primary")}
                                 >
                                     <Mail className="h-4 w-4" />
                                     Contact Platen PDF
@@ -152,7 +153,7 @@ export default function TermsPage() {
 
                                 <Link
                                     href="/privacy"
-                                    className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--card)]/40 px-5 py-3 text-sm font-semibold transition hover:border-indigo-500 hover:text-indigo-500"
+                                    className={buttonClassName("secondary")}
                                 >
                                     Privacy Policy
                                     <ArrowRight className="h-4 w-4" />
@@ -160,35 +161,35 @@ export default function TermsPage() {
                             </div>
                         </div>
 
-                        <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)]/30 p-6 shadow-sm">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 ">
                             <div className="flex items-center gap-3">
-                                <CalendarDays className="h-6 w-6 text-indigo-500" />
+                                <CalendarDays className="h-6 w-6 text-[var(--foreground)]" />
                                 <div>
-                                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[color:var(--muted)]">
+                                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                                         Effective Date
                                     </p>
-                                    <p className="mt-1 text-lg font-bold">
+                                    <p className="mt-1 text-lg font-semibold">
                                         July 31, 2026
                                     </p>
                                 </div>
                             </div>
 
                             <div className="mt-6 space-y-3">
-                                <div className="flex items-start gap-3 rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-4">
-                                    <LockKeyhole className="mt-0.5 h-5 w-5 text-emerald-500" />
+                                <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4">
+                                    <LockKeyhole className="mt-0.5 h-5 w-5 text-[var(--success)]" />
                                     <div>
                                         <p className="font-semibold">File privacy</p>
-                                        <p className="text-sm text-[color:var(--muted)]">
+                                        <p className="text-sm text-[var(--muted)]">
                                             {FILE_RETENTION_COPY.summary}
                                         </p>
                                     </div>
                                 </div>
 
-                                <div className="flex items-start gap-3 rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-4">
-                                    <BadgeInfo className="mt-0.5 h-5 w-5 text-indigo-500" />
+                                <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4">
+                                    <BadgeInfo className="mt-0.5 h-5 w-5 text-[var(--foreground)]" />
                                     <div>
                                         <p className="font-semibold">AI-assisted tools</p>
-                                        <p className="text-sm text-[color:var(--muted)]">
+                                        <p className="text-sm text-[var(--muted)]">
                                             Review outputs before relying on them.
                                         </p>
                                     </div>
@@ -199,14 +200,14 @@ export default function TermsPage() {
                 </section>
 
                 {/* Intro Callout */}
-                <section className="mb-10 rounded-3xl border border-[color:var(--border)] bg-[var(--card)]/30 p-8">
+                <section className="mb-10 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="flex items-start gap-3">
-                        <TriangleAlert className="mt-1 h-6 w-6 text-amber-500" />
+                        <TriangleAlert className="mt-1 h-6 w-6 text-[var(--warning)]" />
                         <div>
-                            <h2 className="text-xl font-black tracking-tight">
+                            <h2 className="text-xl font-display font-medium tracking-tight">
                                 Please read these terms carefully
                             </h2>
-                            <p className="mt-3 max-w-4xl text-[color:var(--muted)] leading-8">
+                            <p className="mt-3 max-w-4xl text-[var(--muted)] leading-8">
                                 By using Platen PDF, you agree to these Terms, our Privacy Policy,
                                 and any other policies referenced on the site. If you do not agree,
                                 please do not use the Service.
@@ -340,13 +341,13 @@ export default function TermsPage() {
                 </div>
 
                 {/* Contact */}
-                <section className="mt-10 rounded-3xl border border-[color:var(--border)] bg-[var(--card)]/30 p-8">
+                <section className="mt-10 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <Mail className="h-6 w-6 text-indigo-500" />
-                        <h2 className="text-2xl font-black tracking-tight">18. Contact</h2>
+                        <Mail className="h-6 w-6 text-[var(--foreground)]" />
+                        <h2 className="text-2xl font-display font-medium tracking-tight">18. Contact</h2>
                     </div>
 
-                    <p className="max-w-3xl text-[color:var(--muted)] leading-8">
+                    <p className="max-w-3xl text-[var(--muted)] leading-8">
                         If you have questions about these Terms, contact the Platen team using any of the
                         addresses below.
                     </p>
@@ -371,13 +372,13 @@ export default function TermsPage() {
                 </section>
 
                 {/* Bottom bar */}
-                <section className="mt-8 rounded-3xl border border-indigo-500/20 bg-indigo-500/5 p-8">
+                <section className="mt-8 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-8">
                     <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                         <div>
-                            <h3 className="text-xl font-black tracking-tight">
+                            <h3 className="text-xl font-display font-medium tracking-tight">
                                 Need a quick answer?
                             </h3>
-                            <p className="mt-2 text-[color:var(--muted)] leading-7">
+                            <p className="mt-2 text-[var(--muted)] leading-7">
                                 Visit the contact page or send a message to the support team directly.
                             </p>
                         </div>
@@ -385,14 +386,14 @@ export default function TermsPage() {
                         <div className="flex flex-wrap gap-3">
                             <Link
                                 href="/contact"
-                                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                                className={buttonClassName("primary")}
                             >
                                 <Mail className="h-4 w-4" />
                                 Contact Page
                             </Link>
                             <Link
                                 href="/refund"
-                                className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--card)]/40 px-5 py-3 text-sm font-semibold transition hover:border-indigo-500 hover:text-indigo-500"
+                                className={buttonClassName("secondary")}
                             >
                                 Refund Policy
                                 <ArrowRight className="h-4 w-4" />

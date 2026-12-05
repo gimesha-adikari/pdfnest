@@ -24,6 +24,7 @@ import { usePreviews } from "@/lib/preview/usePreviews";
 import { getPreviewFileIdentity } from "@/lib/preview/types";
 import CandidateWordSelection from "@/components/tools/CandidateWordSelection";
 
+import { Button } from "@/components/ui/Button";
 interface ActiveStandalonePageProps {
   file: File;
   page: EditorPage;
@@ -63,9 +64,9 @@ function ActiveStandalonePage({ file, page, visual }: ActiveStandalonePageProps)
 
   if (result?.error) {
     return (
-      <div role="alert" className="relative z-10 p-5 text-red-700">
+      <div role="alert" className="relative z-10 p-5 text-[var(--foreground)]">
         <p>Source page preview failed. {result.error.message || "The source page could not be rendered."}</p>
-        <button type="button" className="mt-2 rounded border px-3 py-1" onClick={() => setRetryNonce(value => value + 1)}>Retry preview</button>
+        <Button variant="secondary" size="sm" type="button" onClick={() => setRetryNonce(value => value + 1)}>Retry preview</Button>
       </div>
     );
   }
@@ -78,8 +79,8 @@ function ActiveStandalonePage({ file, page, visual }: ActiveStandalonePageProps)
       draggable={false}
     />
   ) : (
-    <div className="flex h-full items-center justify-center bg-zinc-100">
-      <Loader2 className="animate-spin text-indigo-500" />
+    <div className="flex h-full items-center justify-center bg-[var(--container)]">
+      <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)]" />
     </div>
   );
 }
@@ -118,10 +119,10 @@ function VerifiedCandidatePage({
     else if (result?.error) onError(file, page, result.error.message || "The prepared PDF page could not be rendered.");
   }, [file, onError, onReady, page, result?.error, result?.src]);
 
-  if (result?.error) return <div role="alert" className="p-5 text-red-700">Verified preview failed: {result.error.message || "The prepared PDF page could not be rendered."}</div>;
+  if (result?.error) return <div role="alert" className="p-5 text-[var(--foreground)]">Verified preview failed: {result.error.message || "The prepared PDF page could not be rendered."}</div>;
   if (result?.src && enableWordSelection && selectionMetadata) return <CandidateWordSelection file={file} artifactSha256={artifactSha256} metadata={selectionMetadata} page={page} imageSrc={result.src} />;
   if (result?.src) return <img src={result.src} alt={`Verified compiled PDF page ${page}`} className="mx-auto max-h-full max-w-full object-contain" draggable={false} />;
-  return <div className="flex min-h-96 items-center justify-center gap-2 text-muted-foreground"><Loader2 className="animate-spin"/>Rendering the compiled PDF page…</div>;
+  return <div className="flex min-h-96 items-center justify-center gap-2 text-[var(--muted)]"><Loader2 className="animate-spin motion-reduce:animate-none"/>Rendering the compiled PDF page…</div>;
 }
 
 export interface EditPdfWorkspaceProps {
@@ -492,7 +493,7 @@ export default function EditPdfWorkspace({ engine, enableWordSelection = process
     [file, layout]
   );
 
-  if (!file) return <div className="flex h-full items-center justify-center p-8 text-muted-foreground">Select or upload a PDF first.</div>;
+  if (!file) return <div className="flex h-full items-center justify-center p-8 text-[var(--muted)]">Select or upload a PDF first.</div>;
   const extracting = !layout && !error;
   const extractionDescription = loadingSession ? "Checking your session…" :
     extractPhase === "uploading" ? "Sending the PDF to Platen." :
@@ -502,20 +503,20 @@ export default function EditPdfWorkspace({ engine, enableWordSelection = process
     <PdfToolHero title="Precision PDF Layout Editor" description="Edit native and scanned PDF text while preserving the source document." />
     <div className="mt-4 flex justify-end"><EditorLanguageControl value={language} onChange={changeLanguage} disabled={extracting || !layout && retryLabel !== "Retry extraction"} /></div>
     {!layout && <div className="mt-8"><JobProgressCard title="Extracting layout" job={extractJob} active={extracting} phase={loadingSession ? "checking" : extractPhase} description={extractionDescription} /></div>}
-    {error && <div role="alert" className="mt-4 flex items-center justify-between gap-3 rounded border border-red-300 bg-red-50 p-3 text-red-700"><div className="flex items-center gap-2"><AlertTriangle size={18} className="shrink-0" /><span>{error}</span></div>{!layout && <button type="button" onClick={retryExtraction} className="shrink-0 rounded bg-red-100 px-3 py-1 text-sm font-medium text-red-800 hover:bg-red-200 transition-colors">{retryLabel}</button>}</div>}
+    {error && <div role="alert" className="mt-4 flex items-center justify-between gap-3 rounded border border-[var(--error)] bg-[var(--error-subtle)] p-3 text-[var(--foreground)]"><div className="flex items-center gap-2"><AlertTriangle size={18} className="shrink-0" /><span>{error}</span></div>{!layout && <Button variant="ghost" size="sm" type="button" onClick={retryExtraction}>{retryLabel}</Button>}</div>}
     {preparedCandidate && <section aria-label="Verified compiled PDF preview" className={showCandidatePreview ? "mt-8 flex h-[75vh] min-h-0 flex-col" : "hidden"}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-semibold">Verified export preview</h2>
-          <p className="text-sm text-muted-foreground">This is the compiled PDF. Download uses these same verified bytes.</p>
+          <h2 className="font-medium">Verified export preview</h2>
+          <p className="text-sm text-[var(--muted)]">This is the compiled PDF. Download uses these same verified bytes.</p>
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" disabled={candidatePage <= 1} onClick={() => selectCandidatePage(Math.max(1, candidatePage - 1))} className="rounded border px-3 py-1 disabled:opacity-40">Previous page</button>
+          <Button variant="secondary" size="sm" type="button" disabled={candidatePage <= 1} onClick={() => selectCandidatePage(Math.max(1, candidatePage - 1))}>Previous page</Button>
           <span className="text-sm">Page {candidatePage} of {preparedCandidate.pageCount}</span>
-          <button type="button" disabled={candidatePage >= preparedCandidate.pageCount} onClick={() => selectCandidatePage(Math.min(preparedCandidate.pageCount, candidatePage + 1))} className="rounded border px-3 py-1 disabled:opacity-40">Next page</button>
+          <Button variant="secondary" size="sm" type="button" disabled={candidatePage >= preparedCandidate.pageCount} onClick={() => selectCandidatePage(Math.min(preparedCandidate.pageCount, candidatePage + 1))}>Next page</Button>
         </div>
       </div>
-      <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto rounded border bg-zinc-100 p-3">
+      <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto rounded border bg-[var(--container)] p-3">
         <VerifiedCandidatePage
           key={`${getPreviewFileIdentity(preparedCandidate.file)}:${candidatePage}`}
           file={preparedCandidate.file}
@@ -527,10 +528,10 @@ export default function EditPdfWorkspace({ engine, enableWordSelection = process
           onError={candidatePreviewFailed}
         />
       </div>
-      {candidatePreviewError && <div role="alert" className="mt-3 flex items-center justify-between gap-3 rounded border border-red-300 bg-red-50 p-3 text-red-700"><span>Preview rendering failed: {candidatePreviewError}. The prepared PDF has not been marked ready for download.</span><button type="button" onClick={retryCandidatePreview} className="rounded bg-red-100 px-3 py-1 text-sm font-medium">Retry preview</button></div>}
+      {candidatePreviewError && <div role="alert" className="mt-3 flex items-center justify-between gap-3 rounded border border-[var(--error)] bg-[var(--error-subtle)] p-3 text-[var(--foreground)]"><span>Preview rendering failed: {candidatePreviewError}. The prepared PDF has not been marked ready for download.</span><Button variant="ghost" size="sm" type="button" onClick={retryCandidatePreview}>Retry preview</Button></div>}
       <div className="mt-3 flex justify-between gap-3">
-        <button type="button" onClick={() => setShowCandidatePreview(false)} className="rounded border px-4 py-2">Back to editing</button>
-        <button type="button" disabled={!candidatePreviewReady || compiling} onClick={downloadPreparedCandidate} className="rounded bg-violet-600 px-4 py-2 font-semibold text-white disabled:opacity-40">Download verified PDF</button>
+        <Button variant="secondary" size="sm" type="button" onClick={() => setShowCandidatePreview(false)}>Back to editing</Button>
+        <Button variant="primary" size="sm" type="button" disabled={!candidatePreviewReady || compiling} onClick={downloadPreparedCandidate}>Download verified PDF</Button>
       </div>
     </section>}
     {layout && <div className={showCandidatePreview ? "hidden" : "mt-8 flex h-[75vh] min-h-0 flex-col"}>

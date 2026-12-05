@@ -23,6 +23,8 @@ import {
     type Unit,
 } from "@/lib/execution/pdftools/resizePages";
 
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 export default function ResizePagesWorkspace() {
     const { requireAuth } = useAuth();
     const router = useRouter();
@@ -135,8 +137,6 @@ export default function ResizePagesWorkspace() {
 
     if (!file) return null;
 
-    const inputClass = "mt-1 w-full rounded-xl border border-[color:var(--border)] bg-transparent px-3 py-2 text-sm";
-
     return (
         <>
             <PdfToolHero
@@ -144,90 +144,90 @@ export default function ResizePagesWorkspace() {
                 description="Scale the pages of your PDF to A3, A4, A5, Letter, Legal or a custom size. Content is scaled evenly, never stretched."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 ">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => { setFile(null); router.push(`/${toolId}`); }} />
-                    {readError && <p role="alert" className="text-sm text-rose-600">{readError}</p>}
+                    {readError && <p role="alert" className="text-sm text-[var(--foreground)]">{readError}</p>}
 
                     <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,340px)]">
                         <div className="space-y-6">
-                            <fieldset className="rounded-2xl border border-[color:var(--border)] p-5">
+                            <fieldset className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5">
                                 <legend className="px-2 text-lg font-semibold">New size</legend>
                                 <div className="grid gap-3 sm:grid-cols-2">
                                     <div>
                                         <label htmlFor="rs-preset" className="block text-sm font-medium">Page size</label>
-                                        <select id="rs-preset" value={preset} onChange={(e) => setPreset(e.target.value as PagePreset)} className={inputClass}>
+                                        <Select id="rs-preset" value={preset} onChange={(e) => setPreset(e.target.value as PagePreset)}>
                                             {(Object.keys(PRESET_SIZES) as (keyof typeof PRESET_SIZES)[]).map((key) => (
                                                 <option key={key} value={key}>{PRESET_SIZES[key].label}</option>
                                             ))}
                                             <option value="custom">Custom size</option>
-                                        </select>
+                                        </Select>
                                     </div>
                                     <div>
                                         <label htmlFor="rs-orientation" className="block text-sm font-medium">Orientation</label>
-                                        <select id="rs-orientation" value={orientation} onChange={(e) => setOrientation(e.target.value as Orientation)} className={inputClass}>
+                                        <Select id="rs-orientation" value={orientation} onChange={(e) => setOrientation(e.target.value as Orientation)}>
                                             <option value="auto">Match each page</option>
                                             <option value="portrait">Portrait</option>
                                             <option value="landscape">Landscape</option>
-                                        </select>
+                                        </Select>
                                     </div>
                                 </div>
                                 {preset === "custom" && (
                                     <div className="mt-3 grid gap-3 sm:grid-cols-3">
                                         <div>
                                             <label htmlFor="rs-width" className="block text-sm font-medium">Width</label>
-                                            <input id="rs-width" type="number" min={0} step="any" value={customWidth} onChange={(e) => setCustomWidth(Number(e.target.value))} className={inputClass} />
+                                            <Input id="rs-width" type="number" min={0} step="any" value={customWidth} onChange={(e) => setCustomWidth(Number(e.target.value))} />
                                         </div>
                                         <div>
                                             <label htmlFor="rs-height" className="block text-sm font-medium">Height</label>
-                                            <input id="rs-height" type="number" min={0} step="any" value={customHeight} onChange={(e) => setCustomHeight(Number(e.target.value))} className={inputClass} />
+                                            <Input id="rs-height" type="number" min={0} step="any" value={customHeight} onChange={(e) => setCustomHeight(Number(e.target.value))} />
                                         </div>
                                         <div>
                                             <label htmlFor="rs-unit" className="block text-sm font-medium">Unit</label>
-                                            <select id="rs-unit" value={unit} onChange={(e) => setUnit(e.target.value as Unit)} className={inputClass}>
+                                            <Select id="rs-unit" value={unit} onChange={(e) => setUnit(e.target.value as Unit)}>
                                                 <option value="mm">Millimetres</option>
                                                 <option value="in">Inches</option>
                                                 <option value="pt">Points</option>
-                                            </select>
+                                            </Select>
                                         </div>
                                     </div>
                                 )}
-                                <p className="mt-2 text-xs text-[color:var(--muted)]">
+                                <p className="mt-2 text-xs text-[var(--muted)]">
                                     Sizes are given portrait. &quot;Match each page&quot; turns the new page to landscape when the original page is wider than it is tall.
                                 </p>
                             </fieldset>
 
-                            <fieldset className="rounded-2xl border border-[color:var(--border)] p-5">
+                            <fieldset className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5">
                                 <legend className="px-2 text-lg font-semibold">Scaling</legend>
                                 <div className="space-y-2 text-sm">
                                     <label className="flex items-start gap-2">
-                                        <input type="radio" name="rs-fit" checked={fit === "fit"} onChange={() => setFit("fit")} className="mt-1" />
+                                        <input type="radio" name="rs-fit" checked={fit === "fit"} onChange={() => setFit("fit")} className="mt-1 accent-[var(--primary)]" />
                                         <span><span className="font-medium">Fit</span> – scale the whole page to fit inside the new page, centred, with a margin.</span>
                                     </label>
                                     <label className="flex items-start gap-2">
-                                        <input type="radio" name="rs-fit" checked={fit === "fill"} onChange={() => setFit("fill")} className="mt-1" />
+                                        <input type="radio" name="rs-fit" checked={fit === "fill"} onChange={() => setFit("fill")} className="mt-1 accent-[var(--primary)]" />
                                         <span><span className="font-medium">Fill</span> – scale to cover the new page. Parts that do not fit fall outside the page edge: they are hidden, not deleted from the file.</span>
                                     </label>
                                 </div>
                                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                                     <div>
                                         <label htmlFor="rs-margin" className="block text-sm font-medium">Margin for Fit (pt)</label>
-                                        <input id="rs-margin" type="number" min={0} max={300} value={margin} disabled={fit === "fill"} onChange={(e) => setMargin(Number(e.target.value))} className={inputClass} />
+                                        <Input id="rs-margin" type="number" min={0} max={300} value={margin} disabled={fit === "fill"} onChange={(e) => setMargin(Number(e.target.value))} />
                                     </div>
                                     <div>
                                         <label htmlFor="rs-pages" className="block text-sm font-medium">Pages (blank for all)</label>
-                                        <input id="rs-pages" type="text" placeholder="1,3-5" value={pagesText} onChange={(e) => setPagesText(e.target.value)} className={`${inputClass} font-mono`} />
+                                        <Input id="rs-pages" type="text" placeholder="1,3-5" value={pagesText} onChange={(e) => setPagesText(e.target.value)} className="font-mono" />
                                     </div>
                                 </div>
-                                <p className="mt-2 text-xs text-[color:var(--muted)]">
+                                <p className="mt-2 text-xs text-[var(--muted)]">
                                     {pageCount > 0 ? `This document has ${pageCount} ${pageCount === 1 ? "page" : "pages"}. ` : ""}
                                     Pages you leave out keep their size.
                                 </p>
                             </fieldset>
 
-                            <section aria-labelledby="rs-interactive" className="rounded-2xl border border-[color:var(--border)] p-5">
-                                <h3 id="rs-interactive" className="text-lg font-semibold">Annotations, links and forms</h3>
-                                <p className="mt-2 text-sm text-[color:var(--muted)]" data-testid="rs-interactive">
+                            <section aria-labelledby="rs-interactive" className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5">
+                                <h3 id="rs-interactive" className="font-display text-[22px] leading-7 tracking-[-0.25px] font-medium">Annotations, links and forms</h3>
+                                <p className="mt-2 text-sm text-[var(--muted)]" data-testid="rs-interactive">
                                     {interactive === null
                                         ? "Inspecting the file…"
                                         : !hasInteractive && !hasLinksOrOthers
@@ -236,29 +236,29 @@ export default function ResizePagesWorkspace() {
                                 </p>
                                 {hasInteractive && (
                                     <label className="mt-3 flex items-start gap-2 text-sm">
-                                        <input type="checkbox" checked={flattenFirst} onChange={(e) => setFlattenFirst(e.target.checked)} className="mt-1" />
+                                        <input type="checkbox" checked={flattenFirst} onChange={(e) => setFlattenFirst(e.target.checked)} className="mt-1 accent-[var(--primary)]" />
                                         <span>Flatten form fields and annotations first so they stay visible. This applies to every page of the file, not only the resized ones, and they are no longer editable.</span>
                                     </label>
                                 )}
                             </section>
 
-                            <p role="alert" data-testid="rs-problem" className="min-h-[1.25rem] text-sm text-rose-600">{problem}</p>
+                            <p role="alert" data-testid="rs-problem" className="min-h-[1.25rem] text-sm text-[var(--foreground)]">{problem}</p>
                         </div>
 
                         <section aria-labelledby="rs-preview-title">
-                            <h3 id="rs-preview-title" className="mb-2 text-sm font-semibold">Preview (page {firstTarget})</h3>
-                            <div className="overflow-hidden rounded-xl border border-[color:var(--border)] bg-neutral-200 p-2 dark:bg-neutral-700">
+                            <h3 id="rs-preview-title" className="mb-2 text-sm font-medium">Preview (page {firstTarget})</h3>
+                            <div className="overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-2">
                                 {problem ? (
-                                    <p className="p-6 text-sm text-[color:var(--muted)]">Fix the problem on the left to see the preview.</p>
+                                    <p className="p-6 text-sm text-[var(--muted)]">Fix the problem on the left to see the preview.</p>
                                 ) : (
-                                    <canvas ref={canvasRef} role="img" aria-label={`Preview of page ${firstTarget} at the new size`} className="h-auto w-full bg-white" data-testid="rs-preview" />
+                                    <canvas ref={canvasRef} role="img" aria-label={`Preview of page ${firstTarget} at the new size`} className="h-auto w-full bg-[var(--page-paper)]" data-testid="rs-preview" />
                                 )}
                             </div>
-                            {previewError && <p className="mt-2 text-xs text-rose-600">{previewError}</p>}
+                            {previewError && <p className="mt-2 text-xs text-[var(--foreground)]">{previewError}</p>}
                         </section>
                     </div>
 
-                    <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-xs text-[color:var(--muted-foreground)]">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--warning)] bg-[var(--warning-subtle)] p-4 text-xs text-[var(--muted)]">
                         <p className="font-semibold">What changes and what is kept</p>
                         <ul className="mt-1 list-disc pl-5">
                             <li>Text and images on the resized pages are kept and scaled evenly, so text stays selectable. Page rotation is applied, so pages look the same way up.</li>

@@ -31,6 +31,9 @@ import { ProcessingMode } from "@/lib/execution/types";
 import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 import Link from "next/link";
 
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
+import { Button } from "@/components/ui/Button";
 interface CanvasItem {
     id: string;
     fileIndex: number;
@@ -544,63 +547,60 @@ export default function ImagesToPdfWorkspace() {
             />
 
             {/* MODE SWITCHER / TAB BAR */}
-            <div className="flex items-center justify-between border-b border-[color:var(--border)] pb-4">
-                <div className="p-1 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-[color:var(--border)] inline-flex gap-1">
+            <div className="flex items-center justify-between border-b border-[var(--outline)] pb-4">
+                <div className="p-1 rounded-[var(--radius-press)] bg-[var(--background)] border border-[var(--outline-strong)] inline-flex gap-1">
                     <button
                         type="button"
                         onClick={() => setActiveTab("standard")}
-                        className={`px-4 py-2 text-xs font-semibold rounded-lg flex items-center gap-2 transition ${
+                        className={`px-4 py-2 text-xs font-semibold rounded-[var(--radius-press)] flex items-center gap-2 transition ${
                             activeTab === "standard"
-                                ? "bg-white dark:bg-neutral-800 text-[color:var(--foreground)] shadow-sm"
-                                : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
+                                ? "border border-[var(--ink)] bg-[var(--foreground)] text-[var(--background)]"
+                                : "border border-transparent text-[var(--muted)] hover:bg-[var(--container)] hover:text-[var(--foreground)]"
                         }`}
                     >
-                        <LayoutGrid size={14} className={activeTab === "standard" ? "text-indigo-500" : ""} />
+                        <LayoutGrid size={14} aria-hidden="true" />
                         Standard Matrix Stack
                     </button>
 
                     <button
                         type="button"
                         onClick={() => setActiveTab("custom")}
-                        className={`px-4 py-2 text-xs font-semibold rounded-lg flex items-center gap-2 transition ${
+                        className={`px-4 py-2 text-xs font-semibold rounded-[var(--radius-press)] flex items-center gap-2 transition ${
                             activeTab === "custom"
-                                ? "bg-white dark:bg-neutral-800 text-[color:var(--foreground)] shadow-sm"
-                                : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
+                                ? "border border-[var(--ink)] bg-[var(--foreground)] text-[var(--background)]"
+                                : "border border-transparent text-[var(--muted)] hover:bg-[var(--container)] hover:text-[var(--foreground)]"
                         }`}
                     >
-                        <Layers size={14} className={activeTab === "custom" ? "text-purple-500" : ""} />
+                        <Layers size={14} aria-hidden="true" />
                         Interactive Custom Canvas
                     </button>
                 </div>
 
                 {activeTab === "custom" && (
                     <div className="flex items-center gap-2">
-                        <button
+                        <Button variant="primary" size="sm"
                             type="button"
                             onClick={handleAddNewPage}
-                            className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-500 hover:bg-indigo-600 text-white rounded-lg text-xs font-semibold shadow-sm transition"
                         >
                             <PlusCircle size={13} /> Add Page
-                        </button>
-                        <div className="flex items-center gap-1 border-l pl-2 border-[color:var(--border)]">
-                            <button
+                        </Button>
+                        <div className="flex items-center gap-1 border-l pl-2 border-[var(--outline)]">
+                            <Button variant="secondary" size="sm"
                                 type="button"
                                 onClick={handleUndo}
                                 disabled={historyIndex <= 0}
                                 title="Undo (Ctrl+Z)"
-                                className="p-1.5 bg-[color:var(--card)] border border-[color:var(--border)] rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition text-[color:var(--foreground)]"
                             >
                                 <Undo2 size={14} />
-                            </button>
-                            <button
+                            </Button>
+                            <Button variant="secondary" size="sm"
                                 type="button"
                                 onClick={handleRedo}
                                 disabled={historyIndex >= history.length - 1}
                                 title="Redo (Ctrl+Y)"
-                                className="p-1.5 bg-[color:var(--card)] border border-[color:var(--border)] rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition text-[color:var(--foreground)]"
                             >
                                 <Redo2 size={14} />
-                            </button>
+                            </Button>
                         </div>
                     </div>
                 )}
@@ -612,7 +612,7 @@ export default function ImagesToPdfWorkspace() {
                     {/* LEFT COLUMN: UPLOAD & IMAGE QUEUE */}
                     <div className="lg:col-span-8 space-y-6">
                         {/* Compact Upload Card */}
-                        <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-4 shadow-sm">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4 ">
                             <PdfUploader
                                 onFilesAccepted={handleFilesSelection}
                                 title="Upload Additional Images"
@@ -624,18 +624,18 @@ export default function ImagesToPdfWorkspace() {
 
                         {/* Image Queue Section */}
                         {images.length > 0 && (
-                            <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-5 shadow-sm space-y-4">
-                                <div className="flex items-center justify-between border-b border-[color:var(--border)] pb-3">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5 space-y-4">
+                                <div className="flex items-center justify-between border-b border-[var(--outline)] pb-3">
                                     <div className="flex items-center gap-2">
-                                        <div className="w-2 h-2 rounded-full bg-indigo-500" />
-                                        <h3 className="text-xs font-bold uppercase tracking-wider text-[color:var(--foreground)]">
+                                        <div className="w-2 h-2 rounded-full bg-[var(--primary)]" />
+                                        <h3 className="text-xs font-medium uppercase tracking-wider text-[var(--foreground)]">
                                             Document Sequence ({images.length})
                                         </h3>
-                                        <span className="text-[10px] text-[color:var(--muted)] bg-neutral-100 dark:bg-neutral-900 px-2 py-0.5 rounded-full border border-[color:var(--border)]">
+                                        <span className="text-[11px] text-[var(--muted)] bg-[var(--container)] px-2 py-0.5 rounded-[var(--radius-press)] border border-[var(--outline)]">
                                             {totalSizeFormatted}
                                         </span>
                                     </div>
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         onClick={() => {
                                             setImages([]);
@@ -643,10 +643,9 @@ export default function ImagesToPdfWorkspace() {
                                             setFile(null);
                                             router.push(`/${toolId}`);
                                         }}
-                                        className="text-xs text-red-500 hover:text-red-600 font-medium flex items-center gap-1 transition"
                                     >
                                         <Trash2 size={12} /> Clear Queue
-                                    </button>
+                                    </Button>
                                 </div>
 
                                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
@@ -655,45 +654,42 @@ export default function ImagesToPdfWorkspace() {
                                         return (
                                             <div
                                                 key={`${img.name}-${index}-${img.lastModified}`}
-                                                className="group relative rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] overflow-hidden shadow-sm flex flex-col justify-between transition hover:border-indigo-500/50 hover:shadow-md"
+                                                className="group relative rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] overflow-hidden flex flex-col justify-between transition hover:border-[var(--ink)] "
                                             >
                                                 {/* Top Action / Index Bar */}
-                                                <div className="flex items-center justify-between p-1.5 border-b border-[color:var(--border)] bg-neutral-50 dark:bg-neutral-900/50">
-                                                    <span className="text-[10px] font-bold text-indigo-500 bg-indigo-500/10 px-1.5 py-0.5 rounded">
+                                                <div className="flex items-center justify-between p-1.5 border-b border-[var(--outline)] bg-[var(--container)]">
+                                                    <span className="text-[11px] font-semibold text-[var(--foreground)] bg-[var(--container)] px-1.5 py-0.5 rounded">
                                                         Page {index + 1}
                                                     </span>
                                                     <div className="flex items-center gap-0.5">
-                                                        <button
+                                                        <Button variant="ghost" size="sm"
                                                             type="button"
                                                             disabled={index === 0}
                                                             onClick={() => moveImageElement(index, index - 1)}
                                                             title="Move Earlier"
-                                                            className="p-1 rounded text-[color:var(--muted)] hover:text-[color:var(--foreground)] hover:bg-neutral-200 dark:hover:bg-neutral-800 disabled:opacity-30 disabled:cursor-not-allowed transition"
                                                         >
                                                             <ChevronLeft size={13} />
-                                                        </button>
-                                                        <button
+                                                        </Button>
+                                                        <Button variant="ghost" size="sm"
                                                             type="button"
                                                             disabled={index === images.length - 1}
                                                             onClick={() => moveImageElement(index, index + 1)}
                                                             title="Move Later"
-                                                            className="p-1 rounded text-[color:var(--muted)] hover:text-[color:var(--foreground)] hover:bg-neutral-200 dark:hover:bg-neutral-800 disabled:opacity-30 disabled:cursor-not-allowed transition"
                                                         >
                                                             <ChevronRight size={13} />
-                                                        </button>
-                                                        <button
+                                                        </Button>
+                                                        <Button variant="ghost" size="sm"
                                                             type="button"
                                                             onClick={() => removeImageElement(index)}
                                                             title="Remove Image"
-                                                            className="p-1 rounded text-[color:var(--muted)] hover:text-red-500 hover:bg-red-500/10 transition"
                                                         >
                                                             <X size={13} />
-                                                        </button>
+                                                        </Button>
                                                     </div>
                                                 </div>
 
                                                 {/* Fixed Thumbnail Viewport with object-contain */}
-                                                <div className="h-32 w-full p-2 flex items-center justify-center bg-black/5 dark:bg-black/30 overflow-hidden">
+                                                <div className="h-32 w-full p-2 flex items-center justify-center bg-[var(--container)] overflow-hidden">
                                                     <img
                                                         src={localPreviewUrl}
                                                         alt={img.name}
@@ -703,11 +699,11 @@ export default function ImagesToPdfWorkspace() {
                                                 </div>
 
                                                 {/* Card Footer with File Info */}
-                                                <div className="p-2 border-t border-[color:var(--border)] bg-neutral-50 dark:bg-neutral-900/30">
-                                                    <p className="text-xs font-semibold text-[color:var(--foreground)] truncate" title={img.name}>
+                                                <div className="p-2 border-t border-[var(--outline)] bg-[var(--container)]">
+                                                    <p className="text-xs font-semibold text-[var(--foreground)] truncate" title={img.name}>
                                                         {img.name}
                                                     </p>
-                                                    <p className="text-[10px] text-[color:var(--muted)] font-medium">
+                                                    <p className="text-[11px] text-[var(--muted)] font-medium">
                                                         {formatFileSize(img.size)}
                                                     </p>
                                                 </div>
@@ -721,36 +717,36 @@ export default function ImagesToPdfWorkspace() {
 
                     {/* RIGHT COLUMN: CONFIGURATION, VENUE & PRIMARY ACTION */}
                     <div className="lg:col-span-4 sticky top-6 space-y-5">
-                        <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm space-y-6">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-6">
                             {/* Summary Details */}
                             <div>
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-[color:var(--foreground)] mb-4 flex items-center gap-2">
-                                    <SlidersHorizontal size={14} className="text-indigo-500" />
+                                <h3 className="text-xs font-medium uppercase tracking-wider text-[var(--foreground)] mb-4 flex items-center gap-2">
+                                    <SlidersHorizontal size={14} className="text-[var(--primary)]" />
                                     Compilation Profile
                                 </h3>
 
                                 <div className="space-y-2.5 text-xs">
-                                    <div className="flex justify-between py-1 border-b border-[color:var(--border)]">
-                                        <span className="text-[color:var(--muted)]">Output Canvas</span>
-                                        <span className="font-semibold text-[color:var(--foreground)]">ISO A4 Portrait (595 × 842 pt)</span>
+                                    <div className="flex justify-between py-1 border-b border-[var(--outline)]">
+                                        <span className="text-[var(--muted)]">Output Canvas</span>
+                                        <span className="font-semibold text-[var(--foreground)]">ISO A4 Portrait (595 × 842 pt)</span>
                                     </div>
-                                    <div className="flex justify-between py-1 border-b border-[color:var(--border)]">
-                                        <span className="text-[color:var(--muted)]">Dimension Fit</span>
-                                        <span className="font-semibold text-[color:var(--foreground)]">Aspect Ratio Auto-Scale</span>
+                                    <div className="flex justify-between py-1 border-b border-[var(--outline)]">
+                                        <span className="text-[var(--muted)]">Dimension Fit</span>
+                                        <span className="font-semibold text-[var(--foreground)]">Aspect Ratio Auto-Scale</span>
                                     </div>
-                                    <div className="flex justify-between py-1 border-b border-[color:var(--border)]">
-                                        <span className="text-[color:var(--muted)]">Document Pages</span>
-                                        <span className="font-semibold text-indigo-500 font-mono">{images.length} {images.length === 1 ? "Page" : "Pages"}</span>
+                                    <div className="flex justify-between py-1 border-b border-[var(--outline)]">
+                                        <span className="text-[var(--muted)]">Document Pages</span>
+                                        <span className="font-medium text-[var(--primary)] font-mono">{images.length} {images.length === 1 ? "Page" : "Pages"}</span>
                                     </div>
                                     <div className="flex justify-between py-1">
-                                        <span className="text-[color:var(--muted)]">Total Input Size</span>
-                                        <span className="font-semibold text-[color:var(--foreground)] font-mono">{totalSizeFormatted}</span>
+                                        <span className="text-[var(--muted)]">Total Input Size</span>
+                                        <span className="font-medium text-[var(--foreground)] font-mono">{totalSizeFormatted}</span>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Execution Mode Selector */}
-                            <div className="pt-2 border-t border-[color:var(--border)]">
+                            <div className="pt-2 border-t border-[var(--outline)]">
                                 <ProcessingModeSelector
                                     mode={processingMode}
                                     onChange={setProcessingMode}
@@ -760,11 +756,11 @@ export default function ImagesToPdfWorkspace() {
 
                             {/* Success Notification */}
                             {success && (
-                                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-emerald-900 dark:text-emerald-200 flex items-start gap-2.5">
-                                    <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={15} />
+                                <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-3.5 text-[var(--foreground)] flex items-start gap-2.5">
+                                    <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={15} />
                                     <div className="text-xs">
                                         <p className="font-semibold">Conversion Complete</p>
-                                        <p className="text-emerald-800/80 dark:text-emerald-200/70 text-[11px] mt-0.5">
+                                        <p className="text-[var(--foreground)] text-[11px] mt-0.5">
                                             Your PDF package has been generated and is ready to download.
                                         </p>
                                     </div>
@@ -797,14 +793,14 @@ export default function ImagesToPdfWorkspace() {
                         onClick={(e) => {
                             if (!(e.target as HTMLElement).closest('.cursor-move')) setSelectedItemIds([]);
                         }}
-                        className="w-full min-w-0 border border-[color:var(--border)] rounded-2xl p-6 lg:p-8 overflow-x-auto overflow-y-auto flex flex-col gap-8 items-center max-h-[850px] shadow-inner bg-neutral-900/10 dark:bg-black/40"
+                        className="w-full min-w-0 border border-[var(--outline)] rounded-[var(--radius-press)] p-6 lg:p-8 overflow-x-auto overflow-y-auto flex flex-col gap-8 items-center max-h-[850px] bg-[var(--container)]"
                     >
                         {Array.from({length: customPagesCount}).map((_, pageIdx) => {
                             const itemsOnThisPage = canvasItems.filter((item) => item.pageIndex === pageIdx);
 
                             return (
                                 <div key={`page-${pageIdx}`} className="flex flex-col items-center gap-2 shrink-0">
-                                    <div className="w-full flex items-center justify-between text-xs font-bold text-[color:var(--muted)] px-1">
+                                    <div className="w-full flex items-center justify-between text-xs font-semibold text-[var(--muted)] px-1">
                                         <span>Page Canvas #{pageIdx + 1}</span>
                                         <span>{itemsOnThisPage.length} Object{itemsOnThisPage.length !== 1 ? "s" : ""} Placed</span>
                                     </div>
@@ -815,7 +811,7 @@ export default function ImagesToPdfWorkspace() {
                                             canvasRefs.current[pageIdx] = el;
                                         }}
                                         style={{ width: `${canvasWidth}px`, height: `${canvasHeight}px` }}
-                                        className="w-[595px] h-[842px] shrink-0 relative bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 shadow-2xl rounded-sm overflow-hidden select-none"
+                                        className="w-[595px] h-[842px] shrink-0 relative bg-[var(--page-paper)] border border-[var(--outline)] rounded-sm overflow-hidden select-none"
                                         onPointerMove={handleInteractionMove}
                                         onPointerUp={handleInteractionEnd}
                                         onPointerDown={(e) => {
@@ -827,7 +823,7 @@ export default function ImagesToPdfWorkspace() {
                                     >
                                         {/* Canvas Grid Background Guide */}
                                         <div
-                                            className="absolute inset-0 opacity-[0.03] dark:opacity-[0.07] pointer-events-none"
+                                            className="absolute inset-0 opacity-[0.03] pointer-events-none"
                                             style={{
                                                 backgroundImage: `radial-gradient(circle, currentColor 1px, transparent 1px)`,
                                                 backgroundSize: "20px 20px",
@@ -842,6 +838,8 @@ export default function ImagesToPdfWorkspace() {
                                             return (
                                                 <div
                                                     key={item.id}
+                                                    data-canvas-item
+                                                    data-selected={isSelected ? "true" : "false"}
                                                     onPointerDown={(e) => handleInteractionStart(e, item, "move")}
                                                     onClick={(e) => {
                                                         e.stopPropagation();
@@ -858,8 +856,8 @@ export default function ImagesToPdfWorkspace() {
                                                     }}
                                                     className={`absolute group cursor-move touch-none ${
                                                         isSelected
-                                                            ? "ring-2 ring-indigo-500 shadow-xl"
-                                                            : "hover:ring-1 hover:ring-indigo-500/50"
+                                                            ? "ring-2 ring-[var(--primary)] "
+                                                            : "hover:ring-1 hover:ring-[var(--primary)]"
                                                     }`}
                                                 >
                                                     {itemPreview && (
@@ -876,22 +874,22 @@ export default function ImagesToPdfWorkspace() {
                                                             <div
                                                                 onPointerDown={(e) => handleInteractionStart(e, item, "resize-nw")}
                                                                 onClick={(e) => e.stopPropagation()}
-                                                                className="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 bg-white border-2 border-indigo-600 rounded-full cursor-nw-resize z-30 shadow-md"
+                                                                className="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 bg-[var(--surface)] border-2 border-[var(--primary)] rounded-full cursor-nw-resize z-30 "
                                                             />
                                                             <div
                                                                 onPointerDown={(e) => handleInteractionStart(e, item, "resize-ne")}
                                                                 onClick={(e) => e.stopPropagation()}
-                                                                className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-white border-2 border-indigo-600 rounded-full cursor-ne-resize z-30 shadow-md"
+                                                                className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-[var(--surface)] border-2 border-[var(--primary)] rounded-full cursor-ne-resize z-30 "
                                                             />
                                                             <div
                                                                 onPointerDown={(e) => handleInteractionStart(e, item, "resize-se")}
                                                                 onClick={(e) => e.stopPropagation()}
-                                                                className="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 bg-white border-2 border-indigo-600 rounded-full cursor-se-resize z-30 shadow-md"
+                                                                className="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 bg-[var(--surface)] border-2 border-[var(--primary)] rounded-full cursor-se-resize z-30 "
                                                             />
                                                             <div
                                                                 onPointerDown={(e) => handleInteractionStart(e, item, "resize-sw")}
                                                                 onClick={(e) => e.stopPropagation()}
-                                                                className="absolute -bottom-1.5 -left-1.5 w-3.5 h-3.5 bg-white border-2 border-indigo-600 rounded-full cursor-sw-resize z-30 shadow-md"
+                                                                className="absolute -bottom-1.5 -left-1.5 w-3.5 h-3.5 bg-[var(--surface)] border-2 border-[var(--primary)] rounded-full cursor-sw-resize z-30 "
                                                             />
                                                         </>
                                                     )}
@@ -905,53 +903,51 @@ export default function ImagesToPdfWorkspace() {
                     </div>
 
                     {/* Canvas Controls Sidebar (Sticky 340px) */}
-                    <div className="w-full lg:w-[340px] shrink-0 border border-[color:var(--border)] rounded-2xl p-5 bg-[color:var(--card)] flex flex-col justify-between space-y-6 sticky top-6 shadow-sm">
+                    <div className="w-full lg:w-[340px] shrink-0 border border-[var(--outline)] rounded-[var(--radius-press)] p-5 bg-[var(--surface)] flex flex-col justify-between space-y-6 sticky top-6 ">
                         <div className="space-y-4">
-                            <h4 className="text-xs font-bold text-[color:var(--foreground)] uppercase tracking-wider flex items-center gap-2">
-                                <SlidersHorizontal size={14} className="text-indigo-500" /> Canvas Properties
+                            <h4 className="text-xs font-medium text-[var(--foreground)] uppercase tracking-wider flex items-center gap-2">
+                                <SlidersHorizontal size={14} className="text-[var(--primary)]" /> Canvas Properties
                             </h4>
 
                             {leadingItem ? (
                                 <div className="space-y-3.5">
-                                    <div className="flex items-center justify-between pb-2 border-b border-[color:var(--border)]">
+                                    <div className="flex items-center justify-between pb-2 border-b border-[var(--outline)]">
                                         <div className="flex items-center gap-1.5 truncate max-w-[170px]">
-                                            <div className="w-2 h-2 rounded-full bg-indigo-500 shrink-0" />
-                                            <span className="text-xs font-bold text-[color:var(--foreground)] truncate" title={leadingItem.name}>
+                                            <div className="w-2 h-2 rounded-full bg-[var(--primary)] shrink-0" />
+                                            <span className="text-xs font-semibold text-[var(--foreground)] truncate" title={leadingItem.name}>
                                                 {leadingItem.name}
                                             </span>
                                         </div>
-                                        <button
+                                        <Button variant="ghost" size="sm"
                                             type="button"
                                             onClick={() => deleteSelectedCanvasItem(leadingItem.id)}
-                                            className="text-xs text-red-500 hover:text-red-600 hover:underline flex items-center gap-1 font-medium"
                                         >
                                             <Trash2 size={12} /> Remove
-                                        </button>
+                                        </Button>
                                     </div>
 
                                     {/* Page Allocation */}
                                     <div className="space-y-1">
-                                        <label className="block text-[10px] text-[color:var(--muted)] font-bold uppercase tracking-wider">Target Canvas Page</label>
-                                        <select
+                                        <label className="block text-[11px] text-[var(--muted)] font-semibold uppercase tracking-wider">Target Canvas Page</label>
+                                        <Select
                                             value={leadingItem.pageIndex}
                                             onChange={(e) => {
                                                 const nextP = Number(e.target.value);
                                                 updateSelectedItemsFields(() => ({ pageIndex: nextP }));
                                                 pushToHistory(canvasItems);
                                             }}
-                                            className="w-full bg-[color:var(--background)] border border-[color:var(--border)] rounded-lg text-xs p-2 text-[color:var(--foreground)] font-medium"
                                         >
                                             {Array.from({ length: customPagesCount }).map((_, p) => (
                                                 <option key={p} value={p}>Page #{p + 1}</option>
                                             ))}
-                                        </select>
+                                        </Select>
                                     </div>
 
                                     {/* Position (X, Y) */}
                                     <div className="grid grid-cols-2 gap-2">
                                         <div className="space-y-1">
-                                            <label className="block text-[10px] text-[color:var(--muted)] font-bold uppercase tracking-wider">X Position</label>
-                                            <input
+                                            <label className="block text-[11px] text-[var(--muted)] font-semibold uppercase tracking-wider">X Position</label>
+                                            <Input
                                                 type="number"
                                                 min={0}
                                                 max={canvasWidth - leadingItem.width}
@@ -961,12 +957,11 @@ export default function ImagesToPdfWorkspace() {
                                                     updateSelectedItemsFields(() => ({ x: val }));
                                                 }}
                                                 onBlur={() => pushToHistory(canvasItems)}
-                                                className="w-full bg-[color:var(--background)] border border-[color:var(--border)] rounded-lg text-xs p-2 text-[color:var(--foreground)] font-mono"
                                             />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="block text-[10px] text-[color:var(--muted)] font-bold uppercase tracking-wider">Y Position</label>
-                                            <input
+                                            <label className="block text-[11px] text-[var(--muted)] font-semibold uppercase tracking-wider">Y Position</label>
+                                            <Input
                                                 type="number"
                                                 min={0}
                                                 max={canvasHeight - leadingItem.height}
@@ -976,16 +971,15 @@ export default function ImagesToPdfWorkspace() {
                                                     updateSelectedItemsFields(() => ({ y: val }));
                                                 }}
                                                 onBlur={() => pushToHistory(canvasItems)}
-                                                className="w-full bg-[color:var(--background)] border border-[color:var(--border)] rounded-lg text-xs p-2 text-[color:var(--foreground)] font-mono"
                                             />
                                         </div>
                                     </div>
 
                                     {/* Dimensions (Width, Height) */}
                                     <div className="space-y-1">
-                                        <div className="flex justify-between text-[10px] text-[color:var(--muted)] font-semibold">
-                                            <span className="uppercase tracking-wider font-bold">Dimensions (Width × Height)</span>
-                                            <span className="font-mono text-indigo-500 font-bold">{leadingItem.width} × {leadingItem.height}px</span>
+                                        <div className="flex justify-between text-[11px] text-[var(--muted)] font-semibold">
+                                            <span className="uppercase tracking-wider font-semibold">Dimensions (Width × Height)</span>
+                                            <span className="font-mono text-[var(--primary)] font-medium">{leadingItem.width} × {leadingItem.height}px</span>
                                         </div>
                                         <input
                                             type="range"
@@ -1003,15 +997,14 @@ export default function ImagesToPdfWorkspace() {
                                                     };
                                                 });
                                             }}
-                                            onMouseUp={() => pushToHistory(canvasItems)}
-                                            className="w-full accent-indigo-500 h-1.5 bg-[color:var(--border)] rounded-lg appearance-none cursor-pointer"
+                                            onMouseUp={() => pushToHistory(canvasItems)} className="w-full accent-[var(--primary)] h-1.5 bg-[var(--container)] rounded-[var(--radius-press)] appearance-none cursor-pointer accent-[var(--primary)]"
                                         />
                                     </div>
 
                                     {/* Border Thickness & Color */}
                                     <div className="space-y-1">
-                                        <div className="flex justify-between text-[10px] text-[color:var(--muted)] font-semibold">
-                                            <span className="uppercase tracking-wider font-bold">Border Thickness</span>
+                                        <div className="flex justify-between text-[11px] text-[var(--muted)] font-semibold">
+                                            <span className="uppercase tracking-wider font-semibold">Border Thickness</span>
                                             <span className="font-mono">{leadingItem.borderWidth}px</span>
                                         </div>
                                         <div className="flex items-center gap-2">
@@ -1021,15 +1014,13 @@ export default function ImagesToPdfWorkspace() {
                                                 max="12"
                                                 value={leadingItem.borderWidth}
                                                 onChange={(e) => updateSelectedItemsFields(() => ({ borderWidth: Number(e.target.value) }))}
-                                                onMouseUp={() => pushToHistory(canvasItems)}
-                                                className="flex-1 accent-indigo-500 h-1.5 bg-[color:var(--border)] rounded-lg appearance-none cursor-pointer"
+                                                onMouseUp={() => pushToHistory(canvasItems)} className="flex-1 accent-[var(--primary)] h-1.5 bg-[var(--container)] rounded-[var(--radius-press)] appearance-none cursor-pointer accent-[var(--primary)]"
                                             />
-                                            <input
+                                            <Input
                                                 type="color"
                                                 value={leadingItem.borderColor || "#000000"}
                                                 onChange={(e) => updateSelectedItemsFields(() => ({ borderColor: e.target.value }))}
                                                 onBlur={() => pushToHistory(canvasItems)}
-                                                className="w-7 h-7 p-0.5 rounded border border-[color:var(--border)] bg-[color:var(--background)] cursor-pointer"
                                                 title="Border Color"
                                             />
                                         </div>
@@ -1037,9 +1028,9 @@ export default function ImagesToPdfWorkspace() {
 
                                     {/* Z-Index Layer */}
                                     <div className="space-y-1">
-                                        <div className="flex justify-between text-[10px] text-[color:var(--muted)] font-semibold">
-                                            <span className="uppercase tracking-wider font-bold">Layer (Z-Index)</span>
-                                            <span className="font-mono text-purple-500 font-bold">{leadingItem.zIndex}</span>
+                                        <div className="flex justify-between text-[11px] text-[var(--muted)] font-semibold">
+                                            <span className="uppercase tracking-wider font-semibold">Layer (Z-Index)</span>
+                                            <span className="font-mono text-[var(--primary)] font-medium">{leadingItem.zIndex}</span>
                                         </div>
                                         <input
                                             type="range"
@@ -1050,21 +1041,20 @@ export default function ImagesToPdfWorkspace() {
                                                 const baseVal = Number(e.target.value);
                                                 updateSelectedItemsFields(() => ({ zIndex: baseVal }));
                                             }}
-                                            onMouseUp={() => pushToHistory(canvasItems)}
-                                            className="w-full accent-purple-500 h-1.5 bg-[color:var(--border)] rounded-lg appearance-none cursor-pointer"
+                                            onMouseUp={() => pushToHistory(canvasItems)} className="w-full accent-[var(--primary)] h-1.5 bg-[var(--container)] rounded-[var(--radius-press)] appearance-none cursor-pointer accent-[var(--primary)]"
                                         />
                                     </div>
                                 </div>
                             ) : (
-                                <div className="rounded-xl border border-dashed border-[color:var(--border)] p-6 text-center text-xs text-[color:var(--muted)] space-y-2">
-                                    <Move size={20} className="mx-auto text-[color:var(--muted)] opacity-60" />
+                                <div className="rounded-[var(--radius-press)] border border-dashed border-[var(--outline)] p-6 text-center text-xs text-[var(--muted)] space-y-2">
+                                    <Move size={20} className="mx-auto text-[var(--muted)] opacity-60" />
                                     <p className="font-medium">No object selected</p>
-                                    <p className="text-[10px] opacity-75">Click on any image on the canvas to inspect and edit its size, position, border, and layer order.</p>
+                                    <p className="text-[11px] opacity-75">Click on any image on the canvas to inspect and edit its size, position, border, and layer order.</p>
                                 </div>
                             )}
                         </div>
 
-                        <div className="space-y-4 pt-4 border-t border-[color:var(--border)]">
+                        <div className="space-y-4 pt-4 border-t border-[var(--outline)]">
                             <ProcessingModeSelector
                                 mode={processingMode}
                                 onChange={setProcessingMode}

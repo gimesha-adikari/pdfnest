@@ -178,10 +178,10 @@ export default function SplitTool({
     if (!baseFile) return null;
 
     return (
-        <section className="w-full overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+        <section className="w-full overflow-hidden rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] ">
+            <div className="flex items-center justify-between border-b border-[var(--outline)] px-4 py-3">
                 <div className="min-w-0">
-                    <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
+                    <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--foreground)]">
                         <Scissors size={16} />
                         Split PDF
                     </h3>
@@ -194,8 +194,8 @@ export default function SplitTool({
                     type="button"
                     onClick={clearSelection}
                     disabled={selectedPages.size === 0 || isProcessing}
-                    className="rounded-xl border border-border bg-background p-2 text-muted transition hover:bg-card
-                    hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-background p-2 text-muted transition hover:bg-[var(--surface)]
+ hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
                     title="Clear selection"
                 >
                     <X size={16} />
@@ -203,10 +203,10 @@ export default function SplitTool({
             </div>
 
             <div className="space-y-4 p-4">
-                <div className="rounded-2xl border border-border bg-(--background)/40 p-3">
+                <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-3">
                     <div className="mb-3 flex items-center justify-between">
                         <div>
-                            <p className="text-sm font-semibold text-foreground">
+                            <p className="text-sm font-semibold text-[var(--foreground)]">
                                 Current document
                             </p>
                             <p className="text-xs text-muted">
@@ -214,19 +214,19 @@ export default function SplitTool({
                             </p>
                         </div>
 
-                        <span className="rounded-full border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-500">
+                        <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
                             Base
                         </span>
                     </div>
 
-                    <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-2.5">
-                        <div className="flex h-16 w-12 shrink-0 items-center justify-center rounded-xl border
-                        border-border bg-background text-muted">
+                    <div className="flex items-center gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-2.5">
+                        <div className="flex h-16 w-12 shrink-0 items-center justify-center rounded-[var(--radius-press)] border
+ border-[var(--outline)] bg-background text-muted">
                             <FileText size={16} />
                         </div>
 
                         <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-semibold text-foreground">
+                            <p className="truncate text-sm font-semibold text-[var(--foreground)]">
                                 {baseFile.name}
                             </p>
                             <p className="text-xs text-muted">
@@ -238,10 +238,10 @@ export default function SplitTool({
                     </div>
                 </div>
 
-                <div className="rounded-2xl border border-border bg-(--background)/40 p-3">
+                <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-3">
                     <div className="mb-3 flex items-center justify-between">
                         <div>
-                            <p className="text-sm font-semibold text-foreground">
+                            <p className="text-sm font-semibold text-[var(--foreground)]">
                                 Visual Page Selector
                             </p>
                             <p className="text-xs text-muted">
@@ -253,13 +253,13 @@ export default function SplitTool({
                             <div className="flex gap-3 text-sm">
                                 <button
                                     onClick={selectAll}
-                                    className="font-medium text-indigo-500 transition hover:text-indigo-400"
+                                    className="font-medium text-[var(--foreground)] transition hover:text-[var(--foreground)]"
                                 >
                                     Select All
                                 </button>
                                 <button
                                     onClick={clearSelection}
-                                    className="font-medium text-muted transition hover:text-red-500"
+                                    className="font-medium text-muted transition hover:text-[var(--error)]"
                                 >
                                     Clear
                                 </button>
@@ -269,7 +269,7 @@ export default function SplitTool({
 
                     {isReadingTotal ? (
                         <div className="flex flex-col items-center justify-center py-12 text-muted">
-                            <Loader2 size={30} className="mb-4 animate-spin text-indigo-500" />
+                            <Loader2 size={30} className="mb-4 animate-spin text-[var(--foreground)]" />
                             <p>Scanning current document...</p>
                         </div>
                     ) : (
@@ -285,10 +285,10 @@ export default function SplitTool({
                                             key={pageNum}
                                             onClick={(e) => togglePageSelection(pageNum, e)}
                                             className={[
-                                                "relative flex aspect-[1/1.35] flex-col overflow-hidden rounded-2xl border-2 transition-all select-none",
+                                                "relative flex aspect-[1/1.35] flex-col overflow-hidden rounded-[var(--radius-press)] border-2 transition-all select-none",
                                                 isSelected
-                                                    ? "border-indigo-500 bg-indigo-500/10 shadow-md"
-                                                    : "border-border bg-card hover:border-indigo-400/50",
+                                                    ? "border-[var(--ink)] bg-[var(--container)] "
+                                                    : "border-[var(--outline)] bg-[var(--surface)] hover:border-[var(--ink)]",
                                             ].join(" ")}
                                         >
                                             <LazyPdfThumbnail file={baseFile} page={pageNum} scale={0.3} className="w-full h-full pointer-events-none">
@@ -298,7 +298,7 @@ export default function SplitTool({
                                                             src={src}
                                                             alt={`Page ${pageNum}`}
                                                             className={[
-                                                                "pointer-events-none h-full w-full rounded-md object-cover transition-opacity",
+                                                                "pointer-events-none h-full w-full rounded-[var(--radius-press)] object-cover transition-opacity",
                                                                 isSelected ? "opacity-100" : "opacity-85",
                                                             ].join(" ")}
                                                         />
@@ -311,13 +311,13 @@ export default function SplitTool({
                                                 }
                                             </LazyPdfThumbnail>
 
-                                            <div className="absolute bottom-0 w-full bg-black/40 py-1 text-center text-[10px] font-bold text-white backdrop-blur-md">
+                                            <div className="absolute bottom-0 w-full bg-[var(--page-overlay-ink)] py-1 text-center text-[11px] font-bold text-[var(--page-paper)] ">
                                                 Pg {pageNum}
                                             </div>
 
                                             {isSelected && (
-                                                <div className="absolute right-2 top-2 rounded-full bg-indigo-500 text-white shadow-lg">
-                                                    <CheckCircle2 size={20} className="fill-indigo-500 stroke-white" />
+                                                <div className="absolute right-2 top-2 rounded-[var(--radius-press)] bg-[var(--page-overlay-ink)] text-[var(--page-paper)] ">
+                                                    <CheckCircle2 size={20} className="fill-[var(--primary)] stroke-[var(--foreground)]" />
                                                 </div>
                                             )}
                                         </button>
@@ -325,11 +325,11 @@ export default function SplitTool({
                                 })}
                             </div>
 
-                            <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
+                            <div className="mt-4 flex items-center justify-between border-t border-[var(--outline)] pt-4">
                                 <p className="text-sm text-muted">
                                     Selected pages
                                 </p>
-                                <p className="font-mono text-sm font-semibold text-indigo-500">
+                                <p className="font-mono text-sm font-semibold text-[var(--foreground)]">
                                     {compiledPageString || "No pages selected"}
                                 </p>
                             </div>
@@ -337,20 +337,20 @@ export default function SplitTool({
                     )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 rounded-2xl border border-border bg-(--background)/40 p-3 text-sm">
+                <div className="grid grid-cols-2 gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/40 p-3 text-sm">
                     <div>
-                        <p className="text-[10px] uppercase tracking-wider text-muted">
+                        <p className="text-[11px] uppercase tracking-wider text-muted">
                             Source size
                         </p>
-                        <p className="mt-1 font-semibold text-foreground">
+                        <p className="mt-1 font-semibold text-[var(--foreground)]">
                             {fileSizeMB} MB
                         </p>
                     </div>
                     <div>
-                        <p className="text-[10px] uppercase tracking-wider text-muted">
+                        <p className="text-[11px] uppercase tracking-wider text-muted">
                             Selected
                         </p>
-                        <p className="mt-1 font-semibold text-foreground">
+                        <p className="mt-1 font-semibold text-[var(--foreground)]">
                             {selectedCount} / {pageCount}
                         </p>
                     </div>
@@ -360,7 +360,7 @@ export default function SplitTool({
                     type="button"
                     onClick={handleSplitProcessing}
                     disabled={selectedPages.size === 0 || isProcessing}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {isProcessing ? (
                         <>

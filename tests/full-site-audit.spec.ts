@@ -135,9 +135,10 @@ test.describe("PDFNest Full-Site Online & Offline Regression Audit", () => {
         // 2. Tools Directory
         await page.goto("/tools");
         await page.waitForLoadState("networkidle");
-        const dirBadge = page.locator("main section div").filter({ hasText: /PDF Tools Available/i });
+        // The directory eyebrow reads "N Document Utilities" (the later offline test asserts the same); "PDF Tools Available" is stale copy.
+        const dirBadge = page.locator("main section div").filter({ hasText: /Document Utilities/i });
         await expect(dirBadge).toBeVisible();
-        await expect(dirBadge).toContainText(`${TOTAL_TOOL_COUNT} PDF Tools Available`);
+        await expect(dirBadge).toContainText(`${TOTAL_TOOL_COUNT} Document Utilities`);
 
         // 3. About page
         await page.goto("/about");

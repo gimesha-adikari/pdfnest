@@ -25,24 +25,24 @@ export default function SecurityPage() {
             {/* Hero */}
 
             <div className="mb-14">
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-1.5 text-sm font-semibold text-emerald-500">
+                <div className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-4 py-1.5 text-sm font-semibold text-[var(--foreground)]">
                     <ShieldCheck className="h-4 w-4" />
                     Security Center
                 </div>
 
-                <h1 className="mt-6 text-5xl font-black tracking-tight text-[color:var(--foreground)]">
+                <h1 className="mt-6 text-5xl font-display font-medium tracking-tight text-[var(--foreground)]">
                     Security is built into every document.
                 </h1>
 
-                <p className="mt-5 max-w-3xl text-lg leading-8 text-[color:var(--muted-foreground)]">
+                <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted)]">
                     We design Platen PDF with security in mind—from encrypted
                     connections and secure authentication to workflow-specific file
                     retention and cleanup.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-4">
-                    <div className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-4 py-2 text-sm">
-                        <Calendar className="h-4 w-4 text-indigo-500" />
+                    <div className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-2 text-sm">
+                        <Calendar className="h-4 w-4 text-[var(--foreground)]" />
                         Effective July 31, 2026
                     </div>
                 </div>
@@ -51,7 +51,7 @@ export default function SecurityPage() {
             {/* Security at a Glance */}
 
             <section className="mb-10">
-                <h2 className="mb-6 text-2xl font-black">
+                <h2 className="mb-6 text-2xl font-display font-medium">
                     Security at a Glance
                 </h2>
 
@@ -59,40 +59,40 @@ export default function SecurityPage() {
                     {[
                         {
                             icon: Lock,
-                            color: "text-indigo-500",
+                            color: "text-[var(--foreground)]",
                             title: "HTTPS Encryption",
                             text: "All communication is encrypted in transit.",
                         },
                         {
                             icon: Clock3,
-                            color: "text-emerald-500",
+                            color: "text-[var(--success)]",
                             title: "File Retention and Cleanup",
                             text: FILE_RETENTION_COPY.summary,
                         },
                         {
                             icon: Shield,
-                            color: "text-orange-500",
+                            color: "text-[var(--warning)]",
                             title: "Secure Authentication",
                             text: "Protected login and account security controls.",
                         },
                         {
                             icon: ShieldCheck,
-                            color: "text-sky-500",
+                            color: "text-[var(--info)]",
                             title: "Continuous Protection",
                             text: "Monitoring and infrastructure safeguards.",
                         },
                     ].map((item) => (
                         <div
                             key={item.title}
-                            className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 transition-all hover:-translate-y-1 hover:shadow-lg"
+                            className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 transition-colors "
                         >
                             <item.icon className={`h-8 w-8 ${item.color}`} />
 
-                            <h3 className="mt-5 font-bold text-lg">
+                            <h3 className="mt-5 text-lg font-display font-medium">
                                 {item.title}
                             </h3>
 
-                            <p className="mt-3 text-sm leading-7 text-[color:var(--muted-foreground)]">
+                            <p className="mt-3 text-[15px] leading-[24px] text-[var(--muted)]">
                                 {item.text}
                             </p>
                         </div>
@@ -102,8 +102,8 @@ export default function SecurityPage() {
 
             {/* Intro */}
 
-            <div className="mb-10 rounded-3xl border border-indigo-500/20 bg-indigo-500/5 p-8">
-                <p className="leading-8 text-[color:var(--muted-foreground)]">
+            <div className="mb-10 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-8">
+                <p className="leading-8 text-[var(--muted)]">
                     Protecting your files and account is one of our highest
                     priorities. We continuously improve our security controls
                     and infrastructure to help keep your data safe while
@@ -115,10 +115,10 @@ export default function SecurityPage() {
 
                 {/* Measures */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-8 flex items-center gap-3">
-                        <Lock className="h-6 w-6 text-indigo-500" />
-                        <h2 className="text-2xl font-black">
+                        <Lock className="h-6 w-6 text-[var(--foreground)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             Security Measures
                         </h2>
                     </div>
@@ -136,11 +136,11 @@ export default function SecurityPage() {
                         ].map((item) => (
                             <div
                                 key={item}
-                                className="flex items-start gap-3 rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-5"
+                                className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-5"
                             >
-                                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
+                                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--success)]" />
 
-                                <span className="text-sm leading-7 text-[color:var(--muted-foreground)]">
+                                <span className="text-[15px] leading-[24px] text-[var(--muted)]">
                                     {item}
                                 </span>
                             </div>
@@ -150,34 +150,34 @@ export default function SecurityPage() {
 
                 {/* File Handling */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-8 flex items-center gap-3">
-                        <FileLock2 className="h-6 w-6 text-sky-500" />
-                        <h2 className="text-2xl font-black">
+                        <FileLock2 className="h-6 w-6 text-[var(--info)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             File Handling
                         </h2>
                     </div>
 
-                    <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="leading-8 text-[var(--muted)]">
                         {FILE_RETENTION_COPY.processing}
                     </p>
-                    <p className="mt-4 leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="mt-4 leading-8 text-[var(--muted)]">
                         {FILE_RETENTION_COPY.exports}
                     </p>
-                    <p className="mt-4 leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="mt-4 leading-8 text-[var(--muted)]">
                         {FILE_RETENTION_COPY.cleanup}
                     </p>
 
-                    <div className="mt-8 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6">
+                    <div className="mt-8 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-6">
                         <div className="flex items-start gap-3">
-                            <ShieldCheck className="mt-1 h-6 w-6 text-emerald-500" />
+                            <ShieldCheck className="mt-1 h-6 w-6 text-[var(--success)]" />
 
                             <div>
-                                <h3 className="font-bold">
+                                <h3 className=" font-display font-medium">
                                     Privacy by Design
                                 </h3>
 
-                                <p className="mt-2 leading-7 text-[color:var(--muted-foreground)]">
+                                <p className="mt-2 leading-7 text-[var(--muted)]">
                                     Processing files, active session assets and downloadable exports have different lifecycles.
                                     See our Privacy Policy for file handling and your separate account-data rights.
                                 </p>
@@ -188,15 +188,15 @@ export default function SecurityPage() {
 
                 {/* Security Disclaimer */}
 
-                <section className="rounded-3xl border border-amber-500/20 bg-amber-500/5 p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-8">
                     <div className="mb-8 flex items-center gap-3">
-                        <TriangleAlert className="h-6 w-6 text-amber-500" />
-                        <h2 className="text-2xl font-black">
+                        <TriangleAlert className="h-6 w-6 text-[var(--warning)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             Security Disclaimer
                         </h2>
                     </div>
 
-                    <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="leading-8 text-[var(--muted)]">
                         While we follow industry best practices and continually
                         improve our security controls, no internet service or
                         software platform can guarantee absolute protection
@@ -207,15 +207,15 @@ export default function SecurityPage() {
 
                 {/* Report */}
 
-                <section className="rounded-3xl border border-red-500/20 bg-red-500/5 p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-8">
                     <div className="mb-8 flex items-center gap-3">
-                        <Bug className="h-6 w-6 text-red-500" />
-                        <h2 className="text-2xl font-black">
+                        <Bug className="h-6 w-6 text-[var(--error)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             Report a Security Issue
                         </h2>
                     </div>
 
-                    <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="leading-8 text-[var(--muted)]">
                         If you discover a security vulnerability, suspect
                         unauthorized access, or notice suspicious behavior,
                         please let us know immediately. Responsible disclosure
@@ -224,7 +224,7 @@ export default function SecurityPage() {
 
                     <EmailButton
                         email={EMAILS.contact}
-                        className="inline-flex rounded-xl border px-5 py-3"
+                        className="inline-flex rounded-[var(--radius-press)] border px-5 py-3"
                     >
                         Report a Security Issue
                     </EmailButton>
@@ -232,12 +232,12 @@ export default function SecurityPage() {
 
                 {/* Updates */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
-                    <h2 className="mb-6 text-2xl font-black">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
+                    <h2 className="mb-6 text-2xl font-display font-medium">
                         Changes to This Page
                     </h2>
 
-                    <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="leading-8 text-[var(--muted)]">
                         As our infrastructure, security practices, and services
                         evolve, we may update this page to reflect new
                         protections, operational improvements, or legal

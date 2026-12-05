@@ -19,6 +19,7 @@ import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 
 import LazyPdfThumbnail from "@/components/pdf/LazyPdfThumbnail";
 
+import { Button } from "@/components/ui/Button";
 function formatMB(bytes: number) {
     return (bytes / 1024 / 1024).toFixed(2);
 }
@@ -227,7 +228,7 @@ export default function RotatePdfWorkspace() {
                 description="Rotate individual pages or the entire document layout visually before applying native adjustments."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => {
                         cancelActiveOperation();
@@ -243,23 +244,23 @@ export default function RotatePdfWorkspace() {
                     />
 
 
-                    <div className="rounded-2xl border border-[color:var(--border)] p-5 bg-[color:var(--background)]/50">
-                        <div className="flex items-center justify-between mb-4">
-                            <h3 className="text-lg font-semibold flex items-center gap-2">
-                                <RotateCw size={18} className="text-indigo-500" />
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5 bg-[var(--background)]">
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                            <h3 className="font-display text-[22px] leading-7 tracking-[-0.25px] font-medium flex items-center gap-2">
+                                <RotateCw size={18} className="text-[var(--primary)]" />
                                 Visual Rotation Interface
                             </h3>
                             {pageCount > 0 && !isReadingTotal && (
                                 <div className="flex gap-3 text-sm">
-                                    <button onClick={rotateAllClockwise} className="text-indigo-500 hover:text-indigo-600 font-medium transition">Rotate All 90°</button>
-                                    <button onClick={clearAllRotations} className="text-[color:var(--muted)] hover:text-red-500 font-medium transition">Reset</button>
+                                    <Button variant="ghost" size="sm" onClick={rotateAllClockwise}>Rotate All 90°</Button>
+                                    <Button variant="ghost" size="sm" onClick={clearAllRotations}>Reset</Button>
                                 </div>
                             )}
                         </div>
 
                         {isReadingTotal ? (
-                            <div className="flex flex-col justify-center items-center py-12 text-[color:var(--muted)]">
-                                <Loader2 size={32} className="animate-spin mb-4 text-indigo-500" />
+                            <div className="flex flex-col justify-center items-center py-12 text-[var(--muted)]">
+                                <Loader2 size={32} className="animate-spin motion-reduce:animate-none mb-4 text-[var(--primary)]" />
                                 <p>Parsing document geometry grids...</p>
                             </div>
                         ) : (
@@ -271,21 +272,21 @@ export default function RotatePdfWorkspace() {
                                     return (
                                         <div
                                             key={pageNum}
-                                            className="flex flex-col items-center bg-[color:var(--card)] border border-[color:var(--border)] rounded-2xl p-2 relative shadow-sm transition hover:shadow-md"
+                                            className="flex flex-col items-center bg-[var(--surface)] border border-[var(--outline)] rounded-[var(--radius-press)] p-2 relative transition "
                                         >
-                                            <div className="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-white rounded-md text-[10px] font-bold px-1.5 py-0.5 z-10">
+                                            <div className="absolute top-2 left-2 bg-[var(--container)] text-[var(--foreground)] rounded-[var(--radius-press)] text-[11px] font-semibold px-1.5 py-0.5 z-10">
                                                 Pg {pageNum}
                                             </div>
 
                                             <button
                                                 type="button"
                                                 onClick={() => rotatePageClockwise(pageNum)}
-                                                className="absolute top-2 right-2 p-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white shadow-md transition z-10"
+                                                className="absolute top-2 right-2 p-1.5 rounded-[var(--radius-press)] bg-[var(--primary)] hover:bg-[var(--container)] text-[var(--on-primary)] transition z-10"
                                             >
                                                 <RotateCw size={12} />
                                             </button>
 
-                                            <div className="w-full aspect-[1/1.4] flex items-center justify-center overflow-hidden rounded-lg bg-[color:var(--background)] mt-6 mb-2">
+                                            <div className="w-full aspect-[1/1.4] flex items-center justify-center overflow-hidden rounded-[var(--radius-press)] bg-[var(--background)] mt-6 mb-2">
                                                 <div
                                                     style={{ transform: `rotate(${rotation}deg)` }}
                                                     className="w-full h-full transition-transform duration-200 ease-out"
@@ -301,12 +302,12 @@ export default function RotatePdfWorkspace() {
                                                                 <img
                                                                     src={src}
                                                                     alt={`Page ${pageNum}`}
-                                                                    className="w-full h-full object-cover rounded-md"
+                                                                    className="w-full h-full object-cover rounded-[var(--radius-press)]"
                                                                 />
                                                             ) : (
-                                                                <div className="flex flex-col items-center justify-center w-full h-full text-[color:var(--muted)] opacity-50">
+                                                                <div className="flex flex-col items-center justify-center w-full h-full text-[var(--muted)] opacity-50">
                                                                     <FileText size={24} className="mb-2" />
-                                                                    {isLoading && <Loader2 size={14} className="animate-spin mt-1" />}
+                                                                    {isLoading && <Loader2 size={14} className="animate-spin motion-reduce:animate-none mt-1" />}
                                                                 </div>
                                                             )
                                                         }
@@ -315,7 +316,7 @@ export default function RotatePdfWorkspace() {
                                             </div>
 
                                             {rotation > 0 && (
-                                                <div className="text-[10px] font-mono text-indigo-500 font-bold bg-indigo-500/10 px-2 py-0.5 rounded-md mt-1">
+                                                <div className="text-[11px] font-mono text-[var(--foreground)] font-medium bg-[var(--container)] px-2 py-0.5 rounded-[var(--radius-press)] mt-1">
                                                     +{rotation}°
                                                 </div>
                                             )}
@@ -327,24 +328,24 @@ export default function RotatePdfWorkspace() {
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                            <p className="text-sm text-[color:var(--muted)]">Source document size</p>
-                            <p className="mt-1 text-2xl font-bold text-[color:var(--foreground)]">{fileExtractedSize} MB</p>
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                            <p className="text-sm text-[var(--muted)]">Source document size</p>
+                            <p className="mt-1 font-display text-[32px] font-medium leading-[38px] tabular-nums text-[var(--foreground)]">{fileExtractedSize} MB</p>
                         </div>
-                        <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                            <p className="text-sm text-[color:var(--muted)]">Total Adjusted Pages</p>
-                            <p className="mt-1 text-2xl font-bold text-indigo-500">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                            <p className="text-sm text-[var(--muted)]">Total Adjusted Pages</p>
+                            <p className="mt-1 font-display text-[32px] font-medium leading-[38px] tabular-nums text-[var(--primary)]">
                                 {Object.values(pageRotations).filter(deg => deg > 0).length} / {pageCount}
                             </p>
                         </div>
                     </div>
 
                     {success && (
-                        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                            <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={18} />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-5 text-[var(--foreground)] flex items-start gap-3">
+                            <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={18} />
                             <div>
                                 <p className="text-sm font-semibold">Page rotation adjustments successful!</p>
-                                <p className="text-xs mt-1 text-emerald-800/80 dark:text-emerald-200/70">
+                                <p className="text-xs mt-1 text-[var(--foreground)]">
                                     The requested rotation matrix values were processed on the server and updated.
                                 </p>
                             </div>

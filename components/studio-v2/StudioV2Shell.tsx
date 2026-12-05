@@ -46,6 +46,7 @@ import {
   undoStudioV2Markup,
 } from "./StudioV2MarkupHistory";
 import { AlertTriangle, Loader2, RefreshCw, Upload } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { parseStudioPageSelection } from "./studioV2PageSelection";
 import {
   createStudioCompressState,
@@ -1137,9 +1138,9 @@ export const StudioV2Shell: React.FC = () => {
   // Loading State for an explicit session only.
   if (isLoading && !session) {
     return (
-      <div className="h-screen w-screen bg-[#0B0C0F] text-[#F5F7FA] flex flex-col items-center justify-center gap-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#d2bbff]" />
-        <span className="font-mono text-xs text-[#9AA1AD]">
+      <div className="h-screen w-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col items-center justify-center gap-3">
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--foreground)]" />
+        <span className="font-mono text-xs text-[var(--muted)]">
           Loading Studio session...
         </span>
       </div>
@@ -1149,18 +1150,19 @@ export const StudioV2Shell: React.FC = () => {
   // Invalid IDs get their own recovery state and never create a replacement.
   if (lifecycle === "not_found") {
     return (
-      <div className="h-screen w-screen bg-[#0B0C0F] text-[#F5F7FA] flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-12 h-12 rounded-full bg-amber-900/30 border border-amber-700/60 flex items-center justify-center text-amber-300 mb-4">
-          <AlertTriangle className="w-6 h-6" />
+      <div className="h-screen w-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-full max-w-md rounded-[var(--radius-press)] border border-dashed border-[var(--outline-strong)] bg-[var(--surface)] px-6 py-10">
+        <div className="mx-auto w-12 h-12 rounded-[var(--radius-press)] bg-[var(--warning-subtle)] border border-[var(--warning)] flex items-center justify-center text-[var(--warning-text)] mb-4">
+          <AlertTriangle className="w-6 h-6" aria-hidden="true" />
         </div>
-        <h2 className="text-base font-semibold text-white mb-1">Studio session not found</h2>
-        <p className="text-xs text-[#9AA1AD] max-w-sm mb-6 font-mono">{error || "This Studio session does not exist or is no longer available."}</p>
-        <div className="flex gap-2">
-          <button onClick={enterStudio} className="flex items-center gap-2 bg-[#7c3aed] text-white text-xs font-medium px-4 py-2 rounded hover:bg-[#6d28d9] transition-colors">
-            <Upload className="w-3.5 h-3.5" />
+        <h2 className="font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)] mb-1">Studio session not found</h2>
+        <p className="text-[13px] leading-[19px] text-[var(--muted)] mx-auto max-w-sm mb-6">{error || "This Studio session does not exist or is no longer available."}</p>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button onClick={enterStudio} size="sm" iconLeft={<Upload className="w-3.5 h-3.5" aria-hidden="true" />}>
             <span>Open another PDF</span>
-          </button>
-          <button onClick={enterStudio} className="text-xs text-[#D8DCE3] border border-white/15 px-4 py-2 rounded hover:bg-white/5 transition-colors">Return to Studio</button>
+          </Button>
+          <Button onClick={enterStudio} variant="secondary" size="sm">Return to Studio</Button>
+        </div>
         </div>
       </div>
     );
@@ -1169,27 +1171,30 @@ export const StudioV2Shell: React.FC = () => {
   // Error State (with retry)
   if (lifecycle === "error" && !session) {
     return (
-      <div className="h-screen w-screen bg-[#0B0C0F] text-[#F5F7FA] flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-12 h-12 rounded-full bg-red-900/30 border border-red-800 flex items-center justify-center text-red-400 mb-4">
-          <AlertTriangle className="w-6 h-6" />
+      <div className="h-screen w-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-full max-w-md rounded-[var(--radius-press)] border border-[var(--outline)] border-l-2 border-l-[var(--error)] bg-[var(--surface)] px-6 py-10">
+        <div className="mx-auto w-12 h-12 rounded-[var(--radius-press)] bg-[var(--error-subtle)] border border-[var(--error)] flex items-center justify-center text-[var(--error)] mb-4">
+          <AlertTriangle className="w-6 h-6" aria-hidden="true" />
         </div>
-        <h2 className="text-base font-semibold text-white mb-1">
+        <h2 className="font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)] mb-1">
           Unable to Load Studio Session
         </h2>
-        <p className="text-xs text-[#9AA1AD] max-w-sm mb-6 font-mono">{error}</p>
-        <button
+        <p className="text-[13px] leading-[19px] text-[var(--muted)] mx-auto max-w-sm mb-6">{error}</p>
+        <Button
           onClick={refetch}
-          className="flex items-center gap-2 bg-[#7c3aed] text-white text-xs font-medium px-4 py-2 rounded hover:bg-[#6d28d9] transition-colors"
+          variant="secondary"
+          size="sm"
+          iconLeft={<RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />}
         >
-          <RefreshCw className="w-3.5 h-3.5" />
           <span>Retry Session</span>
-        </button>
+        </Button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="h-screen w-screen bg-[#0B0C0F] text-[#F5F7FA] font-sans antialiased overflow-hidden flex flex-col select-none">
+    <div className="h-screen w-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased overflow-hidden flex flex-col select-none">
       {editMode && session && activeVersion && vdm ? <StudioV2EditWorkspace
         sessionId={session.id}
         baseVersionId={activeVersion.id}
@@ -1261,8 +1266,9 @@ export const StudioV2Shell: React.FC = () => {
       />
 
       {(error || exportError || materializationError) && (
-        <div role="alert" className="fixed left-1/2 top-[56px] z-50 -translate-x-1/2 rounded border border-red-800/80 bg-red-950/90 px-4 py-2 text-xs text-red-100 shadow-lg">
-          {materializationError || exportError || error}
+        <div role="alert" className="fixed left-1/2 top-[64px] z-50 flex -translate-x-1/2 items-start gap-2 rounded-[var(--radius-press)] border border-l-4 border-[var(--ink)] border-l-[var(--error)] bg-[var(--surface)] px-4 py-2 text-[13px] leading-[19px] text-[var(--foreground)] [box-shadow:var(--shadow-stamp)]">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--error)]" aria-hidden="true" />
+          <span>{materializationError || exportError || error}</span>
         </div>
       )}
 
@@ -1402,12 +1408,12 @@ export const StudioV2Shell: React.FC = () => {
       />
 
       <StudioV2Dialog open={helpOpen} title="Studio Help" onClose={() => setHelpOpen(false)}>
-        <div className="mt-4 space-y-3 text-xs leading-5 text-[#B7BDC8]">
+        <div className="mt-4 space-y-3 text-[13px] leading-[19px] text-[var(--foreground)]">
           <p>Choose a workspace category on the left to focus the inspector on pages, organization, editing, annotations, or overlays.</p>
-          <p><span className="font-semibold text-white">Shortcuts:</span> Cmd/Ctrl+K opens Search, 0 fits the canvas, and Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z undo or redo markup drafts while Annotate is active.</p>
+          <p><span className="font-semibold text-[var(--foreground)]">Shortcuts:</span> Cmd/Ctrl+K opens Search, 0 fits the canvas, and Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z undo or redo markup drafts while Annotate is active.</p>
           <p>Use Export to create the final PDF. Changes are saved as Studio versions.</p>
         </div>
-        <div className="mt-5 flex justify-end"><button type="button" onClick={() => setHelpOpen(false)} className="rounded border border-[var(--studio-border)] px-3 py-2 text-xs text-[#D8DCE3] hover:bg-[#20242B]">Close</button></div>
+        <div className="mt-5 flex justify-end"><Button type="button" variant="secondary" size="sm" onClick={() => setHelpOpen(false)}>Close</Button></div>
       </StudioV2Dialog>
       </>}
     </div>

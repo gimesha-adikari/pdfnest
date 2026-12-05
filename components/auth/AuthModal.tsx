@@ -1,4 +1,7 @@
 "use client";
+import { DIALOG_BACKDROP, DIALOG_SURFACE } from "@/components/ui/surfaces";
+import { buttonClassName } from "@/components/ui/Button";
+import { controlClass } from "@/components/ui/Field";
 
 import React, { useEffect, useState } from "react";
 import { X, Mail, Lock, Loader2, CheckCircle2 } from "lucide-react";
@@ -162,21 +165,21 @@ export default function AuthModal() {
 
     return (
         <>
-            <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--background)]/80 backdrop-blur-sm p-4">
-                <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={isLoginView ? "Sign in" : "Create account"} tabIndex={-1} className="relative w-full max-w-md bg-[var(--card)] border border-[color:var(--border)] rounded-3xl p-8 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+            <div className={`${DIALOG_BACKDROP} z-[100] flex items-center justify-center p-4`}>
+                <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={isLoginView ? "Sign in" : "Create account"} tabIndex={-1} className={`${DIALOG_SURFACE} relative w-full max-w-md p-8`}>
                     <button
                         aria-label="Close account dialog"
                         onClick={closeAuthModal}
-                        className="absolute top-4 right-4 p-2 rounded-full hover:bg-[color:var(--border)] transition-colors text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)]"
+                        className="absolute top-4 right-4 p-2 rounded-[var(--radius-press)] hover:bg-[var(--container)] transition-colors text-[var(--muted)] hover:text-[var(--foreground)]"
                     >
                         <X size={20} />
                     </button>
 
                     <div className="mb-6 text-center">
-                        <h2 className="text-2xl font-black tracking-tight text-[color:var(--foreground)]">
+                        <h2 className="text-2xl font-display font-medium tracking-tight text-[var(--foreground)]">
                             {isLoginView ? "Welcome back" : "Create your free account"}
                         </h2>
-                        <p className="text-sm text-[color:var(--muted-foreground)] mt-1">
+                        <p className="text-sm text-[var(--muted)] mt-1">
                             {isLoginView
                                 ? "Sign in to continue."
                                 : billingPolicy?.mode === "free"
@@ -186,14 +189,14 @@ export default function AuthModal() {
                     </div>
 
                     {successMessage && (
-                        <div role="status" className="mb-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm font-medium flex items-start gap-2">
+                        <div role="status" className="mb-4 p-3 rounded-[var(--radius-press)] bg-[var(--container)] border border-[var(--outline)] text-[var(--foreground)] text-sm font-medium flex items-start gap-2">
                             <CheckCircle2 size={18} className="shrink-0 mt-0.5" />
                             <span>{successMessage}</span>
                         </div>
                     )}
 
                     {error && (
-                        <div role="alert" className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm text-center font-medium">
+                        <div role="alert" className="mb-4 p-3 rounded-[var(--radius-press)] bg-[var(--container)] border border-[var(--outline)] text-[var(--foreground)] text-sm text-center font-medium">
                             {error}
                         </div>
                     )}
@@ -201,7 +204,7 @@ export default function AuthModal() {
                     <form onSubmit={handleSubmit} className="space-y-4 mb-6">
                         <div className="relative">
                             <Mail
-                                className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--muted-foreground)]"
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"
                                 size={18}
                             />
                             <input
@@ -211,13 +214,13 @@ export default function AuthModal() {
                                 required
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="w-full pl-10 pr-4 py-2.5 bg-[var(--background)] border border-[color:var(--border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"
+                                className={`${controlClass}`}
                             />
                         </div>
 
                         <div className="relative">
                             <Lock
-                                className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--muted-foreground)]"
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"
                                 size={18}
                             />
                             <PasswordField
@@ -228,7 +231,7 @@ export default function AuthModal() {
                                 required
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="w-full pl-10 pr-4 py-2.5 bg-[var(--background)] border border-[color:var(--border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"
+                                className="w-full pl-10 pr-4 py-2.5 bg-[var(--background)] border border-[var(--outline)] rounded-[var(--radius-press)] text-sm focus: transition-colors"
                             />
                         </div>
 
@@ -236,7 +239,7 @@ export default function AuthModal() {
                             <button
                                 type="button"
                                 onClick={openConsentForGoogle}
-                                className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm font-semibold text-[color:var(--foreground)] transition-colors hover:bg-[color:var(--border)]"
+                                className={`${buttonClassName("secondary","sm")} w-full disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)] disabled:shadow-none`}
                             >
                                 Continue with Google
                             </button>
@@ -245,7 +248,7 @@ export default function AuthModal() {
                         <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl text-sm font-bold transition-colors flex justify-center items-center gap-2 disabled:opacity-70"
+                            className="w-full py-2.5 bg-[var(--primary)] text-[var(--on-primary)] rounded-[var(--radius-press)] text-sm font-semibold transition-colors flex justify-center items-center gap-2 disabled:"
                         >
                             {isSubmitting ? (
                                 <Loader2 size={16} className="animate-spin" />
@@ -259,9 +262,9 @@ export default function AuthModal() {
 
                     <div className="relative flex items-center justify-center mb-6">
                         <div className="absolute inset-0 flex items-center">
-                            <div className="w-full border-t border-[color:var(--border)]"></div>
+                            <div className="w-full border-t border-[var(--outline)]"></div>
                         </div>
-                        <span className="relative bg-[var(--card)] px-4 text-xs font-semibold text-[color:var(--muted-foreground)] uppercase">
+                        <span className="relative bg-[var(--surface)] px-4 text-xs font-semibold text-[var(--muted)] uppercase">
                             Or
                         </span>
                     </div>
@@ -278,18 +281,18 @@ export default function AuthModal() {
                                 onSuccessCallback={handleAuthModalSuccess}
                             />
                         ) : (
-                            <div className="rounded-xl border border-dashed border-[color:var(--border)] px-4 py-3 text-center text-xs text-[color:var(--muted-foreground)]">
+                            <div className="rounded-[var(--radius-press)] border border-dashed border-[var(--outline)] px-4 py-3 text-center text-xs text-[var(--muted)]">
                                 Accept the policy above to enable Google sign up.
                             </div>
                         )}
                     </div>
 
-                    <div className="text-sm text-[color:var(--muted-foreground)] text-center">
+                    <div className="text-sm text-[var(--muted)] text-center">
                         {isLoginView ? "Don't have an account? " : "Already have an account? "}
                         <button
                             type="button"
                             onClick={toggleView}
-                            className="font-semibold text-indigo-500 hover:underline"
+                            className="font-semibold text-[var(--foreground)] hover:underline"
                         >
                             {isLoginView ? "Sign up" : "Log in"}
                         </button>

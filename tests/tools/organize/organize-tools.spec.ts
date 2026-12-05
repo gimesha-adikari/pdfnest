@@ -8,7 +8,7 @@ test.describe('Organize Category Tools', () => {
   test('Rotate PDF: rotates pages and outputs valid PDF', async ({ page }) => {
     const helper = new PdfToolHelper(page, 'rotate-pdf');
     await helper.navigateToTool();
-    await helper.uploadFile(FIXTURES.SAMPLE_PDF);
+    await helper.uploadFile(FIXTURES.LARGE_MULTIPAGE_PDF);
 
     await page.waitForTimeout(2000);
     const rotateAllBtn = page.locator('button:has-text("Rotate All 90°")').first();
@@ -24,7 +24,7 @@ test.describe('Organize Category Tools', () => {
   test('Delete Pages: removes selected pages from PDF', async ({ page }) => {
     const helper = new PdfToolHelper(page, 'delete-pages');
     await helper.navigateToTool();
-    await helper.uploadFile(FIXTURES.SAMPLE_PDF);
+    await helper.uploadFile(FIXTURES.LARGE_MULTIPAGE_PDF);
 
     await page.waitForTimeout(2000);
     const pageCard = page.locator('button:has-text("Pg 1")').first();

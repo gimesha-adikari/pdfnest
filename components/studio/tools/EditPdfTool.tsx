@@ -511,11 +511,11 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
         <div className="grid h-full min-h-0 grid-cols-1 gap-6 overflow-hidden p-4 lg:grid-cols-12">
             <div className="flex min-h-0 flex-col lg:col-span-12">
                 <div className="flex-1 space-y-4 overflow-y-auto pr-2">
-                    <div className="rounded-2xl border border-border bg-card p-6">
-                        <div className="flex items-center justify-between gap-4 border-b border-border pb-3">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6">
+                        <div className="flex items-center justify-between gap-4 border-b border-[var(--outline)] pb-3">
                             <div>
-                                <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                                    <FileEdit size={16} className="text-indigo-500"/>
+                                <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
+                                    <FileEdit size={16} className="text-[var(--foreground)]"/>
                                     Precision PDF Layout Editor
                                 </h3>
                                 <p className="mt-1 text-xs text-muted">
@@ -535,8 +535,8 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                                     setError(null);
                                     notify("Workspace reset.", "info");
                                 }}
-                                className="inline-flex items-center gap-1 rounded-xl border border-border
-                                px-3 py-2 text-sm font-medium text-foreground transition hover:bg-background"
+                                className="inline-flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)]
+ px-3 py-2 text-sm font-medium text-[var(--foreground)] transition hover:bg-background"
                             >
                                 <RefreshCw size={13}/> Reset Workspace
                             </button>
@@ -583,9 +583,9 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
 
                         {!isExtracting && scannedPages.length > 0 && (
                             <div
-                                className="mb-6 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-rose-600 shadow-sm dark:text-rose-300">
+                                className="mb-6 rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] p-4 text-[var(--error)] ">
                                 <div className="flex items-start gap-3">
-                                    <AlertTriangle className="mt-0.5 shrink-0 text-rose-500" size={20}/>
+                                    <AlertTriangle className="mt-0.5 shrink-0 text-[var(--error)]" size={20}/>
                                     <div>
                                         <h4 className="text-sm font-bold">Scanned / Image-based PDF detected</h4>
                                         <p className="mt-0.5 text-xs opacity-90">
@@ -601,11 +601,11 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                         )}
 
                         {!isExtracting && isDocumentRotated && (
-                            <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-amber-500/30
-                            bg-amber-500/10 p-4 text-amber-600 shadow-sm dark:text-amber-400 sm:flex-row
+                            <div className="mb-6 flex flex-col gap-4 rounded-[var(--radius-press)] border border-[var(--warning)]
+ bg-[var(--warning-subtle)] p-4 text-[var(--warning-text)] sm:flex-row
                             sm:items-center sm:justify-between">
                                 <div className="flex items-start gap-3">
-                                    <AlertTriangle className="mt-0.5 shrink-0 text-amber-500" size={20}/>
+                                    <AlertTriangle className="mt-0.5 shrink-0 text-[var(--warning-text)]" size={20}/>
                                     <div>
                                         <h4 className="text-sm font-bold">Rotated Document Detected</h4>
                                         <p className="mt-0.5 text-xs opacity-90">
@@ -616,9 +616,9 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                                 </div>
                                 <Link
                                     href="/rotate-pdf"
-                                    className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4
-                                    py-2 text-xs font-bold text-white shadow-sm transition
-                                    hover:bg-amber-600"
+                                    className="inline-flex items-center gap-2 rounded-[var(--radius-press)] bg-[var(--warning)] px-4
+ py-2 text-xs font-bold text-[var(--foreground)] transition
+                                    hover:bg-[var(--warning)]"
                                 >
                                     <RotateCw size={14}/> Fix with Rotate Tool
                                 </Link>
@@ -626,8 +626,8 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                         )}
 
                         {error && (
-                            <div className="mb-6 rounded-2xl border border-red-500/20 bg-red-50/50 p-4
-                            text-xs text-red-600 dark:bg-red-500/10 dark:text-red-400">
+                            <div className="mb-6 rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] p-4
+ text-xs text-[var(--error)] ">
                                 {error}
                             </div>
                         )}
@@ -635,43 +635,43 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                         {!isExtracting && pages.length > 0 && pdfDocument && (
                             <div className="space-y-6">
                                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                                    <div className="rounded-2xl border border-border p-4">
+                                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                         <p className="text-sm text-muted">Pages mapped</p>
-                                        <p className="mt-1 text-xl font-bold text-foreground">{pages.length}</p>
+                                        <p className="mt-1 text-xl font-bold text-[var(--foreground)]">{pages.length}</p>
                                     </div>
-                                    <div className="rounded-2xl border border-border p-4">
+                                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                         <p className="text-sm text-muted">Source tracker</p>
-                                        <p data-testid="classic-source-tracker" className="mt-1 truncate text-xs font-mono text-foreground">
+                                        <p data-testid="classic-source-tracker" className="mt-1 truncate text-xs font-mono text-[var(--foreground)]">
                                             {sourceTracker || "-"}
                                         </p>
                                     </div>
-                                    <div className="rounded-2xl border border-border p-4">
+                                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                         <p className="text-sm text-muted">Upright tracker</p>
-                                        <p className="mt-1 truncate text-xs font-mono text-foreground">
+                                        <p className="mt-1 truncate text-xs font-mono text-[var(--foreground)]">
                                             {uprightTracker || "-"}
                                         </p>
                                     </div>
-                                    <div className="rounded-2xl border border-border p-4">
+                                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4">
                                         <p className="text-sm text-muted">State</p>
-                                        <p className="mt-1 text-xl font-bold text-indigo-500">
+                                        <p className="mt-1 text-xl font-bold text-[var(--foreground)]">
                                             {success ? "Updated" : "Editing"}
                                         </p>
                                     </div>
                                 </div>
 
-                                <div className="space-y-8 rounded-2xl border border-border bg-(--background)/30
-                                p-4 sm:p-6">
+                                <div className="space-y-8 rounded-[var(--radius-press)] border border-[var(--outline)] bg-(--background)/30
+ p-4 sm:p-6">
                                     {pages.map((page, pageIdx) => (
                                         <div
                                             key={page.page_num}
                                             className="relative mx-auto flex w-full max-w-full shrink-0
-                                            flex-col items-center rounded-2xl border border-border bg-white
-                                            p-4 shadow-xl"
+ flex-col items-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--page-paper)]
+                                            p-4 "
                                             style={{minHeight: page.height + 100}}
                                         >
                                             <div className="mb-3 flex w-full items-center justify-between">
-                                                <span className="rounded-lg border border-border bg-card
-                                                px-2 py-1 text-xs font-bold text-foreground">
+                                                <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)]
+ px-2 py-1 text-xs font-bold text-[var(--foreground)]">
                                                     Page {page.page_num}
                                                 </span>
                                                 <span className="text-xs text-muted">
@@ -679,8 +679,8 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                                                 </span>
                                             </div>
 
-                                            <div className="relative overflow-hidden rounded border
-                                            border-gray-200 shadow-sm">
+                                            <div className="relative overflow-hidden rounded-[var(--radius-press)] border
+ border-[var(--outline)] ">
                                                 <canvas
                                                     ref={(node) => {
                                                         if (node) {
@@ -703,7 +703,7 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                                                                 type="text"
                                                                 value={element.text}
                                                                 onChange={(e) => handleInputChange(pageIdx, elementIdx, e.target.value)}
-                                                                className="absolute rounded bg-transparent px-1 text-[10px] outline-none focus:z-20"
+                                                                className="absolute rounded-[var(--radius-press)] bg-transparent px-1 text-[11px] outline-none focus:z-20"
                                                                 style={{
                                                                     left: `${element.x}px`,
                                                                     top: `${element.y}px`,
@@ -729,9 +729,9 @@ export default function EditPdfTool({baseFile, onEditedFile}: EditPdfToolProps) 
                                     type="button"
                                     onClick={handleCompileSubmit}
                                     disabled={isCompiling || pages.length === 0}
-                                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl
-                                    bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition
-                                    hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)]
+ bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition
+                                     disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {isCompiling ? (
                                         <><Loader2 className="animate-spin" size={16}/>

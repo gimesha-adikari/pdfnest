@@ -65,6 +65,19 @@ async function main() {
         "lucide-react": new Proxy({}, { get: () => empty }),
         "@/context/ToolContext": { useTools: () => tools },
     };
+    // Real Press Room primitives (stage 3 shell/toast restyle): they only need react, clsx and lucide-react.
+    const linkStub = { default: empty };
+    const button = loadModule("components/ui/Button.tsx", { "next/link": linkStub });
+    const field = loadModule("components/ui/Field.tsx", {});
+    const ui = {
+        "@/components/ui/Button": button,
+        "@/components/ui/Field": field,
+        "@/components/ui/Input": loadModule("components/ui/Input.tsx", { "@/components/ui/Field": field }),
+        "@/components/ui/Select": loadModule("components/ui/Select.tsx", { "@/components/ui/Field": field }),
+        "@/components/ui/Roller": loadModule("components/ui/Roller.tsx", {}),
+        "@/components/ui/Tile": loadModule("components/ui/Tile.tsx", {}),
+        "@/components/ui/surfaces": loadModule("components/ui/surfaces.ts", {}),
+    };
     const layout = loadModule<LayoutModule>("app/(site)/[toolId]/ClientToolLayout.tsx", {
         ...framework,
         "@/context/AuthContext": { useAuth: () => ({ cancelPendingAction: empty }) },
@@ -75,7 +88,7 @@ async function main() {
         "@/lib/ocrV2DevelopmentTools": { getOcrV2DevelopmentRouteConfig: () => null },
         "@/lib/editPdfEngine": { resolveEditPdfEditorEngine: () => "legacy" },
     });
-    const notifications = loadModule<ComponentModule>("components/ui/GlobalNotifications.tsx", framework).default;
+    const notifications = loadModule<ComponentModule>("components/ui/GlobalNotifications.tsx", { ...framework, ...ui }).default;
     // Preserve the original P5 HTTP/Blob fixture: bypass only the new admission
     // check when explicitly testing a backend response. P12 cases enable the
     // actual parsed policy so local rejection traverses the same mounted UI.
@@ -142,9 +155,9 @@ async function main() {
             for (const [id, timer] of [...timers]) if (timer.due <= fakeNow) { timers.delete(id); timer.callback(); }
         });
     }
-    const actionButton = loadModule<ComponentModule>("components/pdf/PdfActionButton.tsx", {}).default;
+    const actionButton = loadModule<ComponentModule>("components/pdf/PdfActionButton.tsx", ui).default;
     const workspace = loadModule<ComponentModule>("components/tools/MarkdownToPdfWorkspace.tsx", {
-        ...framework,
+        ...framework, ...ui,
         "@/lib/execution/types": { ExecutionError },
         "@/app/(site)/[toolId]/ClientToolLayout": layout,
         "@/lib/errorHandler": { handleClientError: (error: unknown) => { errors.push(error); return handleClientError(error); } },

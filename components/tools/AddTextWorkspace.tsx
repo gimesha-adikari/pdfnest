@@ -26,6 +26,9 @@ import { ProcessingModeSelector } from "@/components/shared/ProcessingModeSelect
 import { ProcessingMode } from "@/lib/execution/types";
 import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 
+import { Input } from "@/components/ui/Input";
+import { Textarea } from "@/components/ui/Textarea";
+import { Button } from "@/components/ui/Button";
 interface CustomPdfFile extends File {
     originalPassword?: string;
 }
@@ -312,7 +315,7 @@ export default function AddTextWorkspace() {
     if (!file) return null;
 
     const surfaceClass =
-        "w-full flex flex-col items-center justify-center rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] p-4 relative overflow-hidden min-h-[420px]";
+        "w-full flex flex-col items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4 relative overflow-hidden min-h-[420px]";
 
     return (
         <>
@@ -321,7 +324,7 @@ export default function AddTextWorkspace() {
                 description="Drag, drop, and type. Place text boxes anywhere on your document pages effortlessly like a real editor."
             />
 
-            <div className="mt-12 w-full rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg">
+            <div className="mt-12 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 ">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                     {/* Controls Sidebar */}
                     <div className="space-y-6 lg:col-span-5">
@@ -333,29 +336,28 @@ export default function AddTextWorkspace() {
                             }}
                         />
 
-                        <div className="space-y-5 rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/50 p-5">
+                        <div className="space-y-5 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-5">
                             <div className="flex items-center justify-between">
-                                <h3 className="flex items-center gap-2 text-sm font-semibold text-[color:var(--foreground)]">
-                                    <Type size={16} className="text-indigo-500" />
+                                <h3 className="flex items-center gap-2 text-sm font-medium text-[var(--foreground)]">
+                                    <Type size={16} className="text-[var(--primary)]" />
                                     Text Box Properties
                                 </h3>
 
-                                <button
+                                <Button variant="primary" size="sm"
                                     onClick={addTextBox}
-                                    className="flex items-center gap-1 rounded-lg bg-indigo-500 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white shadow transition hover:bg-indigo-600"
                                 >
                                     <Plus size={12} /> Add Box
-                                </button>
+                                </Button>
                             </div>
 
                             {activeElement ? (
                                 <div className="animate-fadeIn space-y-4">
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="flex flex-col gap-1.5">
-                                            <label className="text-[10px] font-bold uppercase text-[color:var(--muted-foreground)]">
+                                            <label className="text-[11px] font-semibold uppercase text-[var(--muted)]">
                                                 Font Size (pt)
                                             </label>
-                                            <input
+                                            <Input
                                                 type="number"
                                                 min={8}
                                                 max={144}
@@ -363,12 +365,11 @@ export default function AddTextWorkspace() {
                                                 onChange={(e) =>
                                                     updateActiveElement({ fontSize: parseInt(e.target.value) || 24 })
                                                 }
-                                                className="w-full rounded-xl border border-[color:var(--border)] bg-[color:var(--background)] px-4 py-2 text-sm font-medium text-[color:var(--foreground)] outline-none transition focus:border-indigo-500"
                                             />
                                         </div>
 
                                         <div className="flex flex-col gap-1.5">
-                                            <label className="text-[10px] font-bold uppercase text-[color:var(--muted-foreground)]">
+                                            <label className="text-[11px] font-semibold uppercase text-[var(--muted)]">
                                                 Text Color
                                             </label>
                                             <div className="flex h-full items-center gap-2">
@@ -376,32 +377,31 @@ export default function AddTextWorkspace() {
                                                     type="color"
                                                     value={activeElement.color}
                                                     onChange={(e) => updateActiveElement({ color: e.target.value })}
-                                                    className="h-9 w-9 cursor-pointer rounded-lg border-0 bg-transparent p-0"
+                                                    className="h-9 w-9 cursor-pointer rounded-[var(--radius-press)] border-0 bg-transparent p-0"
                                                 />
-                                                <span className="font-mono text-sm text-[color:var(--muted-foreground)]">
+                                                <span className="font-mono text-sm text-[var(--muted)]">
                           {activeElement.color.toUpperCase()}
                         </span>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div className="flex items-center justify-between border-t border-[color:var(--border)] pt-2">
-                    <span className="text-xs font-mono text-[color:var(--muted-foreground)]">
+                                    <div className="flex items-center justify-between border-t border-[var(--outline)] pt-2">
+                    <span className="text-xs font-mono text-[var(--muted)]">
                       X: {Math.round(activeElement.x)} Y: {Math.round(activeElement.y)}
                     </span>
-                                        <button
+                                        <Button variant="ghost" size="sm"
                                             onClick={deleteActiveElement}
-                                            className="flex items-center gap-1.5 rounded-lg bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-500 transition hover:bg-red-500/20 hover:text-red-600"
                                         >
                                             <Trash2 size={14} /> Remove Box
-                                        </button>
+                                        </Button>
                                     </div>
                                 </div>
                             ) : (
-                                <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[color:var(--border)] py-6 text-center text-[color:var(--muted-foreground)]">
+                                <div className="flex flex-col items-center justify-center rounded-[var(--radius-press)] border-2 border-dashed border-[var(--outline)] py-6 text-center text-[var(--muted)]">
                                     <MousePointerSquareDashed size={24} className="mb-2 opacity-50" />
                                     <p className="text-sm font-medium">No box selected</p>
-                                    <p className="mt-1 text-xs opacity-70">Click a box on the canvas or add a new one.</p>
+                                    <p className="mt-1 text-xs text-[var(--muted)]">Click a box on the canvas or add a new one.</p>
                                 </div>
                             )}
                         </div>
@@ -424,40 +424,38 @@ export default function AddTextWorkspace() {
                     </div>
 
                     {/* WYSIWYG Document Editor Preview Panel */}
-                    <div className="relative flex w-full flex-col rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/30 p-6 lg:col-span-7">
+                    <div className="relative flex w-full flex-col rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-6 lg:col-span-7">
                         {isRenderingCanvas && (
-                            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-2xl bg-[color:var(--background)]/40 text-xs font-medium text-[color:var(--muted-foreground)] backdrop-blur-sm">
-                                <Loader2 className="mb-2 animate-spin text-indigo-500" size={24} />
+                            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-[var(--radius-press)] bg-[var(--background)] text-xs font-medium text-[var(--muted)] ">
+                                <Loader2 className="mb-2 animate-spin motion-reduce:animate-none text-[var(--primary)]" size={24} />
                                 Rendering Document Matrix...
                             </div>
                         )}
 
-                        <div className="mb-4 flex w-full items-center justify-between border-b border-[color:var(--border)] pb-3 text-sm font-bold text-[color:var(--foreground)]">
+                        <div className="mb-4 flex w-full items-center justify-between border-b border-[var(--outline)] pb-3 text-sm font-semibold text-[var(--foreground)]">
               <span className="flex items-center gap-2">
-                <Eye size={16} className="text-indigo-500" /> Interactive Canvas
+                <Eye size={16} className="text-[var(--primary)]" /> Interactive Canvas
               </span>
 
                             {totalPages > 0 && (
-                                <div className="select-none rounded-lg border border-[color:var(--border)] bg-[var(--card)] px-2 py-0.5 font-mono text-xs text-[color:var(--muted-foreground)]">
-                                    <button
+                                <div className="select-none rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-2 py-0.5 font-mono text-xs text-[var(--muted)]">
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         disabled={currentPage <= 1}
                                         onClick={() => setCurrentPage((p) => p - 1)}
-                                        className="transition hover:text-[color:var(--foreground)] disabled:opacity-20"
                                     >
                                         <ChevronLeft size={14} />
-                                    </button>
+                                    </Button>
                                     <span className="mx-2">
                     Page {currentPage} of {totalPages}
                   </span>
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         disabled={currentPage >= totalPages}
                                         onClick={() => setCurrentPage((p) => p + 1)}
-                                        className="transition hover:text-[color:var(--foreground)] disabled:opacity-20"
                                     >
                                         <ChevronRight size={14} />
-                                    </button>
+                                    </Button>
                                 </div>
                             )}
                         </div>
@@ -466,7 +464,7 @@ export default function AddTextWorkspace() {
                         <div className={surfaceClass} onClick={() => setActiveId(null)}>
                             <div
                                 ref={containerRef}
-                                className="relative max-w-full rounded border border-[color:var(--border)] bg-[var(--card)] shadow-xl"
+                                className="relative max-w-full rounded border border-[var(--outline)] bg-[var(--surface)] "
                                 onClick={(e) => e.stopPropagation()}
                             >
                                 <canvas
@@ -505,11 +503,11 @@ export default function AddTextWorkspace() {
                                                 }}
                                                 className={`z-10 cursor-move transition-shadow ${
                                                     isActive
-                                                        ? "z-20 rounded bg-indigo-500/5 ring-2 ring-indigo-500 shadow-lg"
-                                                        : "hover:ring-1 hover:ring-[color:var(--border)]"
+                                                        ? "z-20 rounded-[var(--radius-press)] bg-[var(--page-overlay-fill)] ring-2 ring-[var(--page-overlay)] "
+                                                        : "hover:ring-1 hover:ring-[var(--page-overlay-ink)]"
                                                 }`}
                                             >
-                        <textarea
+                        <Textarea
                             value={el.text}
                             onChange={(e) => {
                                 setElements((prev) =>
@@ -527,7 +525,6 @@ export default function AddTextWorkspace() {
                                 lineHeight: "1.2",
                                 whiteSpace: "pre",
                             }}
-                            className="m-0 min-h-[1.5em] min-w-[50px] resize-none border-none bg-transparent p-1 font-semibold outline-none overflow-hidden"
                             onInput={(e) => {
                                 const target = e.target as HTMLTextAreaElement;
                                 target.style.height = "auto";
@@ -544,13 +541,13 @@ export default function AddTextWorkspace() {
                         </div>
 
                         {success && (
-                            <div className="mt-6 flex items-start gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-4 text-[color:var(--foreground)]">
-                                <ShieldCheck className="mt-0.5 shrink-0 text-emerald-500" size={16} />
+                            <div className="mt-6 flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)]">
+                                <ShieldCheck className="mt-0.5 shrink-0 text-[var(--foreground)]" size={16} />
                                 <div className="text-xs">
-                                    <p className="font-semibold text-[color:var(--foreground)]">
+                                    <p className="font-semibold text-[var(--foreground)]">
                                         Text successfully applied!
                                     </p>
-                                    <p className="mt-0.5 text-[color:var(--muted-foreground)]">
+                                    <p className="mt-0.5 text-[var(--muted)]">
                                         The text boxes and configuration layers were stamped securely into your PDF vectors.
                                     </p>
                                 </div>

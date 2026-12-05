@@ -77,9 +77,9 @@ export default function GrayscaleTool({
 
     return (
         <div className="flex h-full min-h-0 w-full flex-col overflow-y-auto p-4">
-            <div className="space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm">
+            <div className="space-y-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-4 ">
                 <div className="space-y-1">
-                    <h3 className="text-sm font-semibold text-foreground">
+                    <h3 className="text-sm font-semibold text-[var(--foreground)]">
                         Convert PDF to Grayscale
                     </h3>
                     <p className="text-xs text-muted">
@@ -87,37 +87,37 @@ export default function GrayscaleTool({
                     </p>
                 </div>
 
-                <div className="flex items-start justify-between gap-3 rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/40 p-4">
+                <div className="flex items-start justify-between gap-3 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[color:var(--background)]/40 p-4">
                     <div>
                         <p className="text-sm font-semibold text-[color:var(--foreground)]">Current document</p>
                         <p className="mt-1 max-w-[220px] truncate text-xs text-[color:var(--muted)]">
                             {baseFile.name}
                         </p>
                     </div>
-                    <div className="shrink-0 rounded-full border border-[color:var(--border)] bg-[var(--card)] p-3 text-[color:var(--muted)]">
-                        <Droplet size={32} className="text-gray-500" />
+                    <div className="shrink-0 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] p-3 text-[color:var(--muted)]">
+                        <Droplet size={32} className="text-[var(--muted)]" />
                     </div>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-[color:var(--background)]/40">
+                    <div className="rounded-[var(--radius-press)] border border-[color:var(--outline)] p-4 bg-[color:var(--background)]/40">
                         <p className="text-sm text-[color:var(--muted)]">Original file size</p>
-                        <p className="mt-1 text-2xl font-bold text-red-500/90">{originalSizeMB} MB</p>
+                        <p className="mt-1 text-2xl font-bold text-[var(--error)]">{originalSizeMB} MB</p>
                     </div>
-                    <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-[color:var(--background)]/40">
+                    <div className="rounded-[var(--radius-press)] border border-[color:var(--outline)] p-4 bg-[color:var(--background)]/40">
                         <p className="text-sm text-[color:var(--muted)]">Status</p>
-                        <p className="mt-1 text-2xl font-bold text-indigo-500">
+                        <p className="mt-1 text-2xl font-bold text-[var(--foreground)]">
                             {success ? "Optimized" : "Ready"}
                         </p>
                     </div>
                 </div>
 
                 {success && (
-                    <div className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                        <ShieldCheck className="mt-0.5 shrink-0 text-emerald-500" size={18} />
+                    <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                        <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={18} />
                         <div>
                             <p className="text-sm font-semibold">Document optimization complete!</p>
-                            <p className="mt-1 text-xs text-emerald-800/80 dark:text-emerald-200/70">
+                            <p className="mt-1 text-xs text-[var(--foreground)] ">
                                 The grayscale file has been loaded back into Studio.
                             </p>
                         </div>
@@ -128,10 +128,10 @@ export default function GrayscaleTool({
                     type="button"
                     onClick={handleProcess}
                     disabled={isProcessing}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {isProcessing ? (
-                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--outline)] border-t-[var(--foreground)]" />
                     ) : null}
                     Convert to Black & White
                 </button>

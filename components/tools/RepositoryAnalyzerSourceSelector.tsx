@@ -10,8 +10,13 @@ import {
     CheckCircle2,
     AlertCircle,
     Sparkles,
-    Loader2,
 } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { Roller } from "@/components/ui/Roller";
+import { Textarea } from "@/components/ui/Textarea";
+import { EMPTY_BED, ERROR_NOTE, PANEL, TAB_STRIP, TEXT_ACTION, sourceTabClass } from "./analyzerStyles";
 import { useSharedTool } from "@/app/(site)/[toolId]/ClientToolLayout";
 import { useRepositoryAnalyzer } from "@/context/RepositoryAnalyzerContext";
 import { useOptionalAuth } from "@/context/AuthContext";
@@ -29,6 +34,46 @@ const FOLDER_PICKER_ATTRIBUTES = {
     webkitdirectory: "",
     directory: "",
 } as React.InputHTMLAttributes<HTMLInputElement>;
+
+/** Empty picker bed (dashed platen-bed look): one native button that opens the hidden file input. */
+function PickBed({ onPick, icon, title, hint }: { onPick: () => void; icon: React.ReactNode; title: string; hint: string }) {
+    return (
+        <button
+            type="button"
+            onClick={onPick}
+            className={`${EMPTY_BED} flex w-full flex-col items-center justify-center p-8 transition-colors duration-[var(--duration-stamp)] hover:border-[var(--ink)] hover:bg-[var(--background)]`}
+        >
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-[var(--background)] text-[var(--foreground)]">
+                {icon}
+            </div>
+            <h3 className="mt-4 font-display text-[18px] font-medium leading-6 text-[var(--foreground)]">{title}</h3>
+            <p className="mt-1 max-w-xl text-[13px] leading-[19px] text-[var(--muted)]">{hint}</p>
+        </button>
+    );
+}
+
+/** Card for the chosen folder or ZIP, with the change link and the action buttons. */
+function PickedCard({ name, detail, changeLabel, onChange, actions }: { name: string; detail: string; changeLabel: string; onChange: () => void; actions: React.ReactNode }) {
+    return (
+        <div className="space-y-4 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-5">
+            <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] text-[var(--success)]">
+                        <CheckCircle2 size={20} aria-hidden />
+                    </div>
+                    <div className="min-w-0">
+                        <h4 className="truncate text-[15px] font-semibold text-[var(--foreground)]">{name}</h4>
+                        <p className="text-[13px] text-[var(--muted)]">{detail}</p>
+                    </div>
+                </div>
+                <button type="button" onClick={onChange} className={`${TEXT_ACTION} shrink-0`}>
+                    {changeLabel}
+                </button>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">{actions}</div>
+        </div>
+    );
+}
 
 export default function RepositoryAnalyzerSourceSelector() {
     const router = useRouter();
@@ -319,86 +364,75 @@ export default function RepositoryAnalyzerSourceSelector() {
         }
     };
 
+    // Shared pieces of the three source tabs (same markup and copy as before; only the look moved onto Press Room tokens).
+    const exclusionsField = (
+        <div className="space-y-2">
+            <label htmlFor="repository-additional-exclusions" className="block text-[13px] font-semibold text-[var(--foreground)]">Additional paths to exclude</label>
+            <Textarea id="repository-additional-exclusions" value={additionalExclusions} onChange={(event) => setAdditionalExclusions(event.target.value)} disabled={isSubmitting} rows={3} placeholder="private-data/&#10;*.local" className="font-mono text-[13px]" />
+            <p className="text-[13px] leading-[19px] text-[var(--muted)]">One relative ignore pattern per line. Repository .gitignore files, nested rules, and these exclusions are applied before file contents are added.</p>
+        </div>
+    );
+
+    const progressRoller = (label: string) => (
+        <div className="pt-2">
+            <Roller label={label} />
+        </div>
+    );
+
+    const sourceTab = (id: SourceTab, label: string, icon: React.ReactNode) => (
+        <button
+            type="button"
+            onClick={() => {
+                setActiveTab(id);
+                reset();
+            }}
+            className={sourceTabClass(activeTab === id)}
+        >
+            {icon}
+            {label}
+        </button>
+    );
+
+    const cancelButton = isSubmitting ? (
+        <Button variant="secondary" onClick={() => uploadAbortRef.current?.abort()}>Cancel</Button>
+    ) : null;
+
     return (
         <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
             {/* Header */}
-            <div className="text-center space-y-3">
-                <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[color:var(--border)] bg-[var(--surface-secondary)] px-3.5 py-1 font-mono text-xs text-[color:var(--primary)]">
-                    <Sparkles size={13} />
+            <div className="space-y-3 text-center">
+                <Badge variant="neutral" className="mx-auto">
+                    <Sparkles size={13} aria-hidden />
                     DEVELOPER ARCHITECTURE ENGINE
-                </div>
-                <h1 className="text-3xl font-bold tracking-tight text-[color:var(--foreground)] sm:text-4xl">
+                </Badge>
+                <h1 className="font-display text-[32px] font-medium leading-9 tracking-[-0.5px] text-[var(--foreground)] sm:text-[44px] sm:leading-[48px] sm:tracking-[-0.75px]">
                     Repository Architecture Analyzer
                 </h1>
-                <p className="mx-auto max-w-2xl text-xs sm:text-sm text-[color:var(--muted)] leading-relaxed">
+                <p className="mx-auto max-w-2xl text-[15px] leading-[22px] text-[var(--muted)] sm:text-[17px] sm:leading-[26px]">
                     Inspect project structures, dependencies, tech stacks, environment requirements, and API routes with zero build execution.
                 </p>
             </div>
 
             {/* Source Selection Tabs */}
-            <div className="rounded-xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-sm sm:p-8">
-                <div className="flex border-b border-[color:var(--border)] pb-4">
-                    <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto">
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setActiveTab("git");
-                                reset();
-                            }}
-                            className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-mono text-xs transition ${
-                                activeTab === "git"
-                                    ? "bg-[var(--primary-container)] text-white shadow-sm font-semibold"
-                                    : "text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)]"
-                            }`}
-                        >
-                            <GitBranch size={15} />
-                            Git URL
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setActiveTab("local");
-                                reset();
-                            }}
-                            className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
-                                activeTab === "local"
-                                    ? "bg-[var(--primary-container)] text-white shadow-sm"
-                                    : "text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)]"
-                            }`}
-                        >
-                            <Folder size={16} />
-                            Local Directory
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setActiveTab("zip");
-                                reset();
-                            }}
-                            className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
-                                activeTab === "zip"
-                                    ? "bg-[var(--primary-container)] text-white shadow-sm"
-                                    : "text-[color:var(--muted)] hover:bg-[var(--accent-subtle)] hover:text-[color:var(--foreground)]"
-                            }`}
-                        >
-                            <Archive size={16} />
-                            ZIP Archive
-                        </button>
-                    </div>
+            <div className={`${PANEL} sm:p-8`}>
+                <div className={TAB_STRIP}>
+                    {sourceTab("git", "Git URL", <GitBranch size={15} aria-hidden />)}
+                    {sourceTab("local", "Local Directory", <Folder size={16} aria-hidden />)}
+                    {sourceTab("zip", "ZIP Archive", <Archive size={16} aria-hidden />)}
                 </div>
 
                 {/* Tab 1: Git URL */}
                 {activeTab === "git" && (
                     <form onSubmit={handleGitSubmit} className="mt-6 space-y-5">
                         <div className="space-y-2">
-                            <label htmlFor="git-url-input" className="block text-sm font-semibold text-[color:var(--foreground)]">
+                            <label htmlFor="git-url-input" className="block text-[14px] font-semibold text-[var(--foreground)]">
                                 Remote Git Repository HTTPS URL
                             </label>
                             <div className="relative">
-                                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[color:var(--muted-foreground)]">
-                                    <GitBranch size={18} />
+                                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[var(--muted)]">
+                                    <GitBranch size={18} aria-hidden />
                                 </div>
-                                <input
+                                <Input
                                     id="git-url-input"
                                     type="url"
                                     value={gitUrl}
@@ -407,56 +441,35 @@ export default function RepositoryAnalyzerSourceSelector() {
                                         if (gitUrlError) setGitUrlError(null);
                                     }}
                                     placeholder="https://github.com/facebook/react.git"
-                                    className={`w-full rounded-2xl border bg-[var(--background)] py-3 pl-11 pr-4 text-sm text-[color:var(--foreground)] placeholder:text-[color:var(--muted-foreground)]/60 focus:outline-none focus:ring-2 ${
-                                        gitUrlError
-                                            ? "border-red-500 focus:ring-red-500/20"
-                                            : "border-[color:var(--border)] focus:border-[var(--primary)] focus:ring-[var(--primary)]/20"
-                                    }`}
+                                    className={`py-3 pl-11 pr-4 ${gitUrlError ? "border-[var(--primary)]" : ""}`}
                                 />
                             </div>
                             {gitUrlError ? (
-                                <p className="flex items-center gap-1.5 text-xs text-red-500">
-                                    <AlertCircle size={14} />
+                                <p className="flex items-center gap-1.5 text-[13px] font-semibold text-[var(--primary)]">
+                                    <AlertCircle size={14} aria-hidden />
                                     {gitUrlError}
                                 </p>
                             ) : (
-                                <p className="text-xs text-[color:var(--muted-foreground)]">
+                                <p className="text-[13px] leading-[19px] text-[var(--muted)]">
                                     Public GitHub, GitLab, and Bitbucket repositories supported via secure HTTPS shallow clones.
                                 </p>
                             )}
                         </div>
 
                         <div className="flex justify-end pt-2">
-                            <button
-                                type="submit"
-                                disabled={isSubmitting || !gitUrl.trim()}
-                                className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary-container)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:opacity-50"
-                            >
-                                {isSubmitting ? (
-                                    <>
-                                        <Loader2 size={16} className="animate-spin" />
-                                        Validating & Initializing...
-                                    </>
-                                ) : (
-                                    <>
-                                        Continue to Scoping
-                                        <ArrowRight size={16} />
-                                    </>
-                                )}
-                            </button>
+                            <Button type="submit" disabled={isSubmitting || !gitUrl.trim()} iconRight={isSubmitting ? undefined : <ArrowRight size={16} aria-hidden />}>
+                                {isSubmitting ? "Validating & Initializing..." : "Continue to Scoping"}
+                            </Button>
                         </div>
+                        {isSubmitting ? progressRoller("Validating & Initializing") : null}
                     </form>
                 )}
 
                 {/* Tab 2: Local Directory */}
                 {activeTab === "local" && (
                     <div className="mt-6 space-y-5">
-                        <p className="text-xs text-[color:var(--muted-foreground)]">The selected folder is filtered on this device before its archive is uploaded for cloud processing. Review source files for embedded secrets before continuing.</p>
-                        <div className="space-y-2">
-                            <label htmlFor="repository-additional-exclusions" className="block text-xs font-semibold text-[color:var(--foreground)]">Additional paths to exclude</label>
-                            <textarea id="repository-additional-exclusions" value={additionalExclusions} onChange={(event) => setAdditionalExclusions(event.target.value)} disabled={isSubmitting} rows={3} placeholder="private-data/&#10;*.local" className="w-full rounded-lg border border-[color:var(--border)] bg-[var(--background)] p-3 font-mono text-xs text-[color:var(--foreground)]" />
-                            <p className="text-xs text-[color:var(--muted-foreground)]">One relative ignore pattern per line. Repository .gitignore files, nested rules, and these exclusions are applied before file contents are added.</p>
-                        </div>
+                        <p className="text-[13px] leading-[19px] text-[var(--muted)]">The selected folder is filtered on this device before its archive is uploaded for cloud processing. Review source files for embedded secrets before continuing.</p>
+                        {exclusionsField}
                         <input
                             ref={folderInputRef}
                             type="file"
@@ -467,81 +480,37 @@ export default function RepositoryAnalyzerSourceSelector() {
                         />
 
                         {!selectedFolder ? (
-                            <button
-                                type="button"
-                                onClick={() => folderInputRef.current?.click()}
-                                className="flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[color:var(--border)] bg-[var(--background)]/50 p-8 text-center transition hover:border-[var(--primary)] hover:bg-[var(--primary)]/5"
-                            >
-                                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)]">
-                                    <Folder size={24} />
-                                </div>
-                                <h3 className="mt-4 text-sm font-semibold text-[color:var(--foreground)]">
-                                    Select local project folder
-                                </h3>
-                                <p className="mt-1 text-xs text-[color:var(--muted-foreground)]">
-                                    Known credential files and build dependencies are filtered locally. The filtered archive is uploaded for cloud analysis; no build scripts are executed.
-                                </p>
-                            </button>
+                            <PickBed
+                                onPick={() => folderInputRef.current?.click()}
+                                icon={<Folder size={24} aria-hidden />}
+                                title="Select local project folder"
+                                hint="Known credential files and build dependencies are filtered locally. The filtered archive is uploaded for cloud analysis; no build scripts are executed."
+                            />
                         ) : (
-                            <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-5 space-y-4">
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-3">
-                                        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500">
-                                            <CheckCircle2 size={20} />
-                                        </div>
-                                        <div>
-                                            <h4 className="text-sm font-bold text-[color:var(--foreground)]">
-                                                {selectedFolder.name}
-                                            </h4>
-                                            <p className="text-xs text-[color:var(--muted-foreground)]">
-                                                {selectedFolder.files.length} files detected
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        onClick={() => folderInputRef.current?.click()}
-                                        className="text-xs font-semibold text-[var(--primary)] hover:underline"
-                                    >
-                                        Change Folder
-                                    </button>
-                                </div>
-
-                                <div className="flex justify-end gap-2 pt-2">
-                                    {isSubmitting && <button type="button" onClick={() => uploadAbortRef.current?.abort()} className="rounded-xl border border-[color:var(--border)] px-4 py-3 text-sm font-semibold text-[color:var(--foreground)]">Cancel</button>}
-                                    <button
-                                        type="button"
-                                        onClick={handleLocalSubmit}
-                                        disabled={isSubmitting}
-                                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary-container)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:opacity-50"
-                                    >
-                                        {isSubmitting ? (
-                                            <>
-                                                <Loader2 size={16} className="animate-spin" />
-                                                {bundlingProgress || "Initializing..."}
-                                            </>
-                                        ) : (
-                                            <>
-                                                Continue to Scoping
-                                                <ArrowRight size={16} />
-                                            </>
-                                        )}
-                                    </button>
-                                </div>
-                            </div>
+                            <PickedCard
+                                name={selectedFolder.name}
+                                detail={`${selectedFolder.files.length} files detected`}
+                                changeLabel="Change Folder"
+                                onChange={() => folderInputRef.current?.click()}
+                                actions={
+                                    <>
+                                        {cancelButton}
+                                        <Button onClick={handleLocalSubmit} disabled={isSubmitting} iconRight={isSubmitting ? undefined : <ArrowRight size={16} aria-hidden />}>
+                                            {isSubmitting ? bundlingProgress || "Initializing..." : "Continue to Scoping"}
+                                        </Button>
+                                    </>
+                                }
+                            />
                         )}
+                        {isSubmitting ? progressRoller(bundlingProgress || "Initializing") : null}
                     </div>
                 )}
 
                 {/* Tab 3: ZIP Archive */}
                 {activeTab === "zip" && (
                     <div className="mt-6 space-y-5">
-                        <p className="text-xs text-[color:var(--muted-foreground)]">The ZIP is inspected and filtered on this device before its sanitized archive is uploaded for cloud processing. Excluded file contents are not decompressed into the outgoing archive.</p>
-                        <div className="space-y-2">
-                            <label htmlFor="repository-additional-exclusions" className="block text-xs font-semibold text-[color:var(--foreground)]">Additional paths to exclude</label>
-                            <textarea id="repository-additional-exclusions" value={additionalExclusions} onChange={(event) => setAdditionalExclusions(event.target.value)} disabled={isSubmitting} rows={3} placeholder="private-data/&#10;*.local" className="w-full rounded-lg border border-[color:var(--border)] bg-[var(--background)] p-3 font-mono text-xs text-[color:var(--foreground)]" />
-                            <p className="text-xs text-[color:var(--muted-foreground)]">One relative ignore pattern per line. Repository .gitignore files, nested rules, and these exclusions are applied before file contents are added.</p>
-                        </div>
+                        <p className="text-[13px] leading-[19px] text-[var(--muted)]">The ZIP is inspected and filtered on this device before its sanitized archive is uploaded for cloud processing. Excluded file contents are not decompressed into the outgoing archive.</p>
+                        {exclusionsField}
                         <input
                             ref={zipInputRef}
                             type="file"
@@ -551,69 +520,29 @@ export default function RepositoryAnalyzerSourceSelector() {
                         />
 
                         {!selectedZip ? (
-                            <button
-                                type="button"
-                                onClick={() => zipInputRef.current?.click()}
-                                className="flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[color:var(--border)] bg-[var(--background)]/50 p-8 text-center transition hover:border-[var(--primary)] hover:bg-[var(--primary)]/5"
-                            >
-                                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)]">
-                                    <Archive size={24} />
-                                </div>
-                                <h3 className="mt-4 text-sm font-semibold text-[color:var(--foreground)]">
-                                    Select repository ZIP archive
-                                </h3>
-                                    <p className="mt-1 text-xs text-[color:var(--muted-foreground)]">
-                                        Max upload size: {ANALYZER_MAX_UPLOAD_MB} MB, measured after excluded members are filtered locally.
-                                </p>
-                            </button>
+                            <PickBed
+                                onPick={() => zipInputRef.current?.click()}
+                                icon={<Archive size={24} aria-hidden />}
+                                title="Select repository ZIP archive"
+                                hint={`Max upload size: ${ANALYZER_MAX_UPLOAD_MB} MB, measured after excluded members are filtered locally.`}
+                            />
                         ) : (
-                            <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-5 space-y-4">
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-3">
-                                        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500">
-                                            <CheckCircle2 size={20} />
-                                        </div>
-                                        <div>
-                                            <h4 className="text-sm font-bold text-[color:var(--foreground)]">
-                                                {selectedZip.name}
-                                            </h4>
-                                            <p className="text-xs text-[color:var(--muted-foreground)]">
-                                                {formatFileSize(selectedZip.size)}
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        onClick={() => zipInputRef.current?.click()}
-                                        className="text-xs font-semibold text-[var(--primary)] hover:underline"
-                                    >
-                                        Change File
-                                    </button>
-                                </div>
-
-                                <div className="flex justify-end gap-2 pt-2">
-                                    {isSubmitting && <button type="button" onClick={() => uploadAbortRef.current?.abort()} className="rounded-xl border border-[color:var(--border)] px-4 py-3 text-sm font-semibold text-[color:var(--foreground)]">Cancel</button>}
-                                    <button
-                                        type="button"
-                                        onClick={handleZipSubmit}
-                                        disabled={isSubmitting}
-                                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary-container)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:opacity-50"
-                                    >
-                                        {isSubmitting ? (
-                                            <>
-                                                <Loader2 size={16} className="animate-spin" />
-                                                Uploading & Initializing...
-                                            </>
-                                        ) : (
-                                            <>
-                                                Continue to Scoping
-                                                <ArrowRight size={16} />
-                                            </>
-                                        )}
-                                    </button>
-                                </div>
-                            </div>
+                            <PickedCard
+                                name={selectedZip.name}
+                                detail={formatFileSize(selectedZip.size)}
+                                changeLabel="Change File"
+                                onChange={() => zipInputRef.current?.click()}
+                                actions={
+                                    <>
+                                        {cancelButton}
+                                        <Button onClick={handleZipSubmit} disabled={isSubmitting} iconRight={isSubmitting ? undefined : <ArrowRight size={16} aria-hidden />}>
+                                            {isSubmitting ? "Uploading & Initializing..." : "Continue to Scoping"}
+                                        </Button>
+                                    </>
+                                }
+                            />
                         )}
+                        {isSubmitting ? progressRoller("Uploading & Initializing") : null}
                     </div>
                 )}
             </div>
@@ -625,31 +554,26 @@ export default function RepositoryAnalyzerSourceSelector() {
                     tabIndex={-1}
                     data-testid="analyzer-inline-error"
                     data-error-code={submitError.code}
-                    className="mt-4 flex flex-col gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-rose-500/50 sm:flex-row sm:items-center sm:justify-between"
+                    className={`${ERROR_NOTE} mt-4 flex flex-col gap-3 text-left sm:flex-row sm:items-center sm:justify-between`}
                 >
                     <div className="flex items-start gap-3">
-                        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" aria-hidden="true" />
-                        <p className="text-sm text-rose-900 dark:text-rose-200">{submitError.message}</p>
+                        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--primary)]" aria-hidden="true" />
+                        <p className="text-[14px] leading-5 text-[var(--foreground)]">{submitError.message}</p>
                     </div>
                     <div className="flex shrink-0 gap-2">
-                        <button
-                            type="button"
+                        <Button
+                            size="sm"
                             onClick={() => {
                                 const retry = submitError.retry;
                                 setSubmitError(null);
                                 retry();
                             }}
-                            className="rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
                         >
                             Try again
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setSubmitError(null)}
-                            className="rounded-xl border border-rose-500/40 px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-500/10 dark:text-rose-200"
-                        >
+                        </Button>
+                        <Button variant="secondary" size="sm" onClick={() => setSubmitError(null)}>
                             Dismiss
-                        </button>
+                        </Button>
                     </div>
                 </div>
             )}

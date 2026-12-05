@@ -1,43 +1,37 @@
+import { Button } from "@/components/ui/Button";
+
 interface PdfActionButtonProps {
     text: string;
+    /** Label while loading (kept from the caller so the meaning is unchanged); defaults to the primitive's "PRESSING…". */
     loadingText?: string;
     loading?: boolean;
     disabled?: boolean;
     onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
+/**
+ * The main tool CTA, built on the Button primitive: stamp shadow at rest, press on hover/active, "PRESSING…" label with the
+ * roller strip while loading, flat disabled look. `data-primary-action` is the stable test hook (replaces the old
+ * `from-indigo-500` gradient selector in tests/helpers/pdf-tool.ts).
+ */
 export default function PdfActionButton({
                                             text,
-                                            loadingText = "Processing...",
+                                            loadingText,
                                             loading = false,
                                             disabled = false,
                                             onClick,
                                         }: PdfActionButtonProps) {
     return (
-        <button
+        <Button
+            data-primary-action
+            size="lg"
+            className="mt-8 w-full"
+            loading={loading}
+            loadingLabel={loadingText}
+            disabled={disabled}
             onClick={onClick}
-            disabled={disabled || loading}
-            className="
-        mt-8
-        w-full
-        rounded-xl
-        bg-gradient-to-r
-        from-indigo-500
-        to-purple-600
-        px-6
-        py-4
-        text-lg
-        font-semibold
-        text-white
-        transition-all
-        duration-300
-        hover:scale-[1.01]
-        hover:shadow-lg
-        disabled:opacity-50
-        disabled:hover:scale-100
-      "
         >
-            {loading ? loadingText : text}
-        </button>
+            {text}
+        </Button>
     );
 }

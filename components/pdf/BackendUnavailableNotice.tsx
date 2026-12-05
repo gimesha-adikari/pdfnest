@@ -54,9 +54,9 @@ export default function BackendUnavailableNotice({
             aria-live="polite"
             aria-atomic="true"
             data-testid="backend-unavailable-execution-panel"
-            className={`rounded-3xl border p-6 sm:p-8 text-center space-y-4 my-6 animate-in fade-in ${isPending ? "border-[color:var(--border)] bg-[color:var(--card)]" : "border-amber-500/30 bg-amber-500/5"}`}
+            className={`rounded-[var(--radius-press)] border p-6 sm:p-8 text-center space-y-4 my-6 animate-in fade-in ${isPending ? "border-[var(--outline)] bg-[var(--surface)]" : "border-l-2 border-l-[var(--warning)] border-[var(--outline)] bg-[var(--surface)]"}`}
         >
-            <div className={`mx-auto w-12 h-12 rounded-2xl flex items-center justify-center ${isPending ? "text-[color:var(--muted)]" : "bg-amber-500/10 text-amber-500"}`}>
+            <div className={`mx-auto w-12 h-12 rounded-[var(--radius-press)] flex items-center justify-center ${isPending ? "text-[var(--muted)]" : "border border-[var(--outline)] bg-[var(--container)] text-[var(--foreground)]"}`}>
                 {isPending ? <Loader2 size={24} className="animate-spin" aria-hidden="true" /> : <CloudOff size={24} aria-hidden="true" />}
             </div>
 
@@ -64,7 +64,7 @@ export default function BackendUnavailableNotice({
                 <h3 className="text-lg font-bold text-[color:var(--foreground)]">
                     {isPending ? "Checking service availability…" : isDegraded ? "Cloud processing is temporarily unavailable" : "Service Temporarily Unavailable"}
                 </h3>
-                <p className="text-xs text-[color:var(--muted)] leading-relaxed">
+                <p className="text-xs text-[var(--muted)] leading-relaxed">
                     {isPending
                         ? `${toolName} requires ${isWorker ? "a Worker document-processing capability" : "backend processing"}. Please wait while availability is checked.`
                         : isWorker
@@ -82,7 +82,7 @@ export default function BackendUnavailableNotice({
                     type="button"
                     onClick={handleRetry}
                     disabled={isRetrying || isPending}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 text-white font-semibold text-xs transition hover:brightness-105 disabled:opacity-50 shadow-sm cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-press)] bg-[var(--primary)] text-[var(--on-primary)] font-semibold text-xs transition hover:brightness-105 disabled:opacity-50 shadow-sm cursor-pointer"
                 >
                     <RefreshCw size={13} className={isRetrying ? "animate-spin" : ""} />
                     <span>{isPending ? "Checking…" : isRetrying ? "Reconnecting..." : "Retry Connection"}</span>
@@ -90,7 +90,7 @@ export default function BackendUnavailableNotice({
 
                 <Link
                     href="/tools"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[color:var(--border)] bg-[color:var(--card)] text-xs font-semibold text-[color:var(--foreground)] hover:bg-[color:var(--background)] transition"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] text-xs font-semibold text-[color:var(--foreground)] hover:bg-[color:var(--background)] transition"
                 >
                     <ArrowLeft size={13} />
                     <span>Browse All Tools</span>
@@ -98,13 +98,13 @@ export default function BackendUnavailableNotice({
             </div>
 
             {suggestedAlternative && (
-                <div className="mt-4 pt-4 border-t border-amber-500/20 text-xs text-[color:var(--muted)] flex items-center justify-center gap-2">
-                    <Cpu size={14} className="text-indigo-500 shrink-0" />
+                <div className="mt-4 pt-4 border-t border-[var(--outline)] text-xs text-[var(--muted)] flex items-center justify-center gap-2">
+                    <Cpu size={14} className="text-[var(--primary)] shrink-0" />
                     <span>
                         Offline alternative available:{" "}
                         <Link
                             href={suggestedAlternative.href}
-                            className="text-indigo-500 font-semibold hover:underline"
+                            className="text-[var(--primary)] font-semibold hover:underline"
                         >
                             {suggestedAlternative.name}
                         </Link>

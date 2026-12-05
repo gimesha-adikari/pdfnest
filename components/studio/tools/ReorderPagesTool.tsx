@@ -50,8 +50,8 @@ function PageCard({
     disableMoveDown: boolean;
 }) {
     return (
-        <div className="flex items-center gap-3 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-2.5">
-            <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-xl border border-[color:var(--border)] bg-[var(--background)]">
+        <div className="flex items-center gap-3 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] p-2.5">
+            <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)]">
                 <LazyPdfThumbnail file={file} page={pageNum} scale={0.3} className="h-full w-full">
                     {({ src, isLoading }) =>
                         src ? (
@@ -71,7 +71,7 @@ function PageCard({
 
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-bold text-indigo-500">
+                    <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2 py-0.5 text-[11px] font-bold text-[var(--foreground)]">
                         Pg {pageNum}
                     </span>
                     <p className="truncate text-sm font-semibold text-[color:var(--foreground)]">
@@ -86,7 +86,7 @@ function PageCard({
                     type="button"
                     onClick={onMoveUp}
                     disabled={disableMoveUp}
-                    className="rounded-lg border border-[color:var(--border)] bg-[var(--background)] p-1.5 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)] disabled:cursor-not-allowed disabled:opacity-30"
+                    className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] p-1.5 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)] disabled:cursor-not-allowed disabled:opacity-30"
                     title="Move up"
                 >
                     <ArrowUp size={14} />
@@ -96,7 +96,7 @@ function PageCard({
                     type="button"
                     onClick={onMoveDown}
                     disabled={disableMoveDown}
-                    className="rounded-lg border border-[color:var(--border)] bg-[var(--background)] p-1.5 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)] disabled:cursor-not-allowed disabled:opacity-30"
+                    className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] p-1.5 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)] disabled:cursor-not-allowed disabled:opacity-30"
                     title="Move down"
                 >
                     <ArrowDown size={14} />
@@ -224,8 +224,8 @@ export default function ReorderPagesTool({ baseFile, onReorderedFile }: ReorderP
     if (!baseFile) return null;
 
     return (
-        <section className="flex h-full w-full flex-col overflow-hidden rounded-3xl border border-[color:var(--border)] bg-[var(--card)] shadow-sm">
-            <div className="flex items-center justify-between border-b border-[color:var(--border)] px-4 py-3">
+        <section className="flex h-full w-full flex-col overflow-hidden rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] ">
+            <div className="flex items-center justify-between border-b border-[color:var(--outline)] px-4 py-3">
                 <div className="min-w-0">
                     <h3 className="flex items-center gap-2 text-sm font-bold text-[color:var(--foreground)]">
                         <Layers3 size={16} />
@@ -240,7 +240,7 @@ export default function ReorderPagesTool({ baseFile, onReorderedFile }: ReorderP
                     type="button"
                     onClick={resetOrder}
                     disabled={isReadingTotal || isProcessing || pageOrder.length === 0}
-                    className="rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-2 text-[color:var(--muted)] transition hover:bg-[var(--card)] hover:text-[color:var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] p-2 text-[color:var(--muted)] transition hover:bg-[var(--surface)] hover:text-[color:var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
                     title="Reset order"
                 >
                     <X size={16} />
@@ -248,7 +248,7 @@ export default function ReorderPagesTool({ baseFile, onReorderedFile }: ReorderP
             </div>
 
             <div className="flex flex-1 min-h-0 flex-col gap-4 overflow-y-auto p-4">
-                <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)]/40 p-3">
+                <div className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)]/40 p-3">
                     <div className="flex items-center justify-between gap-3">
                         <div>
                             <p className="text-sm font-semibold text-[color:var(--foreground)]">
@@ -259,13 +259,13 @@ export default function ReorderPagesTool({ baseFile, onReorderedFile }: ReorderP
                             </p>
                         </div>
 
-                        <span className="rounded-full border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-500">
+                        <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
                             Base
                         </span>
                     </div>
 
-                    <div className="mt-3 flex items-center gap-3 rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-2.5">
-                        <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-xl border border-[color:var(--border)] bg-[var(--background)]">
+                    <div className="mt-3 flex items-center gap-3 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] p-2.5">
+                        <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)]">
                             <LazyPdfThumbnail file={baseFile} page={1} scale={0.3} className="h-full w-full">
                                 {({ src, isLoading }) =>
                                     src ? (
@@ -295,7 +295,7 @@ export default function ReorderPagesTool({ baseFile, onReorderedFile }: ReorderP
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-[color:var(--border)] p-4">
+                    <div className="rounded-[var(--radius-press)] border border-[color:var(--outline)] p-4">
                         <p className="text-xs uppercase tracking-wider text-[color:var(--muted)]">
                             Source document size
                         </p>
@@ -304,29 +304,29 @@ export default function ReorderPagesTool({ baseFile, onReorderedFile }: ReorderP
                         </p>
                     </div>
 
-                    <div className="rounded-2xl border border-[color:var(--border)] p-4">
+                    <div className="rounded-[var(--radius-press)] border border-[color:var(--outline)] p-4">
                         <p className="text-xs uppercase tracking-wider text-[color:var(--muted)]">
                             Pages
                         </p>
-                        <p className="mt-1 text-2xl font-bold text-indigo-500">
+                        <p className="mt-1 text-2xl font-bold text-[var(--foreground)]">
                             {pageOrder.length} / {pageCount}
                         </p>
                     </div>
                 </div>
 
                 {success && (
-                    <div className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                        <ShieldCheck className="mt-0.5 shrink-0 text-emerald-500" size={16} />
+                    <div className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                        <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={16} />
                         <div className="text-xs">
                             <p className="font-semibold">Document reordered successfully.</p>
-                            <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                            <p className="mt-0.5 text-[var(--foreground)] ">
                                 The page order was rebuilt and loaded into Studio.
                             </p>
                         </div>
                     </div>
                 )}
 
-                <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)]/40 p-3">
+                <div className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)]/40 p-3">
                     <div className="mb-3 flex items-center justify-between">
                         <div>
                             <p className="text-sm font-semibold text-[color:var(--foreground)]">
@@ -340,7 +340,7 @@ export default function ReorderPagesTool({ baseFile, onReorderedFile }: ReorderP
 
                     {isReadingTotal ? (
                         <div className="flex flex-col items-center justify-center py-10 text-[color:var(--muted)]">
-                            <Loader2 size={30} className="mb-3 animate-spin text-indigo-500" />
+                            <Loader2 size={30} className="mb-3 animate-spin text-[var(--foreground)]" />
                             <p className="text-sm font-medium">Building page preview grid...</p>
                         </div>
                     ) : (
@@ -368,7 +368,7 @@ export default function ReorderPagesTool({ baseFile, onReorderedFile }: ReorderP
                     type="button"
                     onClick={handleReorderSubmission}
                     disabled={isProcessing || isReadingTotal || pageOrder.length === 0}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {isProcessing ? (
                         <>

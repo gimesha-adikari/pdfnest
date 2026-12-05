@@ -33,7 +33,7 @@ export default function PasswordField({ className = "", disabled = false, ...pro
                 aria-label={label}
                 aria-pressed={isVisible}
                 title={label}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-[color:var(--muted-foreground)] transition-colors hover:text-[color:var(--foreground)] focus:outline-none focus:ring-2 focus:ring-indigo-500/50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-[var(--radius-press)] p-1.5 text-[var(--muted)] transition-colors hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-50"
             >
                 {isVisible ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
             </button>

@@ -12,6 +12,9 @@ import PdfToolLayout from "@/components/pdf/PdfToolLayout";
 import PdfToolHero from "@/components/pdf/PdfToolHero";
 import PdfUploader from "@/components/pdf/PdfUploader";
 import PdfFeatures from "@/components/pdf/PdfFeatures";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { OCR_MAX_UPLOAD_MB } from "@/lib/ocrLimits";
 import RepositoryAnalyzerSourceSelector from "@/components/tools/RepositoryAnalyzerSourceSelector";
 import {
     createTransferredPdfPreparation,
@@ -19,6 +22,11 @@ import {
     markPdfInputPreparation,
 } from "@/lib/security/pdfInputPreparation";
 import { getProtectedPdfRoutePolicy } from "@/lib/security/protectedPdfRoutePolicy";
+
+/** Real per-file limit labels for the platen bed. Only routes with a configured limit appear; every other tool omits it. */
+const BED_MAX_SIZE_BY_TOOL: Record<string, string> = {
+    "ocr-text-v2": `${OCR_MAX_UPLOAD_MB} MB`,
+};
 
 interface ExtendedFile extends File {
     initialBatch?: File[];
@@ -150,7 +158,7 @@ export default function SharedUploadPage() {
         return (
             <PdfToolLayout>
                 <div className="flex min-h-[60vh] items-center justify-center">
-                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-[var(--primary)] border-t-transparent" />
+                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-[var(--primary)] border-t-transparent motion-reduce:animate-none" />
                 </div>
             </PdfToolLayout>
         );
@@ -164,44 +172,39 @@ export default function SharedUploadPage() {
                 icon={toolConfig.icon}
             />
 
-            <div className="mx-auto max-w-5xl px-4 py-8">
+            <div className="mx-auto max-w-5xl">
                 {!isExecutable ? (
                     <BackendUnavailableNotice toolName={toolConfig.name} availabilityService={unavailableService ?? "backend"} />
                 ) : toolId === "repository-analyzer" ? (
                     <RepositoryAnalyzerSourceSelector />
                 ) : toolId === "url-to-pdf" ? (
-                    <form
-                        onSubmit={handleUrlSubmit}
-                        className="mx-auto max-w-2xl space-y-4 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg"
-                    >
-                        <div className="mb-4 space-y-2 text-center">
-                            <h3 className="text-md font-bold text-[color:var(--foreground)]">
-                                Convert Remote Link Coordinates
-                            </h3>
-                            <p className="text-xs text-[color:var(--muted-foreground)]">
-                                Provide an address endpoint below to parse content trees straight into a document layout canvas
-                            </p>
-                        </div>
+                    <form onSubmit={handleUrlSubmit} className="mx-auto max-w-2xl">
+                        <Card className="space-y-4 p-8">
+                            <div className="mb-4 space-y-2 text-center">
+                                <h3 className="font-display text-[22px] font-medium leading-7 tracking-[-0.25px] text-[var(--foreground)]">
+                                    Convert Remote Link Coordinates
+                                </h3>
+                                <p className="text-[13px] leading-[19px] text-[var(--muted)]">
+                                    Provide an address endpoint below to parse content trees straight into a document layout canvas
+                                </p>
+                            </div>
 
-                        <div className="relative flex items-center">
-                            <Globe className="absolute left-4 text-[color:var(--muted-foreground)]" size={18} />
-                            <input
-                                type="url"
-                                required
-                                placeholder="https://example.com"
-                                value={urlInput}
-                                onChange={(e) => setUrlInput(e.target.value)}
-                                className="w-full rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)] py-3.5 pl-12 pr-4 text-sm font-medium text-[color:var(--foreground)] transition-colors focus:border-[var(--primary)] focus:outline-none"
-                            />
-                        </div>
+                            <div className="relative flex items-center">
+                                <Globe className="absolute left-4 text-[var(--muted)]" size={18} aria-hidden="true" />
+                                <input
+                                    type="url"
+                                    required
+                                    placeholder="https://example.com"
+                                    value={urlInput}
+                                    onChange={(e) => setUrlInput(e.target.value)}
+                                    className="w-full rounded-[var(--radius-press)] border border-[var(--outline-strong)] bg-[var(--surface)] py-3.5 pl-12 pr-4 text-[15px] leading-[22px] text-[var(--foreground)] transition-colors placeholder:text-[var(--muted)] hover:border-[var(--ink)]"
+                                />
+                            </div>
 
-                        <button
-                            type="submit"
-                            disabled={!urlInput.trim()}
-                            className="w-full rounded-xl bg-[var(--primary)] px-4 py-3 text-xs font-bold text-white shadow-md transition hover:brightness-105 disabled:opacity-50"
-                        >
-                            Open Webpage Capture Workspace
-                        </button>
+                            <Button type="submit" size="lg" className="w-full" disabled={!urlInput.trim()}>
+                                Open Webpage Capture Workspace
+                            </Button>
+                        </Card>
                     </form>
                 ) : (
                     <PdfUploader
@@ -212,6 +215,7 @@ export default function SharedUploadPage() {
                         bypassEncryptionCheck={toolId === "unlock-pdf"}
                         protectedFileHandling={protectedFileHandling}
                         inputPolicy={toolId === "repair-pdf" ? "repair" : "strict"}
+                        maxSize={BED_MAX_SIZE_BY_TOOL[toolId]}
                     />
                 )}
             </div>

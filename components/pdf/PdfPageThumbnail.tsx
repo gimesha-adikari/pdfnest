@@ -25,8 +25,8 @@ export default function PdfPageThumbnail({
 
                 ${
                 selected
-                    ? "border-indigo-500 ring-2 ring-indigo-500"
-                    : "border-[color:var(--border)]"
+                    ? "border-[var(--primary)] ring-2 ring-[var(--ink)]"
+                    : "border-[var(--outline)]"
             }
             `}
         >
@@ -45,7 +45,7 @@ export default function PdfPageThumbnail({
 
                     ${
                     selected
-                        ? "bg-indigo-600 text-white"
+                        ? "bg-[var(--primary)] text-[var(--on-primary)]"
                         : ""
                 }
                 `}

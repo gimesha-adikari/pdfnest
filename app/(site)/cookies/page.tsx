@@ -19,24 +19,24 @@ export default function CookiePolicyPage() {
             {/* Hero */}
 
             <div className="mb-14">
-                <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-4 py-1.5 text-sm font-semibold text-indigo-500">
+                <div className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-4 py-1.5 text-sm font-semibold text-[var(--foreground)]">
                     <Cookie className="h-4 w-4" />
                     Cookie Policy
                 </div>
 
-                <h1 className="mt-6 text-5xl font-black tracking-tight text-[color:var(--foreground)]">
+                <h1 className="mt-6 text-5xl font-display font-medium tracking-tight text-[var(--foreground)]">
                     How Platen PDF uses cookies.
                 </h1>
 
-                <p className="mt-5 max-w-3xl text-lg leading-8 text-[color:var(--muted-foreground)]">
+                <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted)]">
                     This Cookie Policy explains what cookies are, why we use
                     them, and how they help provide a secure and reliable
                     experience while using Platen PDF.
                 </p>
 
                 <div className="mt-8">
-                    <div className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-4 py-2 text-sm">
-                        <Calendar className="h-4 w-4 text-indigo-500" />
+                    <div className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-2 text-sm">
+                        <Calendar className="h-4 w-4 text-[var(--foreground)]" />
                         Effective July 31, 2026
                     </div>
                 </div>
@@ -44,8 +44,8 @@ export default function CookiePolicyPage() {
 
             {/* Intro */}
 
-            <div className="mb-10 rounded-3xl border border-indigo-500/20 bg-indigo-500/5 p-8">
-                <p className="leading-8 text-[color:var(--muted-foreground)]">
+            <div className="mb-10 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-8">
+                <p className="leading-8 text-[var(--muted)]">
                     We believe in transparency. Platen PDF currently uses only
                     cookies and similar technologies that are necessary for the
                     Service to operate securely and reliably. We do not use
@@ -58,15 +58,15 @@ export default function CookiePolicyPage() {
 
                 {/* What are cookies */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <Cookie className="h-6 w-6 text-amber-500" />
-                        <h2 className="text-2xl font-black">
+                        <Cookie className="h-6 w-6 text-[var(--warning)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             What Are Cookies?
                         </h2>
                     </div>
 
-                    <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="leading-8 text-[var(--muted)]">
                         Cookies are small text files stored on your device by
                         your web browser. They help websites remember
                         information between visits, maintain secure sessions,
@@ -76,10 +76,10 @@ export default function CookiePolicyPage() {
 
                 {/* Types */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <ShieldCheck className="h-6 w-6 text-indigo-500" />
-                        <h2 className="text-2xl font-black">
+                        <ShieldCheck className="h-6 w-6 text-[var(--foreground)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             Cookies We Use
                         </h2>
                     </div>
@@ -114,13 +114,13 @@ export default function CookiePolicyPage() {
                         ].map((cookie) => (
                             <div
                                 key={cookie.title}
-                                className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-5"
+                                className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-5"
                             >
-                                <h3 className="font-bold">
+                                <h3 className=" font-display font-medium">
                                     {cookie.title}
                                 </h3>
 
-                                <p className="mt-2 text-sm leading-7 text-[color:var(--muted-foreground)]">
+                                <p className="mt-2 text-[15px] leading-[24px] text-[var(--muted)]">
                                     {cookie.description}
                                 </p>
                             </div>
@@ -130,10 +130,10 @@ export default function CookiePolicyPage() {
 
                 {/* Why */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <Settings2 className="h-6 w-6 text-emerald-500" />
-                        <h2 className="text-2xl font-black">
+                        <Settings2 className="h-6 w-6 text-[var(--success)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             Why We Use Cookies
                         </h2>
                     </div>
@@ -149,11 +149,11 @@ export default function CookiePolicyPage() {
                         ].map((item) => (
                             <div
                                 key={item}
-                                className="flex items-start gap-3 rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-4"
+                                className="flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4"
                             >
-                                <ChevronRight className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
+                                <ChevronRight className="mt-0.5 h-5 w-5 shrink-0 text-[var(--success)]" />
 
-                                <span className="text-sm leading-7 text-[color:var(--muted-foreground)]">
+                                <span className="text-[15px] leading-[24px] text-[var(--muted)]">
                                     {item}
                                 </span>
                             </div>
@@ -163,20 +163,20 @@ export default function CookiePolicyPage() {
 
                 {/* Analytics */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <BarChart3 className="h-6 w-6 text-purple-500" />
-                        <h2 className="text-2xl font-black">
+                        <BarChart3 className="h-6 w-6 text-[var(--foreground)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             Analytics & Marketing Cookies
                         </h2>
                     </div>
 
-                    <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6">
-                        <h3 className="font-bold text-emerald-600 dark:text-emerald-400">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-6">
+                        <h3 className="text-[var(--foreground)] font-display font-medium">
                             Currently Not Used
                         </h3>
 
-                        <p className="mt-3 leading-8 text-[color:var(--muted-foreground)]">
+                        <p className="mt-3 leading-8 text-[var(--muted)]">
                             Platen PDF does not currently use analytics,
                             advertising, tracking, or marketing cookies. If
                             this changes in the future, this policy will be
@@ -187,15 +187,15 @@ export default function CookiePolicyPage() {
 
                 {/* Browser */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <Settings2 className="h-6 w-6 text-orange-500" />
-                        <h2 className="text-2xl font-black">
+                        <Settings2 className="h-6 w-6 text-[var(--warning)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             Managing Cookies
                         </h2>
                     </div>
 
-                    <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="leading-8 text-[var(--muted)]">
                         Most browsers allow you to control or delete cookies
                         through their settings. Please note that disabling
                         essential cookies may prevent login, reduce security,
@@ -206,12 +206,12 @@ export default function CookiePolicyPage() {
 
                 {/* Changes */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
-                    <h2 className="mb-5 text-2xl font-black">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
+                    <h2 className="mb-5 text-2xl font-display font-medium">
                         Changes to this Cookie Policy
                     </h2>
 
-                    <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="leading-8 text-[var(--muted)]">
                         We may update this Cookie Policy from time to time as
                         our Service evolves or legal requirements change. The
                         latest version will always be available on this page.
@@ -220,19 +220,19 @@ export default function CookiePolicyPage() {
 
                 {/* Contact */}
 
-                <section className="rounded-3xl border border-indigo-500/20 bg-indigo-500/5 p-8">
-                    <h2 className="text-2xl font-black">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-8">
+                    <h2 className="text-2xl font-display font-medium">
                         Questions?
                     </h2>
 
-                    <p className="mt-4 leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="mt-4 leading-8 text-[var(--muted)]">
                         If you have questions about how Platen PDF uses cookies,
                         feel free to contact us.
                     </p>
 
                     <Link
                         href="mailto:support@platenpdf.com"
-                        className="mt-6 inline-flex rounded-xl bg-indigo-500 px-5 py-3 font-semibold text-white transition hover:bg-indigo-600"
+                        className="mt-6 inline-flex rounded-[var(--radius-press)] bg-[var(--primary)] px-5 py-3 font-semibold text-[var(--on-primary)] transition "
                     >
                         support@platenpdf.com
                     </Link>

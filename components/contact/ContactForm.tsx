@@ -1,4 +1,5 @@
 "use client";
+import { controlClass } from "@/components/ui/Field";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -22,11 +23,11 @@ import {
 
 export default function ContactForm() {
     const categories = [
-        { title: "General", value: "General Support", icon: LifeBuoy, color: "text-indigo-500" },
-        { title: "Technical", value: "Technical Issue", icon: Bug, color: "text-orange-500" },
-        { title: "Billing", value: "Billing & Refunds", icon: CreditCard, color: "text-emerald-500" },
-        { title: "Security", value: "Security Report", icon: Shield, color: "text-red-500" },
-        { title: "Legal", value: "Legal / DMCA", icon: Scale, color: "text-purple-500" },
+        { title: "General", value: "General Support", icon: LifeBuoy, color: "text-[var(--foreground)]" },
+        { title: "Technical", value: "Technical Issue", icon: Bug, color: "text-[var(--foreground)]" },
+        { title: "Billing", value: "Billing & Refunds", icon: CreditCard, color: "text-[var(--foreground)]" },
+        { title: "Security", value: "Security Report", icon: Shield, color: "text-[var(--foreground)]" },
+        { title: "Legal", value: "Legal / DMCA", icon: Scale, color: "text-[var(--foreground)]" },
     ];
 
     const [formData, setFormData] = useState({
@@ -87,21 +88,21 @@ export default function ContactForm() {
         <main className="mx-auto max-w-7xl px-6 py-16">
             {/* Hero */}
             <section className="mb-14">
-                <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-4 py-1.5 text-sm font-semibold text-indigo-500">
+                <div className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-4 py-1.5 text-sm font-semibold text-[var(--foreground)]">
                     <Mail className="h-4 w-4" />
                     Contact Us
                 </div>
-                <h1 className="mt-6 text-5xl font-black tracking-tight">We're here to help.</h1>
-                <p className="mt-5 max-w-3xl text-lg leading-8 text-[color:var(--muted-foreground)]">
+                <h1 className="mt-6 text-5xl font-display font-medium tracking-tight">We're here to help.</h1>
+                <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted)]">
                     Have a question, found a bug, need billing assistance, or want to report a security issue? Send us a message and we'll get back to you as quickly as possible.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
-                    <div className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-4 py-2 text-sm">
-                        <Clock3 className="h-4 w-4 text-emerald-500" />
+                    <div className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-2 text-sm">
+                        <Clock3 className="h-4 w-4 text-[var(--foreground)]" />
                         Average response: 1–2 business days
                     </div>
-                    <div className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-4 py-2 text-sm">
-                        <Calendar className="h-4 w-4 text-indigo-500" />
+                    <div className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-2 text-sm">
+                        <Calendar className="h-4 w-4 text-[var(--foreground)]" />
                         Monday – Friday (Sri Lanka Time, UTC+5:30)
                     </div>
                 </div>
@@ -109,20 +110,20 @@ export default function ContactForm() {
 
             {/* Categories */}
             <section className="mb-10">
-                <h2 className="mb-5 text-xl font-bold">What can we help you with?</h2>
+                <h2 className="mb-5 text-xl font-display font-medium">What can we help you with?</h2>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     {categories.map((category) => (
                         <button
                             key={category.title}
                             type="button"
                             onClick={() => setFormData({ ...formData, category: category.value })}
-                            className={`group rounded-2xl border bg-[var(--card)] p-6 text-left transition-all hover:-translate-y-1 hover:shadow-lg ${
-                                formData.category === category.value ? "border-indigo-500 ring-1 ring-indigo-500" : "border-[color:var(--border)] hover:border-indigo-500"
+                            className={`group rounded-[var(--radius-press)] border bg-[var(--surface)] p-6 text-left transition-colors   ${
+                                formData.category === category.value ? "border-[var(--primary)] ring-1 " : "border-[var(--outline)] hover:border-[var(--ink)]"
                             }`}
                         >
                             <category.icon className={`h-7 w-7 ${category.color}`} />
-                            <h3 className="mt-4 font-bold">{category.title}</h3>
-                            <p className="mt-2 text-sm text-[color:var(--muted-foreground)]">
+                            <h3 className="mt-4 font-display font-medium">{category.title}</h3>
+                            <p className="mt-2 text-sm text-[var(--muted)]">
                                 Get help with {category.title.toLowerCase()} inquiries.
                             </p>
                         </button>
@@ -132,22 +133,22 @@ export default function ContactForm() {
 
             <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
                 {/* Form */}
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-8 flex items-center gap-3">
-                        <MessageSquare className="h-6 w-6 text-indigo-500" />
-                        <h2 className="text-2xl font-black">Send us a message</h2>
+                        <MessageSquare className="h-6 w-6 text-[var(--foreground)]" />
+                        <h2 className="text-2xl font-display font-medium">Send us a message</h2>
                     </div>
 
                     {status === "success" && (
-                        <div className="mb-6 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-emerald-600">
-                            <h4 className="font-bold">Message Sent!</h4>
+                        <div className="mb-6 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-4 text-[var(--foreground)]">
+                            <h4 className="font-semibold">Message Sent!</h4>
                             <p className="text-sm">{successMessage}</p>
                         </div>
                     )}
 
                     {status === "error" && (
-                        <div className="mb-6 rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-red-600">
-                            <h4 className="font-bold">Failed to send message</h4>
+                        <div className="mb-6 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-4 text-[var(--foreground)]">
+                            <h4 className="font-semibold">Failed to send message</h4>
                             <p className="text-sm">{errorMessage}</p>
                         </div>
                     )}
@@ -166,7 +167,7 @@ export default function ContactForm() {
                                     onChange={handleChange}
                                     placeholder="Your name (optional)"
                                     disabled={status === "submitting"}
-                                    className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-4 py-3 outline-none transition focus:border-indigo-500 disabled:opacity-50"
+                                    className={`${controlClass}`}
                                 />
                             </div>
                             <div>
@@ -182,7 +183,7 @@ export default function ContactForm() {
                                     onChange={handleChange}
                                     placeholder="you@example.com"
                                     disabled={status === "submitting"}
-                                    className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-4 py-3 outline-none transition focus:border-indigo-500 disabled:opacity-50"
+                                    className={`${controlClass}`}
                                 />
                             </div>
                         </div>
@@ -198,7 +199,7 @@ export default function ContactForm() {
                                 value={formData.category}
                                 onChange={handleChange}
                                 disabled={status === "submitting"}
-                                className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-4 py-3 outline-none transition focus:border-indigo-500 disabled:opacity-50"
+                                className={`${controlClass}`}
                             >
                                 <option value="General Support">General Support</option>
                                 <option value="Technical Issue">Technical Issue</option>
@@ -222,7 +223,7 @@ export default function ContactForm() {
                                 onChange={handleChange}
                                 placeholder="Brief summary"
                                 disabled={status === "submitting"}
-                                className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-4 py-3 outline-none transition focus:border-indigo-500 disabled:opacity-50"
+                                className={`${controlClass}`}
                             />
                         </div>
 
@@ -239,11 +240,11 @@ export default function ContactForm() {
                                 onChange={handleChange}
                                 placeholder="Describe your issue..."
                                 disabled={status === "submitting"}
-                                className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-4 py-3 outline-none transition focus:border-indigo-500 disabled:opacity-50"
+                                className={`${controlClass}`}
                             />
                         </div>
 
-                        <div className="relative rounded-2xl border border-dashed border-[color:var(--border)] bg-[var(--background)] p-5 transition-colors hover:border-indigo-500">
+                        <div className="relative rounded-[var(--radius-press)] border border-dashed border-[var(--outline)] bg-[var(--background)] p-5 transition-colors hover:border-[var(--ink)]">
                             <input
                                 type="file"
                                 id="contact-attachments"
@@ -254,14 +255,14 @@ export default function ContactForm() {
                                 accept=".png,.jpg,.jpeg,.gif,.webp,.pdf"
                             />
                             <div className="flex items-center gap-3">
-                                <Paperclip className="h-5 w-5 text-indigo-500" />
+                                <Paperclip className="h-5 w-5 text-[var(--foreground)]" />
                                 <div>
                                     <label htmlFor="contact-attachments" className="block font-medium">
                                         {files.length > 0
                                             ? `${files.length} file(s) attached`
                                             : "Add Attachments (Max 10MB)"}
                                     </label>
-                                    <p className="text-sm text-[color:var(--muted-foreground)]">
+                                    <p className="text-sm text-[var(--muted)]">
                                         {files.length > 0
                                             ? files.map(f => f.name).join(", ")
                                             : "Upload screenshots or PDFs to help us diagnose your issue faster."}
@@ -273,7 +274,7 @@ export default function ContactForm() {
                         <button
                             type="submit"
                             disabled={status === "submitting"}
-                            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-70"
+                            className="inline-flex items-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-6 py-3 font-semibold text-[var(--on-primary)] transition disabled:"
                         >
                             {status === "submitting" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                             {status === "submitting" ? "Sending..." : "Send Message"}
@@ -282,10 +283,10 @@ export default function ContactForm() {
                 </section>
 
                 <aside className="space-y-6">
-                    <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-7">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-7">
                         <div className="flex items-center gap-3">
-                            <Clock3 className="h-6 w-6 text-emerald-500" />
-                            <h3 className="text-xl font-bold">Response Times</h3>
+                            <Clock3 className="h-6 w-6 text-[var(--foreground)]" />
+                            <h3 className="text-xl font-display font-medium">Response Times</h3>
                         </div>
                         <div className="mt-6 space-y-4 text-sm">
                             <div className="flex justify-between">
@@ -303,8 +304,8 @@ export default function ContactForm() {
                         </div>
                     </div>
 
-                    <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-7">
-                        <h3 className="text-xl font-bold">Helpful Resources</h3>
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-7">
+                        <h3 className="text-xl font-display font-medium">Helpful Resources</h3>
                         <div className="mt-6 space-y-3">
                             {[
                                 { href: "/security", label: "Security" },
@@ -316,7 +317,7 @@ export default function ContactForm() {
                                 <Link
                                     key={item.href}
                                     href={item.href}
-                                    className="flex items-center justify-between rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-4 transition hover:border-indigo-500"
+                                    className="flex items-center justify-between rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4 transition hover:border-[var(--ink)]"
                                 >
                                     <span>{item.label}</span>
                                     <ArrowRight className="h-4 w-4" />
@@ -325,16 +326,16 @@ export default function ContactForm() {
                         </div>
                     </div>
 
-                    <div className="rounded-3xl border border-[color:var(--border)] bg-[color:var(--card)] p-7">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-7">
                         <div className="flex items-center gap-3">
-                            <CircleHelp className="h-6 w-6 text-[color:var(--muted-foreground)]" />
-                            <h3 className="text-xl font-bold">System Status</h3>
+                            <CircleHelp className="h-6 w-6 text-[var(--muted)]" />
+                            <h3 className="text-xl font-display font-medium">System Status</h3>
                         </div>
                         <div className="mt-5 flex items-center gap-3">
-                            <span className="h-3 w-3 rounded-full bg-[color:var(--muted-foreground)]" />
+                            <span className="h-3 w-3 rounded-[var(--radius-press)] bg-[var(--muted)]" />
                             <span className="font-medium">Service availability varies</span>
                         </div>
-                        <p className="mt-4 text-sm leading-7 text-[color:var(--muted-foreground)]">
+                        <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
                             This page is not a live service monitor. If a tool is unavailable, try again later or contact support.
                         </p>
                     </div>

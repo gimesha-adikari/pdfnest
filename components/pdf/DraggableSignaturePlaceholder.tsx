@@ -67,7 +67,7 @@ export function DraggableSignaturePlaceholder({
                     nextSize.height
                 );
             }}
-            className="border border-indigo-500 rounded-md shadow-lg bg-white/10"
+            className="border border-[var(--page-overlay)] rounded-[var(--radius-press)] bg-[var(--page-overlay-fill)]"
         >
             <img
                 src={signatureUrl}
@@ -78,7 +78,7 @@ export function DraggableSignaturePlaceholder({
             <button
                 type="button"
                 onClick={onRemove}
-                className="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-red-500 text-white text-xs"
+                className="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-[var(--primary)] text-[var(--on-primary)] text-xs"
             >
                 ×
             </button>

@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { Loader2, RefreshCw, XCircle, AlertCircle, CheckCircle2, Upload } from "lucide-react";
 import type { TaskStatus } from "@/hooks/useAsyncTask";
+import { Button } from "@/components/ui/Button";
+import { Roller } from "@/components/ui/Roller";
 
 export interface PdfProgressTrackerProps {
     taskId: string;
@@ -83,104 +85,101 @@ export function PdfProgressTracker({
     const isFailed = status === "FAILED";
     const isCancelled = status === "CANCELLED";
 
+    const rollerLabel = isCancelling
+        ? "Cancelling"
+        : isPending
+            ? "Queued"
+            : isCompleted
+                ? "Done"
+                : isFailed
+                    ? "Failed"
+                    : isCancelled
+                        ? "Cancelled"
+                        : "Pressing";
+    // Pending has no measurable progress yet, so its roller is indeterminate; every other state shows the real percentage.
+    const rollerValue = isPending || isCancelling ? undefined : progress;
+
     return (
-        <div className="w-full max-w-md p-6 bg-card border border-[color:var(--border)] rounded-2xl shadow-md transition-all">
+        <div data-progress-tracker className="w-full max-w-md rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 text-[var(--foreground)]">
             {/* Header & Status message */}
-            <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center space-x-2">
-                    {isCancelling && <Loader2 className="w-4 h-4 text-amber-500 animate-spin" />}
-                    {(isPending || isProcessing) && !isCancelling && (
-                        <Loader2 className="w-4 h-4 text-primary animate-spin" />
-                    )}
-                    {isCompleted && <CheckCircle2 className="w-4 h-4 text-green-500" />}
-                    {isFailed && <AlertCircle className="w-4 h-4 text-destructive" />}
-                    {isCancelled && <XCircle className="w-4 h-4 text-amber-500" />}
+            <div className="mb-4 flex items-center space-x-2">
+                {isCancelling && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin text-[var(--warning)] motion-reduce:animate-none" />}
+                {(isPending || isProcessing) && !isCancelling && (
+                    <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin text-[var(--primary)] motion-reduce:animate-none" />
+                )}
+                {isCompleted && <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-[var(--success)]" />}
+                {isFailed && <AlertCircle aria-hidden="true" className="h-4 w-4 text-[var(--error)]" />}
+                {isCancelled && <XCircle aria-hidden="true" className="h-4 w-4 text-[var(--warning)]" />}
 
-                    <span className="text-sm font-semibold text-[color:var(--foreground)]">
-                        {isCancelling
-                            ? "Cancelling task..."
-                            : isPending
-                            ? "Pending in queue..."
-                            : isProcessing
-                            ? `Processing task (${progress}%)`
-                            : isCompleted
-                            ? "Task completed!"
-                            : isFailed
-                            ? "Task failed"
-                            : isCancelled
-                            ? "Task cancelled"
-                            : String(status)}
-                    </span>
-                </div>
-
-                <span className="text-xs text-muted-foreground font-mono">
-                    {progress}%
+                <span className="text-[15px] font-semibold leading-[22px] text-[var(--foreground)]">
+                    {isCancelling
+                        ? "Cancelling task..."
+                        : isPending
+                        ? "Pending in queue..."
+                        : isProcessing
+                        ? `Processing task (${progress}%)`
+                        : isCompleted
+                        ? "Task completed!"
+                        : isFailed
+                        ? "Task failed"
+                        : isCancelled
+                        ? "Task cancelled"
+                        : String(status)}
                 </span>
             </div>
 
-            {/* Error detail */}
-            {(isFailed || isCancelled) && error && (
-                <p className="text-xs text-destructive bg-destructive/10 p-2.5 rounded-lg mb-3 break-words">
-                    {error}
-                </p>
-            )}
+            {/* Roller progress: determinate with the real percentage, indeterminate while queued; hatch removed on failure. */}
+            <Roller
+                value={rollerValue}
+                label={rollerLabel}
+                state={isFailed || isCancelled ? "failed" : isCompleted ? "complete" : "active"}
+            />
 
-            {/* Progress Bar */}
-            {!isFailed && !isCancelled && (
-                <div className="w-full bg-muted h-2.5 rounded-full overflow-hidden mb-4">
-                    <div
-                        className={`h-full transition-all duration-300 ease-out ${
-                            isCompleted ? "bg-green-500" : isCancelling ? "bg-amber-500" : "bg-primary"
-                        }`}
-                        style={{ width: `${progress}%` }}
-                    />
+            {/* Error detail: icon + mono label + message */}
+            {(isFailed || isCancelled) && error && (
+                <div className="mt-4 flex items-start gap-2 border-l-2 border-[var(--error)] bg-[var(--surface)] py-1 pl-2">
+                    <XCircle aria-hidden="true" size={14} className="mt-0.5 shrink-0 text-[var(--error)]" />
+                    <span aria-hidden="true" className="mt-px shrink-0 font-mono text-[11px] font-medium uppercase leading-[15px] tracking-[0.8px]">Error</span>
+                    <p className="min-w-0 break-words text-[13px] leading-[19px] text-[var(--foreground)]">{error}</p>
                 </div>
             )}
 
             {/* Action Buttons */}
-            <div className="flex items-center justify-end space-x-2 mt-3">
+            <div className="mt-4 flex items-center justify-end space-x-2">
                 {(isPending || isProcessing) && onCancel && (
-                    <button
+                    <Button
                         type="button"
+                        variant="destructive"
+                        size="sm"
                         onClick={onCancel}
                         disabled={isCancelling}
-                        className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-lg text-destructive bg-destructive/10 hover:bg-destructive/20 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                        iconLeft={isCancelling ? <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" /> : <XCircle aria-hidden="true" className="h-3.5 w-3.5" />}
                     >
-                        {isCancelling ? (
-                            <>
-                                <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
-                                Cancelling...
-                            </>
-                        ) : (
-                            <>
-                                <XCircle className="w-3.5 h-3.5 mr-1.5" />
-                                Cancel Task
-                            </>
-                        )}
-                    </button>
+                        {isCancelling ? "Cancelling..." : "Cancel Task"}
+                    </Button>
                 )}
 
                 {(isFailed || isCancelled) && canRestart && onRestart && (
-                    <button
+                    <Button
                         type="button"
+                        size="sm"
                         onClick={onRestart}
                         disabled={isCancelling}
-                        className="inline-flex items-center px-4 py-2 border border-transparent text-xs font-medium rounded-lg text-primary-foreground bg-primary hover:bg-primary/90 focus:outline-none disabled:opacity-50 transition-colors shadow-sm"
+                        iconLeft={<RefreshCw aria-hidden="true" className="h-3.5 w-3.5" />}
                     >
-                        <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
                         Restart Task
-                    </button>
+                    </Button>
                 )}
 
                 {(isFailed || isCancelled) && !canRestart && onReupload && (
-                    <button
+                    <Button
                         type="button"
+                        size="sm"
                         onClick={onReupload}
-                        className="inline-flex items-center px-4 py-2 border border-transparent text-xs font-medium rounded-lg text-primary-foreground bg-primary hover:bg-primary/90 focus:outline-none transition-colors shadow-sm"
+                        iconLeft={<Upload aria-hidden="true" className="h-3.5 w-3.5" />}
                     >
-                        <Upload className="w-3.5 h-3.5 mr-1.5" />
                         Re-upload File to Retry
-                    </button>
+                    </Button>
                 )}
             </div>
         </div>

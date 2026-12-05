@@ -13,6 +13,8 @@ import {
 } from "@/lib/languagePresentation";
 import type { OcrTextV2Language } from "@/lib/ocrV2";
 
+import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
 interface OcrLanguagePickerProps {
     languages: OcrTextV2Language[];
     value: string;
@@ -60,7 +62,7 @@ export default function OcrLanguagePicker({ languages, value, onChange, disabled
 
     return (
         <div ref={rootRef} className="relative mt-5" onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
-            <button
+            <Button variant="secondary" size="sm"
                 type="button"
                 role="combobox"
                 aria-label="OCR language"
@@ -69,21 +71,20 @@ export default function OcrLanguagePicker({ languages, value, onChange, disabled
                 disabled={disabled}
                 onClick={() => setOpen((current) => !current)}
                 onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
-                className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-3 py-2 text-left text-sm text-[color:var(--foreground)] outline-none transition hover:border-indigo-400 focus:border-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
             >
                 <span className="flex min-w-0 flex-wrap gap-1.5">
                     {selectedLabels.length > 0 ? selectedLabels.map((label) => (
-                        <span key={label} className="rounded-lg bg-indigo-500/10 px-2 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">{label}</span>
-                    )) : <span className="text-[color:var(--muted)]">Choose languages</span>}
+                        <span key={label} className="rounded-[var(--radius-press)] bg-[var(--container)] px-2 py-1 text-xs font-semibold text-[var(--foreground)]">{label}</span>
+                    )) : <span className="text-[var(--muted)]">Choose languages</span>}
                 </span>
-                <ChevronDown size={16} className="shrink-0 text-[color:var(--muted)]" />
-            </button>
+                <ChevronDown size={16} className="shrink-0 text-[var(--muted)]" />
+            </Button>
 
             {open && (
-                <div id="ocr-language-options" className="absolute z-30 mt-2 w-full rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-3 shadow-2xl" role="listbox" aria-label="OCR languages" aria-multiselectable="true">
+                <div id="ocr-language-options" className="absolute z-30 mt-2 w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-3 " role="listbox" aria-label="OCR languages" aria-multiselectable="true">
                     <div className="relative">
-                        <Search size={15} className="pointer-events-none absolute left-3 top-3 text-[color:var(--muted)]" />
-                        <input
+                        <Search size={15} className="pointer-events-none absolute left-3 top-3 text-[var(--muted)]" />
+                        <Input
                             ref={searchRef}
                             type="search"
                             value={query}
@@ -91,22 +92,21 @@ export default function OcrLanguagePicker({ languages, value, onChange, disabled
                             onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
                             placeholder="Search languages..."
                             aria-label="Search languages"
-                            className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--background)] py-2.5 pl-9 pr-3 text-sm text-[color:var(--foreground)] outline-none focus:border-indigo-500"
                         />
                     </div>
                     <div className="mt-3 max-h-72 overflow-y-auto" role="presentation">
-                        <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[color:var(--muted)]">Automatic</p>
-                        <button type="button" role="option" aria-selected={value === "auto"} onClick={selectAuto} className="flex w-full items-center justify-between rounded-xl px-2 py-2.5 text-left text-sm font-semibold hover:bg-indigo-500/10">
-                            <span>{AUTO_LANGUAGE_LABEL} <span className="ml-1 text-xs font-normal text-emerald-600">Recommended</span></span>
-                            {value === "auto" && <Check size={15} className="text-indigo-500" />}
-                        </button>
-                        <p className="mt-3 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[color:var(--muted)]">Languages</p>
+                        <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">Automatic</p>
+                        <Button variant="ghost" size="sm" type="button" role="option" aria-selected={value === "auto"} onClick={selectAuto}>
+                            <span>{AUTO_LANGUAGE_LABEL} <span className="ml-1 text-xs font-normal text-[var(--foreground)]">Recommended</span></span>
+                            {value === "auto" && <Check size={15} className="text-[var(--primary)]" />}
+                        </Button>
+                        <p className="mt-3 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">Languages</p>
                         {filteredOptions.length > 0 ? filteredOptions.map((language) => {
                             const isSelected = selected.includes(language.code);
-                            return <button key={language.code} type="button" role="option" aria-selected={isSelected} onClick={() => toggleLanguage(language.code)} className="flex w-full items-center justify-between rounded-xl px-2 py-2.5 text-left text-sm hover:bg-indigo-500/10"><span>{languageLabel(language)}</span>{isSelected && <Check size={15} className="text-indigo-500" />}</button>;
-                        }) : <p className="px-2 py-3 text-xs text-[color:var(--muted)]">No matching languages.</p>}
+                            return <button key={language.code} type="button" role="option" aria-selected={isSelected} onClick={() => toggleLanguage(language.code)} className="flex w-full items-center justify-between rounded-[var(--radius-press)] px-2 py-2.5 text-left text-sm hover:bg-[var(--container)]"><span>{languageLabel(language)}</span>{isSelected && <Check size={15} className="text-[var(--primary)]" />}</button>;
+                        }) : <p className="px-2 py-3 text-xs text-[var(--muted)]">No matching languages.</p>}
                     </div>
-                    {selected.length > 0 && value !== "auto" && <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[color:var(--border)] pt-3">{selected.map((code) => { const label = languageLabel(languages.find((language) => language.code === code) || { code, name: code }); return <button key={code} type="button" onClick={() => toggleLanguage(code)} className="inline-flex items-center gap-1 rounded-lg border border-[color:var(--border)] px-2 py-1 text-xs text-[color:var(--muted)] hover:border-indigo-400" aria-label={`Remove ${label}`}><span>{label}</span><X size={12} /></button>; })}</div>}
+                    {selected.length > 0 && value !== "auto" && <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--outline)] pt-3">{selected.map((code) => { const label = languageLabel(languages.find((language) => language.code === code) || { code, name: code }); return <button key={code} type="button" onClick={() => toggleLanguage(code)} className="inline-flex items-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] px-2 py-1 text-xs text-[var(--muted)] hover:border-[var(--ink)]" aria-label={`Remove ${label}`}><span>{label}</span><X size={12} /></button>; })}</div>}
                 </div>
             )}
         </div>

@@ -13,6 +13,9 @@ import PdfToolHero from "@/components/pdf/PdfToolHero";
 import { notify } from "@/lib/notify";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 
+import { Textarea } from "@/components/ui/Textarea";
+import { Button } from "@/components/ui/Button";
+import { Tile } from "@/components/ui/Tile";
 interface DrawnBox {
     id: string;
     page: number;
@@ -115,8 +118,11 @@ export default function RedactPdfWorkspace() {
             });
 
             if (currentBox && currentBox.page === pageNum) {
-                context.fillStyle = "rgba(99, 102, 241, 0.4)";
-                context.strokeStyle = "#6366f1";
+                // Draft box in the theme's primary colour (read from the token so no colour literal lives here).
+                const draftColour = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "currentColor";
+                context.globalAlpha = 0.4;
+                context.fillStyle = draftColour;
+                context.strokeStyle = draftColour;
                 context.lineWidth = 2;
                 context.fillRect(
                     currentBox.x * viewport.width,
@@ -124,6 +130,7 @@ export default function RedactPdfWorkspace() {
                     currentBox.width * viewport.width,
                     currentBox.height * viewport.height
                 );
+                context.globalAlpha = 1;
                 context.strokeRect(
                     currentBox.x * viewport.width,
                     currentBox.y * viewport.height,
@@ -233,10 +240,10 @@ export default function RedactPdfWorkspace() {
                 description="Search matching text variables or draw boxes manually to securely scrub file coordinates."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 {isReading ? (
-                    <div className="flex flex-col items-center justify-center p-12 gap-3 text-zinc-400 animate-pulse">
-                        <Loader2 className="animate-spin text-indigo-500" size={32} />
+                    <div className="flex flex-col items-center justify-center p-12 gap-3 text-[var(--muted)] motion-safe:animate-pulse">
+                        <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)]" size={32} />
                         <p className="text-xs font-semibold">Parsing structural canvas layers...</p>
                     </div>
                 ) : pdfDoc && (
@@ -248,49 +255,46 @@ export default function RedactPdfWorkspace() {
 
                         <div className="grid gap-6 lg:grid-cols-12">
                             {/* Side Controls Panel */}
-                            <div className="lg:col-span-4 space-y-4 rounded-2xl border border-[color:var(--border)] p-5 bg-[color:var(--background)]/50 h-fit">
-                                <h4 className="font-semibold text-md flex items-center gap-2">
-                                    <ShieldAlert size={18} className="text-amber-500" />
+                            <div className="lg:col-span-4 space-y-4 rounded-[var(--radius-press)] border border-[var(--outline)] p-5 bg-[var(--background)] h-fit">
+                                <h4 className="font-medium text-md flex items-center gap-2">
+                                    <ShieldAlert size={18} className="text-[var(--foreground)]" />
                                     Redaction Controls
                                 </h4>
 
-                                <div className="grid grid-cols-2 gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 p-1">
-                                    <button
-                                        onClick={() => setMode("text")}
-                                        className={`flex items-center justify-center gap-2 py-2 text-xs font-medium rounded-lg transition ${mode === "text" ? "bg-white shadow dark:bg-zinc-700 text-[color:var(--foreground)]" : "text-zinc-500"}`}
+                                <div className="grid grid-cols-2 gap-2">
+                                    <Tile
+                                        onClick={() => setMode("text")} selected={mode === "text"} toggle={false} className="flex-row items-center justify-center gap-2 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.8px]"
                                     >
                                         <Type size={14} /> Text Search
-                                    </button>
-                                    <button
-                                        onClick={() => setMode("draw")}
-                                        className={`flex items-center justify-center gap-2 py-2 text-xs font-medium rounded-lg transition ${mode === "draw" ? "bg-white shadow dark:bg-zinc-700 text-[color:var(--foreground)]" : "text-zinc-500"}`}
+                                    </Tile>
+                                    <Tile
+                                        onClick={() => setMode("draw")} selected={mode === "draw"} toggle={false} className="flex-row items-center justify-center gap-2 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.8px]"
                                     >
                                         <MousePointerSquareDashed size={14} /> Draw Areas
-                                    </button>
+                                    </Tile>
                                 </div>
 
                                 {mode === "text" ? (
                                     <div>
-                                        <label className="text-xs font-medium text-[color:var(--muted)]">Target Keywords (Comma Separated)</label>
-                                        <textarea
+                                        <label className="text-xs font-medium text-[var(--muted)]">Target Keywords (Comma Separated)</label>
+                                        <Textarea
                                             value={keywords}
                                             onChange={(e) => setKeywords(e.target.value)}
                                             placeholder="e.g. Passport, John Doe"
-                                            className="mt-1.5 w-full h-24 text-sm rounded-xl border border-[color:var(--border)] bg-[color:var(--card)] p-3 text-[color:var(--foreground)] focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                         />
                                     </div>
                                 ) : (
                                     <div className="space-y-2">
-                                        <p className="text-xs text-zinc-500">Click and drag directly over any section on the document preview to mark custom blackout blocks.</p>
+                                        <p className="text-xs text-[var(--muted)]">Click and drag directly over any section on the document preview to mark custom blackout blocks.</p>
                                         {drawnBoxes.length > 0 && (
                                             <div className="border-t pt-2 max-h-40 overflow-y-auto space-y-1">
-                                                <span className="text-xs font-bold block mb-1">Marked Zones:</span>
+                                                <span className="text-xs font-semibold block mb-1">Marked Zones:</span>
                                                 {drawnBoxes.map((box, idx) => (
-                                                    <div key={box.id} className="flex items-center justify-between bg-zinc-100 dark:bg-zinc-800 px-3 py-1.5 rounded-lg text-xs text-[color:var(--foreground)]">
+                                                    <div key={box.id} className="flex items-center justify-between bg-[var(--container)] px-3 py-1.5 rounded-[var(--radius-press)] text-xs text-[var(--foreground)]">
                                                         <span>Area {idx + 1} (Page {box.page})</span>
-                                                        <button onClick={() => removeBox(box.id)} className="text-red-500 hover:text-red-700">
+                                                        <Button variant="ghost" size="sm" onClick={() => removeBox(box.id)}>
                                                             <Trash2 size={13} />
-                                                        </button>
+                                                        </Button>
                                                     </div>
                                                 ))}
                                             </div>
@@ -300,17 +304,17 @@ export default function RedactPdfWorkspace() {
                             </div>
 
                             {/* View Panel Display Component */}
-                            <div className="lg:col-span-8 flex flex-col gap-6 p-6 border rounded-2xl bg-zinc-900/5 max-h-[700px] overflow-y-auto overflow-x-hidden w-full" ref={containerRef}>
+                            <div className="lg:col-span-8 flex flex-col gap-6 p-6 border rounded-[var(--radius-press)] bg-[var(--container)] max-h-[700px] overflow-y-auto overflow-x-hidden w-full" ref={containerRef}>
                                 {Array.from({ length: totalPages }, (_, i) => (
-                                    <div key={i} className="relative shadow-md flex flex-col items-center select-none w-full">
+                                    <div key={i} className="relative flex flex-col items-center select-none w-full">
                                         <canvas
                                             ref={(el) => { if (el) canvasRefs.current[i] = el; }}
                                             onMouseDown={(e) => handleMouseDown(e, i + 1)}
                                             onMouseMove={(e) => handleMouseMove(e, i + 1)}
                                             onMouseUp={() => handleMouseUp(i + 1)}
-                                            className={`rounded-lg bg-white max-w-full h-auto shadow-sm ${mode === "draw" ? "cursor-crosshair" : ""}`}
+                                            className={`rounded-[var(--radius-press)] bg-[var(--page-paper)] max-w-full h-auto  ${mode === "draw" ? "cursor-crosshair" : ""}`}
                                         />
-                                        <span className="text-[10px] text-zinc-400 mt-1">Page {i + 1}</span>
+                                        <span className="text-[11px] text-[var(--muted)] mt-1">Page {i + 1}</span>
                                     </div>
                                 ))}
                             </div>

@@ -273,7 +273,7 @@ export default function StudioPageBase() {
             )}
 
             {document.errorMessage && document.activeFile && (
-                <div className="mt-4 rounded-2xl border border-red-500/20 bg-red-500/5 px-4 py-3 text-sm text-red-500">
+                <div className="mt-4 rounded-[var(--radius-press)] border border-[var(--error)] bg-[var(--error-subtle)] px-4 py-3 text-sm text-[var(--error)]">
                     {document.errorMessage}
                 </div>
             )}

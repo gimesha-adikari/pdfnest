@@ -15,6 +15,9 @@ import { ProcessingModeSelector } from "@/components/shared/ProcessingModeSelect
 import { ProcessingMode } from "@/lib/execution/types";
 import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 
+import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
+import { Tile } from "@/components/ui/Tile";
 interface CustomPdfFile extends File {
     originalPassword?: string;
 }
@@ -359,7 +362,7 @@ export default function CropPdfWorkspace() {
                 description="Specify target dimension boundaries and crop your document pages down to custom canvas sizes instantly."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg w-full">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
                     {/* Controls Sidebar */}
                     <div className="lg:col-span-5 space-y-6">
@@ -371,115 +374,95 @@ export default function CropPdfWorkspace() {
                             }}
                         />
 
-                        <div className="rounded-2xl border border-[color:var(--border)] p-5 bg-[color:var(--background)]/50 space-y-4">
-                            <h3 className="text-sm font-semibold flex items-center gap-2">
-                                <Crop size={16} className="text-indigo-500" />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5 bg-[var(--background)] space-y-4">
+                            <h3 className="text-sm font-medium flex items-center gap-2">
+                                <Crop size={16} className="text-[var(--primary)]" />
                                 Bounding Box Parameters (Points)
                             </h3>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="flex flex-col gap-1">
-                                    <label className="text-[10px] text-[color:var(--muted)] font-bold uppercase">Min X (Left)</label>
-                                    <input
+                                    <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">Min X (Left)</label>
+                                    <Input
                                         type="number"
                                         value={xmin}
                                         onChange={(e) => setXmin(Math.max(0, parseInt(e.target.value) || 0))}
-                                        className="w-full px-3 py-2 text-sm border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl text-[color:var(--foreground)] outline-none font-medium"
                                     />
                                 </div>
                                 <div className="flex flex-col gap-1">
-                                    <label className="text-[10px] text-[color:var(--muted)] font-bold uppercase">Min Y (Top)</label>
-                                    <input
+                                    <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">Min Y (Top)</label>
+                                    <Input
                                         type="number"
                                         value={ymin}
                                         onChange={(e) => setYmin(Math.max(0, parseInt(e.target.value) || 0))}
-                                        className="w-full px-3 py-2 text-sm border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl text-[color:var(--foreground)] outline-none font-medium"
                                     />
                                 </div>
                                 <div className="flex flex-col gap-1">
-                                    <label className="text-[10px] text-[color:var(--muted)] font-bold uppercase">Max X (Right)</label>
-                                    <input
+                                    <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">Max X (Right)</label>
+                                    <Input
                                         type="number"
                                         value={xmax}
                                         onChange={(e) => setXmax(Math.min(pdfDimensions.width, parseInt(e.target.value) || 0))}
-                                        className="w-full px-3 py-2 text-sm border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl text-[color:var(--foreground)] outline-none font-medium"
                                     />
                                 </div>
                                 <div className="flex flex-col gap-1">
-                                    <label className="text-[10px] text-[color:var(--muted)] font-bold uppercase">Max Y (Bottom)</label>
-                                    <input
+                                    <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">Max Y (Bottom)</label>
+                                    <Input
                                         type="number"
                                         value={ymax}
                                         onChange={(e) => setYmax(Math.min(pdfDimensions.height, parseInt(e.target.value) || 0))}
-                                        className="w-full px-3 py-2 text-sm border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl text-[color:var(--foreground)] outline-none font-medium"
                                     />
                                 </div>
                             </div>
 
-                            <div className="pt-3 border-t border-[color:var(--border)] flex items-center justify-between text-xs">
-                                <span className="text-[color:var(--muted)]">Calculated Core Points:</span>
-                                <span className="font-mono font-bold text-indigo-500 bg-indigo-500/10 px-2 py-1 rounded-md">{compiledBoxString}</span>
+                            <div className="pt-3 border-t border-[var(--outline)] flex items-center justify-between text-xs">
+                                <span className="text-[var(--muted)]">Calculated Core Points:</span>
+                                <span className="font-mono font-medium text-[var(--foreground)] bg-[var(--container)] px-2 py-1 rounded-[var(--radius-press)]">{compiledBoxString}</span>
                             </div>
                         </div>
 
-                        <div className="rounded-2xl border border-[color:var(--border)] p-5 bg-[color:var(--background)]/50 space-y-4">
-                            <h3 className="text-sm font-semibold flex items-center gap-2">
-                                <Eye size={16} className="text-indigo-500" />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5 bg-[var(--background)] space-y-4">
+                            <h3 className="text-sm font-medium flex items-center gap-2">
+                                <Eye size={16} className="text-[var(--primary)]" />
                                 Page Selection
                             </h3>
 
                             <div className="grid grid-cols-3 gap-2">
-                                <button
+                                <Tile
                                     type="button"
-                                    onClick={() => setPageSelectionMode("current")}
-                                    className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-                                        pageSelectionMode === "current"
-                                            ? "border-indigo-500 bg-indigo-500/10 text-indigo-600"
-                                            : "border-[color:var(--border)] bg-[color:var(--background)] text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
-                                    }`}
+                                    onClick={() => setPageSelectionMode("current")} selected={pageSelectionMode === "current"} toggle={false} className="items-center justify-center py-2 text-[13px] font-semibold"
                                 >
                                     Current page
-                                </button>
-                                <button
+                                </Tile>
+                                <Tile
                                     type="button"
-                                    onClick={() => setPageSelectionMode("all")}
-                                    className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-                                        pageSelectionMode === "all"
-                                            ? "border-indigo-500 bg-indigo-500/10 text-indigo-600"
-                                            : "border-[color:var(--border)] bg-[color:var(--background)] text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
-                                    }`}
+                                    onClick={() => setPageSelectionMode("all")} selected={pageSelectionMode === "all"} toggle={false} className="items-center justify-center py-2 text-[13px] font-semibold"
                                 >
                                     All pages
-                                </button>
-                                <button
+                                </Tile>
+                                <Tile
                                     type="button"
-                                    onClick={() => setPageSelectionMode("custom")}
-                                    className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-                                        pageSelectionMode === "custom"
-                                            ? "border-indigo-500 bg-indigo-500/10 text-indigo-600"
-                                            : "border-[color:var(--border)] bg-[color:var(--background)] text-[color:var(--muted)] hover:text-[color:var(--foreground)]"
-                                    }`}
+                                    onClick={() => setPageSelectionMode("custom")} selected={pageSelectionMode === "custom"} toggle={false} className="items-center justify-center py-2 text-[13px] font-semibold"
                                 >
                                     Custom range
-                                </button>
+                                </Tile>
                             </div>
 
                             {pageSelectionMode === "custom" && (
                                 <div className="space-y-1 pt-1">
-                                    <label className="text-[10px] text-[color:var(--muted)] font-bold uppercase">Pages (e.g. 1, 3, 5-8)</label>
-                                    <input
+                                    <label className="text-[11px] text-[var(--muted)] font-semibold uppercase">Pages (e.g. 1, 3, 5-8)</label>
+                                    <Input
                                         type="text"
                                         placeholder="1, 3, 5-8"
                                         value={customPagesInput}
                                         onChange={(e) => setCustomPagesInput(e.target.value)}
-                                        className="w-full px-3 py-2 text-sm border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl text-[color:var(--foreground)] outline-none font-medium"
                                     />
                                 </div>
                             )}
 
-                            <div className="pt-2 border-t border-[color:var(--border)] flex items-center justify-between text-xs">
-                                <span className="text-[color:var(--muted)]">Target Scope:</span>
-                                <span className="font-semibold text-[color:var(--foreground)]">{selectedPagesPreview}</span>
+                            <div className="pt-2 border-t border-[var(--outline)] flex items-center justify-between text-xs">
+                                <span className="text-[var(--muted)]">Target Scope:</span>
+                                <span className="font-semibold text-[var(--foreground)]">{selectedPagesPreview}</span>
                             </div>
                         </div>
 
@@ -502,43 +485,41 @@ export default function CropPdfWorkspace() {
                     </div>
 
                     {/* Simulator Workspace */}
-                    <div className="lg:col-span-7 flex flex-col bg-[color:var(--background)]/30 border border-[color:var(--border)] rounded-2xl p-6 relative w-full">
+                    <div className="lg:col-span-7 flex flex-col bg-[var(--background)] border border-[var(--outline)] rounded-[var(--radius-press)] p-6 relative w-full">
                         {preview.isLoading && (
-                            <div className="absolute inset-0 bg-[color:var(--background)]/40 backdrop-blur-sm rounded-2xl z-20 flex flex-col items-center justify-center text-xs font-medium text-[color:var(--muted)]">
-                                <Loader2 className="animate-spin text-indigo-500 mb-2" size={24} />
+                            <div className="absolute inset-0 bg-[var(--background)] rounded-[var(--radius-press)] z-20 flex flex-col items-center justify-center text-xs font-medium text-[var(--muted)]">
+                                <Loader2 className="animate-spin motion-reduce:animate-none text-[var(--primary)] mb-2" size={24} />
                                 Synchronizing document view matrix...
                             </div>
                         )}
 
-                        <div className="w-full flex items-center justify-between border-b border-[color:var(--border)] pb-3 text-[color:var(--foreground)] text-sm font-bold mb-4">
+                        <div className="w-full flex items-center justify-between border-b border-[var(--outline)] pb-3 text-[var(--foreground)] text-sm font-semibold mb-4">
                             <span className="flex items-center gap-2">
-                                <Eye size={16} className="text-indigo-500" /> Workspace Canvas Simulator
+                                <Eye size={16} className="text-[var(--primary)]" /> Workspace Canvas Simulator
                             </span>
                             {totalPages > 0 && (
-                                <div className="flex items-center gap-2 border border-[color:var(--border)] px-2 py-0.5 rounded-lg bg-[var(--card)] text-xs text-[color:var(--muted)] font-mono select-none">
-                                    <button
+                                <div className="flex items-center gap-2 border border-[var(--outline)] px-2 py-0.5 rounded-[var(--radius-press)] bg-[var(--surface)] text-xs text-[var(--muted)] font-mono select-none">
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         disabled={currentPage <= 1}
                                         onClick={() => setCurrentPage((p) => p - 1)}
-                                        className="hover:text-[color:var(--foreground)] disabled:opacity-20 transition"
                                     >
                                         <ChevronLeft size={14} />
-                                    </button>
+                                    </Button>
                                     <span>Page {currentPage} of {totalPages}</span>
-                                    <button
+                                    <Button variant="ghost" size="sm"
                                         type="button"
                                         disabled={currentPage >= totalPages}
                                         onClick={() => setCurrentPage((p) => p + 1)}
-                                        className="hover:text-[color:var(--foreground)] disabled:opacity-20 transition"
                                     >
                                         <ChevronRight size={14} />
-                                    </button>
+                                    </Button>
                                 </div>
                             )}
                         </div>
 
-                        <div className="w-full flex items-center justify-center bg-gray-500/5 dark:bg-black/20 rounded-xl border border-[color:var(--border)] p-4 relative overflow-hidden">
-                            <div ref={containerRef} className="relative shadow-xl rounded border border-gray-400/20 bg-white max-w-full h-auto">
+                        <div className="w-full flex items-center justify-center bg-[var(--container)] rounded-[var(--radius-press)] border border-[var(--outline)] p-4 relative overflow-hidden">
+                            <div ref={containerRef} className="relative rounded border border-[var(--outline)]/20 bg-[var(--page-paper)] max-w-full h-auto">
                                 {preview.src ? (
                                     <img
                                         ref={imgRef}
@@ -559,46 +540,46 @@ export default function CropPdfWorkspace() {
                                 {/* Interactive Resizing Bounding Overlay Selector */}
                                 <div
                                     style={overlayStyles}
-                                    className="absolute border-2 border-indigo-500 bg-indigo-500/5 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)] cursor-move z-10"
+                                    className="absolute border-2 border-[var(--primary)] bg-[var(--container)] shadow-[0_0_0_9999px_color-mix(in_srgb,var(--ink)_40%,transparent)] cursor-move z-10"
                                     onMouseDown={(e) => handleMouseDown("move", e)}
                                 >
-                                    <div className="absolute top-1 left-1 bg-indigo-600 text-[8px] text-white font-bold px-1 py-0.5 rounded pointer-events-none select-none uppercase tracking-wider">
+                                    <div className="absolute top-1 left-1 bg-[var(--primary)] text-[11px] text-[var(--on-primary)] font-semibold px-1 py-0.5 rounded pointer-events-none select-none uppercase tracking-wider">
                                         Crop Box
                                     </div>
 
                                     {/* Corner Handles */}
                                     <div
-                                        className="absolute -top-1.5 -left-1.5 w-3 h-3 bg-white border-2 border-indigo-600 rounded-full cursor-nwse-resize z-20"
+                                        className="absolute -top-1.5 -left-1.5 w-3 h-3 bg-[var(--surface)] border-2 border-[var(--primary)] rounded-full cursor-nwse-resize z-20"
                                         onMouseDown={(e) => handleMouseDown("top-left", e)}
                                     />
                                     <div
-                                        className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-white border-2 border-indigo-600 rounded-full cursor-nesw-resize z-20"
+                                        className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-[var(--surface)] border-2 border-[var(--primary)] rounded-full cursor-nesw-resize z-20"
                                         onMouseDown={(e) => handleMouseDown("top-right", e)}
                                     />
                                     <div
-                                        className="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-white border-2 border-indigo-600 rounded-full cursor-nesw-resize z-20"
+                                        className="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-[var(--surface)] border-2 border-[var(--primary)] rounded-full cursor-nesw-resize z-20"
                                         onMouseDown={(e) => handleMouseDown("bottom-left", e)}
                                     />
                                     <div
-                                        className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-white border-2 border-indigo-600 rounded-full cursor-nwse-resize z-20"
+                                        className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-[var(--surface)] border-2 border-[var(--primary)] rounded-full cursor-nwse-resize z-20"
                                         onMouseDown={(e) => handleMouseDown("bottom-right", e)}
                                     />
 
                                     {/* Line Handles */}
                                     <div
-                                        className="absolute top-0 left-1/2 -translate-x-1/2 -top-1.5 w-6 h-2 bg-white border border-indigo-600 rounded-sm cursor-ns-resize z-20"
+                                        className="absolute top-0 left-1/2 -translate-x-1/2 -top-1.5 w-6 h-2 bg-[var(--surface)] border border-[var(--primary)] rounded-sm cursor-ns-resize z-20"
                                         onMouseDown={(e) => handleMouseDown("top", e)}
                                     />
                                     <div
-                                        className="absolute bottom-0 left-1/2 -translate-x-1/2 -bottom-1.5 w-6 h-2 bg-white border border-indigo-600 rounded-sm cursor-ns-resize z-20"
+                                        className="absolute bottom-0 left-1/2 -translate-x-1/2 -bottom-1.5 w-6 h-2 bg-[var(--surface)] border border-[var(--primary)] rounded-sm cursor-ns-resize z-20"
                                         onMouseDown={(e) => handleMouseDown("bottom", e)}
                                     />
                                     <div
-                                        className="absolute left-0 top-1/2 -translate-y-1/2 -left-1.5 h-6 w-2 bg-white border border-indigo-600 rounded-sm cursor-ew-resize z-20"
+                                        className="absolute left-0 top-1/2 -translate-y-1/2 -left-1.5 h-6 w-2 bg-[var(--surface)] border border-[var(--primary)] rounded-sm cursor-ew-resize z-20"
                                         onMouseDown={(e) => handleMouseDown("left", e)}
                                     />
                                     <div
-                                        className="absolute right-0 top-1/2 -translate-y-1/2 -right-1.5 h-6 w-2 bg-white border border-indigo-600 rounded-sm cursor-ew-resize z-20"
+                                        className="absolute right-0 top-1/2 -translate-y-1/2 -right-1.5 h-6 w-2 bg-[var(--surface)] border border-[var(--primary)] rounded-sm cursor-ew-resize z-20"
                                         onMouseDown={(e) => handleMouseDown("right", e)}
                                     />
                                 </div>
@@ -606,11 +587,11 @@ export default function CropPdfWorkspace() {
                         </div>
 
                         {success && (
-                            <div className="w-full mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                                <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={16} />
+                            <div className="w-full mt-6 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] flex items-start gap-3">
+                                <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={16} />
                                 <div className="text-xs">
                                     <p className="font-semibold">Document crop transformation successful!</p>
-                                    <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                    <p className="mt-0.5 text-[var(--foreground)]">
                                         Your cropped document is ready to download.
                                     </p>
                                 </div>

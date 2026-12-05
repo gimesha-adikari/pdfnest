@@ -14,6 +14,7 @@ import PageThumbGrid from "@/components/tools/PageThumbGrid";
 import { ExecutionManager } from "@/lib/execution/ExecutionManager";
 import { formatPageSelection, parsePageSelection } from "@/lib/execution/pdftools/pageRange";
 
+import { Input } from "@/components/ui/Input";
 export default function ExtractPagesWorkspace() {
     const { requireAuth } = useAuth();
     const router = useRouter();
@@ -103,12 +104,12 @@ export default function ExtractPagesWorkspace() {
                 description="Type page numbers or ranges, or tick pages in the preview, and save just those pages as a new PDF. Pages keep their original order."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 ">
                 <div className="space-y-6">
                     <PdfFileInfo file={file} onClear={() => { setFile(null); router.push(`/${toolId}`); }} />
 
-                    <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/50 p-5">
-                        <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-5">
+                        <h3 className="mb-4 flex items-center gap-2 font-display text-[22px] leading-7 tracking-[-0.25px] font-medium">
                             <ScissorsLineDashed size={18} className="text-[var(--primary)]" aria-hidden="true" />
                             Pages to extract
                         </h3>
@@ -116,7 +117,7 @@ export default function ExtractPagesWorkspace() {
                         <label htmlFor="extract-pages-input" className="block text-sm font-medium">
                             Page numbers or ranges
                         </label>
-                        <input
+                        <Input
                             id="extract-pages-input"
                             type="text"
                             inputMode="text"
@@ -126,21 +127,20 @@ export default function ExtractPagesWorkspace() {
                             onChange={(event) => setText(event.target.value)}
                             aria-invalid={error ? true : undefined}
                             aria-describedby="extract-pages-help extract-pages-error"
-                            className="mt-2 w-full rounded-xl border border-[color:var(--border)] bg-transparent px-4 py-2 font-mono text-sm"
                         />
-                        <p id="extract-pages-help" className="mt-2 text-xs text-[color:var(--muted)]">
+                        <p id="extract-pages-help" className="mt-2 text-xs text-[var(--muted)]">
                             {pageCount > 0 ? `This document has ${pageCount} ${pageCount === 1 ? "page" : "pages"}. ` : ""}
                             Use commas and dashes, for example 1,3-5 or 7- for page 7 to the end. The new PDF keeps the original page order,
                             whatever order you type.
                         </p>
-                        <p id="extract-pages-error" role="alert" className="mt-2 min-h-[1.25rem] text-sm text-rose-600">
+                        <p id="extract-pages-error" role="alert" className="mt-2 min-h-[1.25rem] text-sm text-[var(--foreground)]">
                             {error}
                         </p>
 
                         <div className="mt-4">
                             {isReading ? (
-                                <div className="flex flex-col items-center justify-center py-12 text-[color:var(--muted)]">
-                                    <Loader2 size={32} className="mb-4 animate-spin text-[var(--primary)]" />
+                                <div className="flex flex-col items-center justify-center py-12 text-[var(--muted)]">
+                                    <Loader2 size={32} className="mb-4 animate-spin motion-reduce:animate-none text-[var(--primary)]" />
                                     <p>Reading pages…</p>
                                 </div>
                             ) : (
@@ -155,14 +155,14 @@ export default function ExtractPagesWorkspace() {
                             )}
                         </div>
 
-                        <p className="mt-4 border-t border-[color:var(--border)] pt-4 text-sm text-[color:var(--muted)]" aria-live="polite">
+                        <p className="mt-4 border-t border-[var(--outline)] pt-4 text-sm text-[var(--muted)]" aria-live="polite">
                             {selected.size > 0
                                 ? `${selected.size} of ${pageCount} pages selected: ${formatPageSelection(selected)}`
                                 : "No pages selected yet."}
                         </p>
                     </div>
 
-                    <p className="text-xs text-[color:var(--muted)]">
+                    <p className="text-xs text-[var(--muted)]">
                         Page content is copied unchanged. Bookmarks, document-level form data and attachments from the original are not
                         carried into the extracted file.
                     </p>

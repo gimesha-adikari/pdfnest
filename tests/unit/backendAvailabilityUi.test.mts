@@ -183,8 +183,10 @@ assert.equal(renderToStaticMarkup(React.createElement(Unwrapped)), "<span>unknow
 const Footer = load<{ default: React.ComponentType }>("components/Footer.tsx", {
     ...common, "@/context/AuthContext": { useAuth: () => ({ billingPolicy: {} }) },
     "@/components/ui/Logo": { __esModule: true, default: empty },
+    "@/components/ui/Badge": load("components/ui/Badge.tsx", {}),
+    "@/components/ui/Wordmark": load("components/ui/Wordmark.tsx", {}),
 }).default;
-const Contact = load<{ default: React.ComponentType }>("components/contact/ContactForm.tsx", { ...common, "@/lib/api": { submitContactTicket: () => { throw new Error("Unexpected submission"); } } }).default;
+const Contact = load<{ default: React.ComponentType }>("components/contact/ContactForm.tsx", { ...common, "@/components/ui/Field": load("components/ui/Field.tsx", {}), "@/components/ui/Button": load("components/ui/Button.tsx", { "next/link": { __esModule: true, default: empty } }), "@/lib/api": { submitContactTicket: () => { throw new Error("Unexpected submission"); } } }).default;
 for (const status of ["unknown", "checking", "online", "degraded", "offline"] as const) {
     tracker.backendHealth.setState(status);
     for (const Component of [Footer, Contact]) {

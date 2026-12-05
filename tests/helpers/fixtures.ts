@@ -4,6 +4,7 @@ export const FIXTURES_DIR = path.resolve(__dirname, '../fixtures');
 
 export const FIXTURES = {
   SAMPLE_PDF: path.join(FIXTURES_DIR, 'sample.pdf'),
+  LARGE_MULTIPAGE_PDF: path.join(FIXTURES_DIR, 'large_multipage.pdf'),
   SAMPLE_PDF_2: path.join(FIXTURES_DIR, 'sample2.pdf'),
   SAMPLE_DOCX: path.join(FIXTURES_DIR, 'sample.docx'),
   SAMPLE_XLSX: path.join(FIXTURES_DIR, 'sample.xlsx'),

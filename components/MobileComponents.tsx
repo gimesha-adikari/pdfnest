@@ -28,11 +28,10 @@ export function MobileLink({
             href={href}
             onClick={close}
             className="
-        flex items-center gap-3 rounded-lg px-3 py-2
-        text-xs font-medium text-[var(--muted)]
-        transition-colors
-        hover:bg-[var(--surface-hover)]
-        hover:text-[var(--foreground)]
+ flex items-center gap-3 rounded-[var(--radius-press)] px-3 py-2
+        text-[13px] font-semibold text-[var(--foreground)]
+        transition-colors duration-[var(--duration-stamp)]
+        hover:bg-[var(--container)]
       "
         >
             {icon}
@@ -57,7 +56,7 @@ export function ToolGroup({
 
     return (
         <div className="mt-4">
-            <div className="mb-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">
+            <div className="mb-2 flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">
                 {icon}
                 {title}
             </div>
@@ -69,11 +68,10 @@ export function ToolGroup({
                         href={tool.href}
                         onClick={close}
                         className="
-              block rounded-md px-2.5 py-1.5 text-xs font-normal
-              text-[var(--muted)]
-              transition-colors
-              hover:bg-[var(--surface-hover)]
-              hover:text-[var(--foreground)]
+ block rounded-[var(--radius-press)] px-2.5 py-1.5 text-[13px] font-normal
+              text-[var(--foreground)]
+              transition-colors duration-[var(--duration-stamp)]
+              hover:bg-[var(--container)]
             "
                     >
                         <div className="flex items-center justify-between gap-2">
@@ -81,9 +79,9 @@ export function ToolGroup({
 
                             {tool.isNew && (
                                 <span className="
-                  rounded bg-[var(--accent)]
-                  px-1.5 py-0.2 font-mono text-[9px]
-                  font-bold uppercase tracking-wider text-white
+ rounded-[var(--radius-press)] bg-[var(--primary)]
+                  px-1.5 py-0.5 font-mono text-[11px]
+                  font-medium uppercase tracking-wider text-[var(--on-primary)]
                 ">
                   NEW
                 </span>

@@ -283,9 +283,9 @@ export default function WatermarkStudioTool({
         <div className="grid h-full min-h-0 grid-cols-1 gap-6 overflow-hidden p-4 lg:grid-cols-12">
             <div className="flex min-h-0 flex-col lg:col-span-5">
                 <div className="flex-1 space-y-4 overflow-y-auto pr-2">
-                    <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6 space-y-4">
+                    <div className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] p-6 space-y-4">
                         <h3 className="flex items-center gap-2 text-sm font-semibold text-[color:var(--foreground)]">
-                            <Sparkles size={16} className="text-indigo-500" />
+                            <Sparkles size={16} className="text-[var(--foreground)]" />
                             Watermark Settings
                         </h3>
 
@@ -293,18 +293,18 @@ export default function WatermarkStudioTool({
                             <label className="text-[11px] font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-1.5">
                                 <Sparkles size={12} /> Watermark Mode
                             </label>
-                            <div className="grid grid-cols-2 gap-2 rounded-xl border border-[color:var(--border)] bg-[color:var(--background)]/50 p-1">
+                            <div className="grid grid-cols-2 gap-2 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[color:var(--background)]/50 p-1">
                                 <button
                                     type="button"
                                     onClick={() => setWatermarkType("text")}
-                                    className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-xs font-bold transition ${watermarkType === "text" ? "border border-[color:var(--border)] bg-[var(--card)] text-indigo-500 shadow-sm" : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"}`}
+                                    className={`flex items-center justify-center gap-2 rounded-[var(--radius-press)] py-2.5 text-xs font-bold transition ${watermarkType === "text" ? "border border-[color:var(--outline)] bg-[var(--surface)] text-[var(--foreground)] " : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"}`}
                                 >
                                     <Type size={14} /> Text Stamp
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setWatermarkType("image")}
-                                    className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-xs font-bold transition ${watermarkType === "image" ? "border border-[color:var(--border)] bg-[var(--card)] text-indigo-500 shadow-sm" : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"}`}
+                                    className={`flex items-center justify-center gap-2 rounded-[var(--radius-press)] py-2.5 text-xs font-bold transition ${watermarkType === "image" ? "border border-[color:var(--outline)] bg-[var(--surface)] text-[var(--foreground)] " : "text-[color:var(--muted)] hover:text-[color:var(--foreground)]"}`}
                                 >
                                     <ImageIcon size={14} /> Image Logo
                                 </button>
@@ -324,7 +324,7 @@ export default function WatermarkStudioTool({
                                             setWatermarkText(e.target.value);
                                             setSuccess(false);
                                         }}
-                                        className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-4 py-3 text-sm font-medium text-[color:var(--foreground)] outline-none transition focus:border-indigo-500"
+                                        className="w-full rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] px-4 py-3 text-sm font-medium text-[color:var(--foreground)] outline-none transition focus:border-[var(--ink)]"
                                         placeholder="e.g. CONFIDENTIAL"
                                     />
                                 </div>
@@ -339,7 +339,7 @@ export default function WatermarkStudioTool({
                                             setFontFamily(e.target.value);
                                             setSuccess(false);
                                         }}
-                                        className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-4 py-3 text-sm font-medium text-[color:var(--foreground)] outline-none transition focus:border-indigo-500"
+                                        className="w-full rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] px-4 py-3 text-sm font-medium text-[color:var(--foreground)] outline-none transition focus:border-[var(--ink)]"
                                     >
                                         {STYLISTIC_FONTS.map((font) => (
                                             <option key={font.id} value={font.id}>
@@ -357,7 +357,7 @@ export default function WatermarkStudioTool({
                                     <ImageIcon size={12} /> Watermark Image
                                 </label>
                                 {!imageFile ? (
-                                    <div className="relative flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[color:var(--border)] bg-[color:var(--background)]/30 p-6 text-center transition hover:border-indigo-500">
+                                    <div className="relative flex cursor-pointer flex-col items-center justify-center rounded-[var(--radius-press)] border border-dashed border-[color:var(--outline)] bg-[color:var(--background)]/30 p-6 text-center transition hover:border-[var(--ink)]">
                                         <input
                                             type="file"
                                             accept="image/png, image/jpeg, image/jpg"
@@ -366,19 +366,19 @@ export default function WatermarkStudioTool({
                                         />
                                         <ImageIcon size={24} className="mb-2 text-[color:var(--muted)]" />
                                         <p className="text-xs font-bold text-[color:var(--foreground)]">Select Watermark Image</p>
-                                        <p className="mt-0.5 text-[10px] text-[color:var(--muted)]">Supports transparent PNG and JPG</p>
+                                        <p className="mt-0.5 text-[11px] text-[color:var(--muted)]">Supports transparent PNG and JPG</p>
                                     </div>
                                 ) : (
-                                    <div className="flex items-center justify-between rounded-xl border border-[color:var(--border)] bg-[color:var(--background)]/50 p-3">
+                                    <div className="flex items-center justify-between rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[color:var(--background)]/50 p-3">
                                         <div className="flex min-w-0 items-center gap-3">
                                             <img
                                                 src={imagePreview}
-                                                className="h-10 w-10 rounded bg-[color:var(--border)]/20 p-0.5 object-contain"
+                                                className="h-10 w-10 rounded-[var(--radius-press)] bg-[color:var(--outline)]/20 p-0.5 object-contain"
                                                 alt="preview"
                                             />
                                             <div className="min-w-0">
                                                 <p className="truncate font-mono text-xs font-bold text-[color:var(--foreground)]">{imageFile.name}</p>
-                                                <p className="text-[10px] text-[color:var(--muted)]">{(imageFile.size / 1024).toFixed(1)} KB</p>
+                                                <p className="text-[11px] text-[color:var(--muted)]">{(imageFile.size / 1024).toFixed(1)} KB</p>
                                             </div>
                                         </div>
                                         <button
@@ -387,7 +387,7 @@ export default function WatermarkStudioTool({
                                                 setImageFile(null);
                                                 setImagePreview("");
                                             }}
-                                            className="shrink-0 rounded-lg p-1.5 text-red-500 transition hover:bg-red-500/10"
+                                            className="shrink-0 rounded-[var(--radius-press)] p-1.5 text-[var(--error)] transition hover:bg-[var(--error-subtle)]"
                                         >
                                             <Trash2 size={14} />
                                         </button>
@@ -396,11 +396,11 @@ export default function WatermarkStudioTool({
                             </div>
                         )}
 
-                        <div className="space-y-4 border-t border-[color:var(--border)] pt-3">
+                        <div className="space-y-4 border-t border-[color:var(--outline)] pt-3">
                             <div className="space-y-2">
                                 <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[color:var(--muted)]">
                                     <span>Scale</span>
-                                    <span className="font-mono text-indigo-500">{fontSize}%</span>
+                                    <span className="font-mono text-[var(--foreground)]">{fontSize}%</span>
                                 </div>
                                 <input
                                     type="range"
@@ -408,14 +408,14 @@ export default function WatermarkStudioTool({
                                     max="300"
                                     value={fontSize}
                                     onChange={(e) => setFontSize(Number(e.target.value))}
-                                    className="w-full accent-indigo-500"
+                                    className="w-full accent-[var(--primary)]"
                                 />
                             </div>
 
                             <div className="space-y-2">
                                 <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[color:var(--muted)]">
                                     <span className="flex items-center gap-1"><RotateCw size={12} /> Rotation</span>
-                                    <span className="font-mono text-indigo-500">{rotation}°</span>
+                                    <span className="font-mono text-[var(--foreground)]">{rotation}°</span>
                                 </div>
                                 <input
                                     type="range"
@@ -423,14 +423,14 @@ export default function WatermarkStudioTool({
                                     max="180"
                                     value={rotation}
                                     onChange={(e) => setRotation(Number(e.target.value))}
-                                    className="w-full accent-indigo-500"
+                                    className="w-full accent-[var(--primary)]"
                                 />
                             </div>
 
                             <div className="space-y-2">
                                 <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[color:var(--muted)]">
                                     <span>Opacity</span>
-                                    <span className="font-mono text-indigo-500">{Math.round(opacity * 100)}%</span>
+                                    <span className="font-mono text-[var(--foreground)]">{Math.round(opacity * 100)}%</span>
                                 </div>
                                 <input
                                     type="range"
@@ -439,22 +439,22 @@ export default function WatermarkStudioTool({
                                     step="0.05"
                                     value={opacity}
                                     onChange={(e) => setOpacity(Number(e.target.value))}
-                                    className="w-full accent-indigo-500"
+                                    className="w-full accent-[var(--primary)]"
                                 />
                             </div>
                         </div>
 
-                        <div className="space-y-2 border-t border-[color:var(--border)] pt-3">
+                        <div className="space-y-2 border-t border-[color:var(--outline)] pt-3">
                             <label className="text-[11px] font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-1.5">
                                 <Move size={12} /> Position
                             </label>
-                            <div className="grid max-w-[240px] grid-cols-3 gap-1.5 rounded-xl border border-[color:var(--border)] bg-[color:var(--background)]/50 p-1.5">
+                            <div className="grid max-w-[240px] grid-cols-3 gap-1.5 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[color:var(--background)]/50 p-1.5">
                                 {["tl", "tc", "tr", "cl", "cc", "cr", "bl", "bc", "br"].map((pos) => (
                                     <button
                                         key={pos}
                                         type="button"
                                         onClick={() => setPosition(pos)}
-                                        className={`rounded-md border py-1.5 text-center text-[10px] font-bold uppercase transition ${position === pos ? "border-indigo-600 bg-indigo-600 text-white shadow-sm" : "border-[color:var(--border)] bg-[var(--card)] text-[color:var(--muted)] hover:text-[color:var(--foreground)]"}`}
+                                        className={`rounded-[var(--radius-press)] border py-1.5 text-center text-[11px] font-bold uppercase transition ${position === pos ? "border-[var(--ink)] bg-[var(--container)] text-[var(--foreground)] " : "border-[color:var(--outline)] bg-[var(--surface)] text-[color:var(--muted)] hover:text-[color:var(--foreground)]"}`}
                                     >
                                         {pos}
                                     </button>
@@ -466,12 +466,12 @@ export default function WatermarkStudioTool({
             </div>
 
             <div className="flex min-h-0 flex-col lg:col-span-7">
-                <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--background)]/30 p-4">
-                    <div className="mb-4 flex items-center justify-between border-b border-[color:var(--border)] pb-3 text-sm font-bold text-[color:var(--foreground)]">
+                <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[color:var(--background)]/30 p-4">
+                    <div className="mb-4 flex items-center justify-between border-b border-[color:var(--outline)] pb-3 text-sm font-bold text-[color:var(--foreground)]">
                         <span className="flex items-center gap-2">
-                            <Move size={16} className="text-indigo-500" /> Watermark Preview
+                            <Move size={16} className="text-[var(--foreground)]" /> Watermark Preview
                         </span>
-                        <div className="flex items-center gap-2 rounded-lg border border-[color:var(--border)] bg-[var(--card)] px-2 py-0.5 font-mono text-xs text-[color:var(--muted)] select-none">
+                        <div className="flex items-center gap-2 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] px-2 py-0.5 font-mono text-xs text-[color:var(--muted)] select-none">
                             <span>
                                 Page {previewPageNumber} of {totalPages}
                             </span>
@@ -479,15 +479,15 @@ export default function WatermarkStudioTool({
                     </div>
 
                     {(isRenderingCanvas || !pdfDocument) && (
-                        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-2xl bg-[color:var(--background)]/40 text-xs font-medium text-[color:var(--muted)] backdrop-blur-sm">
-                            <Loader2 className="mb-2 animate-spin text-indigo-500" size={24} />
+                        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-[var(--radius-press)] bg-[color:var(--background)]/40 text-xs font-medium text-[color:var(--muted)] ">
+                            <Loader2 className="mb-2 animate-spin text-[var(--foreground)]" size={24} />
                             Rendering preview...
                         </div>
                     )}
 
-                    <div className="flex flex-1 items-center justify-center overflow-hidden rounded-xl border border-[color:var(--border)] bg-gray-500/5 p-4 dark:bg-black/20">
-                        <div className="relative max-h-full max-w-full rounded border border-gray-400/20 bg-white shadow-xl">
-                            <canvas ref={canvasRef} className="block max-h-[52vh] max-w-full rounded object-contain" />
+                    <div className="flex flex-1 items-center justify-center overflow-hidden rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--container)] p-4 ">
+                        <div className="relative max-h-full max-w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--page-paper)] ">
+                            <canvas ref={canvasRef} className="block max-h-[52vh] max-w-full rounded-[var(--radius-press)] object-contain" />
 
                             <div
                                 style={{
@@ -504,7 +504,7 @@ export default function WatermarkStudioTool({
                                 className="pointer-events-none z-10 flex select-none items-center justify-center text-center transition-all duration-75"
                             >
                                 {watermarkType === "text" ? (
-                                    <span className={`whitespace-nowrap font-black text-red-500 ${fontStyleClass}`}>
+                                    <span className={`whitespace-nowrap font-black text-[var(--error)] ${fontStyleClass}`}>
                                         {watermarkText || "STAMP"}
                                     </span>
                                 ) : imagePreview ? (
@@ -514,7 +514,7 @@ export default function WatermarkStudioTool({
                                         alt="watermark preview layer"
                                     />
                                 ) : (
-                                    <span className="rounded border border-indigo-500/20 bg-indigo-500/10 px-2 py-1 text-[10px] font-mono font-bold uppercase tracking-widest text-indigo-500">
+                                    <span className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-2 py-1 text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--foreground)]">
                                         IMAGE NOT ATTACHED
                                     </span>
                                 )}
@@ -523,11 +523,11 @@ export default function WatermarkStudioTool({
                     </div>
 
                     {success && (
-                        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-900 dark:text-emerald-200">
-                            <ShieldCheck className="mt-0.5 shrink-0 text-emerald-500" size={16} />
+                        <div className="mt-6 flex items-start gap-3 rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-4 text-[var(--foreground)] ">
+                            <ShieldCheck className="mt-0.5 shrink-0 text-[var(--success)]" size={16} />
                             <div className="text-xs">
                                 <p className="font-semibold">Watermark compiled successfully!</p>
-                                <p className="mt-0.5 text-emerald-800/80 dark:text-emerald-200/70">
+                                <p className="mt-0.5 text-[var(--foreground)] ">
                                     The updated document has been loaded back into Studio.
                                 </p>
                             </div>
@@ -538,7 +538,7 @@ export default function WatermarkStudioTool({
                         type="button"
                         onClick={handleWatermarkProcessing}
                         disabled={isProcessing || (watermarkType === "text" && !watermarkText.trim()) || (watermarkType === "image" && !imageFile)}
-                        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-3 text-sm font-bold text-[var(--on-primary)] transition disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isProcessing ? <Loader2 size={16} className="animate-spin" /> : <Move size={16} />}
                         Apply Watermark

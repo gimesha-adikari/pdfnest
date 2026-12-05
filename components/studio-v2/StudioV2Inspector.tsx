@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { FileText, Clock, RotateCcw, RotateCw, Trash2, Info, Loader2, ArrowUp, ArrowDown, Copy, Crop, Type, Plus, PenTool, PanelRight, ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
+import { FileText, Clock, RotateCcw, RotateCw, Trash2, Info, Loader2, ArrowUp, ArrowDown, Copy, Crop, Type, Plus, PenTool, PanelRight, ChevronLeft, ChevronRight, LayoutGrid, AlertTriangle } from "lucide-react";
 import SignaturePad from "@/components/pdf/SignaturePad";
 import { StudioV2MarkupPanel } from "./StudioV2MarkupPanel";
 import { StudioV2ColorPicker, normalizeStudioV2Hex } from "./StudioV2ColorPicker";
@@ -509,28 +509,28 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
             {/* Document Properties */}
             {hasSection("document") && category !== "pages" && <div data-testid="studio-inspector-section-document">
               <div className="flex items-center gap-2 mb-3">
-                <FileText className="w-4 h-4 text-[var(--studio-accent)]" />
-                <h3 className="text-xs font-semibold text-[#F5F7FA]">
+                <FileText className="w-4 h-4 text-[var(--foreground)]" />
+                <h3 className="text-xs font-semibold text-[var(--foreground)]">
                   Document Properties
                 </h3>
               </div>
 
-              <div className="space-y-2.5 bg-[#14171C] p-3 rounded border border-[#292D35]">
+              <div className="space-y-2.5 bg-[var(--surface)] p-3 rounded-[var(--radius-press)] border border-[var(--outline)]">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#9AA1AD] text-[11px]">PAGES</span>
-                  <span className="font-medium text-[#F5F7FA]">
+                  <span className="font-mono text-[var(--muted)] text-[11px]">PAGES</span>
+                  <span className="font-medium text-[var(--foreground)]">
                     <span data-testid="studio-page-count">{document.pageCount}</span>
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#9AA1AD] text-[11px]">SIZE</span>
-                  <span className="font-medium text-[#F5F7FA]">
+                  <span className="font-mono text-[var(--muted)] text-[11px]">SIZE</span>
+                  <span className="font-medium text-[var(--foreground)]">
                     {document.fileSize}
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#9AA1AD] text-[11px]">VERSION</span>
-                  <span className="font-medium text-[#F5F7FA]">
+                  <span className="font-mono text-[var(--muted)] text-[11px]">VERSION</span>
+                  <span className="font-medium text-[var(--foreground)]">
                     <span data-testid="studio-version">{document.version}</span>
                   </span>
                 </div>
@@ -552,16 +552,16 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
               isCommandLoading={isCommandLoading}
             /> : <div data-testid="studio-inspector-section-page">
               <div className="flex items-center gap-2 mb-3">
-                <RotateCw className="w-4 h-4 text-[var(--studio-accent)]" />
-                <h3 className="text-xs font-semibold text-[#F5F7FA]">Selected Page</h3>
+                <RotateCw className="w-4 h-4 text-[var(--foreground)]" />
+                <h3 className="text-xs font-semibold text-[var(--foreground)]">Selected Page</h3>
               </div>
               {!selectedPage ? (
-                <p className="text-xs text-[#9AA1AD] bg-[#14171C] p-3 rounded border border-[#292D35]">
+                <p className="text-xs text-[var(--muted)] bg-[var(--surface)] p-3 rounded-[var(--radius-press)] border border-[var(--outline)]">
                   Select a page in the canvas to edit or organize it.
                 </p>
               ) : (
-                <div className="space-y-3 bg-[#14171C] p-3 rounded border border-[#292D35]">
-                  <div className="text-xs text-[#D8DCE3]">Page {selectedPage.source_page_number}</div>
+                <div className="space-y-3 bg-[var(--surface)] p-3 rounded-[var(--radius-press)] border border-[var(--outline)]">
+                  <div className="text-xs text-[var(--foreground)]">Page {selectedPage.source_page_number}</div>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
@@ -570,7 +570,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                       aria-label="Rotate counter-clockwise 90°"
                       data-testid="studio-rotate-counter-clockwise"
                       title="Rotate counter-clockwise 90°"
-                      className="studio-v2-focus flex items-center justify-center gap-1.5 rounded border border-[var(--studio-border)] px-2 py-2 text-[11px] text-[#D8DCE3] hover:border-[var(--studio-border-hover)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      className="studio-v2-focus flex items-center justify-center gap-1.5 rounded-[var(--radius-press)] border border-[var(--outline)] px-2 py-2 text-[11px] text-[var(--foreground)] hover:border-[var(--ink)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isCommandLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
                       CCW 90°
@@ -582,7 +582,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                       aria-label="Rotate clockwise 90°"
                       data-testid="studio-rotate-clockwise"
                       title="Rotate clockwise 90°"
-                      className="studio-v2-focus flex items-center justify-center gap-1.5 rounded border border-[var(--studio-border)] px-2 py-2 text-[11px] text-[#D8DCE3] hover:border-[var(--studio-border-hover)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      className="studio-v2-focus flex items-center justify-center gap-1.5 rounded-[var(--radius-press)] border border-[var(--outline)] px-2 py-2 text-[11px] text-[var(--foreground)] hover:border-[var(--ink)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isCommandLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCw className="w-3.5 h-3.5" />}
                       CW 90°
@@ -594,7 +594,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                     disabled={isCommandLoading}
                     aria-label="Delete selected page"
                     title="Delete selected page"
-                    className="w-full flex items-center justify-center gap-2 rounded border border-red-900/70 px-2 py-2 text-[11px] text-red-300 hover:border-red-500 hover:bg-red-950/30 hover:text-red-200 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="w-full flex items-center justify-center gap-2 rounded-[var(--radius-press)] border border-[var(--error)] px-2 py-2 text-[11px] text-[var(--foreground)] hover:border-[var(--error)] hover:bg-[var(--error-subtle)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isCommandLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                     Delete page
@@ -606,7 +606,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                       disabled={isCommandLoading || !canMovePageEarlier}
                       aria-label="Move page earlier"
                       title="Move page earlier"
-                      className="studio-v2-focus flex items-center justify-center gap-1.5 rounded border border-[var(--studio-border)] px-2 py-2 text-[11px] text-[#D8DCE3] hover:border-[var(--studio-border-hover)] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                      className="studio-v2-focus flex items-center justify-center gap-1.5 rounded-[var(--radius-press)] border border-[var(--outline)] px-2 py-2 text-[11px] text-[var(--foreground)] hover:border-[var(--ink)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
                       Earlier
@@ -617,7 +617,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                       disabled={isCommandLoading || !canMovePageLater}
                       aria-label="Move page later"
                       title="Move page later"
-                      className="studio-v2-focus flex items-center justify-center gap-1.5 rounded border border-[var(--studio-border)] px-2 py-2 text-[11px] text-[#D8DCE3] hover:border-[var(--studio-border-hover)] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                      className="studio-v2-focus flex items-center justify-center gap-1.5 rounded-[var(--radius-press)] border border-[var(--outline)] px-2 py-2 text-[11px] text-[var(--foreground)] hover:border-[var(--ink)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                       Later
@@ -629,7 +629,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                     disabled={isCommandLoading}
                     aria-label="Duplicate page"
                     title="Duplicate page"
-                    className="studio-v2-focus w-full flex items-center justify-center gap-2 rounded border border-[var(--studio-border)] px-2 py-2 text-[11px] text-[#D8DCE3] hover:border-[var(--studio-border-hover)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                    className="studio-v2-focus w-full flex items-center justify-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] px-2 py-2 text-[11px] text-[var(--foreground)] hover:border-[var(--ink)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isCommandLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Copy className="w-3.5 h-3.5" />}
                     Duplicate page
@@ -641,28 +641,28 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
             {/* Add Text controls */}
             {hasSection("text") && <div data-testid="studio-inspector-section-text">
               <div className="flex items-center gap-2 mb-3">
-                <Type className="w-4 h-4 text-[var(--studio-accent)]" />
-                <h3 className="text-xs font-semibold text-[#F5F7FA]">Add Text</h3>
+                <Type className="w-4 h-4 text-[var(--foreground)]" />
+                <h3 className="text-xs font-semibold text-[var(--foreground)]">Add Text</h3>
               </div>
               {!selectedPage ? (
-                <p className="text-xs text-[#9AA1AD] bg-[#14171C] p-3 rounded border border-[#292D35]">Select a page to place text.</p>
+                <p className="text-xs text-[var(--muted)] bg-[var(--surface)] p-3 rounded-[var(--radius-press)] border border-[var(--outline)]">Select a page to place text.</p>
               ) : (
-                <div className="space-y-3 bg-[#14171C] p-3 rounded border border-[#292D35]">
-                  <p className="text-[10px] leading-4 text-[#9AA1AD]">Native PDF points, lower-left origin. V1 uses Helvetica, color, and 8–144 pt text.</p>
-                  <label className="block space-y-1 text-[10px] text-[#9AA1AD]"><span>Text</span><textarea aria-label="Add Text content" data-testid="studio-add-text-content" value={effectiveText} onChange={(event) => { setTextDraft(event.target.value); updateSelectedDraft({ text: event.target.value }); }} rows={2} className="studio-v2-focus w-full rounded border border-[var(--studio-border)] bg-[#101216] px-2 py-1.5 text-xs text-[#F5F7FA] outline-none focus:border-[var(--studio-focus)]" /></label>
+                <div className="space-y-3 bg-[var(--surface)] p-3 rounded-[var(--radius-press)] border border-[var(--outline)]">
+                  <p className="text-[11px] leading-4 text-[var(--muted)]">Native PDF points, lower-left origin. V1 uses Helvetica, color, and 8–144 pt text.</p>
+                  <label className="block space-y-1 text-[11px] text-[var(--muted)]"><span>Text</span><textarea aria-label="Add Text content" data-testid="studio-add-text-content" value={effectiveText} onChange={(event) => { setTextDraft(event.target.value); updateSelectedDraft({ text: event.target.value }); }} rows={2} className="studio-v2-focus w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1.5 text-xs text-[var(--foreground)] outline-none focus:border-[var(--ink)]" /></label>
                   <div className="grid grid-cols-2 gap-2">
-                    <label className="space-y-1 text-[10px] text-[#9AA1AD]"><span>X (left)</span><input aria-label="Add Text X" data-testid="studio-add-text-x" type="number" step="1" value={effectiveTextX} onChange={(event) => { setTextX(event.target.value); updateSelectedDraftRect("x", event.target.value); }} className="w-full rounded border border-[#3b3742] bg-[#101216] px-2 py-1.5 text-xs text-[#F5F7FA]" /></label>
-                    <label className="space-y-1 text-[10px] text-[#9AA1AD]"><span>Y (bottom)</span><input aria-label="Add Text Y" data-testid="studio-add-text-y" type="number" step="1" value={effectiveTextY} onChange={(event) => { setTextY(event.target.value); updateSelectedDraftRect("y", event.target.value); }} className="w-full rounded border border-[#3b3742] bg-[#101216] px-2 py-1.5 text-xs text-[#F5F7FA]" /></label>
-                    <label className="space-y-1 text-[10px] text-[#9AA1AD]"><span>Size (pt)</span><input aria-label="Add Text font size" data-testid="studio-add-text-size" type="number" min="8" max="144" value={effectiveTextFontSize} onChange={(event) => { setTextFontSize(event.target.value); const fontSize = Number(event.target.value); if (Number.isFinite(fontSize)) updateSelectedDraft({ fontSize }); }} className="w-full rounded border border-[#3b3742] bg-[#101216] px-2 py-1.5 text-xs text-[#F5F7FA]" /></label>
+                    <label className="space-y-1 text-[11px] text-[var(--muted)]"><span>X (left)</span><input aria-label="Add Text X" data-testid="studio-add-text-x" type="number" step="1" value={effectiveTextX} onChange={(event) => { setTextX(event.target.value); updateSelectedDraftRect("x", event.target.value); }} className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1.5 text-xs text-[var(--foreground)]" /></label>
+                    <label className="space-y-1 text-[11px] text-[var(--muted)]"><span>Y (bottom)</span><input aria-label="Add Text Y" data-testid="studio-add-text-y" type="number" step="1" value={effectiveTextY} onChange={(event) => { setTextY(event.target.value); updateSelectedDraftRect("y", event.target.value); }} className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1.5 text-xs text-[var(--foreground)]" /></label>
+                    <label className="space-y-1 text-[11px] text-[var(--muted)]"><span>Size (pt)</span><input aria-label="Add Text font size" data-testid="studio-add-text-size" type="number" min="8" max="144" value={effectiveTextFontSize} onChange={(event) => { setTextFontSize(event.target.value); const fontSize = Number(event.target.value); if (Number.isFinite(fontSize)) updateSelectedDraft({ fontSize }); }} className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1.5 text-xs text-[var(--foreground)]" /></label>
                     <StudioV2ColorPicker value={effectiveTextColor} onChange={(color) => { setTextColor(color); updateSelectedDraft({ color }); }} label="Add Text color" testId="studio-add-text-color" />
                   </div>
                   <div className="flex gap-2">
-                    <button type="button" onClick={() => { onSelectOverlay?.(null); setTextError(null); }} disabled={isCommandLoading} aria-label="New text" data-testid="studio-new-text" className="studio-v2-focus flex flex-1 items-center justify-center gap-1 rounded border border-[var(--studio-border)] px-2 py-2 text-[11px] text-[#D8DCE3] hover:border-[var(--studio-border-hover)] disabled:opacity-40"><Plus className="w-3.5 h-3.5" /> New</button>
-                    <button type="button" onClick={handleTextSubmit} disabled={isCommandLoading || !onAddText || (Boolean(selectedTextOverlay) && !onUpdateText)} aria-label={selectedTextOverlay ? "Update text" : "Apply text"} data-testid="studio-apply-text" className="studio-v2-focus studio-v2-primary flex flex-[2] items-center justify-center gap-2 rounded px-2 py-2 text-[11px] text-white disabled:opacity-40">{isCommandLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Type className="w-3.5 h-3.5" />}{selectedTextOverlay ? "Update text" : "Apply text"}</button>
+                    <button type="button" onClick={() => { onSelectOverlay?.(null); setTextError(null); }} disabled={isCommandLoading} aria-label="New text" data-testid="studio-new-text" className="studio-v2-focus flex flex-1 items-center justify-center gap-1 rounded-[var(--radius-press)] border border-[var(--outline)] px-2 py-2 text-[11px] text-[var(--foreground)] hover:border-[var(--ink)] disabled:opacity-40"><Plus className="w-3.5 h-3.5" /> New</button>
+                    <button type="button" onClick={handleTextSubmit} disabled={isCommandLoading || !onAddText || (Boolean(selectedTextOverlay) && !onUpdateText)} aria-label={selectedTextOverlay ? "Update text" : "Apply text"} data-testid="studio-apply-text" className="studio-v2-focus studio-v2-primary flex flex-[2] items-center justify-center gap-2 rounded-[var(--radius-press)] px-2 py-2 text-[11px] text-[var(--on-primary)] disabled:opacity-40">{isCommandLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Type className="w-3.5 h-3.5" />}{selectedTextOverlay ? "Update text" : "Apply text"}</button>
                   </div>
-                  {selectedTextOverlay && onRemoveText && <button type="button" onClick={() => void onRemoveText({ page_id: selectedPage.page_id, overlay_id: selectedTextOverlay.id })} disabled={isCommandLoading} aria-label="Remove selected text" data-testid="studio-remove-text" className="w-full rounded border border-red-900/70 px-2 py-2 text-[11px] text-red-300 hover:border-red-500 disabled:opacity-40">Remove selected text</button>}
-                  {textError && <p role="alert" className="text-[10px] text-red-300">{textError}</p>}
-                  {textOverlays.length > 0 && <div className="space-y-1 border-t border-[var(--studio-border)] pt-2"><span className="text-[10px] text-[var(--studio-muted)]">Text elements on this page</span>{textOverlays.map((overlay) => <button type="button" key={overlay.id} onClick={() => onSelectOverlay?.(overlay.id)} aria-label={`Select text ${overlay.text ?? ""}`} data-testid={`studio-text-overlay-${overlay.id}`} className={`block w-full truncate rounded border px-2 py-1.5 text-left text-[11px] ${selectedOverlayId === overlay.id ? "border-[var(--studio-border-active)] text-white" : "border-[var(--studio-border)] text-[#D8DCE3]"}`}>{overlay.text}</button>)}</div>}
+                  {selectedTextOverlay && onRemoveText && <button type="button" onClick={() => void onRemoveText({ page_id: selectedPage.page_id, overlay_id: selectedTextOverlay.id })} disabled={isCommandLoading} aria-label="Remove selected text" data-testid="studio-remove-text" className="w-full rounded-[var(--radius-press)] border border-[var(--error)] px-2 py-2 text-[11px] text-[var(--foreground)] hover:border-[var(--error)] disabled:opacity-40">Remove selected text</button>}
+                  {textError && <p role="alert" className="flex items-start gap-1.5 text-[11px] leading-[15px] text-[var(--foreground)]"><AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0 text-[var(--error)]" aria-hidden="true" /><span>{textError}</span></p>}
+                  {textOverlays.length > 0 && <div className="space-y-1 border-t border-[var(--outline)] pt-2"><span className="text-[11px] text-[var(--muted)]">Text elements on this page</span>{textOverlays.map((overlay) => <button type="button" key={overlay.id} onClick={() => onSelectOverlay?.(overlay.id)} aria-label={`Select text ${overlay.text ?? ""}`} data-testid={`studio-text-overlay-${overlay.id}`} className={`block w-full truncate rounded-[var(--radius-press)] border px-2 py-1.5 text-left text-[11px] ${selectedOverlayId === overlay.id ? "border-[var(--ink)] text-[var(--foreground)]" : "border-[var(--outline)] text-[var(--foreground)]"}`}>{overlay.text}</button>)}</div>}
                 </div>
               )}
             </div>}
@@ -670,28 +670,28 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
             {/* Sign controls */}
             {hasSection("signature") && <div data-testid="studio-inspector-section-signature">
               <div className="flex items-center gap-2 mb-3">
-                <PenTool className="w-4 h-4 text-[var(--studio-accent)]" />
-                <h3 className="text-xs font-semibold text-[#F5F7FA]">Sign</h3>
+                <PenTool className="w-4 h-4 text-[var(--foreground)]" />
+                <h3 className="text-xs font-semibold text-[var(--foreground)]">Sign</h3>
               </div>
               {!selectedPage ? (
-                <p className="text-xs text-[#9AA1AD] bg-[#14171C] p-3 rounded border border-[#292D35]">Select a page to place a signature.</p>
+                <p className="text-xs text-[var(--muted)] bg-[var(--surface)] p-3 rounded-[var(--radius-press)] border border-[var(--outline)]">Select a page to place a signature.</p>
               ) : (
-                <div className="space-y-3 bg-[#14171C] p-3 rounded border border-[#292D35]">
-                  <p className="text-[10px] leading-4 text-[#9AA1AD]">Draw or upload a PNG/JPEG signature, then place it in native PDF points from the lower-left origin. Width and height are editable.</p>
+                <div className="space-y-3 bg-[var(--surface)] p-3 rounded-[var(--radius-press)] border border-[var(--outline)]">
+                  <p className="text-[11px] leading-4 text-[var(--muted)]">Draw or upload a PNG/JPEG signature, then place it in native PDF points from the lower-left origin. Width and height are editable.</p>
                   {!selectedSignatureOverlay && <SignaturePad onSignatureChange={setSignatureBlob} undoButtonLabel="Revert signature stroke" useStudioColorPicker />}
                   <div className="grid grid-cols-2 gap-2">
-                    <label className="space-y-1 text-[10px] text-[#9AA1AD]"><span>X (left)</span><input aria-label="Signature X" data-testid="studio-signature-x" type="number" step="1" value={effectiveSignatureX} onChange={(event) => { setSignatureX(event.target.value); updateSelectedDraftRect("x", event.target.value); }} className="w-full rounded border border-[#3b3742] bg-[#101216] px-2 py-1.5 text-xs text-[#F5F7FA]" /></label>
-                    <label className="space-y-1 text-[10px] text-[#9AA1AD]"><span>Y (bottom)</span><input aria-label="Signature Y" data-testid="studio-signature-y" type="number" step="1" value={effectiveSignatureY} onChange={(event) => { setSignatureY(event.target.value); updateSelectedDraftRect("y", event.target.value); }} className="w-full rounded border border-[#3b3742] bg-[#101216] px-2 py-1.5 text-xs text-[#F5F7FA]" /></label>
-                    <label className="space-y-1 text-[10px] text-[#9AA1AD]"><span>Width</span><input aria-label="Signature width" data-testid="studio-signature-width" type="number" min="1" value={effectiveSignatureWidth} onChange={(event) => { const width = Number(event.target.value); setSignatureWidth(event.target.value); if (Number.isFinite(width) && width > 0) { const height = Math.max(1, Math.round(width / 3)); setSignatureHeight(String(height)); updateSelectedDraft({ rect: { ...(overlayDraft?.rect ?? { x: 0, y: 0, width, height }), width, height } }); } }} className="w-full rounded border border-[#3b3742] bg-[#101216] px-2 py-1.5 text-xs text-[#F5F7FA]" /></label>
-                    <label className="space-y-1 text-[10px] text-[#9AA1AD]"><span>Height</span><input aria-label="Signature height" data-testid="studio-signature-height" type="number" min="1" value={effectiveSignatureHeight} onChange={(event) => { const height = Number(event.target.value); setSignatureHeight(event.target.value); if (Number.isFinite(height) && height > 0) { const width = Math.max(1, Math.round(height * 3)); setSignatureWidth(String(width)); updateSelectedDraft({ rect: { ...(overlayDraft?.rect ?? { x: 0, y: 0, width, height }), width, height } }); } }} className="w-full rounded border border-[#3b3742] bg-[#101216] px-2 py-1.5 text-xs text-[#F5F7FA]" /></label>
+                    <label className="space-y-1 text-[11px] text-[var(--muted)]"><span>X (left)</span><input aria-label="Signature X" data-testid="studio-signature-x" type="number" step="1" value={effectiveSignatureX} onChange={(event) => { setSignatureX(event.target.value); updateSelectedDraftRect("x", event.target.value); }} className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1.5 text-xs text-[var(--foreground)]" /></label>
+                    <label className="space-y-1 text-[11px] text-[var(--muted)]"><span>Y (bottom)</span><input aria-label="Signature Y" data-testid="studio-signature-y" type="number" step="1" value={effectiveSignatureY} onChange={(event) => { setSignatureY(event.target.value); updateSelectedDraftRect("y", event.target.value); }} className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1.5 text-xs text-[var(--foreground)]" /></label>
+                    <label className="space-y-1 text-[11px] text-[var(--muted)]"><span>Width</span><input aria-label="Signature width" data-testid="studio-signature-width" type="number" min="1" value={effectiveSignatureWidth} onChange={(event) => { const width = Number(event.target.value); setSignatureWidth(event.target.value); if (Number.isFinite(width) && width > 0) { const height = Math.max(1, Math.round(width / 3)); setSignatureHeight(String(height)); updateSelectedDraft({ rect: { ...(overlayDraft?.rect ?? { x: 0, y: 0, width, height }), width, height } }); } }} className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1.5 text-xs text-[var(--foreground)]" /></label>
+                    <label className="space-y-1 text-[11px] text-[var(--muted)]"><span>Height</span><input aria-label="Signature height" data-testid="studio-signature-height" type="number" min="1" value={effectiveSignatureHeight} onChange={(event) => { const height = Number(event.target.value); setSignatureHeight(event.target.value); if (Number.isFinite(height) && height > 0) { const width = Math.max(1, Math.round(height * 3)); setSignatureWidth(String(width)); updateSelectedDraft({ rect: { ...(overlayDraft?.rect ?? { x: 0, y: 0, width, height }), width, height } }); } }} className="w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1.5 text-xs text-[var(--foreground)]" /></label>
                   </div>
                   <div className="flex gap-2">
-                    <button type="button" onClick={() => { onSelectOverlay?.(null); setSignatureBlob(null); setSignatureError(null); }} disabled={isCommandLoading} aria-label="New signature" data-testid="studio-new-signature" className="studio-v2-focus flex-1 rounded border border-[var(--studio-border)] px-2 py-2 text-[11px] text-[#D8DCE3] hover:border-[var(--studio-border-hover)] disabled:opacity-40">New</button>
-                    <button type="button" onClick={handleSignatureSubmit} disabled={isCommandLoading || (!selectedSignatureOverlay && !signatureBlob) || (Boolean(selectedSignatureOverlay) && !onUpdateSignature)} aria-label={selectedSignatureOverlay ? "Update signature" : "Apply signature"} data-testid="studio-apply-signature" className="studio-v2-focus studio-v2-primary flex-[2] rounded px-2 py-2 text-[11px] text-white disabled:opacity-40">{isCommandLoading ? "Applying…" : selectedSignatureOverlay ? "Update signature" : "Apply signature"}</button>
+                    <button type="button" onClick={() => { onSelectOverlay?.(null); setSignatureBlob(null); setSignatureError(null); }} disabled={isCommandLoading} aria-label="New signature" data-testid="studio-new-signature" className="studio-v2-focus flex-1 rounded-[var(--radius-press)] border border-[var(--outline)] px-2 py-2 text-[11px] text-[var(--foreground)] hover:border-[var(--ink)] disabled:opacity-40">New</button>
+                    <button type="button" onClick={handleSignatureSubmit} disabled={isCommandLoading || (!selectedSignatureOverlay && !signatureBlob) || (Boolean(selectedSignatureOverlay) && !onUpdateSignature)} aria-label={selectedSignatureOverlay ? "Update signature" : "Apply signature"} data-testid="studio-apply-signature" className="studio-v2-focus studio-v2-primary flex-[2] rounded-[var(--radius-press)] px-2 py-2 text-[11px] text-[var(--on-primary)] disabled:opacity-40">{isCommandLoading ? "Applying…" : selectedSignatureOverlay ? "Update signature" : "Apply signature"}</button>
                   </div>
-                  {selectedSignatureOverlay && onRemoveSignature && <button type="button" onClick={() => void onRemoveSignature({ page_id: selectedPage.page_id, overlay_id: selectedSignatureOverlay.id })} disabled={isCommandLoading} aria-label="Remove selected signature" data-testid="studio-remove-signature" className="w-full rounded border border-red-900/70 px-2 py-2 text-[11px] text-red-300 hover:border-red-500 disabled:opacity-40">Remove selected signature</button>}
-                  {signatureError && <p role="alert" className="text-[10px] text-red-300">{signatureError}</p>}
-                  {signatureOverlays.length > 0 && <div className="space-y-1 border-t border-[var(--studio-border)] pt-2"><span className="text-[10px] text-[var(--studio-muted)]">Signatures on this page</span>{signatureOverlays.map((overlay) => <button type="button" key={overlay.id} onClick={() => onSelectOverlay?.(overlay.id)} aria-label="Select signature" data-testid={`studio-signature-overlay-${overlay.id}`} className={`block w-full truncate rounded border px-2 py-1.5 text-left text-[11px] ${selectedOverlayId === overlay.id ? "border-[var(--studio-border-active)] text-white" : "border-[var(--studio-border)] text-[#D8DCE3]"}`}>Signature</button>)}</div>}
+                  {selectedSignatureOverlay && onRemoveSignature && <button type="button" onClick={() => void onRemoveSignature({ page_id: selectedPage.page_id, overlay_id: selectedSignatureOverlay.id })} disabled={isCommandLoading} aria-label="Remove selected signature" data-testid="studio-remove-signature" className="w-full rounded-[var(--radius-press)] border border-[var(--error)] px-2 py-2 text-[11px] text-[var(--foreground)] hover:border-[var(--error)] disabled:opacity-40">Remove selected signature</button>}
+                  {signatureError && <p role="alert" className="flex items-start gap-1.5 text-[11px] leading-[15px] text-[var(--foreground)]"><AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0 text-[var(--error)]" aria-hidden="true" /><span>{signatureError}</span></p>}
+                  {signatureOverlays.length > 0 && <div className="space-y-1 border-t border-[var(--outline)] pt-2"><span className="text-[11px] text-[var(--muted)]">Signatures on this page</span>{signatureOverlays.map((overlay) => <button type="button" key={overlay.id} onClick={() => onSelectOverlay?.(overlay.id)} aria-label="Select signature" data-testid={`studio-signature-overlay-${overlay.id}`} className={`block w-full truncate rounded-[var(--radius-press)] border px-2 py-1.5 text-left text-[11px] ${selectedOverlayId === overlay.id ? "border-[var(--ink)] text-[var(--foreground)]" : "border-[var(--outline)] text-[var(--foreground)]"}`}>Signature</button>)}</div>}
                 </div>
               )}
             </div>}
@@ -699,11 +699,11 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
             {/* Document metadata controls */}
             {hasSection("metadata") && <div data-testid="studio-inspector-section-metadata">
               <div className="flex items-center gap-2 mb-3">
-                <FileText className="w-4 h-4 text-[var(--studio-accent)]" />
-                <h3 className="text-xs font-semibold text-[#F5F7FA]">Metadata</h3>
+                <FileText className="w-4 h-4 text-[var(--foreground)]" />
+                <h3 className="text-xs font-semibold text-[var(--foreground)]">Metadata</h3>
               </div>
-              <div className="space-y-3 bg-[#14171C] p-3 rounded border border-[#292D35]">
-                <p className="text-[10px] leading-4 text-[#9AA1AD]">
+              <div className="space-y-3 bg-[var(--surface)] p-3 rounded-[var(--radius-press)] border border-[var(--outline)]">
+                <p className="text-[11px] leading-4 text-[var(--muted)]">
                   Saved as Studio state. PDF metadata is written during finalization.
                 </p>
                 {([
@@ -712,7 +712,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                   ["subject", "Subject"],
                   ["keywords", "Keywords"],
                 ] as const).map(([key, label]) => (
-                  <label key={key} className="block space-y-1 text-[10px] text-[#9AA1AD]">
+                  <label key={key} className="block space-y-1 text-[11px] text-[var(--muted)]">
                     <span>{label}</span>
                     <input
                       aria-label={`Metadata ${label}`}
@@ -722,7 +722,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                       onChange={(event) => {
                         setMetadataDraft((current) => ({ ...current, [key]: event.target.value }));
                       }}
-                      className="studio-v2-focus w-full rounded border border-[var(--studio-border)] bg-[#101216] px-2 py-1.5 text-xs text-[#F5F7FA] outline-none focus:border-[var(--studio-focus)]"
+                      className="studio-v2-focus w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1.5 text-xs text-[var(--foreground)] outline-none focus:border-[var(--ink)]"
                     />
                   </label>
                 ))}
@@ -732,7 +732,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                   disabled={isCommandLoading || !onUpdateMetadata}
                   aria-label="Apply metadata"
                   data-testid="studio-apply-metadata"
-                  className="studio-v2-focus studio-v2-primary w-full flex items-center justify-center gap-2 rounded px-2 py-2 text-[11px] text-white disabled:cursor-not-allowed disabled:opacity-40"
+                  className="studio-v2-focus studio-v2-primary w-full flex items-center justify-center gap-2 rounded-[var(--radius-press)] px-2 py-2 text-[11px] text-[var(--on-primary)] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {isCommandLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FileText className="w-3.5 h-3.5" />}
                   Apply metadata
@@ -742,21 +742,21 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
 
             {/* Page Geometry */}
             {hasSection("geometry") && category !== "pages" && <div data-testid="studio-inspector-section-geometry">
-              <h3 className="text-xs font-semibold text-[#F5F7FA] mb-3">
+              <h3 className="text-xs font-semibold text-[var(--foreground)] mb-3">
                 Page Dimensions
               </h3>
-              <div className="space-y-2.5 bg-[#14171C] p-3 rounded border border-[#292D35]">
+              <div className="space-y-2.5 bg-[var(--surface)] p-3 rounded-[var(--radius-press)] border border-[var(--outline)]">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#9AA1AD] text-[11px]">WIDTH</span>
-                  <span className="font-medium text-[#F5F7FA]">{selectedPage?.dimensions?.width?.toFixed(2) ?? "—"} pt</span>
+                  <span className="font-mono text-[var(--muted)] text-[11px]">WIDTH</span>
+                  <span className="font-medium text-[var(--foreground)]">{selectedPage?.dimensions?.width?.toFixed(2) ?? "—"} pt</span>
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#9AA1AD] text-[11px]">HEIGHT</span>
-                  <span className="font-medium text-[#F5F7FA]">{selectedPage?.dimensions?.height?.toFixed(2) ?? "—"} pt</span>
+                  <span className="font-mono text-[var(--muted)] text-[11px]">HEIGHT</span>
+                  <span className="font-medium text-[var(--foreground)]">{selectedPage?.dimensions?.height?.toFixed(2) ?? "—"} pt</span>
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-[#9AA1AD] text-[11px]">ROTATION</span>
-                  <span className="font-medium text-[#F5F7FA]">{selectedPage ? `${selectedPage.rotation}°` : "—"}</span>
+                  <span className="font-mono text-[var(--muted)] text-[11px]">ROTATION</span>
+                  <span className="font-medium text-[var(--foreground)]">{selectedPage ? `${selectedPage.rotation}°` : "—"}</span>
                 </div>
               </div>
             </div>}
@@ -764,20 +764,20 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
             {/* Crop controls */}
             {hasSection("crop") && <div data-testid="studio-inspector-section-crop">
               <div className="flex items-center gap-2 mb-3">
-                <Crop className="w-4 h-4 text-[var(--studio-accent)]" />
-                <h3 className="text-xs font-semibold text-[#F5F7FA]">Crop Page</h3>
+                <Crop className="w-4 h-4 text-[var(--foreground)]" />
+                <h3 className="text-xs font-semibold text-[var(--foreground)]">Crop Page</h3>
               </div>
               {!selectedPage ? (
-                <p className="text-xs text-[#9AA1AD] bg-[#14171C] p-3 rounded border border-[#292D35]">
+                <p className="text-xs text-[var(--muted)] bg-[var(--surface)] p-3 rounded-[var(--radius-press)] border border-[var(--outline)]">
                   Select a page to set its crop box.
                 </p>
               ) : (
-                <div className="space-y-3 bg-[#14171C] p-3 rounded border border-[#292D35]">
-                  <p className="text-[10px] leading-4 text-[#9AA1AD]">
+                <div className="space-y-3 bg-[var(--surface)] p-3 rounded-[var(--radius-press)] border border-[var(--outline)]">
+                  <p className="text-[11px] leading-4 text-[var(--muted)]">
                     PDF points, lower-left origin: [llx, lly, urx, ury].
                   </p>
                   <div className="space-y-1.5">
-                    <span className="text-[10px] text-[#9AA1AD]">Page target</span>
+                    <span className="text-[11px] text-[var(--muted)]">Page target</span>
                     <div className="grid grid-cols-3 gap-1">
                       {(["current", "all", "custom"] as const).map((mode) => (
                         <button
@@ -786,7 +786,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                           onClick={() => { onCropTargetModeChange?.(mode); setCropError(null); }}
                           aria-pressed={cropTargetMode === mode}
                           data-testid={`studio-crop-target-${mode}`}
-                          className={`rounded border px-1.5 py-1.5 text-[10px] ${cropTargetMode === mode ? "border-[var(--studio-border-active)] bg-[var(--studio-cta)]/15 text-white" : "border-[var(--studio-border)] text-[#9AA1AD] hover:border-[var(--studio-border-hover)]"}`}
+                          className={`rounded-[var(--radius-press)] border px-1.5 py-1.5 text-[11px] ${cropTargetMode === mode ? "border-[var(--ink)] bg-[var(--container)] text-[var(--foreground)]" : "border-[var(--outline)] text-[var(--muted)] hover:border-[var(--ink)]"}`}
                         >
                           {mode === "current" ? "Current page" : mode === "all" ? "All pages" : "Custom"}
                         </button>
@@ -800,10 +800,10 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                         placeholder="Pages, e.g. 1, 3-5"
                         aria-label="Custom crop pages"
                         data-testid="studio-crop-custom-pages"
-                        className="studio-v2-focus w-full rounded border border-[var(--studio-border)] bg-[#101216] px-2 py-1.5 text-xs text-[#F5F7FA] outline-none focus:border-[var(--studio-focus)]"
+                        className="studio-v2-focus w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1.5 text-xs text-[var(--foreground)] outline-none focus:border-[var(--ink)]"
                       />
                     )}
-                    <p className="text-[10px] text-[#717784]">
+                    <p className="text-[11px] text-[var(--muted)]">
                       {cropTargetMode === "current" ? "Selected page only." : cropTargetMode === "all" ? `All ${pages.length} pages; the same absolute PDF box must fit each page.` : "Use page numbers and ranges. The same absolute PDF box must fit each selected page."}
                     </p>
                   </div>
@@ -814,7 +814,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                       ["urx", "Right"],
                       ["ury", "Top"],
                     ].map(([key, label], index) => (
-                      <label key={key} className="space-y-1 text-[10px] text-[#9AA1AD]">
+                      <label key={key} className="space-y-1 text-[11px] text-[var(--muted)]">
                         <span>{label} ({key})</span>
                         <input
                           aria-label={`Crop ${label.toLowerCase()}`}
@@ -838,7 +838,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                             setCropError(null);
                           }}
                           aria-invalid={cropError ? "true" : "false"}
-                          className="studio-v2-focus w-full rounded border border-[var(--studio-border)] bg-[#101216] px-2 py-1.5 text-xs text-[#F5F7FA] outline-none focus:border-[var(--studio-focus)]"
+                          className="studio-v2-focus w-full rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-2 py-1.5 text-xs text-[var(--foreground)] outline-none focus:border-[var(--ink)]"
                         />
                       </label>
                     ))}
@@ -849,28 +849,28 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                     disabled={isCommandLoading || !cropIsValid || !onCropPage || !onCropDraftChange}
                     aria-label="Apply crop"
                     data-testid="studio-apply-crop"
-                    className="studio-v2-focus w-full flex items-center justify-center gap-2 rounded border border-[var(--studio-border-active)] px-2 py-2 text-[11px] text-[var(--studio-accent)] hover:bg-[var(--studio-cta)]/15 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    className="studio-v2-focus w-full flex items-center justify-center gap-2 rounded-[var(--radius-press)] border border-[var(--ink)] px-2 py-2 text-[11px] text-[var(--foreground)] hover:bg-[var(--container)] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {isCommandLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Crop className="w-3.5 h-3.5" />}
                     Apply crop
                   </button>
-                  {cropError && <p role="alert" className="text-[10px] text-red-300">{cropError}</p>}
+                  {cropError && <p role="alert" className="flex items-start gap-1.5 text-[11px] leading-[15px] text-[var(--foreground)]"><AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0 text-[var(--error)]" aria-hidden="true" /><span>{cropError}</span></p>}
                 </div>
               )}
             </div>}
 
             {hasSection("layers") && <div data-testid="studio-inspector-section-layers">
               <div className="mb-3 flex items-center gap-2">
-                <PenTool className="h-4 w-4 text-[var(--studio-accent)]" />
-                <h3 className="text-xs font-semibold text-[#F5F7FA]">Overlay Layers</h3>
+                <PenTool className="h-4 w-4 text-[var(--foreground)]" />
+                <h3 className="text-xs font-semibold text-[var(--foreground)]">Overlay Layers</h3>
               </div>
               {!selectedPage || selectedPage.overlays.length === 0 ? (
-                <p className="rounded border border-[#292D35] bg-[#14171C] p-3 text-xs text-[#9AA1AD]">This page has no text, signature, or watermark overlays.</p>
+                <p className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-3 text-xs text-[var(--muted)]">This page has no text, signature, or watermark overlays.</p>
               ) : (
-                <div className="space-y-2 rounded border border-[#292D35] bg-[#14171C] p-3">
-                  <p className="text-[10px] leading-4 text-[#9AA1AD]">Select an overlay to inspect it on the canvas.</p>
+                <div className="space-y-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-3">
+                  <p className="text-[11px] leading-4 text-[var(--muted)]">Select an overlay to inspect it on the canvas.</p>
                   {selectedPage.overlays.map((overlay) => (
-                    <button type="button" key={overlay.id} onClick={() => onSelectOverlay?.(overlay.id)} aria-pressed={selectedOverlayId === overlay.id} className={`block w-full truncate rounded border px-2 py-2 text-left text-[11px] ${selectedOverlayId === overlay.id ? "border-[var(--studio-border-active)] text-white" : "border-[var(--studio-border)] text-[#D8DCE3]"}`}>
+                    <button type="button" key={overlay.id} onClick={() => onSelectOverlay?.(overlay.id)} aria-pressed={selectedOverlayId === overlay.id} className={`block w-full truncate rounded-[var(--radius-press)] border px-2 py-2 text-left text-[11px] ${selectedOverlayId === overlay.id ? "border-[var(--ink)] text-[var(--foreground)]" : "border-[var(--outline)] text-[var(--foreground)]"}`}>
                       {overlay.type === "text" ? `Text: ${overlay.text ?? "Untitled"}` : overlay.type === "signature" ? "Signature" : "Watermark"}
                     </button>
                   ))}
@@ -882,45 +882,45 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
           <div className="studio-v2-inspector-sections">
             <div className="studio-v2-history-header flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[var(--studio-accent)]" />
-                <h3 className="text-xs font-semibold text-[#F5F7FA]">
+                <Clock className="w-4 h-4 text-[var(--foreground)]" />
+                <h3 className="text-xs font-semibold text-[var(--foreground)]">
                   Version history
                 </h3>
               </div>
-              <span className="text-[10px] font-mono text-[#9AA1AD]">
+              <span className="text-[11px] font-mono text-[var(--muted)]">
                 Current · V{history.find((item) => item.isActive)?.versionNumber ?? "—"}
               </span>
             </div>
 
-            <div className="studio-v2-history-info mb-4 p-2 bg-[#14171C] rounded border border-[#292D35] flex items-start gap-2 text-[10px] text-[#9AA1AD]">
-              <Info className="w-3.5 h-3.5 text-[var(--studio-accent)] shrink-0 mt-0.5" />
+            <div className="studio-v2-history-info mb-4 p-2 bg-[var(--surface)] rounded-[var(--radius-press)] border border-[var(--outline)] flex items-start gap-2 text-[11px] text-[var(--muted)]">
+              <Info className="w-3.5 h-3.5 text-[var(--foreground)] shrink-0 mt-0.5" />
               <span>
                 Versions are loaded from the current Studio session. Restoring a version updates the authoritative VDM and preview lineage.
               </span>
             </div>
 
             {/* Timeline */}
-            <div className="studio-v2-history-list relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-[#292D35]">
+            <div className="studio-v2-history-list relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-[var(--outline)]">
               {history.map((item) => (
                 <div key={item.id} className="relative group">
                   {/* Timeline Bullet Node */}
                   <div
-                    className={`absolute -left-6 top-1 w-4 h-4 rounded-full border flex items-center justify-center bg-[#101216] transition-colors ${
+                    className={`absolute -left-6 top-1 w-4 h-4 rounded-[var(--radius-press)] border flex items-center justify-center bg-[var(--background)] transition-colors ${
                       item.isActive
-                          ? "border-[var(--studio-border-active)]"
-                        : "border-[#292D35] group-hover:border-[#9AA1AD]"
+                          ? "border-[var(--ink)]"
+                        : "border-[var(--outline)] group-hover:border-[var(--outline-strong)]"
                     }`}
                   >
                     {item.isActive && (
-                      <div className="w-2 h-2 rounded-full bg-[var(--studio-border-active)]" />
+                      <div className="w-2 h-2 rounded-[var(--radius-press)] bg-[var(--ink)]" />
                     )}
                   </div>
 
                   <div
-                    className={`studio-v2-history-card p-2.5 rounded text-xs transition-colors border ${
+                    className={`studio-v2-history-card p-2.5 rounded-[var(--radius-press)] text-xs transition-colors border ${
                       item.isActive
-                        ? "bg-[#181B21] border-[var(--studio-border-active)] text-white"
-                        : "bg-[#14171C] border-[#292D35] text-[#9AA1AD] hover:text-[#F5F7FA] hover:border-[#3b3742]"
+                        ? "bg-[var(--surface)] border-[var(--ink)] text-[var(--foreground)]"
+                        : "bg-[var(--surface)] border-[var(--outline)] text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--outline)]"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -928,7 +928,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                       {onCheckoutVersion && !item.isActive && (
                         <button
                           onClick={() => onCheckoutVersion(item.id)}
-                          className="studio-v2-focus opacity-0 group-hover:opacity-100 p-1 hover:text-[var(--studio-accent)] transition-opacity"
+                          className="studio-v2-focus opacity-0 group-hover:opacity-100 p-1 hover:text-[var(--foreground)] transition-opacity"
                           title="Restore this version"
                           aria-label={`Restore version ${item.versionNumber}`}
                         >
@@ -936,7 +936,7 @@ export const StudioV2Inspector: React.FC<StudioV2InspectorProps> = ({
                         </button>
                       )}
                     </div>
-                    <span className="text-[10px] font-mono text-[#717784] block mt-1">
+                    <span className="text-[11px] font-mono text-[var(--muted)] block mt-1">
                       v{item.versionNumber} • {item.timestamp}
                     </span>
                   </div>

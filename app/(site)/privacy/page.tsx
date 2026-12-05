@@ -28,31 +28,31 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
     return (
-        <main className="min-h-screen bg-gradient-to-b from-background via-background to-background/80">
+        <main className="min-h-screen ">
             <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
-                <div className="mb-8 rounded-3xl border border-border/60 bg-card/70 p-6 sm:p-8 shadow-sm backdrop-blur">
+                <div className="mb-8 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-8 ">
                     <div className="flex flex-col gap-4">
-                        <div className="inline-flex w-fit items-center rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-500">
+                        <div className="inline-flex w-fit items-center rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-3 py-1 text-xs font-semibold text-[var(--foreground)]">
                             Legal Document
                         </div>
 
                         <div className="space-y-3">
-                            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-foreground">
+                            <h1 className="text-3xl sm:text-4xl font-display font-medium tracking-tight text-[var(--foreground)]">
                                 Privacy Policy
                             </h1>
-                            <p className="max-w-3xl text-sm sm:text-base leading-7 text-muted-foreground">
+                            <p className="max-w-3xl text-[15px] leading-[24px] text-[var(--muted)]">
                                 This Privacy Policy explains how Platen PDF collects, uses, stores, and protects your information when you use our services.
                             </p>
                         </div>
 
                         <div className="flex flex-wrap gap-3 pt-2">
-                            <div className="rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-3 py-1 text-xs font-medium text-[var(--muted)]">
                                 Effective Date: July 31, 2026
                             </div>
-                            <div className="rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-3 py-1 text-xs font-medium text-[var(--muted)]">
                                 Operated by {LEGAL_OPERATOR.legalName}
                             </div>
-                            <div className="rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
+                            <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-3 py-1 text-xs font-medium text-[var(--muted)]">
                                 {LEGAL_OPERATOR.country}
                             </div>
                         </div>
@@ -60,8 +60,8 @@ export default function PrivacyPolicyPage() {
                 </div>
 
                 <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-                    <aside className="lg:sticky lg:top-6 h-fit rounded-2xl border border-border/60 bg-card/60 p-5 shadow-sm">
-                        <h2 className="text-sm font-bold tracking-tight text-foreground">
+                    <aside className="lg:sticky lg:top-6 h-fit rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-5 ">
+                        <h2 className="text-sm tracking-tight text-[var(--foreground)] font-display font-medium">
                             On this page
                         </h2>
                         <nav className="mt-4 space-y-2">
@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
                                 <a
                                     key={section.id}
                                     href={`#${section.id}`}
-                                    className="block rounded-xl px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                                    className="block rounded-[var(--radius-press)] px-3 py-2 text-sm text-[var(--muted)] transition-colors hover:bg-[var(--container)] hover:text-[var(--foreground)]"
                                 >
                                     {section.title}
                                 </a>
@@ -77,40 +77,40 @@ export default function PrivacyPolicyPage() {
                         </nav>
                     </aside>
 
-                    <article className="space-y-6">
-                        <section className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <p className="text-sm leading-7 text-foreground/90">
+                    <article className="space-y-6 [&_li]:max-w-[72ch] [&_p]:max-w-[72ch]">
+                        <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <p className="text-[15px] leading-[24px] text-[var(--foreground)]">
                                 Platen PDF is operated by {LEGAL_OPERATOR.legalName}, trading as {LEGAL_OPERATOR.tradingAs}, located at {LEGAL_OPERATOR.fullAddress} (&#34;we&#34;, &#34;us&#34;, or &#34;our&#34;).
                                 We respect your privacy and are committed to protecting your personal information. This Privacy
                                 Policy explains what information we collect, how we use it, how we store it, and the choices you
                                 have regarding your data.
                             </p>
-                            <p className="mt-4 text-sm leading-7 text-foreground/90">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--foreground)]">
                                 By using Platen PDF, you agree to the collection and use of information in accordance with this
                                 Privacy Policy.
                             </p>
                         </section>
 
-                        <section id="information" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="information" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 1. Information We Collect
                             </h2>
 
-                            <div className="mt-5 space-y-6 text-sm leading-7 text-foreground/90">
+                            <div className="mt-5 space-y-6 text-[15px] leading-[24px] text-[var(--foreground)]">
                                 <div>
-                                    <h3 className="text-base font-semibold text-foreground">
+                                    <h3 className="text-base text-[var(--foreground)] font-display font-medium">
                                         Information You Provide
                                     </h3>
-                                    <p className="mt-2 text-muted-foreground">
+                                    <p className="mt-2 text-[var(--muted)]">
                                         When you create an account or contact us, we may collect:
                                     </p>
-                                    <ul className="mt-3 space-y-2 pl-5 list-disc marker:text-indigo-500">
+                                    <ul className="mt-3 space-y-2 pl-5 list-disc marker:text-[var(--muted)]">
                                         <li>Email address</li>
                                         <li>Account credentials</li>
                                         <li>Information submitted through support, contact, or feedback forms</li>
                                         <li>Any other information you choose to provide</li>
                                     </ul>
-                                    <p className="mt-3 text-muted-foreground">
+                                    <p className="mt-3 text-[var(--muted)]">
                                         If you sign in using Google, we may receive basic profile information that you authorize
                                         Google to share, such as email address, display name, and profile picture, if available. We
                                         do not receive or store your Google password.
@@ -118,10 +118,10 @@ export default function PrivacyPolicyPage() {
                                 </div>
 
                                 <div>
-                                    <h3 className="text-base font-semibold text-foreground">
+                                    <h3 className="text-base text-[var(--foreground)] font-display font-medium">
                                         Uploaded Files
                                     </h3>
-                                    <p className="mt-2 text-muted-foreground">
+                                    <p className="mt-2 text-[var(--muted)]">
                                         When you use Platen PDF tools, you may upload documents, images, or other supported file
                                         types for processing. These files are processed only to provide the requested service. We do
                                         not claim ownership of your files.
@@ -129,13 +129,13 @@ export default function PrivacyPolicyPage() {
                                 </div>
 
                                 <div>
-                                    <h3 className="text-base font-semibold text-foreground">
+                                    <h3 className="text-base text-[var(--foreground)] font-display font-medium">
                                         Automatically Collected Information
                                     </h3>
-                                    <p className="mt-2 text-muted-foreground">
+                                    <p className="mt-2 text-[var(--muted)]">
                                         We may automatically collect technical and usage information such as:
                                     </p>
-                                    <ul className="mt-3 grid gap-2 pl-5 list-disc marker:text-indigo-500 sm:grid-cols-2">
+                                    <ul className="mt-3 grid gap-2 pl-5 list-disc marker:text-[var(--muted)] sm:grid-cols-2">
                                         <li>IP address</li>
                                         <li>Browser type</li>
                                         <li>Device information</li>
@@ -149,11 +149,11 @@ export default function PrivacyPolicyPage() {
                             </div>
                         </section>
 
-                        <section id="use" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="use" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 2. How We Use Your Information
                             </h2>
-                            <ul className="mt-5 space-y-2 pl-5 list-disc marker:text-indigo-500 text-sm leading-7 text-foreground/90">
+                            <ul className="mt-5 space-y-2 pl-5 list-disc marker:text-[var(--muted)] text-[15px] leading-[24px] text-[var(--foreground)]">
                                 <li>Provide PDF and document processing services</li>
                                 <li>Create and manage your account</li>
                                 <li>Verify your email address</li>
@@ -167,46 +167,46 @@ export default function PrivacyPolicyPage() {
                             </ul>
                         </section>
 
-                        <section id="storage" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="storage" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 3. File Processing and Storage
                             </h2>
-                            <div className="mt-4 space-y-4 text-sm leading-7 text-foreground/90">
-                                <p className="text-muted-foreground">
+                            <div className="mt-4 space-y-4 text-[15px] leading-[24px] text-[var(--foreground)]">
+                                <p className="text-[var(--muted)]">
                                     Your uploaded files are processed automatically by our systems.
                                 </p>
-                                <p className="text-muted-foreground">
+                                <p className="text-[var(--muted)]">
                                     We do not intentionally review the contents of your files. Human access to uploaded files
                                     will only occur when reasonably necessary to investigate technical issues, diagnose system
                                     failures, respond to security incidents, comply with applicable law, or protect rights,
                                     safety, or security.
                                 </p>
-                                <div className="rounded-2xl border border-indigo-500/20 bg-indigo-500/8 p-4">
-                                    <p className="font-medium text-foreground">
+                                <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-4">
+                                    <p className="font-medium text-[var(--foreground)]">
                                         {FILE_RETENTION_COPY.processing}
                                     </p>
                                 </div>
-                                <p className="text-muted-foreground">{FILE_RETENTION_COPY.exports}</p>
-                                <p className="text-muted-foreground">{FILE_RETENTION_COPY.cleanup}</p>
-                                <p className="text-muted-foreground">{OCR_RETENTION_COPY}</p>
+                                <p className="text-[var(--muted)]">{FILE_RETENTION_COPY.exports}</p>
+                                <p className="text-[var(--muted)]">{FILE_RETENTION_COPY.cleanup}</p>
+                                <p className="text-[var(--muted)]">{OCR_RETENTION_COPY}</p>
                             </div>
                         </section>
 
-                        <section id="ai" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="ai" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 4. AI-Powered Features
                             </h2>
-                            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--muted)]">
                                 Some Platen PDF tools may use artificial intelligence or machine learning technologies to
                                 provide features such as document recognition, extraction, analysis, or enhancement.
                             </p>
                         </section>
 
-                        <section id="account" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="account" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 5. Account Information
                             </h2>
-                            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--muted)]">
                                 You may delete your account at any time using the available account settings or by contacting
                                 us. When an account is deleted, we will remove or anonymize personal information associated
                                 with the account, except where retention is required for legal, security, fraud prevention,
@@ -214,102 +214,102 @@ export default function PrivacyPolicyPage() {
                             </p>
                         </section>
 
-                        <section id="payments" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="payments" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 6. Payments
                             </h2>
-                            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--muted)]">
                                 Subscriptions and payments are processed securely through Paddle. We do not store your full
                                 payment card information.
                             </p>
                         </section>
 
-                        <section id="emails" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="emails" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 7. Email Communications
                             </h2>
-                            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--muted)]">
                                 We may send service-related emails, including email verification, password reset, billing
                                 notifications, subscription information, and important service announcements.
                             </p>
                         </section>
 
-                        <section id="third-party" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="third-party" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 8. Third-Party Services
                             </h2>
-                            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--muted)]">
                                 We may use third-party providers such as Cloudflare, Google, GitHub, Resend, Paddle, Vercel,
                                 and Railway.
                             </p>
                         </section>
 
-                        <section id="security" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="security" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 9. Data Storage and Security
                             </h2>
-                            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--muted)]">
                                 Files and application data may be stored using cloud infrastructure, including Cloudflare R2
                                 and other infrastructure providers as needed.
                             </p>
                         </section>
 
-                        <section id="cookies" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="cookies" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 10. Cookies
                             </h2>
-                            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--muted)]">
                                 Platen PDF uses cookies and similar technologies necessary for authentication, security, and
                                 essential functionality.
                             </p>
                         </section>
 
-                        <section id="children" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="children" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 11. Children’s Privacy
                             </h2>
-                            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--muted)]">
                                 Platen PDF is not intended for children under the age of 13.
                             </p>
                         </section>
 
-                        <section id="international" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="international" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 12. International Users
                             </h2>
-                            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--muted)]">
                                 Your information may be processed or stored in countries where our service providers operate.
                             </p>
                         </section>
 
-                        <section id="rights" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="rights" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 13. Your Rights
                             </h2>
-                            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--muted)]">
                                 Depending on applicable law, you may have rights to access, correct, or delete your personal
                                 information and to contact us regarding privacy concerns.
                             </p>
                         </section>
 
-                        <section id="changes" className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm">
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                        <section id="changes" className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 ">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 14. Changes to This Privacy Policy
                             </h2>
-                            <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-4 text-[15px] leading-[24px] text-[var(--muted)]">
                                 We may update this Privacy Policy from time to time.
                             </p>
                         </section>
 
                         <section
                             id="contact"
-                            className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-7 shadow-sm"
+                            className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-7 "
                         >
-                            <h2 className="text-xl font-bold tracking-tight text-foreground">
+                            <h2 className="text-xl tracking-tight text-[var(--foreground)] font-display font-medium">
                                 15. Contact Us
                             </h2>
 
-                            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                            <p className="mt-3 text-[15px] leading-[24px] text-[var(--muted)]">
                                 If you have questions about this Privacy Policy or our privacy practices,
                                 we&#39;re happy to help.
                             </p>

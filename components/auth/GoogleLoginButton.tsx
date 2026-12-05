@@ -64,7 +64,7 @@ export default function GoogleLoginButton({
     };
 
     return (
-        <div className="w-full flex justify-center py-2 px-4 rounded-xl transition-all duration-150">
+        <div className="flex w-full justify-center py-2">
             <GoogleLogin
                 onSuccess={handleGoogleSuccess}
                 onError={() => console.error("Google authentication channel failure.")}

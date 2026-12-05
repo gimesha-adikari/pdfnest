@@ -10,7 +10,7 @@ export default function PowerPointToPdfWorkspace() {
             allowedExtensions=".ppt,.pptx"
             title="Convert PowerPoint to PDF"
             description="Export individual pitch frames and vector slide sequences down into presentation PDF books."
-            icon={<Presentation size={32} className="text-orange-500" />}
+            icon={<Presentation size={32} className="text-[var(--primary)]" />}
         />
     );
 }

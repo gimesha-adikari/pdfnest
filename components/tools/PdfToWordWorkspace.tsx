@@ -9,7 +9,7 @@ export default function PdfToWordWorkspace() {
             targetFormat="docx"
             title="Convert PDF to Word"
             description="Transform flat uneditable PDF vectors back into completely fluid, selectable Microsoft Word documents."
-            icon={<FileText size={32} className="text-blue-500" />}
+            icon={<FileText size={32} className="text-[var(--foreground)]" />}
         />
     );
 }

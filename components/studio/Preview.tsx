@@ -63,8 +63,8 @@ export function StudioCanvasPreview({
     const baseHeight = Math.round(baseWidth * aspectRatio);
 
     return (
-        <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-3xl border border-[color:var(--border)] bg-[var(--card)] shadow-sm">
-            <div className="flex items-center justify-between gap-3 border-b border-[color:var(--border)] px-5 py-4">
+        <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] ">
+            <div className="flex items-center justify-between gap-3 border-b border-[color:var(--outline)] px-5 py-4">
                 <div>
                     <h2 className="text-sm font-bold text-[color:var(--foreground)]">
                         Document Canvas
@@ -78,7 +78,7 @@ export function StudioCanvasPreview({
                     <button
                         type="button"
                         onClick={onZoomOut}
-                        className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3 py-2 text-xs font-semibold text-[color:var(--foreground)] transition hover:bg-[var(--card)]"
+                        className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] px-3 py-2 text-xs font-semibold text-[color:var(--foreground)] transition hover:bg-[var(--surface)]"
                     >
                         <ZoomOut size={14} />
                         Zoom out
@@ -87,7 +87,7 @@ export function StudioCanvasPreview({
                     <button
                         type="button"
                         onClick={onZoomReset}
-                        className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3 py-2 text-xs font-semibold text-[color:var(--foreground)] transition hover:bg-[var(--card)]"
+                        className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] px-3 py-2 text-xs font-semibold text-[color:var(--foreground)] transition hover:bg-[var(--surface)]"
                     >
                         <RefreshCw size={14} />
                         {Math.round(zoom * 100)}%
@@ -96,19 +96,19 @@ export function StudioCanvasPreview({
                     <button
                         type="button"
                         onClick={onZoomIn}
-                        className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3 py-2 text-xs font-semibold text-[color:var(--foreground)] transition hover:bg-[var(--card)]"
+                        className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] px-3 py-2 text-xs font-semibold text-[color:var(--foreground)] transition hover:bg-[var(--surface)]"
                     >
                         <ZoomIn size={14} />
                         Zoom in
                     </button>
 
-                    <div className="mx-1 h-6 w-px bg-[color:var(--border)]" />
+                    <div className="mx-1 h-6 w-px bg-[color:var(--outline)]" />
 
                     <button
                         type="button"
                         onClick={onPrevPage}
                         disabled={pageNumber <= 1}
-                        className="rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-2 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)] disabled:opacity-30"
+                        className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] p-2 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)] disabled:opacity-30"
                     >
                         <ChevronLeft size={16} />
                     </button>
@@ -117,7 +117,7 @@ export function StudioCanvasPreview({
                         type="button"
                         onClick={onNextPage}
                         disabled={pageNumber >= totalPages}
-                        className="rounded-xl border border-[color:var(--border)] bg-[var(--background)] p-2 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)] disabled:opacity-30"
+                        className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)] p-2 text-[color:var(--muted)] transition hover:text-[color:var(--foreground)] disabled:opacity-30"
                     >
                         <ChevronRight size={16} />
                     </button>
@@ -126,9 +126,9 @@ export function StudioCanvasPreview({
 
             <div className="relative flex flex-1 overflow-hidden">
                 {(isScanning || isRendering) && (
-                    <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/10 backdrop-blur-sm">
-                        <div className="flex items-center gap-3 rounded-xl bg-[var(--card)] px-4 py-3 shadow-xl">
-                            <Loader2 className="animate-spin text-indigo-500" size={18} />
+                    <div className="absolute inset-0 z-20 flex items-center justify-center bg-[var(--container)] ">
+                        <div className="flex items-center gap-3 rounded-[var(--radius-press)] bg-[var(--surface)] px-4 py-3 ">
+                            <Loader2 className="animate-spin text-[var(--foreground)]" size={18} />
                             {isScanning ? "Reading PDF..." : "Loading preview..."}
                         </div>
                     </div>
@@ -138,7 +138,7 @@ export function StudioCanvasPreview({
                     <div className="flex min-h-full min-w-full items-start justify-center p-8 lg:p-10">
                         {previewSrc ? (
                             <div
-                                className="relative shrink-0 rounded-lg bg-white shadow-2xl"
+                                className="relative shrink-0 rounded-[var(--radius-press)] bg-[var(--page-paper)] "
                                 style={{
                                     width: `${baseWidth * zoom}px`,
                                     height: `${baseHeight * zoom}px`,
@@ -149,7 +149,7 @@ export function StudioCanvasPreview({
                                     src={previewSrc}
                                     alt={`Preview page ${pageNumber}`}
                                     onLoad={handleImageLoad}
-                                    className="absolute inset-0 h-full w-full rounded-lg object-contain"
+                                    className="absolute inset-0 h-full w-full rounded-[var(--radius-press)] object-contain"
                                 />
                             </div>
                         ) : (

@@ -64,6 +64,7 @@ assert.equal(metadata.openGraph!.description, tool.seoDescription);
 assert.equal(metadata.twitter!.description, tool.seoDescription);
 assert.match(String(metadata.alternates!.canonical), /\/pdf-to-powerpoint$/);
 const tools = { useTools: () => ({ tools: registry.NAV_TOOLS_FALLBACK, totalCount: registry.TOTAL_TOOL_COUNT, getToolByHref: () => tool }) };
+const linkMock = component(({ children, href }: React.PropsWithChildren<{ href: string }>) => React.createElement("a", { href }, children));
 const common = {
     "@/lib/fileRetentionCopy": retention, "@/lib/processingCopy": processingCopy, "@/lib/constants": constants, "@/lib/api": api,
     "@/lib/toolsData": registry, "@/lib/aboutToolCount": aboutCount, "@/context/ToolContext": tools,
@@ -75,11 +76,19 @@ const common = {
     "next/navigation": { useRouter: () => ({ replace: empty }) },
     "lucide-react": new Proxy({}, { get: () => empty }),
     "@/components/ui/Logo": component(empty),
+    // Footer primitives are rendered for real (they only depend on react, clsx and lucide-react).
+    "@/components/ui/Badge": load("components/ui/Badge.tsx", {}),
+    "@/components/ui/Wordmark": load("components/ui/Wordmark.tsx", {}),
+    "@/components/ui/Card": load("components/ui/Card.tsx", { "next/link": linkMock }),
+    "@/components/ui/Button": load("components/ui/Button.tsx", { "next/link": linkMock }),
+    "@/components/ui/categoryStyle": load("components/ui/categoryStyle.ts", {}),
+    "@/lib/homeStats": load("lib/homeStats.ts", {}),
     "@/components/subscription/PlanButtons": component(empty),
     "@/components/ui/EmailButton": { EmailButton: empty },
     "@/components/legal/ContactCard": component(empty),
     "@/lib/siteUrl": siteUrl,
 };
+(common as Record<string, unknown>)["@/lib/toolCodes"] = load("lib/toolCodes.ts", { "@/lib/toolsData": registry });
 const name = "jsdom";
 const { JSDOM } = await import(name);
 function textOf(html: string): string {

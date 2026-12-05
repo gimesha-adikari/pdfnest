@@ -18,6 +18,8 @@ import { ClientPdfRenderer } from "@/lib/preview/ClientPdfRenderer";
 import type { PreviewResource } from "@/lib/preview/types";
 import type { ExecutionResult } from "@/lib/execution/types";
 
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 type MarkdownFailure = {
     code: "MARKDOWN_RESOURCE_FORBIDDEN" | "CONVERSION_FAILED" | "USER_CANCELLATION";
     title: string;
@@ -172,15 +174,15 @@ export default function MarkdownToPdfWorkspace() {
             <PdfToolHero
                 title="Markdown to PDF Converter"
                 description="Convert Markdown notes (.md) into clean, typography-focused stylized portrait vector PDFs with deterministic page layouts."
-                icon={<FileCode size={32} className="text-cyan-500" />}
+                icon={<FileCode size={32} className="text-[var(--foreground)]" />}
             />
 
             <div className="mx-auto max-w-7xl px-4 py-8">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     {/* LEFT COLUMN: Configuration Metrics */}
                     <div className="lg:col-span-5 space-y-6">
-                        <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-lg space-y-4">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted)]">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4">
+                            <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
                                 1. Active Document
                             </h2>
                             <PdfFileInfo
@@ -192,35 +194,34 @@ export default function MarkdownToPdfWorkspace() {
                             />
                         </div>
 
-                        <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-lg space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-2">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200">
+                            <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                                 <Sliders size={14} />
                                 <span>2. Page Layout Metrics</span>
                             </h2>
 
                             <div className="space-y-2">
-                                <label className="text-xs font-medium text-[color:var(--muted)]">Target Page Template</label>
-                                <select
+                                <label className="text-xs font-medium text-[var(--muted)]">Target Page Template</label>
+                                <Select
                                     value={paperSize}
                                     onChange={(e) => setPaperSize(e.target.value)}
-                                    className="w-full text-xs font-semibold p-3 border border-[color:var(--border)] bg-[color:var(--background)] rounded-xl focus:border-indigo-500 text-[color:var(--foreground)] focus:outline-none"
                                 >
                                     <option value="A4">A4 Standard Format (595 × 842 pt)</option>
                                     <option value="letter">US Letter Format (612 × 792 pt)</option>
                                     <option value="legal">US Legal Scale (612 × 1008 pt)</option>
-                                </select>
+                                </Select>
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-xs font-medium text-[color:var(--muted)]">
+                                <label className="text-xs font-medium text-[var(--muted)]">
                                     Page Margin Spacing (Inches)
                                 </label>
                                 <div className="grid grid-cols-2 gap-2">
-                                    <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                        <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">
+                                    <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                        <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">
                                             Top
                                         </span>
-                                        <input
+                                        <Input
                                             type="number"
                                             step="0.05"
                                             min="0"
@@ -229,14 +230,13 @@ export default function MarkdownToPdfWorkspace() {
                                             onChange={(e) =>
                                                 setMargins((m) => ({ ...m, top: parseFloat(e.target.value) || 0 }))
                                             }
-                                            className="w-full text-xs font-semibold bg-transparent focus:outline-none text-[color:var(--foreground)]"
                                         />
                                     </div>
-                                    <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                        <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">
+                                    <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                        <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">
                                             Bottom
                                         </span>
-                                        <input
+                                        <Input
                                             type="number"
                                             step="0.05"
                                             min="0"
@@ -245,14 +245,13 @@ export default function MarkdownToPdfWorkspace() {
                                             onChange={(e) =>
                                                 setMargins((m) => ({ ...m, bottom: parseFloat(e.target.value) || 0 }))
                                             }
-                                            className="w-full text-xs font-semibold bg-transparent focus:outline-none text-[color:var(--foreground)]"
                                         />
                                     </div>
-                                    <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                        <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">
+                                    <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                        <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">
                                             Left
                                         </span>
-                                        <input
+                                        <Input
                                             type="number"
                                             step="0.05"
                                             min="0"
@@ -261,14 +260,13 @@ export default function MarkdownToPdfWorkspace() {
                                             onChange={(e) =>
                                                 setMargins((m) => ({ ...m, left: parseFloat(e.target.value) || 0 }))
                                             }
-                                            className="w-full text-xs font-semibold bg-transparent focus:outline-none text-[color:var(--foreground)]"
                                         />
                                     </div>
-                                    <div className="flex items-center gap-2 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1.5 rounded-xl">
-                                        <span className="text-[10px] uppercase font-bold text-[color:var(--muted)] w-8">
+                                    <div className="flex items-center gap-2 border border-[var(--outline)] bg-[var(--background)] px-3 py-1.5 rounded-[var(--radius-press)]">
+                                        <span className="text-[11px] uppercase font-semibold text-[var(--muted)] w-8">
                                             Right
                                         </span>
-                                        <input
+                                        <Input
                                             type="number"
                                             step="0.05"
                                             min="0"
@@ -277,7 +275,6 @@ export default function MarkdownToPdfWorkspace() {
                                             onChange={(e) =>
                                                 setMargins((m) => ({ ...m, right: parseFloat(e.target.value) || 0 }))
                                             }
-                                            className="w-full text-xs font-semibold bg-transparent focus:outline-none text-[color:var(--foreground)]"
                                         />
                                     </div>
                                 </div>
@@ -285,8 +282,8 @@ export default function MarkdownToPdfWorkspace() {
                         </div>
 
                         {/* EXECUTION MODE CONTROLS */}
-                        <div className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-lg space-y-4">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted)]">
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4">
+                            <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
                                 3. Execution Infrastructure
                             </h2>
                             <ProcessingModeSelector
@@ -307,37 +304,37 @@ export default function MarkdownToPdfWorkspace() {
 
                     {/* RIGHT COLUMN: Live Vector Document Mirror */}
                     <div className="lg:col-span-7">
-                        <div className="sticky top-6 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 shadow-lg space-y-4">
+                        <div className="sticky top-6 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-6 space-y-4">
                             <div className="flex items-center justify-between">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-[color:var(--muted)] flex items-center gap-2">
+                                <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                                     <Eye size={14} />
                                     <span>Interactive Document Mirror</span>
                                 </h2>
-                                <span className="text-[11px] font-medium text-[color:var(--muted)] bg-[color:var(--background)] px-2 py-0.5 rounded-lg border border-[color:var(--border)]">
+                                <span className="text-[11px] font-medium text-[var(--muted)] bg-[var(--background)] px-2 py-0.5 rounded-[var(--radius-press)] border border-[var(--outline)]">
                                     {paperSize} Page 1 View
                                 </span>
                             </div>
 
-                            <div role="region" aria-label="Markdown conversion status" className="relative min-h-[460px] flex items-center justify-center rounded-2xl bg-[#0f0f12] border border-[color:var(--border)] overflow-hidden shadow-inner p-4">
+                            <div role="region" aria-label="Markdown conversion status" className="relative min-h-[460px] flex items-center justify-center rounded-[var(--radius-press)] bg-[var(--container)] border border-[var(--outline)] overflow-hidden p-4">
                                 {/* The optional toast is assertive. Keep this durable
                                     status polite and available even without its handler. */}
                                 <div role="status" aria-live="polite" aria-atomic="true" className={previewUrl ? "sr-only" : "max-w-md text-center"}>
                                     {isPreviewLoading ? (
                                         <div className="flex flex-col items-center gap-3">
-                                            <Loader2 aria-hidden="true" className="animate-spin text-cyan-400" size={32} />
-                                            <p className="text-xs font-medium text-zinc-300">
+                                            <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none text-[var(--foreground)]" size={32} />
+                                            <p className="text-xs font-medium text-[var(--muted)]">
                                                 Formatting Vector Markdown Layout...
                                             </p>
                                         </div>
                                     ) : currentFailure ? (
                                         <>
-                                            <h3 className="text-base font-semibold text-zinc-100">{currentFailure.title}</h3>
-                                            <p className="mt-2 text-sm leading-relaxed text-zinc-300">{currentFailure.message}</p>
+                                            <h3 className="text-base font-medium text-[var(--muted)]">{currentFailure.title}</h3>
+                                            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{currentFailure.message}</p>
                                         </>
                                     ) : previewUrl ? (
                                         <p>PDF preview ready.</p>
                                     ) : (
-                                        <p className="text-xs text-zinc-300">Select options to render vector layout</p>
+                                        <p className="text-xs text-[var(--muted)]">Select options to render vector layout</p>
                                     )}
                                 </div>
                                 {previewUrl && (
@@ -346,7 +343,7 @@ export default function MarkdownToPdfWorkspace() {
                                         <img
                                             src={previewUrl}
                                             alt="Markdown Layout Document Snapshot Mirror"
-                                            className="max-h-[580px] w-auto rounded-lg shadow-2xl border border-[#2d2d34]"
+                                            className="max-h-[580px] w-auto rounded-[var(--radius-press)] border border-[var(--outline)]"
                                         />
                                     </div>
                                 )}

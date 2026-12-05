@@ -2,6 +2,8 @@ import React, { useState, useMemo } from "react";
 import { CanonicalAnalysisResult, GraphEntity, GraphEdge } from "../../../types/analyzer";
 import { Target, Layers, ArrowRight, ShieldAlert, GitCommit, FileCode, CheckCircle2 } from "lucide-react";
 import EvidenceExplorer from "./EvidenceExplorer";
+import { controlClass } from "@/components/ui/Field";
+import { EYEBROW, HEADING, INSET, PANEL, STAT_VALUE, SUBHEADING } from "../analyzerStyles";
 
 interface ImpactExplorerProps {
     result: CanonicalAnalysisResult;
@@ -79,25 +81,25 @@ export default function ImpactExplorer({ result }: ImpactExplorerProps) {
 
     if (!graph) {
         return (
-            <div className="flex items-center justify-center p-8 border border-[color:var(--border)] rounded-2xl bg-[var(--background)]">
-                <p className="text-sm text-[color:var(--muted-foreground)]">No graph data available for impact analysis.</p>
+            <div className={`${INSET} flex items-center justify-center p-8`}>
+                <p className="text-[14px] text-[var(--muted)]">No graph data available for impact analysis.</p>
             </div>
         );
     }
 
     return (
         <div className="flex flex-col gap-6">
-            <div className="rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6 space-y-6">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[color:var(--border)] pb-4">
+            <div className={`${PANEL} space-y-6`}>
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--outline)] pb-4">
                     <div className="flex items-center gap-2">
-                        <Target size={20} className="text-[var(--primary)]" />
-                        <h3 className="text-base font-bold text-[color:var(--foreground)]">Blast Radius Analysis</h3>
+                        <Target size={20} className="text-[var(--muted)]" aria-hidden />
+                        <h3 className={HEADING}>Blast Radius Analysis</h3>
                     </div>
                     
                     <select
                         value={selectedId}
                         onChange={(e) => setSelectedId(e.target.value)}
-                        className="rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[color:var(--foreground)] focus:border-[var(--primary)] focus:outline-none min-w-[300px]"
+                        className={`${controlClass} w-full md:w-auto md:min-w-[300px]`}
                     >
                         <option value="">Select an entity to analyze...</option>
                         {selectableEntities.map(e => (
@@ -109,26 +111,26 @@ export default function ImpactExplorer({ result }: ImpactExplorerProps) {
                 </div>
 
                 {!selectedId ? (
-                    <div className="py-12 text-center text-sm text-[color:var(--muted-foreground)]">
+                    <div className="py-12 text-center text-[14px] text-[var(--muted)]">
                         Select a file, symbol, or route to compute its impact blast radius.
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 flex flex-col gap-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">Direct Dependents</span>
-                            <span className="text-2xl font-extrabold text-amber-800 dark:text-amber-300">{impactData?.direct.length || 0}</span>
+                        <div className={`${INSET} flex flex-col gap-1 p-4`}>
+                            <span className={EYEBROW}>Direct Dependents</span>
+                            <span className={STAT_VALUE.replace("mt-1 ", "")}>{impactData?.direct.length || 0}</span>
                         </div>
-                        <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-4 flex flex-col gap-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">Transitive Impact</span>
-                            <span className="text-2xl font-extrabold text-rose-700 dark:text-rose-300">{impactData?.transitive.length || 0}</span>
+                        <div className={`${INSET} flex flex-col gap-1 p-4`}>
+                            <span className={EYEBROW}>Transitive Impact</span>
+                            <span className={STAT_VALUE.replace("mt-1 ", "")}>{impactData?.transitive.length || 0}</span>
                         </div>
-                        <div className="rounded-xl border border-purple-500/20 bg-purple-500/5 p-4 flex flex-col gap-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300">Affected Routes</span>
-                            <span className="text-2xl font-extrabold text-purple-700 dark:text-purple-300">{impactData?.affectedRoutes.length || 0}</span>
+                        <div className={`${INSET} flex flex-col gap-1 p-4`}>
+                            <span className={EYEBROW}>Affected Routes</span>
+                            <span className={STAT_VALUE.replace("mt-1 ", "")}>{impactData?.affectedRoutes.length || 0}</span>
                         </div>
-                        <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 flex flex-col gap-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Test Coverage</span>
-                            <span className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">{impactData?.testCoverage.length || 0}</span>
+                        <div className={`${INSET} flex flex-col gap-1 p-4`}>
+                            <span className={EYEBROW}>Test Coverage</span>
+                            <span className={STAT_VALUE.replace("mt-1 ", "")}>{impactData?.testCoverage.length || 0}</span>
                         </div>
                     </div>
                 )}
@@ -136,18 +138,18 @@ export default function ImpactExplorer({ result }: ImpactExplorerProps) {
                 {selectedId && impactData && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                         <div className="space-y-4">
-                            <h4 className="text-sm font-bold text-[color:var(--foreground)] flex items-center gap-2">
-                                <Layers size={16} className="text-amber-500" />
+                            <h4 className={`${SUBHEADING} flex items-center gap-2`}>
+                                <Layers size={16} className="text-[var(--muted)]" aria-hidden />
                                 Direct Impact
                             </h4>
                             <div className="space-y-2 max-h-[400px] overflow-y-auto pr-2">
                                 {impactData.direct.length === 0 ? (
-                                    <p className="text-xs text-[color:var(--muted-foreground)] italic">No direct dependents found.</p>
+                                    <p className="text-[13px] italic text-[var(--muted)]">No direct dependents found.</p>
                                 ) : (
                                     impactData.direct.map(e => (
-                                        <div key={e.id} className="rounded-lg border border-[color:var(--border)] bg-[var(--background)] p-3">
-                                            <div className="text-xs font-bold text-[color:var(--foreground)] truncate">{e.name}</div>
-                                            <div className="text-[10px] text-[color:var(--muted-foreground)] mt-0.5 capitalize">{e.kind} • {e.path}</div>
+                                        <div key={e.id} className={`${INSET} p-3`}>
+                                            <div className="truncate text-[13px] font-semibold text-[var(--foreground)]">{e.name}</div>
+                                            <div className="mt-0.5 text-[12px] capitalize text-[var(--muted)]">{e.kind} • {e.path}</div>
                                         </div>
                                     ))
                                 )}
@@ -155,18 +157,18 @@ export default function ImpactExplorer({ result }: ImpactExplorerProps) {
                         </div>
 
                         <div className="space-y-4">
-                            <h4 className="text-sm font-bold text-[color:var(--foreground)] flex items-center gap-2">
-                                <ShieldAlert size={16} className="text-rose-500" />
+                            <h4 className={`${SUBHEADING} flex items-center gap-2`}>
+                                <ShieldAlert size={16} className="text-[var(--muted)]" aria-hidden />
                                 Transitive Blast Radius
                             </h4>
                             <div className="space-y-2 max-h-[400px] overflow-y-auto pr-2">
                                 {impactData.transitive.length === 0 ? (
-                                    <p className="text-xs text-[color:var(--muted-foreground)] italic">No transitive dependents found.</p>
+                                    <p className="text-[13px] italic text-[var(--muted)]">No transitive dependents found.</p>
                                 ) : (
                                     impactData.transitive.map(e => (
-                                        <div key={e.id} className="rounded-lg border border-[color:var(--border)] bg-[var(--background)] p-3 opacity-80">
-                                            <div className="text-xs font-bold text-[color:var(--foreground)] truncate">{e.name}</div>
-                                            <div className="text-[10px] text-[color:var(--muted-foreground)] mt-0.5 capitalize">{e.kind} • {e.path}</div>
+                                        <div key={e.id} className={`${INSET} border-dashed p-3`}>
+                                            <div className="truncate text-[13px] font-semibold text-[var(--foreground)]">{e.name}</div>
+                                            <div className="mt-0.5 text-[12px] capitalize text-[var(--muted)]">{e.kind} • {e.path}</div>
                                         </div>
                                     ))
                                 )}

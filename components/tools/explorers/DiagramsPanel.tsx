@@ -1,16 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, Download, Minus, Plus, Maximize2 } from "lucide-react";
+import { AlertTriangle, Check, Copy, Download, Minus, Plus, Maximize2 } from "lucide-react";
 import type { AnalyzerDiagram } from "@/types/analyzer";
 import { downloadBlob, safeFileStem, svgDataUri } from "@/lib/analyzer/exports";
 import { copyText } from "./RepoBriefPanel";
+import { Button } from "@/components/ui/Button";
+import { IconButton } from "@/components/ui/IconButton";
+import { CODE_BLOCK, INSET, SUBHEADING, WARNING_NOTE } from "../analyzerStyles";
 
 const ZOOMS = [1, 1.5, 2, 3, 4];
 
-const btn =
-    "inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--foreground)] hover:bg-[var(--accent-subtle)]";
-
+// The generated SVG has fixed colours and arrives as an <img> data URI (CSS variables cannot reach it), so it always sits on a
+// light --page-paper sheet, in both themes (derived, stage 5b). The ink frame keeps the sheet's edge visible on the dark page.
 function DiagramCard({ diagram, repoName }: { diagram: AnalyzerDiagram; repoName?: string }) {
     const [zoom, setZoom] = useState(0); // index into ZOOMS; 0 = fit to width
     const [copied, setCopied] = useState<"idle" | "copied" | "failed">("idle");
@@ -23,34 +25,29 @@ function DiagramCard({ diagram, repoName }: { diagram: AnalyzerDiagram; repoName
     };
 
     return (
-        <section className="space-y-3 rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-4" data-testid={`diagram-${diagram.id}`}>
+        <section className={`${INSET} min-w-0 space-y-3 p-4`} data-testid={`diagram-${diagram.id}`}>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <h3 className="text-sm font-bold text-[color:var(--foreground)]">{diagram.title}</h3>
+                <h3 className={SUBHEADING}>{diagram.title}</h3>
                 {diagram.svg ? (
                     <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Zoom">
-                        <button type="button" className={btn} aria-label="Zoom out" disabled={zoom === 0} onClick={() => setZoom((z) => Math.max(0, z - 1))}>
-                            <Minus size={14} />
-                        </button>
-                        <button type="button" className={btn} aria-label="Fit to width" onClick={() => setZoom(0)}>
-                            <Maximize2 size={14} />
+                        <IconButton variant="secondary" size="sm" aria-label="Zoom out" disabled={zoom === 0} onClick={() => setZoom((z) => Math.max(0, z - 1))} icon={<Minus size={14} aria-hidden />} />
+                        <Button variant="secondary" size="sm" aria-label="Fit to width" onClick={() => setZoom(0)} iconLeft={<Maximize2 size={14} aria-hidden />}>
                             Fit
-                        </button>
-                        <button type="button" className={btn} aria-label="Zoom in" disabled={zoom === ZOOMS.length - 1} onClick={() => setZoom((z) => Math.min(ZOOMS.length - 1, z + 1))}>
-                            <Plus size={14} />
-                        </button>
-                        <span className="text-xs text-[color:var(--muted-foreground)]">{Math.round(ZOOMS[zoom] * 100)}%</span>
+                        </Button>
+                        <IconButton variant="secondary" size="sm" aria-label="Zoom in" disabled={zoom === ZOOMS.length - 1} onClick={() => setZoom((z) => Math.min(ZOOMS.length - 1, z + 1))} icon={<Plus size={14} aria-hidden />} />
+                        <span className="font-mono text-[12px] tabular-nums text-[var(--muted)]">{Math.round(ZOOMS[zoom] * 100)}%</span>
                     </div>
                 ) : null}
             </div>
 
             {diagram.truncatedNote ? (
-                <p role="note" className="text-xs text-[color:var(--muted-foreground)]">
+                <p role="note" className="text-[13px] leading-[19px] text-[var(--muted)]">
                     {diagram.truncatedNote}
                 </p>
             ) : null}
 
             {diagram.svg ? (
-                <div className="max-h-[70vh] max-w-full overflow-auto rounded-xl border border-[color:var(--border)] bg-white" tabIndex={0} aria-label={`${diagram.title} (scrollable)`}>
+                <div className="max-h-[70vh] max-w-full overflow-auto rounded-[var(--radius-press)] border border-[var(--ink)] bg-[var(--page-paper)]" tabIndex={0} aria-label={`${diagram.title} (scrollable)`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                         src={svgDataUri(diagram.svg)}
@@ -60,38 +57,36 @@ function DiagramCard({ diagram, repoName }: { diagram: AnalyzerDiagram; repoName
                     />
                 </div>
             ) : (
-                <p className="text-xs text-[color:var(--muted-foreground)]">The image was left out to keep the result small; the Mermaid text below has the same diagram.</p>
+                <p className="text-[13px] leading-[19px] text-[var(--muted)]">The image was left out to keep the result small; the Mermaid text below has the same diagram.</p>
             )}
 
             <div className="flex flex-wrap gap-2">
                 {diagram.mermaid ? (
                     <>
-                        <button type="button" className={btn} onClick={onCopy}>
-                            {copied === "copied" ? <Check size={14} /> : <Copy size={14} />}
+                        <Button variant="secondary" size="sm" onClick={onCopy} iconLeft={copied === "copied" ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}>
                             {copied === "copied" ? "Copied" : "Copy Mermaid"}
-                        </button>
-                        <button type="button" className={btn} onClick={() => downloadBlob(`${stem}.mmd`, diagram.mermaid, "text/plain;charset=utf-8")}>
-                            <Download size={14} />
+                        </Button>
+                        <Button variant="secondary" size="sm" onClick={() => downloadBlob(`${stem}.mmd`, diagram.mermaid, "text/plain;charset=utf-8")} iconLeft={<Download size={14} aria-hidden />}>
                             Download .mmd
-                        </button>
+                        </Button>
                     </>
                 ) : null}
                 {diagram.svg ? (
-                    <button type="button" className={btn} onClick={() => downloadBlob(`${stem}.svg`, diagram.svg ?? "", "image/svg+xml;charset=utf-8")}>
-                        <Download size={14} />
+                    <Button variant="secondary" size="sm" onClick={() => downloadBlob(`${stem}.svg`, diagram.svg ?? "", "image/svg+xml;charset=utf-8")} iconLeft={<Download size={14} aria-hidden />}>
                         Download .svg
-                    </button>
+                    </Button>
                 ) : null}
             </div>
             {copied === "failed" ? (
-                <p role="status" className="text-xs text-amber-800 dark:text-amber-300">
+                <p role="status" className={`${WARNING_NOTE} flex items-start gap-2 p-3 text-[13px]`}>
+                    <AlertTriangle size={14} className="mt-0.5 shrink-0 text-[var(--warning)]" aria-hidden />
                     Copying was blocked by the browser. Select the text below and copy it manually.
                 </p>
             ) : null}
 
             {diagram.mermaid ? (
                 <pre
-                    className="max-h-72 max-w-full overflow-auto rounded-2xl border border-[color:var(--border)] bg-[var(--accent-subtle)] p-4 font-mono text-[11px] leading-relaxed text-[color:var(--foreground)]"
+                    className={`${CODE_BLOCK} max-h-72`}
                     tabIndex={0}
                     aria-label="Mermaid text"
                 >
@@ -107,7 +102,7 @@ export default function DiagramsPanel({ diagrams, repoName }: { diagrams?: Analy
     if (!diagrams || diagrams.length === 0) return null;
     return (
         <div className="space-y-4">
-            <p className="text-xs text-[color:var(--muted-foreground)]">
+            <p className="text-[13px] leading-[19px] text-[var(--muted)]">
                 Built from the detected imports and routes, no AI. Open the Mermaid text in any Mermaid viewer or download the SVG.
             </p>
             {diagrams.map((d) => (

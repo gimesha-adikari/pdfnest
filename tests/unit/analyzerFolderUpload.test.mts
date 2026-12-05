@@ -32,9 +32,26 @@ let release!: () => void;
 const wait = new Promise<void>((resolve) => { release = resolve; });
 let uploaded!: () => void;
 let complete = new Promise<void>((resolve) => { uploaded = resolve; });
+// The Press Room primitives and the analyzer style strings are real modules, transpiled the same way as the component under test.
+function loadModule(file: string, deps: Record<string, unknown> = {}): Record<string, unknown> {
+    const { outputText: source } = ts.transpileModule(fs.readFileSync(file, "utf8"), {
+        compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
+    });
+    const loadedUi = { exports: {} };
+    new Function("require", "module", "exports", source)((id: string) => (id in deps ? deps[id] : require(id)), loadedUi, loadedUi.exports);
+    return loadedUi.exports as Record<string, unknown>;
+}
+const lucideStub = new Proxy({}, { get: () => () => null });
+const uiField = loadModule("components/ui/Field.tsx", { "lucide-react": lucideStub });
 const mocks: Record<string, unknown> = {
     "next/navigation": { useRouter: () => ({ push() {} }) },
-    "lucide-react": new Proxy({}, { get: () => () => null }),
+    "lucide-react": lucideStub,
+    "@/components/ui/Badge": loadModule("components/ui/Badge.tsx", { "lucide-react": lucideStub }),
+    "@/components/ui/Button": loadModule("components/ui/Button.tsx", { "next/link": { default: (props: Record<string, unknown>) => React.createElement("a", props) } }),
+    "@/components/ui/Input": loadModule("components/ui/Input.tsx", { "@/components/ui/Field": uiField }),
+    "@/components/ui/Roller": loadModule("components/ui/Roller.tsx"),
+    "@/components/ui/Textarea": loadModule("components/ui/Textarea.tsx", { "@/components/ui/Field": uiField }),
+    "./analyzerStyles": loadModule("components/tools/analyzerStyles.ts"),
     "@/app/(site)/[toolId]/ClientToolLayout": { useSharedTool: () => ({ toolId: "repository-analyzer", setFile(f: File | null) { stagedFile = f; } }) },
     "@/context/RepositoryAnalyzerContext": { useRepositoryAnalyzer: () => ({ reset() {}, createZipSession() { sessions++; }, createGitSession() {} }) },
     "@/context/AuthContext": { useOptionalAuth: () => undefined },

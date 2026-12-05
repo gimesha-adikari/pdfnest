@@ -16,19 +16,20 @@ export default function ThemeToggle() {
 
     const isDark = resolvedTheme === "dark";
 
+    // Spec icon button: 36px, surface, outline border that goes to ink on hover (2px radius).
     return (
         <button
             type="button"
             aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
             onClick={() => setTheme(isDark ? "light" : "dark")}
             className="
-        flex h-8 w-8 items-center justify-center
-        rounded-lg border border-[var(--border)]
-        bg-[var(--surface-secondary)] text-[var(--muted)]
-        transition-colors hover:text-[var(--foreground)] hover:bg-[var(--surface-hover)] hover:border-[var(--muted)]
+ flex h-9 w-9 shrink-0 items-center justify-center
+        rounded-[var(--radius-press)] border border-[var(--outline)]
+        bg-[var(--surface)] text-[var(--foreground)]
+        transition-colors duration-[var(--duration-stamp)] hover:border-[var(--ink)]
       "
         >
-            {isDark ? <Sun size={15} /> : <Moon size={15} />}
+            {isDark ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
         </button>
     );
 }

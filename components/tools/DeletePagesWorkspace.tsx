@@ -20,6 +20,7 @@ import { getInitialProcessingMode } from "@/lib/security/pdfInputPreparation";
 
 import LazyPdfThumbnail from "@/components/pdf/LazyPdfThumbnail";
 
+import { Button } from "@/components/ui/Button";
 function formatMB(bytes: number) {
     return (bytes / 1024 / 1024).toFixed(2);
 }
@@ -177,7 +178,7 @@ export default function DeletePagesWorkspace() {
                 description="Select specific pages visually from your document and discard them instantly while keeping the remaining structural streams fully intact."
             />
 
-            <div className="mt-12 rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8 shadow-lg">
+            <div className="mt-12 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8 ">
                 <div className="mt-8 space-y-6">
                     <PdfFileInfo file={file} onClear={() => {
                         setFile(null);
@@ -191,23 +192,23 @@ export default function DeletePagesWorkspace() {
                         disabled={isProcessing}
                     />
 
-                    <div className="rounded-2xl border border-[color:var(--border)] p-5 bg-[color:var(--background)]/50">
-                        <div className="flex items-center justify-between mb-4">
-                            <h3 className="text-lg font-semibold flex items-center gap-2">
-                                <Trash2 size={18} className="text-red-500" />
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-5 bg-[var(--background)]">
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                            <h3 className="font-display text-[22px] leading-7 tracking-[-0.25px] font-medium flex items-center gap-2">
+                                <Trash2 size={18} className="text-[var(--foreground)]" />
                                 Visual Removal Grid Selector
                             </h3>
                             {pageCount > 0 && (
                                 <div className="flex gap-3 text-sm">
-                                    <button onClick={selectAll} className="text-red-500 hover:text-red-600 font-medium transition">Select All</button>
-                                    <button onClick={clearSelection} className="text-[color:var(--muted)] hover:text-indigo-500 font-medium transition">Reset</button>
+                                    <Button variant="ghost" size="sm" onClick={selectAll}>Select All</Button>
+                                    <Button variant="ghost" size="sm" onClick={clearSelection}>Reset</Button>
                                 </div>
                             )}
                         </div>
 
                         {isReadingTotal ? (
-                            <div className="flex flex-col justify-center items-center py-12 text-[color:var(--muted)]">
-                                <Loader2 size={32} className="animate-spin mb-4 text-indigo-500" />
+                            <div className="flex flex-col justify-center items-center py-12 text-[var(--muted)]">
+                                <Loader2 size={32} className="animate-spin motion-reduce:animate-none mb-4 text-[var(--primary)]" />
                                 <p>Scanning document page indices...</p>
                             </div>
                         ) : (
@@ -222,10 +223,10 @@ export default function DeletePagesWorkspace() {
                                                 key={pageNum}
                                                 onClick={(e) => togglePageDeletion(pageNum, e)}
                                                 className={`
-                                                    relative flex flex-col items-center justify-center p-2 rounded-xl border-2 transition-all aspect-[1/1.4] overflow-hidden group select-none
+                                                    relative flex flex-col items-center justify-center p-2 rounded-[var(--radius-press)] border-2 transition-all aspect-[1/1.4] overflow-hidden group select-none
                                                     ${isSelectedForDeletion
-                                                    ? "border-red-500 bg-red-500/10 shadow-md grayscale opacity-40 hover:opacity-60"
-                                                    : "border-gray-200 dark:border-zinc-800 hover:border-red-400/50 bg-[color:var(--card)]"}
+                                                    ? "border-[var(--error)] bg-[var(--error-subtle)]  grayscale opacity-40 hover:opacity-60"
+                                                    : "border-[var(--outline)] hover:border-[var(--error)] bg-[var(--surface)]"}
                                                 `}
                                             >
                                                 <LazyPdfThumbnail
@@ -239,23 +240,23 @@ export default function DeletePagesWorkspace() {
                                                             <img
                                                                 src={src}
                                                                 alt={`Page ${pageNum}`}
-                                                                className="w-full h-full object-cover rounded-md pointer-events-none"
+                                                                className="w-full h-full object-cover rounded-[var(--radius-press)] pointer-events-none"
                                                             />
                                                         ) : (
-                                                            <div className="flex flex-col items-center justify-center w-full h-full text-[color:var(--muted)] opacity-50">
+                                                            <div className="flex flex-col items-center justify-center w-full h-full text-[var(--muted)] opacity-50">
                                                                 <FileText size={24} className="mb-2" />
-                                                                {isLoading && <Loader2 size={14} className="animate-spin mt-1" />}
+                                                                {isLoading && <Loader2 size={14} className="animate-spin motion-reduce:animate-none mt-1" />}
                                                             </div>
                                                         )
                                                     }
                                                 </LazyPdfThumbnail>
 
-                                                <div className={`absolute bottom-0 w-full py-1 text-center text-xs font-bold backdrop-blur-md ${isSelectedForDeletion ? 'bg-red-600/80 text-white' : 'bg-black/40 text-white'}`}>
+                                                <div className={`absolute bottom-0 w-full py-1 text-center text-xs font-semibold  ${isSelectedForDeletion ? 'bg-[var(--error-subtle)] text-[var(--foreground)]' : 'bg-[var(--container)] text-[var(--foreground)]'}`}>
                                                     {isSelectedForDeletion ? 'Delete Pg ' + pageNum : 'Pg ' + pageNum}
                                                 </div>
 
                                                 {isSelectedForDeletion && (
-                                                    <div className="absolute top-2 right-2 bg-red-500 rounded-full text-white shadow-lg scale-110 z-10 p-1">
+                                                    <div className="absolute top-2 right-2 bg-[var(--primary)] rounded-full text-[var(--on-primary)] scale-110 z-10 p-1">
                                                         <Trash2 size={14} />
                                                     </div>
                                                 )}
@@ -264,9 +265,9 @@ export default function DeletePagesWorkspace() {
                                     })}
                                 </div>
 
-                                <div className="mt-6 flex items-center justify-between border-t border-[color:var(--border)] pt-4">
-                                    <p className="text-sm text-[color:var(--muted)]">Target Removal Array Indices:</p>
-                                    <p className="font-mono text-sm font-semibold text-red-500 bg-red-500/10 px-3 py-1 rounded-lg">
+                                <div className="mt-6 flex items-center justify-between border-t border-[var(--outline)] pt-4">
+                                    <p className="text-sm text-[var(--muted)]">Target Removal Array Indices:</p>
+                                    <p className="font-mono text-sm font-medium text-[var(--foreground)] bg-[var(--error-subtle)] px-3 py-1 rounded-[var(--radius-press)]">
                                         {compiledPageString || "No pages marked for removal"}
                                     </p>
                                 </div>
@@ -275,22 +276,22 @@ export default function DeletePagesWorkspace() {
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                            <p className="text-sm text-[color:var(--muted)]">Source document size</p>
-                            <p className="mt-1 text-2xl font-bold">{fileExtractedSize} MB</p>
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                            <p className="text-sm text-[var(--muted)]">Source document size</p>
+                            <p className="mt-1 font-display text-[32px] font-medium leading-[38px] tabular-nums">{fileExtractedSize} MB</p>
                         </div>
-                        <div className="rounded-2xl border border-[color:var(--border)] p-4 bg-transparent">
-                            <p className="text-sm text-[color:var(--muted)]">Pages Remaining After Execution</p>
-                            <p className="mt-1 text-2xl font-bold text-indigo-500">{pageCount - pagesToDelete.size} / {pageCount}</p>
+                        <div className="rounded-[var(--radius-press)] border border-[var(--outline)] p-4 bg-transparent">
+                            <p className="text-sm text-[var(--muted)]">Pages Remaining After Execution</p>
+                            <p className="mt-1 font-display text-[32px] font-medium leading-[38px] tabular-nums text-[var(--primary)]">{pageCount - pagesToDelete.size} / {pageCount}</p>
                         </div>
                     </div>
 
                     {success && (
-                        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-emerald-900 dark:text-emerald-200 flex items-start gap-3">
-                            <ShieldCheck className="text-emerald-500 mt-0.5 shrink-0" size={18} />
+                        <div className="rounded-[var(--radius-press)] border border-[var(--success)] bg-[var(--success-subtle)] p-5 text-[var(--foreground)] flex items-start gap-3">
+                            <ShieldCheck className="text-[var(--foreground)] mt-0.5 shrink-0" size={18} />
                             <div>
                                 <p className="text-sm font-semibold">Document sub-page tree reduction successful!</p>
-                                <p className="text-xs mt-1 text-emerald-800/80 dark:text-emerald-200/70">
+                                <p className="text-xs mt-1 text-[var(--foreground)]">
                                     The targeted structural segments were pruned away on the backend and downloaded cleanly.
                                 </p>
                             </div>

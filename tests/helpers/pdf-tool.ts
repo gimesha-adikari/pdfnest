@@ -226,7 +226,9 @@ export class PdfToolHelper {
     }
 
     // Prefer the primary-styled button; fall back to a verb match on the accessible name.
-    const primary = this.page.locator('button.from-indigo-500').first();
+    // `data-primary-action` is set by PdfActionButton (Button primitive). `from-indigo-500` stays for workspaces that still build
+    // their own gradient CTA (stage 4).
+    const primary = this.page.locator('button[data-primary-action], button.from-indigo-500').first();
     const verbs =
       /\b(merge|compress|convert|process|split|rotate|delete|protect|lock|unlock|repair|watermark|extract|create|save|stamp|update|redact|apply|crop|reorder|generate|analy[sz]e|optimi[sz]e)\b/i;
     const byRole = this.page
@@ -234,6 +236,18 @@ export class PdfToolHelper {
       .filter({ hasNot: this.page.locator('[aria-haspopup], [aria-expanded]') })
       .first();
     return primary.or(byRole).first();
+  }
+
+  /**
+   * The shell's primary action (`data-primary-action`) wins when the page has one. The verb fallback in actionButton() can
+   * match a page tile such as "Delete Pg 1" earlier in the DOM and click that instead of the real action.
+   */
+  async resolveActionButton(customName?: string | RegExp): Promise<Locator> {
+    if (!customName) {
+      const primary = this.page.locator('button[data-primary-action]').first();
+      if (await primary.count()) return primary;
+    }
+    return this.actionButton(customName);
   }
 
   /**
@@ -247,7 +261,7 @@ export class PdfToolHelper {
       await dismissAdBtn.click();
     }
 
-    const actionBtn = this.actionButton(customButtonText);
+    const actionBtn = await this.resolveActionButton(customButtonText);
 
     await actionBtn.waitFor({ state: 'visible', timeout: 15000 });
     await expect(actionBtn).toBeEnabled({ timeout: 20000 });
@@ -270,7 +284,7 @@ export class PdfToolHelper {
         this.retryAttemptCount++;
         console.log(`[PdfToolHelper] Navigation timeout (attempt 1/1), checking for rate limit retry...`);
         await this.page.waitForTimeout(3000);
-        const actionBtn = this.actionButton();
+        const actionBtn = await this.resolveActionButton();
         if (await actionBtn.isVisible()) {
           console.log(`[PdfToolHelper] Retrying action click after backoff...`);
           await actionBtn.click();

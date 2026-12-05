@@ -212,13 +212,13 @@ export default function StudioToolBar({
     };
 
     return (
-        <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] shadow-sm">
-            <div className="flex items-center justify-between gap-3 border-b border-[color:var(--border)] px-4 py-2.5">
+        <section className="rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--surface)] ">
+            <div className="flex items-center justify-between gap-3 border-b border-[color:var(--outline)] px-4 py-2.5">
                 <div>
                     <h3 className="text-sm font-bold text-[color:var(--foreground)] flex items-center gap-2">
                         <span>Tools</span>
                         {isCloudOffline && (
-                            <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                            <span className="text-[11px] font-semibold text-[var(--warning-text)] bg-[var(--warning-subtle)] border border-[var(--warning)] px-2 py-0.5 rounded-[var(--radius-press)]">
                                 Local Mode Active
                             </span>
                         )}
@@ -235,7 +235,7 @@ export default function StudioToolBar({
                         disabled={!canUndo}
                         title="Undo (Ctrl+Z)"
                         aria-label="Undo"
-                        className="inline-flex h-8 items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)]/40 px-3 text-[color:var(--foreground)] transition hover:bg-[var(--card)] disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex h-8 items-center gap-2 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)]/40 px-3 text-[color:var(--foreground)] transition hover:bg-[var(--surface)] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                         <Undo2 size={15} />
                         <span className="hidden sm:inline text-xs font-semibold">
@@ -249,7 +249,7 @@ export default function StudioToolBar({
                         disabled={!canRedo}
                         title="Redo (Ctrl+Y)"
                         aria-label="Redo"
-                        className="inline-flex h-8 items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--background)]/40 px-3 text-[color:var(--foreground)] transition hover:bg-[var(--card)] disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex h-8 items-center gap-2 rounded-[var(--radius-press)] border border-[color:var(--outline)] bg-[var(--background)]/40 px-3 text-[color:var(--foreground)] transition hover:bg-[var(--surface)] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                         <Redo2 size={15} />
                         <span className="hidden sm:inline text-xs font-semibold">
@@ -257,7 +257,7 @@ export default function StudioToolBar({
                         </span>
                     </button>
 
-                    <div className="text-[10px] font-semibold uppercase tracking-widest text-[color:var(--muted)]">
+                    <div className="text-[11px] font-semibold uppercase tracking-widest text-[color:var(--muted)]">
                         Top dock
                     </div>
                 </div>
@@ -277,27 +277,27 @@ export default function StudioToolBar({
                                 onClick={() => handleSelectTool(tool.id, tool.label)}
                                 title={isBlockedOffline ? `${tool.label} (Requires Cloud Server — Offline)` : tool.label}
                                 className={[
-                                    "inline-flex h-10 items-center gap-2 rounded-2xl border px-3 text-left transition",
+                                    "inline-flex h-10 items-center gap-2 rounded-[var(--radius-press)] border px-3 text-left transition",
                                     active
-                                        ? "border-indigo-500 bg-indigo-500/10 shadow-sm"
+                                        ? "border-[var(--ink)] bg-[var(--container)] "
                                         : isBlockedOffline
-                                            ? "border-[color:var(--border)] bg-[var(--background)]/20 opacity-60 hover:opacity-100 hover:border-amber-500/50"
-                                            : "border-[color:var(--border)] bg-[var(--background)]/40 hover:bg-[var(--card)]",
+                                            ? "border-[color:var(--outline)] bg-[var(--background)]/20 opacity-60 hover:opacity-100 hover:border-[var(--warning)]"
+                                            : "border-[color:var(--outline)] bg-[var(--background)]/40 hover:bg-[var(--surface)]",
                                 ].join(" ")}
                             >
                                 <span
                                     className={[
-                                        "flex h-7 w-7 items-center justify-center rounded-xl relative",
+                                        "flex h-7 w-7 items-center justify-center rounded-[var(--radius-press)] relative",
                                         active
-                                            ? "bg-indigo-500/15 text-indigo-500"
+                                            ? "bg-[var(--container)] text-[var(--foreground)]"
                                             : isBlockedOffline
-                                                ? "bg-[var(--card)] text-[color:var(--muted)]"
-                                                : "bg-[var(--card)] text-[color:var(--muted)]",
+                                                ? "bg-[var(--surface)] text-[color:var(--muted)]"
+                                                : "bg-[var(--surface)] text-[color:var(--muted)]",
                                     ].join(" ")}
                                 >
                                     {tool.icon}
                                     {isBlockedOffline && (
-                                        <CloudOff size={10} className="absolute -top-1 -right-1 text-amber-500 bg-[var(--card)] rounded-full p-0.5" />
+                                        <CloudOff size={10} className="absolute -top-1 -right-1 text-[var(--warning-text)] bg-[var(--surface)] rounded-[var(--radius-press)] p-0.5" />
                                     )}
                                 </span>
 
