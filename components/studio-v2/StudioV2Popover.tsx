@@ -100,9 +100,6 @@ export function StudioV2Popover({
       aria-label={label}
       style={{
         position: "fixed",
-        // Inline like `position`: the unlayered `body > * { position: relative; z-index: 1 }` rule in globals.css beats the
-        // z-[70] utility on this body-level portal, which left the popover under the inspector (z-index 40).
-        zIndex: 70,
         top: position?.top ?? 0,
         left: position?.left ?? 0,
         width: position?.width ?? width,

@@ -344,19 +344,14 @@ body {
   overflow-x: hidden;
 }
 
-body > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Grain: static, CSS-only, page background only (content sits above it at z-index 1 and panels are opaque).
+/* Grain: static, CSS-only, page background only (the veil is z-index -1, so content paints above it, and panels are opaque).
    Off under reduced motion, in print, and on routes that mark a root with data-grain="off"
    (Studio, Repository Analyzer). */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1; /* stage 7: behind all in-flow content, so `body > * { z-index: 1 }` is no longer needed (it forced every body-level portal to z-index 1) */
   pointer-events: none;
   background-image: var(--grain);
   background-size: 160px 160px;
