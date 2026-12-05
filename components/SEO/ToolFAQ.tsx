@@ -43,28 +43,26 @@ export default function ToolFAQ({
 
     return (
         <section className="mx-auto mt-16 mb-20 max-w-4xl px-4">
-            <h2 className="text-3xl font-black mb-8 text-center text-[color:var(--foreground)]">
+            <h2 className="mb-8 border-b border-[var(--outline)] pb-4 font-display text-[28px] font-medium leading-9 tracking-[-0.25px] text-[var(--foreground)]">
                 Frequently Asked Questions
             </h2>
-            <div className="space-y-3">
+            <div className="divide-y divide-[var(--outline)] rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)]">
                 {faqList.map((item, index) => (
-                    <div
-                        key={index}
-                        className="rounded-2xl border border-[color:var(--border)] bg-[var(--card)] overflow-hidden transition-all"
-                    >
+                    <div key={index}>
                         <button
                             onClick={() => setOpen(open === index ? null : index)}
-                            className="w-full flex items-center justify-between p-5 text-left font-bold text-[color:var(--foreground)] hover:bg-[color:var(--border)]/10"
+                            className="flex w-full items-center justify-between gap-4 p-5 text-left text-[15px] font-semibold leading-[22px] text-[var(--foreground)] transition-colors duration-[var(--duration-stamp)] hover:bg-[var(--container)]"
                         >
                             <span>{item.question}</span>
                             <ChevronDown
-                                className={`transition-transform duration-200 text-[color:var(--muted)] ${
+                                aria-hidden
+                                className={`shrink-0 text-[var(--muted)] transition-transform duration-200 ${
                                     open === index ? "rotate-180" : ""
                                 }`}
                             />
                         </button>
                         {open === index && (
-                            <div className="px-5 pb-5 text-sm text-[color:var(--muted)] border-t border-[color:var(--border)]/40 pt-4 bg-[var(--background)]/20">
+                            <div className="border-t border-[var(--outline)] bg-[var(--background)] px-5 pb-5 pt-4 text-[14px] leading-[21px] text-[var(--muted)]">
                                 {item.answer}
                             </div>
                         )}

@@ -113,6 +113,9 @@
   --shadow-stamp-active: none;
   --shadow-dialog: 4px 4px 0 var(--shadow-ink); /* (D) stamp offset x2 */
 
+  /* (D) Dialog / drawer backdrop. Paper: ink #1C1A16 at 50% (spec). Darkroom overrides below with the page colour at 75%. */
+  --scrim: rgba(28, 26, 22, 0.5);
+
   --header-bg: #F3EFE6;
   --header-border: #D9D2C3;
 
@@ -201,6 +204,9 @@
   /* (D) Spec shadow #0A0907 is 1.07:1 on the background (invisible). Owner decision (stage 3): lighter derived value
      #5A5348 (outline #3A352C lightened toward muted #9C9384), about 2.4:1 against the dark page #15130F. */
   --shadow-ink: #5A5348;
+
+  /* (D) Dialog backdrop for Darkroom: the page colour #15130F at 75% (spec ink-at-50% would be a cream veil on a dark page). */
+  --scrim: rgba(21, 19, 15, 0.75);
 
   --header-bg: #15130F;
   --header-border: #3A352C;

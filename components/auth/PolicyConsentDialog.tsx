@@ -1,4 +1,6 @@
 "use client";
+import { DIALOG_BACKDROP, DIALOG_SURFACE } from "@/components/ui/surfaces";
+import { buttonClassName } from "@/components/ui/Button";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -34,46 +36,46 @@ export default function PolicyConsentDialog({
     };
 
     return (
-        <div className="fixed inset-0 z-[130] flex items-center justify-center bg-[var(--background)]/80 backdrop-blur-sm p-4">
-            <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Accept account policies" tabIndex={-1} className="relative w-full max-w-lg rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-6 sm:p-8 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+        <div className={`${DIALOG_BACKDROP} z-[130] flex items-center justify-center p-4`}>
+            <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Accept account policies" tabIndex={-1} className={`${DIALOG_SURFACE} relative w-full max-w-lg p-6 sm:p-8`}>
                 <button
                     type="button"
                     onClick={() => onOpenChange(false)}
-                    className="absolute right-4 top-4 rounded-full p-2 text-[color:var(--muted-foreground)] transition-colors hover:bg-[color:var(--border)] hover:text-[color:var(--foreground)]"
+                    className="absolute right-4 top-4 rounded-[var(--radius-press)] p-2 text-[var(--muted)] transition-colors hover:bg-[var(--container)] hover:text-[var(--foreground)]"
                     aria-label="Close"
                 >
                     <X size={18} />
                 </button>
 
                 <div className="flex items-start gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-500">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-press)] bg-[var(--container)] text-[var(--foreground)]">
                         <ShieldCheck size={22} />
                     </div>
 
                     <div className="space-y-2">
-                        <h2 className="text-2xl font-black tracking-tight text-[color:var(--foreground)]">
+                        <h2 className="text-2xl font-display font-medium tracking-tight text-[var(--foreground)]">
                             Before you continue
                         </h2>
-                        <p className="text-sm leading-6 text-[color:var(--muted-foreground)]">
+                        <p className="text-sm leading-6 text-[var(--muted)]">
                             Please read and accept our legal policies to create your account.
                         </p>
                     </div>
                 </div>
 
-                <div className="mt-6 rounded-2xl border border-[color:var(--border)] bg-[var(--background)]/70 p-4">
+                <div className="mt-6 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-4">
                     <label className="flex cursor-pointer items-start gap-3">
                         <input
                             type="checkbox"
                             checked={checked}
                             onChange={(e) => setChecked(e.target.checked)}
-                            className="mt-1 h-4 w-4 rounded border-[color:var(--border)] accent-indigo-500"
+                            className="mt-1 h-4 w-4 rounded border-[var(--outline)] accent-indigo-500"
                         />
-                        <span className="text-sm leading-6 text-[color:var(--muted-foreground)]">
+                        <span className="text-sm leading-6 text-[var(--muted)]">
                             I agree to the{" "}
                             <Link
                                 href="/terms"
                                 target="_blank"
-                                className="font-semibold text-indigo-500 hover:underline"
+                                className="font-semibold text-[var(--foreground)] hover:underline"
                             >
                                 Terms of Service
                             </Link>{" "}
@@ -81,7 +83,7 @@ export default function PolicyConsentDialog({
                             <Link
                                 href="/privacy"
                                 target="_blank"
-                                className="font-semibold text-indigo-500 hover:underline"
+                                className="font-semibold text-[var(--foreground)] hover:underline"
                             >
                                 Privacy Policy
                             </Link>
@@ -95,7 +97,7 @@ export default function PolicyConsentDialog({
                     <button
                         type="button"
                         onClick={() => onOpenChange(false)}
-                        className="inline-flex items-center justify-center rounded-xl border border-[color:var(--border)] bg-transparent px-4 py-2.5 text-sm font-semibold text-[color:var(--foreground)] transition-colors hover:bg-[color:var(--border)]"
+                        className={`${buttonClassName("secondary","sm")} justify-center disabled:cursor-not-allowed disabled:border-[var(--outline)] disabled:bg-[var(--container)] disabled:text-[var(--muted)] disabled:shadow-none`}
                     >
                         Cancel
                     </button>
@@ -104,7 +106,7 @@ export default function PolicyConsentDialog({
                         type="button"
                         onClick={handleAccept}
                         disabled={!checked}
-                        className="inline-flex items-center justify-center rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="inline-flex items-center justify-center rounded-[var(--radius-press)] bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-[var(--on-primary)] transition-colors disabled:cursor-not-allowed disabled:"
                     >
                         Agree & Continue
                     </button>

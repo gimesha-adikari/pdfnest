@@ -8,7 +8,11 @@
  *
  * Pairs: foreground / muted on --surface; status colour only as the 4px left rule (decoration).
  */
-export const DIALOG_BACKDROP = "fixed inset-0 bg-[var(--ink)]/50";
+/**
+ * Backdrop: --scrim. Paper = ink at 50% (spec). Darkroom = page colour #15130F at 75% (derived, stage 6): ink at 50% would be a cream
+ * veil on a dark page. The dialog edge is its 1px ink border (>= 13:1 against either veil).
+ */
+export const DIALOG_BACKDROP = "fixed inset-0 bg-[var(--scrim)]";
 
 /** Dialog panel: surface, 1px ink, 4px radius, hard 4px shadow (shadow-ink), 150ms fade + 4px rise (none under reduced motion). */
 export const DIALOG_SURFACE =

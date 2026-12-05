@@ -1,4 +1,5 @@
 "use client";
+import { DIALOG_BACKDROP, DIALOG_SURFACE } from "@/components/ui/surfaces";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -134,14 +135,14 @@ export default function CommandSystem({
 
     return (
         <div
-            className="fixed inset-0 z-[999] bg-black/60 backdrop-blur-sm flex items-start justify-center pt-24 px-4"
+            className={`${DIALOG_BACKDROP} z-[999] flex items-start justify-center pt-24 px-4`}
             onClick={closeCommand}
         >
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-label="Command palette"
-                className="w-full max-w-xl rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-2xl overflow-hidden"
+                className={`${DIALOG_SURFACE} w-full max-w-xl overflow-hidden`}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Search */}

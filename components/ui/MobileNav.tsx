@@ -190,7 +190,7 @@ export default function MobileNav() {
                 <div
                     className={`
             fixed inset-0 z-[300]
-            bg-[var(--ink)]/50
+            bg-[var(--scrim)]
             transition-opacity duration-300 motion-reduce:transition-none
             ${open ? "opacity-100" : "opacity-0"}
           `}
