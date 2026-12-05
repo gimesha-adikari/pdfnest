@@ -7,7 +7,10 @@ import { useAuth } from "@/context/AuthContext";
 import GoogleLoginButton from "@/components/auth/GoogleLoginButton";
 import PolicyConsentDialog from "@/components/auth/PolicyConsentDialog";
 import PasswordField from "@/components/ui/PasswordField";
-import { ArrowLeft, Mail, Lock, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Field, controlClass } from "@/components/ui/Field";
+import { Input } from "@/components/ui/Input";
+import { AUTH_LINK, AUTH_TEXT_BUTTON, AuthBackLink, AuthCard, AuthDivider, AuthLoading, AuthNotice, AuthPage } from "@/components/auth/AuthShell";
 import { fetchJson } from "@/lib/api";
 import { safeRedirectPath } from "@/lib/safeRedirect";
 
@@ -38,7 +41,7 @@ function LoginContent() {
 
     useEffect(() => {
         if (verified === "1") {
-            setSuccess("✅ Email verified successfully. You can now sign in.");
+            setSuccess("Email verified successfully. You can now sign in.");
         }
 
         if (verified === "0") {
@@ -113,139 +116,90 @@ function LoginContent() {
     };
 
     if (isAuthLoading || isLoggedIn) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">
-                <Loader2 className="animate-spin text-indigo-500" size={32} />
-            </div>
-        );
+        return <AuthLoading />;
     }
 
     return (
         <>
-            <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--background)] p-6 relative">
-                <Link
-                    href="/"
-                    className="absolute top-8 left-8 flex items-center gap-2 text-sm font-medium text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)] transition-colors"
+            <AuthPage>
+                <div className="mb-4 w-full max-w-md">
+                    <AuthBackLink href="/">Back to Home</AuthBackLink>
+                </div>
+
+                <AuthCard
+                   
+                    title="Welcome back"
+                    description={
+                        billingPolicy?.mode === "free"
+                            ? "Sign in to access your saved account, dashboard, and protected workflows."
+                            : "Sign in to lift your daily PDF limits."
+                    }
                 >
-                    <ArrowLeft size={16} />
-                    Back to Home
-                </Link>
+                    {success && <AuthNotice tone="success">{success}</AuthNotice>}
+                    {error && <AuthNotice tone="error">{error}</AuthNotice>}
 
-                <div className="w-full max-w-md bg-[var(--card)] border border-[color:var(--border)] rounded-3xl p-8 shadow-2xl flex flex-col">
-                    <div className="mb-6 flex flex-col items-center text-center">
-                        <div className="relative h-14 w-14 mb-4 rounded-2xl border border-indigo-500/20 bg-indigo-500/10 dark:bg-indigo-500/20 flex items-center justify-center">
-                            <span className="text-xl font-black text-indigo-500">PN</span>
-                        </div>
-                        <h1 className="text-2xl font-black tracking-tight text-[color:var(--foreground)]">
-                            Welcome back
-                        </h1>
-                        <p className="text-sm text-[color:var(--muted-foreground)] mt-1">
-                            {billingPolicy?.mode === "free"
-                                ? "Sign in to access your saved account, dashboard, and protected workflows."
-                                : "Sign in to lift your daily PDF limits."}
-                        </p>
-                    </div>
-
-                    {success && (
-                        <div className="mb-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-center text-sm text-emerald-600">
-                            {success}
-                        </div>
-                    )}
-
-                    {error && (
-                        <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm text-center font-medium">
-                            {error}
-                        </div>
-                    )}
-
-                    <form onSubmit={handleManualLogin} className="space-y-4 mb-6">
-                        <div className="relative">
-                            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--muted-foreground)]" size={18} />
-                            <input
+                    <form onSubmit={handleManualLogin} className="space-y-4">
+                        <Field id="login-email" label="Email address">
+                            <Input
                                 type="email"
+                                name="email"
+                                autoComplete="email"
                                 placeholder="Email address"
                                 required
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="w-full pl-10 pr-4 py-2.5 bg-[var(--background)] border border-[color:var(--border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"
                             />
-                        </div>
+                        </Field>
 
-                        <div className="relative">
-                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--muted-foreground)]" size={18} />
+                        <Field id="login-password" label="Password">
                             <PasswordField
+                                name="password"
                                 placeholder="Password"
                                 autoComplete="current-password"
                                 required
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="w-full pl-10 pr-4 py-2.5 bg-[var(--background)] border border-[color:var(--border)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"
+                                className={controlClass}
                             />
-                        </div>
+                        </Field>
 
-                        <button
-                            type="submit"
-                            disabled={isSubmitting}
-                            className="w-full py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl text-sm font-bold transition-colors flex justify-center items-center gap-2 disabled:opacity-70"
-                        >
-                            {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : "Sign In"}
-                        </button>
+                        <Button type="submit" loading={isSubmitting} className="w-full">
+                            Sign In
+                        </Button>
 
-                        <div className="mt-4 text-center">
-                            <button
-                                type="button"
-                                onClick={handleResend}
-                                disabled={isResending}
-                                className="text-sm font-medium text-indigo-500 hover:underline"
-                            >
+                        <div className="flex flex-col items-center gap-2 pt-1 text-center">
+                            <button type="button" onClick={handleResend} disabled={isResending} className={AUTH_TEXT_BUTTON}>
                                 {isResending ? "Sending..." : "Resend verification email"}
                             </button>
-                        </div>
-
-                        <div className="text-center">
                             <Link
                                 href="/forgot-password"
-                                className="text-sm font-medium text-[color:var(--muted-foreground)] hover:text-indigo-500 hover:underline"
+                                className="text-[14px] font-semibold text-[var(--muted)] underline decoration-1 underline-offset-2 hover:text-[var(--foreground)]"
                             >
                                 Forgot your password?
                             </Link>
                         </div>
                     </form>
 
-                    <div className="relative flex items-center justify-center mb-6">
-                        <div className="absolute inset-0 flex items-center">
-                            <div className="w-full border-t border-[color:var(--border)]"></div>
-                        </div>
-                        <span className="relative bg-[var(--card)] px-4 text-xs font-semibold text-[color:var(--muted-foreground)] uppercase tracking-wider">
-                            Or continue with
-                        </span>
-                    </div>
+                    <AuthDivider>Or continue with</AuthDivider>
 
                     <div className="w-full">
                         {!policyAccepted ? (
-                            <button
-                                type="button"
-                                onClick={() => setPolicyDialogOpen(true)}
-                                className="w-full rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-4 py-3 text-sm font-semibold text-[color:var(--foreground)] transition-colors hover:bg-[color:var(--border)]"
-                            >
+                            <Button type="button" variant="secondary" className="w-full" onClick={() => setPolicyDialogOpen(true)}>
                                 Continue with Google
-                            </button>
+                            </Button>
                         ) : (
                             <GoogleLoginButton policyAccepted={policyAccepted} />
                         )}
                     </div>
 
-                    <div className="mt-6 text-sm text-[color:var(--muted-foreground)] text-center">
+                    <p className="mt-6 text-center text-[14px] leading-[21px] text-[var(--muted)]">
                         Don&apos;t have an account?{" "}
-                        <Link
-                            href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-                            className="font-semibold text-indigo-500 hover:underline"
-                        >
+                        <Link href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} className={AUTH_LINK}>
                             Sign up
                         </Link>
-                    </div>
-                </div>
-            </div>
+                    </p>
+                </AuthCard>
+            </AuthPage>
 
             <PolicyConsentDialog
                 open={policyDialogOpen}
@@ -258,13 +212,7 @@ function LoginContent() {
 
 export default function LoginPage() {
     return (
-        <Suspense
-            fallback={
-                <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">
-                    <Loader2 className="animate-spin text-indigo-500" size={32} />
-                </div>
-            }
-        >
+        <Suspense fallback={<AuthLoading />}>
             <LoginContent />
         </Suspense>
     );

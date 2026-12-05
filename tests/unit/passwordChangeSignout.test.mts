@@ -38,7 +38,15 @@ const empty=()=>null;
 const common={"next/navigation":{useRouter:()=>router,usePathname:()=>"/dashboard/settings",useSearchParams:()=>new URLSearchParams("passwordChanged=1")},"lucide-react":new Proxy({},{get:()=>empty}),"@/context/AuthContext":auth,"@/lib/api":api,"@/lib/notify":{notify:(message:string)=>notices.push(message)},"@/lib/settingsPasswordError":{getPasswordUpdateErrorMessage},"@/lib/safeRedirect":{safeRedirectPath}};
 const field=load<{default:React.ComponentType}>("components/ui/PasswordField.tsx",common);
 const interop=(value:object)=>({...value,__esModule:true});
-const Settings=load<{default:React.ComponentType}>("app/(site)/dashboard/settings/page.tsx",{...common,"@/components/ui/PasswordField":interop(field)}).default;
+const linkMock=interop({default:({children}:React.PropsWithChildren)=>children});
+const ui={
+    "@/components/ui/Button":load("components/ui/Button.tsx",{"next/link":linkMock}),
+    "@/components/ui/Card":load("components/ui/Card.tsx",{"next/link":linkMock}),
+    "@/components/ui/Roller":load("components/ui/Roller.tsx",{}),
+    "@/components/ui/Field":load("components/ui/Field.tsx",{}),
+    "@/components/ui/Input":load("components/ui/Input.tsx",{"@/components/ui/Field":load("components/ui/Field.tsx",{})}),
+};
+const Settings=load<{default:React.ComponentType}>("app/(site)/dashboard/settings/page.tsx",{...common,"@/components/ui/PasswordField":interop(field),...ui}).default;
 const Guard=load<{default:React.ComponentType<React.PropsWithChildren>}>("components/dashboard/DashboardAuthGuard.tsx",common).default;
 let view!:AuthView;
 function Probe(){view=auth.useAuth();return null}
@@ -74,7 +82,8 @@ assert.ok(routes.length>0);assert.ok(routes.every(url=>url==="/login?passwordCha
 await act(async()=>{sessions[2].resolve(signedIn);await refresh});assert.equal(view.isLoggedIn,false);assert.equal(view.user,null);
 assert.equal(document.querySelector("form"),null,"stale refresh cannot restore settings form");
 assert.ok(notices.some(message=>message.includes("All sessions were signed out")));
-const Login=load<{default:React.ComponentType}>("app/(site)/login/page.tsx",{...common,"next/link":interop({default:({children}:React.PropsWithChildren)=>children}),"@/components/ui/PasswordField":interop(field),"@/components/auth/GoogleLoginButton":interop({default:empty}),"@/components/auth/PolicyConsentDialog":interop({default:empty})}).default;
+const authShell=load("components/auth/AuthShell.tsx",{...common,"next/link":linkMock,...ui});
+const Login=load<{default:React.ComponentType}>("app/(site)/login/page.tsx",{...common,...ui,"@/components/auth/AuthShell":authShell,"next/link":linkMock,"@/components/ui/PasswordField":interop(field),"@/components/auth/GoogleLoginButton":interop({default:empty}),"@/components/auth/PolicyConsentDialog":interop({default:empty})}).default;
 await act(async()=>root.render(React.createElement(auth.AuthProvider,null,React.createElement(Probe),React.createElement(Login))));
 assert.match(document.body.textContent!,/Password updated\. All sessions were signed out\. Sign in with your new password/);
 // A deliberate fresh login/session refresh is still allowed after revocation.
