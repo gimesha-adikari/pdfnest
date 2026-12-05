@@ -134,14 +134,14 @@
 
   .studio-v2-canvas-shell { position:relative; display:flex; width:100%; height:100%; overflow:hidden; user-select:none; background:var(--container); }
   .studio-v2-canvas { position:relative; z-index:10; display:flex; flex:1; flex-direction:column; align-items:center; gap:48px; overflow:auto; padding:22px 32px 96px; scroll-behavior:smooth; }
-  .studio-v2-canvas-intro { position:sticky; z-index:4; top:-22px; display:flex; align-items:center; justify-content:space-between; gap:12px; width:min(100%,940px); min-height:42px; padding:8px 0 7px; border-bottom:1px solid var(--outline); color:var(--muted); background:var(--container); font-family:var(--font-mono); font-size:11px; letter-spacing:.4px; }
+  .studio-v2-canvas-intro { position:relative; z-index:26; flex:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; width:min(100%,940px); min-height:42px; padding:8px 0 7px; border-bottom:1px solid var(--outline); color:var(--muted); background:var(--container); font-family:var(--font-mono); font-size:11px; letter-spacing:.4px; }
   .studio-v2-canvas-intro strong { color:var(--foreground); font-weight:500; }
-  /* Stage 7: the page chip (absolute, top 12 + 34 high) sits above the canvas content from tablet up; the first row of the canvas starts below it. Layout only. */
-  @media (min-width:768px) { .studio-v2-canvas { padding-top:58px; } .studio-v2-canvas-intro { top:46px; } }
-  .studio-v2-canvas-page-jump { display:flex; align-items:center; gap:5px; }
+  /* Stage 7: the page chip (absolute, top 12 + 34 high) sits above the canvas content from tablet up; the first row of the canvas starts below it. The page-selection row is in normal flow (not sticky) so it scrolls away with the content and never overlays a page. Layout only. */
+  @media (min-width:768px) { .studio-v2-canvas { padding-top:58px; } }
+  .studio-v2-canvas-page-jump { display:flex; flex:0 0 auto; align-items:center; gap:5px; }
   .studio-v2-canvas-page-jump button { display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--outline-strong); border-radius:var(--radius-press); color:var(--foreground); background:var(--surface); }
   .studio-v2-canvas-page-jump button:hover:not(:disabled) { border-color:var(--ink); }
-  .studio-v2-canvas-page-jump select { width:154px; min-height:36px; padding:0 8px; border:1px solid var(--outline-strong); border-radius:var(--radius-press); color:var(--foreground); background:var(--surface); font-size:13px; }
+  .studio-v2-canvas-page-jump select { width:auto; max-width:100%; min-height:36px; padding:0 8px; border:1px solid var(--outline-strong); border-radius:var(--radius-press); color:var(--foreground); background:var(--surface); font-size:13px; }
   .studio-v2-page-frame { position:relative; flex:0 0 auto; border:1px solid var(--outline-strong); border-radius:var(--radius-press); background:var(--page-paper); color:var(--page-overlay-ink); cursor:pointer; }
   .studio-v2-page-frame.ring-2 { box-shadow:0 0 0 2px var(--primary); }
   .studio-v2-page-label { position:absolute; top:-24px; right:0; left:0; display:flex; justify-content:space-between; padding:0 1px; color:var(--muted); font:500 11px/15px var(--font-mono); letter-spacing:.4px; pointer-events:none; }
@@ -351,8 +351,8 @@
     .studio-v2-canvas { gap:44px; padding:24px 10px 112px; }
     .studio-v2-canvas-intro { align-items:flex-start; width:100%; min-height:40px; font-size:11px; }
     .studio-v2-canvas-intro > span:nth-child(2) { display:none; }
-    .studio-v2-canvas-intro > span:first-child { max-width:105px; line-height:1.35; }
-    .studio-v2-canvas-page-jump select { width:128px; font-size:13px; }
+    .studio-v2-canvas-intro > span:first-child { max-width:100%; line-height:1.35; }
+    .studio-v2-canvas-page-jump select { width:auto; max-width:100%; font-size:13px; }
     .studio-v2-page-frame { max-width:100%; }
     .studio-v2-zoom-dock { right:9px; bottom:20px; }
     .studio-v2-zoom-dock button { min-width:44px; height:44px; }
