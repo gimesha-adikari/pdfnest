@@ -16,6 +16,13 @@ const heading = "font-mono text-[11px] font-medium uppercase leading-[15px] trac
 const group = "flex flex-col gap-1.5 text-[13px] leading-[19px] text-[var(--muted)]";
 const link = "transition-colors duration-[var(--duration-stamp)] hover:text-[var(--foreground)] hover:underline hover:underline-offset-2";
 
+const SOURCE_REPOS = [
+    { label: "Frontend", href: "https://github.com/gimesha-adikari/pdfnest" },
+    { label: "Backend", href: "https://github.com/gimesha-adikari/pdfnest-backend" },
+    { label: "Worker", href: "https://github.com/gimesha-adikari/pdfnest-worker" },
+    { label: "SDK", href: "https://github.com/gimesha-adikari/platen-document" },
+] as const;
+
 export function FooterView({ billingMode }: { billingMode?: "free" | "normal" | null }) {
     return (
         <footer
@@ -113,8 +120,24 @@ export function FooterView({ billingMode }: { billingMode?: "free" | "normal" | 
                         </div>
                     </div>
 
+                    {/* SOURCE CODE */}
+                    <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[var(--outline)] pt-4 font-mono text-[11px] font-medium leading-[15px] tracking-[0.8px] text-[var(--muted)]">
+                        <span className="uppercase text-[var(--foreground)]">SOURCE CODE</span>
+                        {SOURCE_REPOS.map((repo) => (
+                            <a
+                                key={repo.href}
+                                href={repo.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={link}
+                            >
+                                {repo.label}
+                            </a>
+                        ))}
+                    </div>
+
                     {/* COLOPHON STRIP */}
-                    <div className="mt-10 flex flex-col gap-2 border-t border-[var(--outline)] pt-4 font-mono text-[11px] font-medium leading-[15px] tracking-[0.8px] text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+                    <div className="mt-3 flex flex-col gap-2 font-mono text-[11px] font-medium leading-[15px] tracking-[0.8px] text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
                         <span className="uppercase">PLATEN PRESS ROOM · DEVICE &amp; CLOUD PROCESSING</span>
                         <span>© {new Date().getFullYear()} Platen PDF. All rights reserved.</span>
                     </div>
