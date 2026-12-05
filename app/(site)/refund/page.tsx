@@ -23,24 +23,24 @@ export default function RefundPolicyPage() {
             {/* Hero */}
 
             <div className="mb-14">
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-1.5 text-sm font-semibold text-emerald-500">
+                <div className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] px-4 py-1.5 text-sm font-semibold text-[var(--foreground)]">
                     <Receipt className="h-4 w-4" />
                     Refund Policy
                 </div>
 
-                <h1 className="mt-6 text-5xl font-black tracking-tight text-[color:var(--foreground)]">
+                <h1 className="mt-6 text-5xl font-display font-medium tracking-tight text-[var(--foreground)]">
                     Subscription refunds and billing.
                 </h1>
 
-                <p className="mt-5 max-w-3xl text-lg leading-8 text-[color:var(--muted-foreground)]">
+                <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted)]">
                     This Refund Policy explains when refunds may be available,
                     how subscription cancellations work, and how to request
                     assistance with billing issues.
                 </p>
 
                 <div className="mt-8">
-                    <div className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[var(--card)] px-4 py-2 text-sm">
-                        <Calendar className="h-4 w-4 text-indigo-500" />
+                    <div className="inline-flex items-center gap-2 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] px-4 py-2 text-sm">
+                        <Calendar className="h-4 w-4 text-[var(--foreground)]" />
                         Effective July 31, 2026
                     </div>
                 </div>
@@ -48,8 +48,8 @@ export default function RefundPolicyPage() {
 
             {/* Intro */}
 
-            <div className="mb-10 rounded-3xl border border-indigo-500/20 bg-indigo-500/5 p-8">
-                <p className="leading-8 text-[color:var(--muted-foreground)]">
+            <div className="mb-10 rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-8">
+                <p className="leading-8 text-[var(--muted)]">
                     We aim to provide fair and transparent billing. If you
                     experience a payment issue, we&#39;ll work with you to resolve
                     it as quickly as possible.
@@ -60,16 +60,16 @@ export default function RefundPolicyPage() {
 
                 {/* General Rule */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <BadgeDollarSign className="h-6 w-6 text-emerald-500" />
-                        <h2 className="text-2xl font-black">
+                        <BadgeDollarSign className="h-6 w-6 text-[var(--success)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             General Refund Policy
                         </h2>
                     </div>
 
-                    <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-6">
-                        <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <div className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-6">
+                        <p className="leading-8 text-[var(--muted)]">
                             Unless required by applicable law, subscription
                             payments are generally non-refundable once a billing
                             period has started.
@@ -79,10 +79,10 @@ export default function RefundPolicyPage() {
 
                 {/* Eligible */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <CheckCircle2 className="h-6 w-6 text-indigo-500" />
-                        <h2 className="text-2xl font-black">
+                        <CheckCircle2 className="h-6 w-6 text-[var(--foreground)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             When Refunds May Be Approved
                         </h2>
                     </div>
@@ -97,11 +97,11 @@ export default function RefundPolicyPage() {
                         ].map((item) => (
                             <div
                                 key={item}
-                                className="rounded-2xl border border-[color:var(--border)] bg-[var(--background)] p-5"
+                                className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] p-5"
                             >
                                 <div className="flex items-start gap-3">
-                                    <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-500" />
-                                    <span className="text-sm leading-7 text-[color:var(--muted-foreground)]">
+                                    <CheckCircle2 className="mt-0.5 h-5 w-5 text-[var(--success)]" />
+                                    <span className="text-[15px] leading-[24px] text-[var(--muted)]">
                                         {item}
                                     </span>
                                 </div>
@@ -112,15 +112,15 @@ export default function RefundPolicyPage() {
 
                 {/* Cancellation */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <RotateCcw className="h-6 w-6 text-orange-500" />
-                        <h2 className="text-2xl font-black">
+                        <RotateCcw className="h-6 w-6 text-[var(--warning)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             Subscription Cancellations
                         </h2>
                     </div>
 
-                    <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="leading-8 text-[var(--muted)]">
                         You may cancel your subscription at any time. Your
                         subscription will remain active until the end of the
                         current billing period, and future renewals will stop.
@@ -131,15 +131,15 @@ export default function RefundPolicyPage() {
 
                 {/* Request */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <CreditCard className="h-6 w-6 text-sky-500" />
-                        <h2 className="text-2xl font-black">
+                        <CreditCard className="h-6 w-6 text-[var(--info)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             Requesting a Refund
                         </h2>
                     </div>
 
-                    <p className="mb-6 leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="mb-6 leading-8 text-[var(--muted)]">
                         To help us process your request quickly, please include:
                     </p>
 
@@ -152,7 +152,7 @@ export default function RefundPolicyPage() {
                         ].map((item) => (
                             <div
                                 key={item}
-                                className="rounded-xl border border-[color:var(--border)] bg-[var(--background)] px-5 py-4 text-sm font-medium"
+                                className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--background)] px-5 py-4 text-sm font-medium"
                             >
                                 {item}
                             </div>
@@ -161,7 +161,7 @@ export default function RefundPolicyPage() {
 
                     <EmailButton
                         email={EMAILS.support}
-                        className="mt-8 inline-flex rounded-xl bg-indigo-500 px-5 py-3 font-semibold text-white transition hover:bg-indigo-600"
+                        className="mt-8 inline-flex rounded-[var(--radius-press)] bg-[var(--primary)] px-5 py-3 font-semibold text-[var(--on-primary)] transition "
                     >
                         Contact Support
                     </EmailButton>
@@ -169,15 +169,15 @@ export default function RefundPolicyPage() {
 
                 {/* Processing */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <Clock3 className="h-6 w-6 text-violet-500" />
-                        <h2 className="text-2xl font-black">
+                        <Clock3 className="h-6 w-6 text-[var(--foreground)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             Refund Processing & Merchant of Record
                         </h2>
                     </div>
 
-                    <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="leading-8 text-[var(--muted)]">
                         All payments and order transactions are handled securely by Paddle.com as our Merchant of Record.
                         If a refund is approved, it will be processed through Paddle to your original payment method.
                         For order, billing, or transaction inquiries, you may also contact Paddle Buyer Support directly at{" "}
@@ -185,7 +185,7 @@ export default function RefundPolicyPage() {
                             href="https://paddle.net"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-bold text-indigo-500 hover:underline"
+                            className="font-semibold text-[var(--foreground)] hover:underline"
                         >
                             https://paddle.net
                         </a>.
@@ -194,15 +194,15 @@ export default function RefundPolicyPage() {
 
                 {/* Chargebacks */}
 
-                <section className="rounded-3xl border border-red-500/20 bg-red-500/5 p-8">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--container)] p-8">
                     <div className="mb-6 flex items-center gap-3">
-                        <ShieldAlert className="h-6 w-6 text-red-500" />
-                        <h2 className="text-2xl font-black">
+                        <ShieldAlert className="h-6 w-6 text-[var(--error)]" />
+                        <h2 className="text-2xl font-display font-medium">
                             Chargebacks
                         </h2>
                     </div>
 
-                    <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="leading-8 text-[var(--muted)]">
                         Before filing a chargeback with your payment provider,
                         please contact us. Most billing issues can be resolved
                         much faster through our support team.
@@ -211,12 +211,12 @@ export default function RefundPolicyPage() {
 
                 {/* Changes */}
 
-                <section className="rounded-3xl border border-[color:var(--border)] bg-[var(--card)] p-8">
-                    <h2 className="mb-5 text-2xl font-black">
+                <section className="rounded-[var(--radius-press)] border border-[var(--outline)] bg-[var(--surface)] p-8">
+                    <h2 className="mb-5 text-2xl font-display font-medium">
                         Changes to This Policy
                     </h2>
 
-                    <p className="leading-8 text-[color:var(--muted-foreground)]">
+                    <p className="leading-8 text-[var(--muted)]">
                         We may update this Refund Policy from time to time to
                         reflect changes in our services, billing practices, or
                         legal requirements. The latest version will always be
