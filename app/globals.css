@@ -15,7 +15,6 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @import "../components/studio-v2/studioV2Tokens.css";
 
-@import "../styles/press-room-bridge.css";
 
 /* =========================
    Press Room tokens: Paper (light) and Darkroom (dark)
@@ -60,7 +59,6 @@
   --surface-secondary: #EAE4D7;
 
   --card: #FBF9F4;
-  --card-foreground: #1C1A16;
 
   --muted: #6B6458;
   --muted-foreground: #6B6458;
@@ -68,16 +66,13 @@
   --outline: #D9D2C3;
   --outline-strong: #6B6458; /* (D) = muted: 5.1-5.6:1 on background/surface, meets 3:1 for field borders */
   --border: #D9D2C3;
-  --border-subtle: #D9D2C3;
 
   --primary: #C8361D;
   --on-primary: #FBF9F4;
   --primary-foreground: #FBF9F4;
   --primary-container: #C8361D; /* solid fill with white text */
-  --primary-tint: #C8361D;
 
   --secondary: #1F6F8B;
-  --on-secondary: #FBF9F4;
   --secondary-foreground: #FBF9F4;
 
   --accent: #C8361D;
@@ -117,7 +112,6 @@
   --scrim: rgba(28, 26, 22, 0.5);
 
   --header-bg: #F3EFE6;
-  --header-border: #D9D2C3;
 
   /* Terminal panels stay Darkroom in both themes (they are dark consoles). */
   --terminal-bg: #15130F;
@@ -157,7 +151,6 @@
   --surface-secondary: #28241E;
 
   --card: #1F1C17;
-  --card-foreground: #EDE6D6;
 
   --muted: #9C9384;
   --muted-foreground: #9C9384;
@@ -165,16 +158,13 @@
   --outline: #3A352C;
   --outline-strong: #9C9384; /* (D) = muted: 5.6-6.1:1 */
   --border: #3A352C;
-  --border-subtle: #3A352C;
 
   --primary: #FF6A4D;
   --on-primary: #15130F;
   --primary-foreground: #15130F;
   --primary-container: #C8361D; /* solid fill with white text; (D) Paper primary, white 5.25:1 */
-  --primary-tint: #FF6A4D;
 
   --secondary: #4BA3C3;
-  --on-secondary: #15130F;
   --secondary-foreground: #15130F;
 
   --accent: #C8361D; /* solid fill with white text */
@@ -209,7 +199,6 @@
   --scrim: rgba(21, 19, 15, 0.75);
 
   --header-bg: #15130F;
-  --header-border: #3A352C;
 
   --terminal-bg: #15130F;
   --terminal-foreground: #EDE6D6;
@@ -256,8 +245,6 @@
   --page-overlay-fill: color-mix(in srgb, var(--page-overlay) 14%, transparent);
 
   /* Legacy font aliases (Studio CSS, markdown, og image comment). Removed in stage 7. */
-  --font-geist-sans: var(--font-sans);
-  --font-geist-mono: var(--font-mono);
 }
 
 @media (min-width: 640px) {
@@ -272,7 +259,6 @@
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-press: 2px;
-  --radius-press-md: 3px;
   --radius-press-lg: 4px;
 }
 
@@ -280,43 +266,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-ink: var(--ink);
-  --color-surface: var(--surface);
-  --color-surface-card: var(--surface-card);
-  --color-surface-elevated: var(--surface-elevated);
-  --color-surface-hover: var(--surface-hover);
-  --color-surface-secondary: var(--surface-secondary);
-  --color-container: var(--container);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
   --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-border-subtle: var(--border-subtle);
-  --color-outline: var(--outline);
-  --color-outline-strong: var(--outline-strong);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-on-primary: var(--on-primary);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-on-secondary: var(--on-secondary);
-  --color-accent: var(--accent);
-  --color-accent-muted: var(--accent-muted);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-error: var(--error);
-  --color-info: var(--info);
-  --color-cat-organize: var(--cat-organize);
-  --color-cat-edit: var(--cat-edit);
-  --color-cat-convert: var(--cat-convert);
-  --color-cat-create: var(--cat-create);
-  --color-cat-security: var(--cat-security);
-  --color-cat-optimize: var(--cat-optimize);
-  --color-cat-studio: var(--cat-studio);
-  --color-header-bg: var(--header-bg);
-  --color-header-border: var(--header-border);
-  --color-ring: var(--ring);
 }
 
 /* =========================
@@ -508,15 +458,6 @@ body:has([data-grain="off"])::before {
 @keyframes dialog-rise {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-/* Small shared helpers that components still reference by name. */
-.border-subtle {
-  border-color: var(--border-subtle);
-}
-
-.bg-surface-card {
-  background-color: var(--surface-card);
 }
 
 /* =========================
