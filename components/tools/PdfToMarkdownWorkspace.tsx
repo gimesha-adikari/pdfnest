@@ -170,12 +170,6 @@ export default function PdfToMarkdownWorkspace() {
             formData.append("file", file);
             formData.append("lang", lang);
 
-            const typedFile = file as File & { originalPassword?: string };
-            if (typedFile.originalPassword) {
-                formData.append("password", typedFile.originalPassword);
-                formData.append("file_password", typedFile.originalPassword);
-            }
-
             await submitTask("/api/conversion/pdf-to-markdown-async", formData);
         } catch (error: unknown) {
             notify(error instanceof Error ? error.message : "PDF to Markdown conversion failed.", "error");
