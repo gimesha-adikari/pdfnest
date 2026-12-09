@@ -96,28 +96,72 @@ function fallbackCode(status: number): string {
     if (status === 401) return "AUTHENTICATION_REQUIRED";
     if (status === 403) return "FORBIDDEN";
     if (status === 404) return "NOT_FOUND";
+    if (status === 402) return "QUOTA_EXCEEDED";
     if (status === 409) return "RESULT_NOT_READY";
+    if (status === 410) return "RESULT_EXPIRED";
+    if (status === 429) return "SERVER_BUSY";
     if (status >= 500) return "TASK_STORAGE_UNAVAILABLE";
     return "INVALID_INPUT";
 }
 
+/**
+ * Fixed, safe copy for every code the V2 structured routes (backend, billing
+ * middleware, limiter, idempotency, uploads) and the worker job ledger can
+ * return. Server-supplied messages are never shown.
+ */
 export function safeStructuredMessage(code: string): string {
     switch (code) {
         case "AUTHENTICATION_REQUIRED": return "Sign in to use this document tool.";
         case "FORBIDDEN": return "This document job is not available for your account.";
-        case "INVALID_INPUT": return "Choose a valid PDF and try again.";
+        case "INVALID_INPUT":
+        case "INVALID_MULTIPART_FORM":
+        case "BAD_REQUEST": return "Choose a valid PDF and try again.";
         case "UNSUPPORTED_LANGUAGE": return "Choose one of the available languages to continue.";
         case "LANGUAGE_DETECTION_UNCERTAIN": return "We couldn't reliably determine the document language.";
-        case "STRUCTURED_ENGINE_UNAVAILABLE": return "Structured document processing is temporarily unavailable.";
-        case "STRUCTURED_OUTPUT_INVALID": return "The document result could not be validated safely.";
-        case "STRUCTURED_PROFILE_NOT_ELIGIBLE": return "This document is not eligible for the selected structured output.";
+        case "STRUCTURED_ENGINE_UNAVAILABLE":
+        case "ENGINE_FAILURE": return "Document processing could not finish. Try again, choose English instead of auto-detect, or split the PDF into fewer pages.";
+        case "ENGINE_UNAVAILABLE": return "Text recognition is temporarily unavailable. Please try again in a few minutes.";
+        case "TIMEOUT": return "Processing took too long and was stopped. Choose English instead of auto-detect, or split the PDF into fewer pages.";
+        case "INVALID_CONFIGURATION":
+        case "WORKER_AUTHENTICATION_FAILED": return "Document processing is temporarily unavailable. Please try again later.";
+        case "PDF_RENDER_FAILURE": return "A page of this PDF could not be read. Check the file and try again.";
+        case "STRUCTURED_OUTPUT_INVALID":
+        case "INVALID_ENGINE_OUTPUT": return "The document result could not be validated safely.";
+        case "STRUCTURED_PROFILE_NOT_ELIGIBLE":
+        case "PROFILE_NOT_ELIGIBLE": return "This document is not eligible for the selected structured output.";
         case "TABLE_STRUCTURE_UNAVAILABLE": return "Text was extracted, but table structure was not available for this document.";
         case "FORMULA_STRUCTURE_UNAVAILABLE": return "Text was extracted, but formula structure was not available for this document.";
+        case "PASSWORD_REQUIRED": return "This PDF is password-protected. Unlock it and try again.";
+        case "WRONG_PASSWORD": return "The PDF password was rejected. Check the password and try again.";
         case "RESULT_NOT_READY": return "The document result is not ready yet.";
         case "RESULT_EXPIRED": return "This result is no longer available. Start a new document.";
+        case "NOT_FOUND": return "This document job could not be found. It may have expired. Start a new document.";
+        case "CANCELLED": return "Processing was cancelled.";
+        case "JOB_CANCELLED": return "This job was cancelled, so its result is not available.";
         case "TASK_STORAGE_UNAVAILABLE": return "The document service is temporarily unavailable. Please try again.";
+        case "UPLOAD_STAGE_FAILURE": return "The upload could not be saved. Please try again.";
+        case "SERVER_BUSY": return "The service is busy right now. Wait a few seconds and try again.";
+        case "IDEMPOTENCY_REQUEST_IN_PROGRESS": return "This document is already being submitted. Wait a moment and try again.";
+        case "BILLING_UNAVAILABLE": return "Unable to process request.";
+        case "HOURLY_LIMIT_REACHED": return "You've reached your usage limit for now. Try again later or upgrade your plan.";
+        case "DAILY_LIMIT_REACHED": return "You've reached today's usage limit. Try again tomorrow or upgrade your plan.";
+        case "MONTHLY_LIMIT_REACHED": return "You've used this month's allowance. Upgrade your plan or wait for it to reset.";
+        case "CREDITS_EXHAUSTED": return "You have no credits left. Add credits or upgrade your plan to continue.";
+        case "QUOTA_EXCEEDED": return "You've reached your usage limit. Upgrade your plan or try again later.";
+        case "BILLING_ERROR": return "We couldn't confirm your usage allowance. Please try again.";
         default: return "The document could not be processed. Please try again.";
     }
+}
+
+/** A failed status poll worth retrying: the job may still be running. */
+export function isTransientStructuredError(error: unknown): boolean {
+    if (!(error instanceof StructuredOcrV2ApiError)) return false;
+    return error.status === 0 || error.status === 408 || error.status === 425 || error.status === 429 || error.status >= 500;
+}
+
+/** The job can never be resumed (gone or unknown), so its saved reference is useless. */
+export function isGoneStructuredError(error: unknown): boolean {
+    return error instanceof StructuredOcrV2ApiError && (error.status === 404 || error.status === 410);
 }
 
 export function projectStructuredWarnings(warnings: string[]): string[] {

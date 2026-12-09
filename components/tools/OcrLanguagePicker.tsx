@@ -20,9 +20,13 @@ interface OcrLanguagePickerProps {
     value: string;
     onChange: (value: string) => void;
     disabled?: boolean;
+    /** Badge after the auto-detect option; null hides it. */
+    autoBadge?: string | null;
+    /** Optional short note under the auto-detect option. */
+    autoNote?: string;
 }
 
-export default function OcrLanguagePicker({ languages, value, onChange, disabled = false }: OcrLanguagePickerProps) {
+export default function OcrLanguagePicker({ languages, value, onChange, disabled = false, autoBadge = "Recommended", autoNote }: OcrLanguagePickerProps) {
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState("");
     const rootRef = useRef<HTMLDivElement>(null);
@@ -97,7 +101,7 @@ export default function OcrLanguagePicker({ languages, value, onChange, disabled
                     <div className="mt-3 max-h-72 overflow-y-auto" role="presentation">
                         <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">Automatic</p>
                         <Button variant="ghost" size="sm" type="button" role="option" aria-selected={value === "auto"} onClick={selectAuto}>
-                            <span>{AUTO_LANGUAGE_LABEL} <span className="ml-1 text-xs font-normal text-[var(--foreground)]">Recommended</span></span>
+                            <span>{AUTO_LANGUAGE_LABEL}{autoBadge && <> <span className="ml-1 text-xs font-normal text-[var(--foreground)]">{autoBadge}</span></>}{autoNote && <span className="mt-0.5 block text-xs font-normal text-[var(--muted)]">{autoNote}</span>}</span>
                             {value === "auto" && <Check size={15} className="text-[var(--primary)]" />}
                         </Button>
                         <p className="mt-3 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">Languages</p>
