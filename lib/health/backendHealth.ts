@@ -231,8 +231,9 @@ class BackendHealthTracker {
         if (this.workerProbeInFlight) return this.workerProbeInFlight;
         this.workerLastCheckedAt = Date.now();
         const run = async () => {
+            // Keep the last known capabilities until this probe settles: clearing
+            // them here made every probe look like an outage to capability-gated UI.
             this.workerReadiness = "checking";
-            this.workerCapabilities = null;
             this.notify();
 
             const controller = new AbortController();
