@@ -69,6 +69,8 @@ import {
     requiresCloudProcessingAuthorization,
 } from "@/lib/security/pdfInputPreparation";
 
+const SELF_GATED_TOOL_IDS = new Set(["pdf-to-markdown-v2", "document-extraction-v2"]);
+
 export default function SharedWorkspacePage() {
     const router = useRouter();
     const { toolId, toolConfig, file, setFile, isLoadingConfig } = useSharedTool();
@@ -94,7 +96,9 @@ export default function SharedWorkspacePage() {
 
     if (!file && !isOcrV2DevelopmentToolId(toolId)) return null;
 
-    if (!isExecutable) {
+    // The structured V2 workspace gates only new submissions itself, so a health
+    // probe never unmounts it (and stops polling) while a job is in progress.
+    if (!isExecutable && !SELF_GATED_TOOL_IDS.has(toolId)) {
         return (
             <PdfToolLayout>
                 <div className="mx-auto max-w-5xl px-4 py-8">

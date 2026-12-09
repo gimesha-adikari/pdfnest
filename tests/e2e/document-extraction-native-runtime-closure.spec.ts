@@ -138,9 +138,14 @@ test("guest Document Extraction AUTO submission remains owner-scoped", async ({ 
     const capabilities = await capabilitiesResponse.json() as { languages: Array<{ code: string; name: string }> };
     expect(capabilities.languages.map((item) => item.code)).toEqual(["eng", "sin", "tam"]);
     await page.locator('input[type="file"]').first().setInputFiles(FIXTURE);
-    await expect(page.getByRole("combobox", { name: "OCR language" })).toHaveText("Detect automatically");
+    // English is the default; this test submits with auto-detect, so select it explicitly.
+    await expect(page.getByRole("combobox", { name: "OCR language" })).toHaveText("English");
     await page.getByRole("combobox", { name: "OCR language" }).click();
-    await expect(page.getByRole("option", { name: "Detect automatically Recommended" })).toHaveAttribute("aria-selected", "true");
+    const autoOption = page.getByRole("option", { name: /^Detect automatically/ });
+    await expect(autoOption).not.toContainText("Recommended");
+    await autoOption.click();
+    await page.getByRole("combobox", { name: "OCR language" }).click();
+    await expect(autoOption).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("option", { name: "English" })).toBeVisible();
     await expect(page.getByRole("option", { name: "Sinhala" })).toBeVisible();
     await expect(page.getByRole("option", { name: "Tamil" })).toBeVisible();
