@@ -1,10 +1,10 @@
 name: Studio Compatibility Acceptance
 
+# Verifies one pinned Studio candidate: the job rejects any change outside its
+# harness since a fixed base commit, so it cannot gate ordinary pull requests.
 on:
   push:
     branches: [codex/studio-compatibility-final-ci]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,6 @@ concurrency:
 
 jobs:
   acceptance:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     services:
