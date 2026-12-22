@@ -504,11 +504,17 @@ export async function fetchJson<T = unknown>(endpoint: string, options: RequestI
     const API_URL = getBaseUrl() + "/api";
     const url = `${API_URL}${endpoint}`;
 
+    // The API is cross-origin: a JSON Content-Type makes the browser send a
+    // CORS preflight first. Body-less reads have nothing to describe, so they
+    // stay simple requests; state-changing methods keep the header.
+    const method = (options.method ?? "GET").toUpperCase();
+    const isBodylessRead = (method === "GET" || method === "HEAD") && options.body == null;
+
     const config: RequestInit = {
         ...options,
         credentials: "include",
         headers: {
-            "Content-Type": "application/json",
+            ...(isBodylessRead ? {} : { "Content-Type": "application/json" }),
             ...(options.headers || {}),
         },
     };
